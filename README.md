@@ -8,6 +8,7 @@
 
 **Pin2Pin Global** is an open, datasheet-verified semiconductor cross-reference and pin-compatibility engineering workbench built to prevent Rev-A PCB power shorts, MLCC ESR oscillation, VREF overvoltage, and EOL substitution failures. Every parameter is extracted strictly from official manufacturer PDFs with 300 DPI visual pinout verification and deterministic physics gating.
 
+- **Engineering Case Study (한국어)**: [docs/PORTFOLIO-CASE-STUDY.md](./docs/PORTFOLIO-CASE-STUDY.md)
 - **Live Engineering Workbench**: [https://kbu3986.github.io/pin2pin-global/en/](https://kbu3986.github.io/pin2pin-global/en/)
 - **Interactive Freeform Comparator**: [https://kbu3986.github.io/pin2pin-global/en/compare/](https://kbu3986.github.io/pin2pin-global/en/compare/)
 - **Package Pinout Trap Matrix**: [https://kbu3986.github.io/pin2pin-global/en/packages/](https://kbu3986.github.io/pin2pin-global/en/packages/)
