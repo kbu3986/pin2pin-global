@@ -232,6 +232,309 @@ function PresetSearchBar<T extends { opn: string }>({
 }
 
 /* ------------------------------------------------------------------ */
+/* Closed-Loop Bode Magnitude Plot (Gain dB vs Log Frequency)          */
+/* ------------------------------------------------------------------ */
+
+interface BodePlotProps {
+  av: number;
+  noiseGain: number;
+  gbwpMhz: number;
+  f3dbKhz: number;
+  fpbwKhz: number;
+  fSigKhz: number;
+  vPeak: number;
+  status: 'PASS' | 'CAUTION' | 'DISTORTION';
+}
+
+function formatDecadeHz(hz: number): string {
+  if (hz >= 1e9) return `${(hz / 1e9).toFixed(0)}G`;
+  if (hz >= 1e6) return `${(hz / 1e6).toFixed(0)}M`;
+  if (hz >= 1e3) return `${(hz / 1e3).toFixed(0)}k`;
+  if (hz >= 1) return `${hz.toFixed(0)}`;
+  return `${hz.toFixed(1)}`;
+}
+
+function OpampBodeMagnitudePlot({
+  av,
+  noiseGain,
+  gbwpMhz,
+  f3dbKhz,
+  fpbwKhz,
+  fSigKhz,
+  vPeak,
+  status,
+}: BodePlotProps) {
+  const W = 660;
+  const H = 268;
+  const PL = 52;
+  const PR = 22;
+  const PT = 22;
+  const PB = 40;
+  const pw = W - PL - PR;
+  const ph = H - PT - PB;
+
+  const gbwpHz = Math.max(100, gbwpMhz * 1e6);
+  const f3dbHz = Math.max(1, f3dbKhz * 1e3);
+  const fpbwHz = Math.max(1, fpbwKhz * 1e3);
+  const fSigHz = Math.max(1, fSigKhz * 1e3);
+
+  const aclDb = 20 * Math.log10(Math.max(1e-3, av));
+  const clGainDb = (fHz: number) => aclDb - 10 * Math.log10(1 + Math.pow(fHz / f3dbHz, 2));
+  const olGainDb = (fHz: number) => 20 * Math.log10(gbwpHz / Math.max(1e-3, fHz));
+
+  // Choose clean power-of-10 frequency decades
+  const rawMinExp = Math.floor(Math.log10(Math.min(fSigHz, f3dbHz, fpbwHz)) - 1);
+  const rawMaxExp = Math.ceil(Math.log10(Math.max(gbwpHz * 2, fSigHz * 4, f3dbHz * 10)));
+  const maxExp = Math.max(rawMaxExp, rawMinExp + 3);
+  const minExp = Math.max(maxExp - 7, Math.min(rawMinExp, maxExp - 3));
+  const decades: number[] = [];
+  for (let e = minExp; e <= maxExp; e++) decades.push(e);
+
+  const yMin = Math.min(-20, Math.floor((aclDb - 20) / 20) * 20);
+  const yMax = Math.max(60, Math.ceil((Math.max(aclDb, 20) + 25) / 20) * 20);
+  const yTicks: number[] = [];
+  for (let db = yMin; db <= yMax; db += 20) yTicks.push(db);
+
+  const sx = (fHz: number) => {
+    const exp = Math.log10(Math.max(Math.pow(10, minExp), Math.min(Math.pow(10, maxExp), fHz)));
+    return PL + ((exp - minExp) / (maxExp - minExp)) * pw;
+  };
+  const sxRaw = (fHz: number) => {
+    const exp = Math.log10(Math.max(1e-6, fHz));
+    return PL + ((exp - minExp) / (maxExp - minExp)) * pw;
+  };
+  const sy = (db: number) => PT + (1 - (Math.min(Math.max(db, yMin), yMax) - yMin) / (yMax - yMin)) * ph;
+  const syRaw = (db: number) => PT + (1 - (db - yMin) / (yMax - yMin)) * ph;
+
+  // Sample closed-loop curve smoothly across log frequency axis
+  const samples = 120;
+  const clPts: Array<[number, number]> = [];
+  for (let i = 0; i <= samples; i++) {
+    const exp = minExp + ((maxExp - minExp) * i) / samples;
+    const fHz = Math.pow(10, exp);
+    clPts.push([PL + (i / samples) * pw, syRaw(clGainDb(fHz))]);
+  }
+  const clPath = clPts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+  // Passband fill polygon from minExp up to f3dbHz
+  const passbandPts = clPts.filter(([x]) => x <= sx(f3dbHz) + 0.5);
+  const passbandFill =
+    passbandPts.length > 1
+      ? `${passbandPts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} L${sx(f3dbHz).toFixed(1)},${sy(yMin).toFixed(1)} L${PL.toFixed(1)},${sy(yMin).toFixed(1)} Z`
+      : '';
+
+  // Open-loop GBWP asymptote line (-20 dB/dec)
+  const olStartF = Math.pow(10, minExp);
+  const olEndF = Math.pow(10, maxExp);
+
+  // Signal operating point
+  const sigGainDb = clGainDb(fSigHz);
+  const sigX = sx(fSigHz);
+  const sigY = sy(sigGainDb);
+  const f3dbX = sx(f3dbHz);
+  const f3dbY = sy(aclDb - 3);
+  const fpbwX = sxRaw(fpbwHz);
+  const fpbwInBounds = fpbwX >= PL && fpbwX <= PL + pw;
+  const gbwpX = sxRaw(gbwpHz);
+  const gbwpInBounds = gbwpX >= PL && gbwpX <= PL + pw;
+
+  const opDotFill = status === 'DISTORTION' ? '#dc2626' : status === 'CAUTION' ? '#f59e0b' : '#dafa9c';
+  const opTextFill = status === 'DISTORTION' ? '#dc2626' : status === 'CAUTION' ? '#b45309' : '#0f0f0f';
+  const sigAnchor = sigX > PL + pw * 0.62 ? 'end' : 'start';
+  const sigDx = sigAnchor === 'end' ? -9 : 9;
+
+  return (
+    <figure className="rounded-md border border-[#0f0f0f]/20 bg-[#f7f7f5] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f0f0f] px-3 py-1.5 text-[11px] font-mono text-[#f7f7f5]">
+        <span className="font-bold tracking-wide text-[#dafa9c]">
+          CLOSED-LOOP BODE MAGNITUDE · |H(f)| vs LOG FREQUENCY
+        </span>
+        <span className="text-[#f7f7f5]/85">
+          DC Gain <strong className="text-[#dafa9c]">{aclDb.toFixed(1)} dB</strong> · f_-3dB{' '}
+          <strong className="text-[#dafa9c]">{formatFreqKhz(f3dbKhz)}</strong> · FPBW{' '}
+          <strong className={fSigKhz > fpbwKhz ? 'text-rose-400' : 'text-[#dafa9c]'}>{formatFreqKhz(fpbwKhz)}</strong>
+        </span>
+      </div>
+      <div className="p-2.5">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="h-auto w-full"
+          role="img"
+          aria-label={`Closed-loop Bode magnitude plot: DC gain ${aclDb.toFixed(1)} dB, -3 dB bandwidth ${formatFreqKhz(f3dbKhz)}, full-power bandwidth ${formatFreqKhz(fpbwKhz)}, signal frequency ${formatFreqKhz(fSigKhz)} at ${sigGainDb.toFixed(1)} dB.`}
+        >
+          <defs>
+            <clipPath id="opamp-bode-clip">
+              <rect x={PL} y={PT} width={pw} height={ph} />
+            </clipPath>
+          </defs>
+
+          {/* Plot canvas */}
+          <rect x={PL} y={PT} width={pw} height={ph} fill="#ffffff" stroke="#0f0f0f" strokeOpacity={0.14} strokeWidth={1} />
+
+          {/* Horizontal dB grid */}
+          {yTicks.map((db) => (
+            <g key={`db${db}`}>
+              <line
+                x1={PL}
+                x2={PL + pw}
+                y1={sy(db)}
+                y2={sy(db)}
+                stroke={db === 0 ? '#0f0f0f' : '#e5e7eb'}
+                strokeOpacity={db === 0 ? 0.35 : 1}
+                strokeWidth={db === 0 ? 1.25 : 1}
+              />
+              <text x={PL - 7} y={sy(db) + 3.5} textAnchor="end" fontSize={10} fill="#0f0f0f" fillOpacity={0.75} fontFamily="monospace">
+                {db}
+              </text>
+            </g>
+          ))}
+
+          {/* Vertical log-decade grid */}
+          {decades.map((e) => {
+            const x = PL + ((e - minExp) / (maxExp - minExp)) * pw;
+            const hz = Math.pow(10, e);
+            return (
+              <g key={`dec${e}`}>
+                <line x1={x} x2={x} y1={PT} y2={PT + ph} stroke="#e5e7eb" strokeWidth={1} />
+                <text x={x} y={PT + ph + 15} textAnchor="middle" fontSize={10} fill="#0f0f0f" fillOpacity={0.75} fontFamily="monospace">
+                  {formatDecadeHz(hz)}Hz
+                </text>
+              </g>
+            );
+          })}
+
+          <g clipPath="url(#opamp-bode-clip)">
+            {/* Slew-rate distortion zone (f > FPBW) */}
+            {fpbwX < PL + pw && (
+              <rect
+                x={Math.max(PL, fpbwX)}
+                y={PT}
+                width={Math.max(0, PL + pw - Math.max(PL, fpbwX))}
+                height={ph}
+                fill="#dc2626"
+                opacity={0.08}
+              />
+            )}
+
+            {/* Safe passband fill (soot-pale-lime accent) */}
+            {passbandFill && <path d={passbandFill} fill="#dafa9c" opacity={0.35} />}
+
+            {/* Open-loop GBWP roll-off (-20 dB/dec) */}
+            <line
+              x1={sxRaw(olStartF)}
+              y1={syRaw(olGainDb(olStartF))}
+              x2={sxRaw(olEndF)}
+              y2={syRaw(olGainDb(olEndF))}
+              stroke="#64748b"
+              strokeWidth={1.5}
+              strokeDasharray="6 4"
+            />
+
+            {/* Closed-loop magnitude response curve */}
+            <path d={clPath} fill="none" stroke="#0f0f0f" strokeWidth={2.5} />
+
+            {/* Full-Power Bandwidth (FPBW) red vertical safety limit */}
+            {fpbwInBounds && (
+              <line x1={fpbwX} x2={fpbwX} y1={PT} y2={PT + ph} stroke="#dc2626" strokeWidth={1.75} strokeDasharray="4 3" />
+            )}
+
+            {/* Closed-loop f_-3dB vertical marker */}
+            <line x1={f3dbX} x2={f3dbX} y1={f3dbY} y2={PT + ph} stroke="#0284c7" strokeWidth={1.25} strokeDasharray="3 3" />
+            <circle cx={f3dbX} cy={f3dbY} r={4} fill="#0284c7" stroke="#ffffff" strokeWidth={1.5} />
+
+            {/* GBWP 0 dB crossover dot */}
+            {gbwpInBounds && (
+              <circle cx={gbwpX} cy={sy(0)} r={3.5} fill="#475569" stroke="#ffffff" strokeWidth={1} />
+            )}
+          </g>
+
+          {/* Reference labels */}
+          {fpbwInBounds && (
+            <text
+              x={fpbwX > PL + pw * 0.78 ? fpbwX - 5 : fpbwX + 5}
+              y={PT + 12}
+              textAnchor={fpbwX > PL + pw * 0.78 ? 'end' : 'start'}
+              fontSize={9.5}
+              fontWeight={700}
+              fill="#dc2626"
+              fontFamily="monospace"
+            >
+              FPBW {formatFreqKhz(fpbwKhz)} ({vPeak.toFixed(1)}Vp)
+            </text>
+          )}
+
+          <text
+            x={f3dbX > PL + pw * 0.78 ? f3dbX - 6 : f3dbX + 6}
+            y={Math.min(PT + ph - 8, Math.max(PT + 24, f3dbY - 6))}
+            textAnchor={f3dbX > PL + pw * 0.78 ? 'end' : 'start'}
+            fontSize={9.5}
+            fontWeight={700}
+            fill="#0369a1"
+            fontFamily="monospace"
+          >
+            f_-3dB {formatFreqKhz(f3dbKhz)}
+          </text>
+
+          {gbwpInBounds && (
+            <text
+              x={Math.min(PL + pw - 4, gbwpX + 5)}
+              y={sy(0) - 5}
+              textAnchor={gbwpX > PL + pw * 0.82 ? 'end' : 'start'}
+              fontSize={9}
+              fontWeight={600}
+              fill="#475569"
+              fontFamily="monospace"
+            >
+              GBWP {gbwpMhz.toFixed(gbwpMhz >= 10 ? 0 : 1)} MHz
+            </text>
+          )}
+
+          {/* Signal frequency marker */}
+          <g>
+            <line x1={sigX} x2={sigX} y1={sigY} y2={PT + ph} stroke={opTextFill} strokeWidth={1.25} strokeDasharray="2 2" />
+            <circle cx={sigX} cy={sigY} r={6} fill={opDotFill} stroke="#0f0f0f" strokeWidth={2} />
+            <text
+              x={sigX + sigDx}
+              y={Math.min(PT + ph - 8, Math.max(PT + 26, sigY + 15))}
+              textAnchor={sigAnchor}
+              fontSize={10}
+              fontWeight={700}
+              fill={opTextFill}
+              fontFamily="monospace"
+            >
+              f_sig {formatFreqKhz(fSigKhz)} ({sigGainDb.toFixed(1)} dB)
+            </text>
+          </g>
+
+          {/* Axes */}
+          <line x1={PL} x2={PL} y1={PT} y2={PT + ph} stroke="#0f0f0f" strokeWidth={1.25} />
+          <line x1={PL} x2={PL + pw} y1={PT + ph} y2={PT + ph} stroke="#0f0f0f" strokeWidth={1.25} />
+          <text x={PL + pw / 2} y={H - 5} textAnchor="middle" fontSize={10.5} fill="#0f0f0f" fontWeight={700} fontFamily="monospace">
+            Frequency (Log Scale, Hz) · NG = {noiseGain.toFixed(1)} V/V
+          </text>
+          <text
+            x={13}
+            y={PT + ph / 2}
+            textAnchor="middle"
+            fontSize={10.5}
+            fill="#0f0f0f"
+            fontWeight={700}
+            fontFamily="monospace"
+            transform={`rotate(-90 13 ${PT + ph / 2})`}
+          >
+            Magnitude Gain (dB)
+          </text>
+        </svg>
+        <figcaption className="px-1 pt-1.5 text-xs text-slate-600">
+          Single-pole dominant approximation |H(f)| = |Av| / √(1 + (f / f_-3dB)²). Red shaded region above FPBW indicates
+          large-signal slew-rate distortion at Vpeak = {vPeak.toFixed(2)} V — verify phase margin and capacitive load stability in the official datasheet.
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Main calculator                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -1230,6 +1533,18 @@ export function OpampGbwpSlewCalculator({
                 </div>
               </div>
             </div>
+
+            {/* Closed-Loop Bode Magnitude Plot */}
+            <OpampBodeMagnitudePlot
+              av={opampResults.av}
+              noiseGain={opampResults.noiseGain}
+              gbwpMhz={opampResults.gbwpMhz}
+              f3dbKhz={opampResults.f3dbKhz}
+              fpbwKhz={opampResults.fpbwKhz}
+              fSigKhz={opampResults.fSigKhz}
+              vPeak={opampResults.vPeak}
+              status={opampResults.status}
+            />
 
             <p className="text-xs font-mono text-slate-600">
               Equations: Noise Gain NG = {opampTopology === 'inverting' ? '1 + |Av|' : 'Av'} · f_-3dB = GBWP / NG ·

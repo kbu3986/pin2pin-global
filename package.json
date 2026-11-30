@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Pin2Pin Global — Datasheet-verified semiconductor cross-reference and pin-compatible alternative engineering database",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "verify:schema": "node pipeline/stage2_physics_verifier.mjs --all",
     "sync:manifest": "node pipeline/sync_manifest.mjs",
     "build:xref": "node pipeline/stage3_xref_engine.mjs",

@@ -24,6 +24,7 @@ import {
   type DiffStatus,
 } from '@/components/PackagePinoutSvg';
 import { DisclaimerStrip } from '@/components/DisclaimerStrip';
+import { EngineeringReportExport } from '@/components/EngineeringReportExport';
 import { ErrorReportButton } from '@/components/ErrorReportButton';
 import { DistributorLinks } from '@/components/DistributorLinks';
 import { LabGearAffiliate } from '@/components/LabGearAffiliate';
@@ -256,6 +257,63 @@ export default async function VsComparisonPage({
       </section>
 
       <DisclaimerStrip siteConfig={siteConfig} />
+
+      {/* Engineering Sign-Off Report Export Bar */}
+      <EngineeringReportExport
+        partA={{
+          opn: vs.part_a_opn,
+          manufacturer: partA?.manufacturer,
+          packageCode: partA?.package.code,
+          mfgPackageCode: partA?.package.mfg_package_code,
+          lifecycle: partA?.lifecycle_status,
+          datasheetUrl: partA?.datasheet.pdf_url,
+          datasheetRevision: partA?.datasheet.revision,
+          pinoutPage: partA?.package.pinout_source_page,
+        }}
+        partB={{
+          opn: vs.part_b_opn,
+          manufacturer: partB?.manufacturer,
+          packageCode: partB?.package.code,
+          mfgPackageCode: partB?.package.mfg_package_code,
+          lifecycle: partB?.lifecycle_status,
+          datasheetUrl: partB?.datasheet.pdf_url,
+          datasheetRevision: partB?.datasheet.revision,
+          pinoutPage: partB?.package.pinout_source_page,
+        }}
+        categoryLabel={categoryLabel(vs.category)}
+        compatibilityTier={style.tierCode}
+        compatibilityBadge={vs.compatibility_badge}
+        verdictSummary={vs.engineering_verdict}
+        packageMatch={vs.package_match}
+        pinoutExactMatch={vs.pinout_exact_match}
+        exposedPadMatch={vs.exposed_pad_match}
+        pinDiff={vs.pin_diff.map((row) => ({
+          pin: row.pin,
+          partA: row.part_a_role ? `${row.part_a_name || 'N/A'} (${row.part_a_role})` : row.part_a_name || 'N/A',
+          partB: row.part_b_role ? `${row.part_b_name || 'N/A'} (${row.part_b_role})` : row.part_b_name || 'N/A',
+          status: row.status,
+          note: row.note || '—',
+        }))}
+        paramMatrix={vs.parameter_matrix.map((row) => ({
+          metric: row.metric,
+          unit: row.unit || '—',
+          partA: row.part_a_value || '—',
+          partB: row.part_b_value || '—',
+          winner:
+            row.winner === 'A'
+              ? 'Part A'
+              : row.winner === 'B'
+                ? 'Part B'
+                : row.winner === 'TIE'
+                  ? 'Tie'
+                  : 'Context',
+          note: row.note || '—',
+        }))}
+        hazards={vs.swap_risks}
+        pageUrl={`${siteConfig.site_url.replace(/\/+$/, '')}${pagePath}/`}
+        disclaimer={siteConfig.legal.engineering_disclaimer_short}
+        source="vs_page"
+      />
 
       {/* ABOVE-THE-FOLD SIDE-BY-SIDE DIFF SVG PINMAPS */}
       <section aria-label="Side-by-Side Pinout Diff Diagrams" className="space-y-3">

@@ -262,18 +262,19 @@ function InductorCurrentWaveform({
   limitLabel,
   overLimit,
 }: WaveformProps) {
-  const W = 640;
-  const H = 240;
-  const PL = 54;
-  const PR = 116;
-  const PT = 16;
-  const PB = 36;
+  const W = 660;
+  const H = 258;
+  const PL = 56;
+  const PR = 128;
+  const PT = 22;
+  const PB = 38;
   const pw = W - PL - PR;
   const ph = H - PT - PB;
 
   const periodUs = 1000 / fswKhz;
   const tMax = 2 * periodUs;
-  const yMax = niceCeil(Math.max(iPeakMa, limitMa ?? 0, iAvgMa, 1) * 1.15);
+  const deltaIlMa = Math.max(0, iPeakMa - iValleyMa);
+  const yMax = niceCeil(Math.max(iPeakMa, limitMa ?? 0, iAvgMa, 1) * 1.18);
 
   const sx = (tUs: number) => PL + (Math.min(Math.max(tUs, 0), tMax) / tMax) * pw;
   const sy = (iMa: number) => PT + (1 - Math.min(Math.max(iMa, 0), yMax) / yMax) * ph;
@@ -291,15 +292,16 @@ function InductorCurrentWaveform({
   }
   pts.push([tMax, isDcm ? 0 : iValleyMa]);
   const path = pts.map(([t, i], idx) => `${idx === 0 ? 'M' : 'L'}${sx(t).toFixed(1)},${sy(i).toFixed(1)}`).join(' ');
+  const fillPath = `${path} L${sx(tMax).toFixed(1)},${sy(0).toFixed(1)} L${sx(0).toFixed(1)},${sy(0).toFixed(1)} Z`;
 
   const yTicks = [0, 1, 2, 3, 4].map((k) => (yMax * k) / 4);
   const fmtUs = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2));
-  const labelX = PL + pw + 6;
+  const labelX = PL + pw + 8;
 
   // Stagger right-side labels to avoid overlap.
   const rawLabels: Array<{ y: number; text: string; color: string; weight?: number }> = [
-    { y: sy(iPeakMa), text: `Ipeak ${iPeakMa.toFixed(0)} mA`, color: '#0f172a', weight: 700 },
-    { y: sy(iAvgMa), text: `IL,avg ${iAvgMa.toFixed(0)} mA`, color: '#0369a1' },
+    { y: sy(iPeakMa), text: `Ipeak ${iPeakMa.toFixed(0)} mA`, color: '#0f0f0f', weight: 700 },
+    { y: sy(iAvgMa), text: `Iavg ${iAvgMa.toFixed(0)} mA`, color: '#0369a1', weight: 600 },
     { y: sy(iValleyMa), text: isDcm ? 'Ivalley 0 mA (DCM)' : `Ivalley ${iValleyMa.toFixed(0)} mA`, color: '#334155' },
   ];
   if (limitMa !== null) {
@@ -308,101 +310,177 @@ function InductorCurrentWaveform({
   const sorted = [...rawLabels].sort((a, b) => a.y - b.y);
   let lastY = -Infinity;
   const placed = sorted.map((l) => {
-    const y = Math.max(l.y + 3, lastY + 13);
+    const y = Math.max(l.y + 3, lastY + 14);
     lastY = y;
     return { ...l, ly: Math.min(y, PT + ph + 4) };
   });
 
+  // ΔIL bracket placement in cycle 2 near the peak
+  const bracketX = sx(periodUs + onUs) + 8;
+  const bracketInBounds = bracketX < PL + pw - 58;
+  const showDeltaBracket = Math.abs(sy(iValleyMa) - sy(iPeakMa)) >= 18;
+
   return (
-    <figure className="rounded-md border border-slate-200 bg-white p-2.5">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full"
-        role="img"
-        aria-label={`Inductor current waveform over two switching cycles: peak ${iPeakMa.toFixed(0)} mA, average ${iAvgMa.toFixed(0)} mA, valley ${iValleyMa.toFixed(0)} mA${isDcm ? ', discontinuous conduction mode' : ''}.`}
-      >
-        {/* On-time shading */}
-        {[0, 1].map((k) => (
-          <rect
-            key={`on${k}`}
-            x={sx(k * periodUs)}
-            y={PT}
-            width={Math.max(0, sx(k * periodUs + onUs) - sx(k * periodUs))}
-            height={ph}
-            fill="#f59e0b"
-            opacity={0.08}
-          />
-        ))}
-        {/* Grid */}
-        {yTicks.map((i) => (
-          <g key={`y${i}`}>
-            <line x1={PL} x2={PL + pw} y1={sy(i)} y2={sy(i)} stroke="#e2e8f0" strokeWidth={1} />
-            <text x={PL - 6} y={sy(i) + 3} textAnchor="end" fontSize={10} fill="#475569" fontFamily="monospace">
-              {Number(i.toFixed(0))}
+    <figure className="rounded-md border border-[#0f0f0f]/20 bg-[#f7f7f5] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0f0f0f] px-3 py-1.5 text-[11px] font-mono text-[#f7f7f5]">
+        <span className="font-bold tracking-wide text-[#dafa9c]">
+          INDUCTOR CURRENT WAVEFORM · iL(t) @ {fswKhz.toFixed(0)} kHz
+        </span>
+        <span className="text-[#f7f7f5]/85">
+          ΔIL = <strong className="text-[#dafa9c]">{deltaIlMa.toFixed(0)} mA</strong> ·{' '}
+          <strong className={isDcm ? 'text-violet-300' : 'text-[#dafa9c]'}>
+            {isDcm ? 'DCM (0 A clamp)' : 'CCM'}
+          </strong>
+        </span>
+      </div>
+      <div className="p-2.5">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="h-auto w-full"
+          role="img"
+          aria-label={`Inductor current waveform over two switching cycles: peak ${iPeakMa.toFixed(0)} mA, average ${iAvgMa.toFixed(0)} mA, valley ${iValleyMa.toFixed(0)} mA, ripple ${deltaIlMa.toFixed(0)} mA${isDcm ? ', discontinuous conduction mode' : ', continuous conduction mode'}.`}
+        >
+          {/* Plot surface */}
+          <rect x={PL} y={PT} width={pw} height={ph} fill="#ffffff" stroke="#0f0f0f" strokeOpacity={0.14} strokeWidth={1} />
+
+          {/* On-time shading (soot-pale-lime tint) */}
+          {[0, 1].map((k) => (
+            <rect
+              key={`on${k}`}
+              x={sx(k * periodUs)}
+              y={PT}
+              width={Math.max(0, sx(k * periodUs + onUs) - sx(k * periodUs))}
+              height={ph}
+              fill="#dafa9c"
+              opacity={0.38}
+            />
+          ))}
+
+          {/* Grid */}
+          {yTicks.map((i) => (
+            <g key={`y${i}`}>
+              <line x1={PL} x2={PL + pw} y1={sy(i)} y2={sy(i)} stroke="#e5e7eb" strokeWidth={1} />
+              <text x={PL - 7} y={sy(i) + 3.5} textAnchor="end" fontSize={10} fill="#0f0f0f" fillOpacity={0.75} fontFamily="monospace">
+                {Number(i.toFixed(0))}
+              </text>
+            </g>
+          ))}
+          {[0, 1, 2].map((k) => (
+            <g key={`t${k}`}>
+              <line x1={sx(k * periodUs)} x2={sx(k * periodUs)} y1={PT} y2={PT + ph} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />
+              <text x={sx(k * periodUs)} y={PT + ph + 15} textAnchor="middle" fontSize={10} fill="#0f0f0f" fillOpacity={0.75} fontFamily="monospace">
+                {k === 0 ? '0' : `${fmtUs(k * periodUs)} µs`}
+              </text>
+            </g>
+          ))}
+
+          <text x={sx(onUs / 2)} y={PT + 12} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#0f0f0f" fontFamily="monospace">
+            ON
+          </text>
+          {offUs > 0 && (
+            <text x={sx(onUs + offUs / 2)} y={PT + 12} textAnchor="middle" fontSize={9.5} fill="#475569" fontFamily="monospace">
+              OFF
             </text>
-          </g>
-        ))}
-        {[0, 1, 2].map((k) => (
-          <g key={`t${k}`}>
-            <line x1={sx(k * periodUs)} x2={sx(k * periodUs)} y1={PT} y2={PT + ph} stroke="#cbd5e1" strokeWidth={1} strokeDasharray="3 3" />
-            <text x={sx(k * periodUs)} y={PT + ph + 14} textAnchor="middle" fontSize={10} fill="#475569" fontFamily="monospace">
-              {k === 0 ? '0' : `${fmtUs(k * periodUs)} µs`}
+          )}
+          {isDcm && onUs + offUs < periodUs - 1e-9 && (
+            <text x={sx((onUs + offUs + periodUs) / 2)} y={sy(0) - 6} textAnchor="middle" fontSize={9.5} fontWeight={700} fill="#6d28d9" fontFamily="monospace">
+              0 A DCM idle
             </text>
-          </g>
-        ))}
-        <text x={sx(onUs / 2)} y={PT + 11} textAnchor="middle" fontSize={10} fill="#b45309" fontFamily="monospace">
-          ON
-        </text>
-        {offUs > 0 && (
-          <text x={sx(onUs + offUs / 2)} y={PT + 11} textAnchor="middle" fontSize={10} fill="#334155" fontFamily="monospace">
-            OFF
+          )}
+
+          {/* Subtle waveform fill */}
+          <path d={fillPath} fill={overLimit ? '#dc2626' : '#dafa9c'} opacity={overLimit ? 0.08 : 0.22} />
+
+          {/* Limit line & danger zone */}
+          {limitMa !== null && (
+            <line x1={PL} x2={PL + pw} y1={sy(limitMa)} y2={sy(limitMa)} stroke="#dc2626" strokeWidth={2} strokeDasharray={overLimit ? undefined : '6 3'} />
+          )}
+          {overLimit && limitMa !== null && (
+            <rect x={PL} y={PT} width={pw} height={Math.max(0, sy(limitMa) - PT)} fill="#dc2626" opacity={0.09} />
+          )}
+
+          {/* Avg / peak / valley reference lines */}
+          <line x1={PL} x2={PL + pw} y1={sy(iAvgMa)} y2={sy(iAvgMa)} stroke="#0284c7" strokeWidth={1.5} strokeDasharray="5 3" />
+          <line x1={PL} x2={PL + pw} y1={sy(iPeakMa)} y2={sy(iPeakMa)} stroke="#0f0f0f" strokeOpacity={0.4} strokeWidth={0.85} strokeDasharray="2 3" />
+          {!isDcm && (
+            <line x1={PL} x2={PL + pw} y1={sy(iValleyMa)} y2={sy(iValleyMa)} stroke="#475569" strokeWidth={0.85} strokeDasharray="2 3" />
+          )}
+
+          {/* Explicit 0 A CCM/DCM Boundary line */}
+          <line x1={PL} x2={PL + pw} y1={sy(0)} y2={sy(0)} stroke={isDcm ? '#6d28d9' : '#0f0f0f'} strokeWidth={isDcm ? 2 : 1.5} />
+          <text x={PL + pw - 4} y={sy(0) - 4} textAnchor="end" fontSize={9} fontWeight={700} fill={isDcm ? '#6d28d9' : '#475569'} fontFamily="monospace">
+            0 A (CCM/DCM BOUNDARY)
           </text>
-        )}
-        {isDcm && onUs + offUs < periodUs - 1e-9 && (
-          <text x={sx((onUs + offUs + periodUs) / 2)} y={sy(0) - 5} textAnchor="middle" fontSize={10} fill="#6d28d9" fontFamily="monospace">
-            0 A idle
+
+          {/* Waveform trace */}
+          <path d={path} fill="none" stroke={overLimit ? '#dc2626' : '#0f0f0f'} strokeWidth={2.5} strokeLinejoin="round" />
+
+          {/* Peak & valley dots on cycle 1 */}
+          <circle cx={sx(onUs)} cy={sy(iPeakMa)} r={3.5} fill={overLimit ? '#dc2626' : '#dafa9c'} stroke="#0f0f0f" strokeWidth={1.5} />
+          <circle cx={sx(0)} cy={sy(isDcm ? 0 : iValleyMa)} r={3} fill="#0f0f0f" />
+
+          {/* ΔIL ripple bracket annotation */}
+          {showDeltaBracket && (
+            <g>
+              <line
+                x1={bracketInBounds ? bracketX : sx(periodUs + onUs) - 10}
+                x2={bracketInBounds ? bracketX : sx(periodUs + onUs) - 10}
+                y1={sy(iPeakMa)}
+                y2={sy(iValleyMa)}
+                stroke="#0f0f0f"
+                strokeWidth={1.25}
+              />
+              <line
+                x1={(bracketInBounds ? bracketX : sx(periodUs + onUs) - 10) - 3.5}
+                x2={(bracketInBounds ? bracketX : sx(periodUs + onUs) - 10) + 3.5}
+                y1={sy(iPeakMa)}
+                y2={sy(iPeakMa)}
+                stroke="#0f0f0f"
+                strokeWidth={1.25}
+              />
+              <line
+                x1={(bracketInBounds ? bracketX : sx(periodUs + onUs) - 10) - 3.5}
+                x2={(bracketInBounds ? bracketX : sx(periodUs + onUs) - 10) + 3.5}
+                y1={sy(iValleyMa)}
+                y2={sy(iValleyMa)}
+                stroke="#0f0f0f"
+                strokeWidth={1.25}
+              />
+              <text
+                x={(bracketInBounds ? bracketX : sx(periodUs + onUs) - 10) + (bracketInBounds ? 5 : -5)}
+                y={(sy(iPeakMa) + sy(iValleyMa)) / 2 + 3.5}
+                textAnchor={bracketInBounds ? 'start' : 'end'}
+                fontSize={9.5}
+                fontWeight={700}
+                fill="#0f0f0f"
+                fontFamily="monospace"
+              >
+                ΔIL {deltaIlMa.toFixed(0)} mA
+              </text>
+            </g>
+          )}
+
+          {/* Right-side labels */}
+          {placed.map((l) => (
+            <text key={l.text} x={labelX} y={l.ly} fontSize={10} fontWeight={l.weight ?? 500} fill={l.color} fontFamily="monospace">
+              {l.text}
+            </text>
+          ))}
+
+          {/* Axes */}
+          <line x1={PL} x2={PL} y1={PT} y2={PT + ph} stroke="#0f0f0f" strokeWidth={1.25} />
+          <text x={PL + pw / 2} y={H - 5} textAnchor="middle" fontSize={10.5} fill="#0f0f0f" fontWeight={700} fontFamily="monospace">
+            Time (2 Switching Cycles @ {fswKhz.toFixed(0)} kHz)
           </text>
-        )}
-
-        {/* Limit line */}
-        {limitMa !== null && (
-          <line x1={PL} x2={PL + pw} y1={sy(limitMa)} y2={sy(limitMa)} stroke="#dc2626" strokeWidth={2} strokeDasharray={overLimit ? undefined : '6 3'} />
-        )}
-        {overLimit && limitMa !== null && (
-          <rect x={PL} y={PT} width={pw} height={Math.max(0, sy(limitMa) - PT)} fill="#e11d48" opacity={0.08} />
-        )}
-
-        {/* Avg / peak / valley reference lines */}
-        <line x1={PL} x2={PL + pw} y1={sy(iAvgMa)} y2={sy(iAvgMa)} stroke="#0284c7" strokeWidth={1.25} strokeDasharray="5 3" />
-        <line x1={PL} x2={PL + pw} y1={sy(iPeakMa)} y2={sy(iPeakMa)} stroke="#0f172a" strokeWidth={0.75} strokeDasharray="1 3" />
-        {!isDcm && (
-          <line x1={PL} x2={PL + pw} y1={sy(iValleyMa)} y2={sy(iValleyMa)} stroke="#475569" strokeWidth={0.75} strokeDasharray="1 3" />
-        )}
-
-        {/* Waveform */}
-        <path d={path} fill="none" stroke={overLimit ? '#e11d48' : '#d97706'} strokeWidth={2.5} strokeLinejoin="round" />
-
-        {/* Right-side labels */}
-        {placed.map((l) => (
-          <text key={l.text} x={labelX} y={l.ly} fontSize={10} fontWeight={l.weight ?? 500} fill={l.color} fontFamily="monospace">
-            {l.text}
+          <text x={13} y={PT + ph / 2} textAnchor="middle" fontSize={10.5} fill="#0f0f0f" fontWeight={700} fontFamily="monospace" transform={`rotate(-90 13 ${PT + ph / 2})`}>
+            Inductor Current iL (mA)
           </text>
-        ))}
-
-        {/* Axes */}
-        <line x1={PL} x2={PL} y1={PT} y2={PT + ph} stroke="#334155" strokeWidth={1} />
-        <line x1={PL} x2={PL + pw} y1={PT + ph} y2={PT + ph} stroke="#334155" strokeWidth={1} />
-        <text x={PL + pw / 2} y={H - 4} textAnchor="middle" fontSize={10.5} fill="#334155" fontWeight={600}>
-          Time (2 switching cycles @ {fswKhz.toFixed(0)} kHz)
-        </text>
-        <text x={12} y={PT + ph / 2} textAnchor="middle" fontSize={10.5} fill="#334155" fontWeight={600} transform={`rotate(-90 12 ${PT + ph / 2})`}>
-          Inductor current IL (mA)
-        </text>
-      </svg>
-      <figcaption className="px-1 pt-1.5 text-xs text-slate-600">
-        Idealized piecewise-linear IL(t) {isDcm ? '(DCM: current clamps at 0 A before the next ON phase)' : '(CCM)'}. Real waveforms
-        include ESR, dead-time and slope-compensation effects — use as a review candidate and confirm on the bench.
-      </figcaption>
+        </svg>
+        <figcaption className="px-1 pt-1.5 text-xs text-slate-600">
+          Idealized piecewise-linear iL(t) {isDcm ? '(DCM: current clamps at 0 A before the next ON phase)' : '(CCM)'}. Real waveforms
+          include ESR, dead-time and slope-compensation effects — use as a review candidate and confirm on the bench.
+        </figcaption>
+      </div>
     </figure>
   );
 }

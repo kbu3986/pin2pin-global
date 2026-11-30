@@ -49,9 +49,9 @@ const FREE_LINE_LIMIT = 100;
 
 const SAMPLE_BOM_CSV = [
   'Designator,Qty,MPN,Footprint,Comment',
-  'U1,1,CAT6219-330TD-GT3,TSOT-23-5,3.3V Analog Sensor Rail LDO (EOL Risk)',
-  'U2,1,AMS1117-3.3,SOT-223-3,3.3V Main Digital Rail LDO (ESR Trap)',
-  'U3,2,AP7313-33SRG-7,SOT-23-3,3.3V Reversed SOT23R Pinout LDO',
+  'U1,1,CAT6219-330TD-GT3,TSOT-23-5,Rev-A Trap #1: EOL 3.3V Analog Sensor Rail LDO',
+  'U2,1,AMS1117-3.3,SOT-223-3,Rev-A Trap #2: SOT-223 Live-VOUT Tab Short & MLCC ESR Trap',
+  'U3,2,AP7313-33SRG-7,SOT-23-3,Rev-A Trap #3: SOT-23-3 Reversed Pinout (SOT23R) LDO',
   'U4,1,TPS54302DDCR,SOT-23-6,24V to 5V Synchronous Buck Converter',
   'U5,1,LM2596SX-5.0/NOPB,TO-263-5,Legacy 5V Buck (Active-Low EN)',
   'U6,1,AP2112K-1.8TRG1,SOT-23-5,1.8V RF Sensor LDO (Voltage Check Demo)',
@@ -1593,8 +1593,8 @@ export function BomCheckerClient({
     });
   };
 
-  const handleCopyMarkdown = async () => {
-    if (!auditState || auditState.rows.length === 0) return;
+  const buildMarkdownReport = (): string | null => {
+    if (!auditState || auditState.rows.length === 0) return null;
 
     const cleanBaseUrl = siteUrl.replace(/\/+$/, '');
     const dateStamp = new Date().toISOString().slice(0, 10);
@@ -1645,7 +1645,20 @@ export function BomCheckerClient({
       );
     }
 
-    const md = lines.join('\n');
+    lines.push(
+      '',
+      '---',
+      '',
+      '> **Safety Notice:** Candidate Drop-In — Verify Datasheet Before Production. Not for use in safety-critical (medical, automotive, aerospace, life-support) circuits without independent engineering qualification.',
+      '',
+    );
+
+    return lines.join('\n');
+  };
+
+  const handleCopyMarkdown = async () => {
+    const md = buildMarkdownReport();
+    if (!md || !auditState) return;
     try {
       await navigator.clipboard.writeText(md);
     } catch {
@@ -1663,6 +1676,27 @@ export function BomCheckerClient({
     window.setTimeout(() => setCopiedMarkdown(false), 2500);
 
     trackEvent('bom_export_markdown', {
+      exported_lines: auditState.rows.length,
+      skipped_passives: auditState.meta.skippedPassiveCount,
+      matched_lines: auditState.kpis.matchedCount,
+    });
+  };
+
+  const handleDownloadMarkdown = () => {
+    const md = buildMarkdownReport();
+    if (!md || !auditState) return;
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `pin2pin-bom-audit-report-${dateStamp}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    trackEvent('bom_download_markdown', {
       exported_lines: auditState.rows.length,
       skipped_passives: auditState.meta.skippedPassiveCount,
       matched_lines: auditState.kpis.matchedCount,
@@ -1717,21 +1751,22 @@ export function BomCheckerClient({
         {/* Input Modes Panel */}
         <div className="p-4 sm:p-5 space-y-4">
           {/* Quick Preset & Smart Passive-Skip Row */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-sky-200 bg-sky-50/70 px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs text-sky-950">
-              <Sparkles className="h-4 w-4 text-sky-700 shrink-0" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#0f0f0f]/20 bg-[#f7f7f5] px-3.5 py-2.5">
+            <div className="flex items-center gap-2 text-xs text-[#0f0f0f]">
+              <Sparkles className="h-4 w-4 text-[#0f0f0f] shrink-0" aria-hidden="true" />
               <span>
-                Inspect real EOL, ESR, reversed-pinout, voltage-mismatch, and footprint-conflict
-                traps immediately:
+                No CSV handy? Inspect real <strong>SOT-223 tab short / ESR</strong>,{' '}
+                <strong>SOT-23-3 reversed pinout</strong>, and <strong>EOL / footprint</strong>{' '}
+                traps in 1 click:
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#0f0f0f] px-3.5 py-1.5 text-xs font-bold text-[#dafa9c] hover:bg-[#0f0f0f]/90 transition-colors cursor-pointer"
               >
-                Load Sample Industrial IoT Sensor Power BOM
+                Load Demo BOM (3 Rev-A Traps)
               </button>
               {(rawInput || submittedText) && (
                 <button
@@ -1947,6 +1982,14 @@ export function BomCheckerClient({
                     Copy Markdown Report
                   </>
                 )}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadMarkdown}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#0f0f0f]/30 bg-[#f7f7f5] px-3 py-2 text-xs font-bold text-[#0f0f0f] hover:bg-[#dafa9c]/40 transition-colors cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5 text-[#0f0f0f]" aria-hidden="true" />
+                Download Audit Report (.md)
               </button>
               <button
                 type="button"

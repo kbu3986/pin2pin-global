@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build:
+    name: Verify, Test, Build & QA Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install web dependencies
+        run: npm --prefix web ci
+
+      - name: Run automated test suite
+        run: npm test
+
+      - name: Verify Golden Part schemas & physics invariants
+        run: npm run verify:schema
+
+      - name: Type-check Next.js web app
+        run: npm --prefix web run typecheck
+
+      - name: Build static web export
+        run: npm run web:build
+
+      - name: Run Stage 5 QA gate
+        run: npm run qa:gate

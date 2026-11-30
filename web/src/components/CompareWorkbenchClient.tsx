@@ -6,6 +6,7 @@ import type { CompatibilityLevel, PackageInfo, PartRecord, PinEntry, PinRole } f
 import { trackEvent } from '@/lib/analytics';
 import { categoryShortLabel, fmtNum, getCompatibilityStyle } from '@/lib/format';
 import { VsPinoutComparisonView, type DiffStatus, type EpDiffStatus } from '@/components/PackagePinoutSvg';
+import { EngineeringReportExport } from '@/components/EngineeringReportExport';
 
 export interface CompareWorkbenchProps {
   parts: PartRecord[];
@@ -649,11 +650,6 @@ export function CompareWorkbenchClient({ parts, existingVsSlugs }: CompareWorkbe
     trackEvent('compare_copy_link', { a: slugA, b: slugB });
   };
 
-  const printPage = () => {
-    trackEvent('compare_print', { a: slugA, b: slugB, level: verdict?.level ?? '' });
-    window.print();
-  };
-
   if (parts.length < 2) {
     return <div className="rounded-lg border border-slate-300 bg-white p-6 text-sm text-slate-600">At least two parts are required to compare.</div>;
   }
@@ -716,12 +712,79 @@ export function CompareWorkbenchClient({ parts, existingVsSlugs }: CompareWorkbe
           </div>
         )}
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={copyLink} className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+          <button type="button" onClick={copyLink} className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">
             {copied ? '✓ Link copied' : 'Copy Comparison Link'}
           </button>
-          <button type="button" onClick={printPage} className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-            Print Comparison / Save PDF
-          </button>
+          {partA && partB && verdict && style && (
+            <EngineeringReportExport
+              partA={{
+                opn: partA.opn,
+                manufacturer: partA.manufacturer,
+                packageCode: partA.package.code,
+                mfgPackageCode: partA.package.mfg_package_code,
+                lifecycle: partA.lifecycle_status,
+                datasheetUrl: partA.datasheet.pdf_url,
+                datasheetRevision: partA.datasheet.revision,
+                pinoutPage: partA.package.pinout_source_page,
+              }}
+              partB={{
+                opn: partB.opn,
+                manufacturer: partB.manufacturer,
+                packageCode: partB.package.code,
+                mfgPackageCode: partB.package.mfg_package_code,
+                lifecycle: partB.lifecycle_status,
+                datasheetUrl: partB.datasheet.pdf_url,
+                datasheetRevision: partB.datasheet.revision,
+                pinoutPage: partB.package.pinout_source_page,
+              }}
+              categoryLabel={
+                partA.category === partB.category
+                  ? categoryShortLabel(partA.category)
+                  : `${categoryShortLabel(partA.category)} vs ${categoryShortLabel(partB.category)}`
+              }
+              compatibilityTier={style.tierCode}
+              compatibilityBadge={verdictTitle}
+              verdictSummary={
+                verdict.reasons.length > 0
+                  ? verdict.reasons.map((r) => `[${r.severity}] ${r.text}`).join(' ')
+                  : 'No pinout, package, pad, or parsed electrical conflicts detected — treat as a review candidate only and confirm every rating against both official datasheets.'
+              }
+              packageMatch={verdict.packageMatch}
+              pinoutExactMatch={verdict.pinRows.every((r) => r.status === 'MATCH')}
+              exposedPadMatch={verdict.ep.status !== 'MISMATCH'}
+              pinDiff={[
+                ...verdict.pinRows.map((r) => ({
+                  pin: r.pin,
+                  partA: r.a ? `${r.a.name} (${r.a.role})` : '— (no pin)',
+                  partB: r.b ? `${r.b.name} (${r.b.role})` : '— (no pin)',
+                  status: r.status,
+                  note: r.note,
+                })),
+                {
+                  pin: 'EP',
+                  partA: normalizeEpNet(partA.package),
+                  partB: normalizeEpNet(partB.package),
+                  status: verdict.ep.status,
+                  note: verdict.ep.note,
+                },
+              ]}
+              paramMatrix={paramRows.map((row) => {
+                const w = winnerOf(row);
+                return {
+                  metric: `${row.group}: ${row.metric}`,
+                  unit: row.unit || '—',
+                  partA: fmtCell(row.a, row.unit),
+                  partB: fmtCell(row.b, row.unit),
+                  winner: w === 'CONTEXT' ? 'Context' : w === 'TIE' ? 'Tie' : `Part ${w}`,
+                  note: '',
+                };
+              })}
+              hazards={verdict.reasons.map((r) => `[${r.severity}] ${r.text}`)}
+              disclaimer={DISCLAIMER}
+              source="compare_workbench"
+              variant="compact"
+            />
+          )}
         </div>
       </section>
 
