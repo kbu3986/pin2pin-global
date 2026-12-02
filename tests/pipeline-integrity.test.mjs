@@ -6,13 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function collectFiles(dirPath, filterFn = () => true) {
+function collectFiles(dirPath, filterFn = () => true, ignoreDirs = new Set()) {
   const results = [];
   if (!fs.existsSync(dirPath)) return results;
   for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
     const full = path.join(dirPath, entry.name);
     if (entry.isDirectory()) {
-      results.push(...collectFiles(full, filterFn));
+      if (ignoreDirs.has(path.resolve(full))) continue;
+      results.push(...collectFiles(full, filterFn, ignoreDirs));
     } else if (entry.isFile() && filterFn(full)) {
       results.push(full);
     }
@@ -170,10 +171,20 @@ describe('Pipeline Data & Repository Integrity', () => {
       path.join(ROOT_DIR, 'data'),
       path.join(ROOT_DIR, 'web', 'src'),
     ];
+    // Exclude gitignored local ingestion caches (never committed to public repo)
+    const ignoredCacheDirs = new Set([
+      path.resolve(ROOT_DIR, 'data', 'pdfs'),
+      path.resolve(ROOT_DIR, 'data', 'raw-pdfs'),
+      path.resolve(ROOT_DIR, 'data', 'rendered-pngs'),
+    ]);
     const violations = [];
 
     for (const root of scanRoots) {
-      const files = collectFiles(root, (f) => TEXT_EXTENSIONS.has(path.extname(f).toLowerCase()));
+      const files = collectFiles(
+        root,
+        (f) => TEXT_EXTENSIONS.has(path.extname(f).toLowerCase()),
+        ignoredCacheDirs,
+      );
       for (const file of files) {
         const content = fs.readFileSync(file, 'utf8');
         for (const { label, re } of forbiddenPatterns) {

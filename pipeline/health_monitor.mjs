@@ -136,6 +136,23 @@ async function checkPdfUrl(url) {
     const finalCt = resp.headers.get('content-type') || null;
     const statusOk = resp.status >= 200 && resp.status < 300;
     const ok = statusOk && pdfVerified;
+    let contentLength = parseTotalLength(resp.headers);
+
+    // Retry HEAD once if Content-Length was transiently omitted by a CDN mirror (e.g., onsemi/Cloudflare)
+    if (ok && !contentLength) {
+      const retry = await fetchWithTimeout(
+        url,
+        {
+          method: 'HEAD',
+          headers: { 'User-Agent': USER_AGENT },
+          redirect: 'follow',
+        },
+        15000,
+      ).catch(() => null);
+      if (retry?.ok) {
+        contentLength = parseTotalLength(retry.headers);
+      }
+    }
 
     return {
       url,
@@ -143,7 +160,7 @@ async function checkPdfUrl(url) {
       status: resp.status,
       contentType: finalCt,
       pdfVerified,
-      contentLength: parseTotalLength(resp.headers),
+      contentLength,
       etag: resp.headers.get('etag') || null,
       lastModified: resp.headers.get('last-modified') || null,
       ...(statusOk && !pdfVerified
@@ -301,6 +318,9 @@ async function main() {
   for (const curr of pdfChecks) {
     const prev = prevPdfMap.get(curr.url);
     if (prev && prev.ok && curr.ok) {
+      if (!curr.contentLength && prev.contentLength) {
+        curr.contentLength = prev.contentLength;
+      }
       const hasLengths = Boolean(prev.contentLength && curr.contentLength);
       const lenChanged = hasLengths && prev.contentLength !== curr.contentLength;
       // Only fall back to ETag comparison when Content-Length is unavailable,
