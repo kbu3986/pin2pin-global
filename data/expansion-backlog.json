@@ -1,6 +1,6 @@
 {
   "backlog_version": "2.1.0",
-  "updated_at": "2026-11-23",
+  "updated_at": "2026-12-02",
   "drip_feed_policy": {
     "daily_batch_min": 6,
     "daily_batch_max": 10,
@@ -240,7 +240,7 @@
     },
     {
       "wave": "2B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2b-ldo",
       "category": "ldo",
       "opn": "TPS71533DCKR",
@@ -249,7 +249,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SC-70-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps715.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS715"
+      "hint_product_url": "https://www.ti.com/product/TPS715",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2B",
@@ -309,7 +310,7 @@
     },
     {
       "wave": "2B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2b-ldo",
       "category": "ldo",
       "opn": "NCP551SN33T1G",
@@ -318,7 +319,8 @@
       "manufacturer": "onsemi",
       "expected_package": "TSOT-23-5",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp551-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp551"
+      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp551",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2B",
@@ -364,7 +366,7 @@
     },
     {
       "wave": "2C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2c-dcdc",
       "category": "dcdc",
       "opn": "LM2576SX-5.0/NOPB",
@@ -373,11 +375,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "TO-263-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lm2576.pdf",
-      "hint_product_url": "https://www.ti.com/product/LM2576"
+      "hint_product_url": "https://www.ti.com/product/LM2576",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2c-dcdc",
       "category": "dcdc",
       "opn": "LMR14030SDDAR",
@@ -386,7 +389,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8E",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lmr14030.pdf",
-      "hint_product_url": "https://www.ti.com/product/LMR14030"
+      "hint_product_url": "https://www.ti.com/product/LMR14030",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2C",
@@ -432,7 +436,7 @@
     },
     {
       "wave": "2C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2c-dcdc",
       "category": "dcdc",
       "opn": "TPS61099DRVR",
@@ -441,11 +445,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "WSON-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps61099.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS61099"
+      "hint_product_url": "https://www.ti.com/product/TPS61099",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2D",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2d-opamp",
       "category": "opamp",
       "opn": "OPA340NA/250",
@@ -454,11 +459,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
-      "hint_product_url": "https://www.ti.com/product/OPA340"
+      "hint_product_url": "https://www.ti.com/product/OPA340",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2D",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2d-opamp",
       "category": "opamp",
       "opn": "OPA2340UA",
@@ -467,7 +473,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
-      "hint_product_url": "https://www.ti.com/product/OPA2340"
+      "hint_product_url": "https://www.ti.com/product/OPA2340",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2D",
@@ -485,7 +492,7 @@
     },
     {
       "wave": "2D",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave2d-opamp",
       "category": "opamp",
       "opn": "TLV2462IDR",
@@ -494,7 +501,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv2462.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV2462"
+      "hint_product_url": "https://www.ti.com/product/TLV2462",
+      "completed_at": "2026-12-02"
     },
     {
       "wave": "2D",

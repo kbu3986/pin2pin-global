@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "opa340na-250-vs-tlv9061idbvr",
+  "category": "opamp",
+  "part_a_slug": "opa340na-250",
+  "part_b_slug": "tlv9061idbvr",
+  "part_a_opn": "OPA340NA/250",
+  "part_b_opn": "TLV9061IDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT / OUT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "V-",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V- / VEE)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "+IN",
+      "part_a_role": "IN_POS",
+      "part_b_name": "IN+",
+      "part_b_role": "IN_POS",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS pin (+IN vs IN+)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "-IN",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "IN-",
+      "part_b_role": "IN_NEG",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG pin (-IN vs IN-)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "V+",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V+ / VCC)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 · 1 ch (DBV (5-Pin SOT-23), p.3)",
+      "part_b_value": "SOT-23-5 · 1 ch (DBV, p.5)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.7 to 5.5 V (p.5)",
+      "part_b_value": "1.8 to 5.5 V (p.10)",
+      "winner": "B",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "5.5 V (p.5)",
+      "part_b_value": "6 V (p.10)",
+      "winner": "B",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "5.5 MHz (p.7)",
+      "part_b_value": "10 MHz (p.13)",
+      "winner": "B",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 6 V/µs (p.7)",
+      "part_b_value": "SR: 6.5 V/µs (p.13)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "0.5 mV (p.6)",
+      "part_b_value": "1.6 mV (p.13)",
+      "winner": "A",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "0.2 pA (p.6)",
+      "part_b_value": "0.5 pA (p.13)",
+      "winner": "A",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "750 µA/ch (p.7)",
+      "part_b_value": "538 µA/ch (p.14)",
+      "winner": "B",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: Yes · OUT: Yes",
+      "winner": "TIE",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "84 dB (p.6) · 25 nV/√Hz (p.6)",
+      "part_b_value": "87 dB (p.13) · 16 nV/√Hz (p.13)",
+      "winner": "B",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "207.9 °C/W (p.5) · 150 °C",
+      "part_b_value": "221.7 °C/W (p.11) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "HIGH MINIMUM SUPPLY FLOOR: OPA340NA/250 requires Vs,min >= 2.7 V (p.5) vs 1.8 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (OPA340NA/250: -40..85 °C Industrial (-40°C to +85°C Specified; -55°C to +125°C Operating) vs TLV9061IDBVR: -40..125 °C Extended Industrial (-40°C to 125°C)); OPA340NA/250 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "OPA340NA/250 (Texas Instruments, SOT-23-5) and TLV9061IDBVR (Texas Instruments, SOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because Vs,min floor rises 0.9 V; ambient temperature grade differs (-40..85 °C vs -40..125 °C). Signal-chain deltas: GBWP 5.5 MHz (p.7) vs 10 MHz (p.13), supply ceiling 5.5 V (p.5) vs 5.5 V (p.10), Vos 0.5 mV (p.6) vs 1.6 mV (p.13), Ib 3x gap (0.2 vs 0.5 pA), voltage noise 25 vs 16 nV/√Hz. Primary bench gotchas to watch: OPA340NA/250 \"SOT-23-5 DBV Pinout Matches OPA333/TLV9001/TLV9061 — Incompatible with LMV321/TLV9001U\" (p.3) and TLV9061IDBVR \"SOT-23-5 (DBV) Pinout Matches TLV9001/OPA333 DBV — Differs from SC70 (DCK) & U-Variants\" (p.5). BOM decision: Choose OPA340NA/250 when DC precision demands <= 0.5 mV max Vos; choose TLV9061IDBVR when closed-loop signal bandwidth requires 10 MHz GBWP. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.5) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-02"
+}

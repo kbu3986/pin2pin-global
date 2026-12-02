@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS61099DRVR",
+  "slug": "tps61099drvr",
+  "family": "TPS61099",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "boost",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ; IQ tested -40°C to +85°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps61099.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS61099",
+    "source_domain": "www.ti.com",
+    "revision": "SLVSD88M (July 2016 – Revised August 2026)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "WSON-6",
+    "mfg_package_code": "DRV",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "PowerPAD (Pin 7 center thermal pad on 2 mm x 2 mm WSON-6 DRV) MUST be soldered to the PCB GND plane (Table 5-1, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 71.7,
+      "page": 4,
+      "condition": "DRV 6-pin WSON with PowerPAD on JEDEC high-K board (distinct from YFF 6-ball WCSP at 134.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 14.4,
+      "page": 4,
+      "condition": "RθJC(bot) = 14.4 °C/W through exposed PowerPAD (RθJC(top) = 83.0 °C/W, RθJB = 33.9 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Recommended operating virtual junction temperature -40°C to +125°C (Abs Max TJ = 150°C p.4; Thermal Shutdown = 150°C typ / 25°C hys p.6)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Analog and power ground reference; connect directly to the exposed PowerPAD (Pin 7)."
+      },
+      {
+        "pin": 2,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Adjustable synchronous boost converter output (1.8 V to 5.5 V set by external FB divider)."
+      },
+      {
+        "pin": 3,
+        "name": "FB",
+        "role": "FB",
+        "description": "Voltage feedback input for adjustable TPS61099 (VREF = 1.00 V typ); tie to external R1/R2 divider center tap (DO NOT ground like fixed TPS61099x)."
+      },
+      {
+        "pin": 4,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable logic input with true load disconnect in shutdown (VIH >= 1.2 V for VIN > 1.5 V; >= 0.8*VIN for VIN <= 1.5 V). Do not leave floating."
+      },
+      {
+        "pin": 5,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node connecting to the external 1.0–2.2 uH inductor and internal synchronous MOSFETs."
+      },
+      {
+        "pin": 6,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input power supply pin (0.7 V to 5.5 V recommended operating range, 6.0 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "boost",
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "VIN, SW, VOUT, FB, EN terminal abs max -0.3 V to 6.0 V with respect to GND",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 0.7,
+      "page": 4,
+      "condition": "Minimum recommended operating VIN (starts at 0.7 V with > 3 kOhm load per Sec. 7.3.4 p.12; UVLO rising 0.6 V typ / 0.7 V max, 200 mV hys p.5)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating VIN (enters linear Down Mode above VOUT - 50 mV and Pass-Through above VOUT + 0.5 V, p.12)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 1.8,
+      "page": 5,
+      "condition": "Minimum adjustable output voltage for TPS61099 (also Sec. 6.3 p.4)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "vout_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Maximum adjustable output voltage for TPS61099 (OVP trips at 5.6 V min / 5.8 V typ / 6.0 V max p.5)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "TPS61099 adjustable feedback reference VREF = 1.00 V typ (0.98–1.02 V ±2% in PWM mode; 1.03 V typ in light-load PFM mode; IFB_LKG = 10 nA typ / 50 nA max)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1000,
+      "page": 5,
+      "condition": "Peak switch current limit ILIM = 1.0 A typ (0.8 A min / 1.25 A max for VOUT >= 2.5 V; 0.5 A min / 0.75 A typ for VOUT < 2.5 V); supports up to 300 mA load at 3.3 V -> 5 V (p.1)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "is_switch_limit": true,
+    "iq_typ_ua": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "Total IC quiescent current 1.0 uA typ (0.4 uA typ / 1.1 uA max into VIN + 0.6 uA typ / 1.5 uA max into VOUT, non-switching, TJ = -40°C to 85°C; ISD = 0.5 uA typ / 1.6 uA max); external FB divider adds static current",
+      "table_ref": "Section 1 & Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1498,
+      "page": 16,
+      "condition": "Variable hysteretic CCM frequency per Eq. 5 (p.16): ~1498 kHz at Sec. 8.2 app point VIN = 3.7 V, VOUT = 5.0 V, L = 2.2 uH, ILH = 350 mA (p.5), eta = 0.93 (varies with VIN, VOUT, L)",
+      "table_ref": "Section 8.2.2.4 Equation 5"
+    },
+    "efficiency_peak_pct": {
+      "value": 96,
+      "page": 7,
+      "condition": "TPS61099 peak ~96% on Fig. 6-1 (p.7) at VIN = 4.2 V, VOUT = 5.0 V, IOUT = 100–200 mA (~93% at 3.3 V -> 5 V from 10–300 mA per p.1)",
+      "table_ref": "Figure 6-1 TPS61099 Load Efficiency with Different Inputs (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 2.2,
+      "page": 4,
+      "condition": "Nominal 2.2 uH recommended for VOUT > 3.0 V (use 1.0 uH for VOUT <= 3.0 V per Table 8-2 p.16; recommended operating range 0.7–2.86 uH p.4)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions & Table 8-2"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 10.0,
+      "page": 4,
+      "condition": "Minimum recommended output capacitance 10 uF (20 uF nominal recommended after ceramic DC-bias derating, Sec. 8.2.2.5 p.16)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "EN terminal abs max -0.3 V to 6.0 V (VIH >= 1.2 V / VIL <= 0.4 V for VIN > 1.5 V; VIH >= 0.8*VIN / VIL <= 0.2*VIN for VIN <= 1.5 V, p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 100.0,
+      "page": 4,
+      "condition": "Maximum recommended output capacitance 100 uF (Sec. 6.3 p.4)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Pin 3 (FB) Needs External R1/R2 Divider (VREF = 1.00 V) — Grounding FB Like TPS610994 Triggers 5.8 V OVP",
+      "severity": "CRITICAL",
+      "detail": "Unlike fixed-output TPS610994/TPS610995 variants that tie FB directly to GND, adjustable TPS61099DRVR regulates Pin 3 (FB) to VREF = 1.00 V (Eq. 1 p.15). Shorting FB to GND drives VOUT into the 5.8 V OVP clamp. Also budget static divider current: with IFB_LKG up to 50 nA max (p.5), TI recommends R2 current >= 100x leakage (e.g., 1 MOhm/249 kOhm for 5 V draws 4 uA, exceeding the 1 uA IC IQ at 10 uA loads).",
+      "page": 15
+    },
+    {
+      "title": "1.0 A Is Peak Switch Current Limit (Drops to 0.5 A Min Below 2.5 V VOUT), Not Continuous Load Current",
+      "severity": "CRITICAL",
+      "detail": "ILIM is 1.0 A typ / 0.8 A min for VOUT >= 2.5 V and drops to 0.75 A typ / 0.5 A min for VOUT < 2.5 V (p.5). Continuous IOUT(max) scales down by VIN/VOUT per Eq. 2 (p.15), supporting up to ~300 mA at 3.3 V -> 5 V and much less from a 0.7–1.5 V single cell. Startup at 0.7 V requires a light load (> 3 kOhm) until VOUT exceeds 1.6 V (200 mA startup/short-circuit clamp, p.12).",
+      "page": 5
+    },
+    {
+      "title": "Linear Down-Mode Dissipation & Disabled Current Limit in Pass-Through Mode (VIN > VOUT + 0.5 V)",
+      "severity": "WARNING",
+      "detail": "When VIN rises above VOUT - 50 mV, TPS61099DRVR enters linear Down Mode and drops excess voltage across the rectifying PMOS, raising die temperature (RθJA = 71.7 °C/W). Once VIN exceeds VOUT + 0.5 V, it enters Pass-Through Mode (VOUT follows VIN minus DCR/RDS drops) where cycle-by-cycle current limit protection (OCP) is NOT enabled (Sec. 7.3.5 & 7.3.8 p.12).",
+      "page": 12
+    },
+    {
+      "title": "EN Pin Must Never Float; Strict VOUT-Dependent Inductor (1.0 vs 2.2 uH) & 10–100 uF COUT Window",
+      "severity": "WARNING",
+      "detail": "Table 5-1 (p.3) explicitly warns 'Do not leave this pin floating' on Pin 4 (EN); logic thresholds scale with VIN below 1.5 V (0.8*VIN / 0.2*VIN, p.6). Loop stability requires L = 2.2 uH for VOUT > 3.0 V vs 1.0 uH for VOUT <= 3.0 V (Table 8-2 p.16; 0.7–2.86 uH max window p.4) and 10–100 uF output capacitance (20 uF nominal after MLCC DC-bias derating, p.4 & p.16).",
+      "page": 16
+    },
+    {
+      "title": "2 mm x 2 mm WSON-6 (DRV) PowerPAD Must Tie to GND — Incompatible Footprint With 6-Ball YFF WCSP",
+      "severity": "INFO",
+      "detail": "TPS61099DRVR (marking '1I8U', Active Production p.22) uses the 6-pin WSON (DRV) package with a center PowerPAD (Pin 7) that must solder directly to PCB GND (RθJA = 71.7 °C/W, RθJC(bot) = 14.4 °C/W), distinct from the 1.23 mm x 0.88 mm 6-ball TPS61099YFFR DSBGA (134.4 °C/W, -40°C to +85°C).",
+      "page": 3
+    }
+  ],
+  "typical_use_cases": [
+    "Programmable 1.8 V–5.5 V rails for memory LCD bias and optical heart-rate sensor LEDs from Li-Ion or 1–2x alkaline cells",
+    "Ultra-low-IQ (1.0 uA IC typ) coin-cell and portable IoT boost power stages needing custom non-standard output voltages",
+    "Compact 2 mm x 2 mm WSON-6 boost designs requiring true shutdown load disconnect and automatic Down/Pass-Through mode"
+  ],
+  "engineering_summary": "The Texas Instruments TPS61099DRVR is an adjustable (1.8 V–5.5 V, VREF = 1.00 V) ultra-low-IQ (1.0 uA total IC typ: 0.4 uA VIN + 0.6 uA VOUT) synchronous boost converter in a 2 mm x 2 mm WSON-6 (DRV) PowerPAD package (RθJA = 71.7 °C/W, RθJC(bot) = 14.4 °C/W). Operating from 0.7 V–5.5 V VIN with a 1.0 A typ switch limit (0.8 A min >= 2.5 V VOUT), true load disconnect, and automatic Down/Pass-Through modes, it reaches ~96% peak efficiency at 4.2 V -> 5 V. Unlike fixed TPS610994, engineers must add an external FB divider (never tie FB to GND), never float EN, pick 1.0 vs 2.2 uH by VOUT, and note Pass-Through disables OCP.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 12, 15, 16, 22, 23],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed SLVSD88M (July 2016 – Revised August 2026, 34p), PRODUCTION DATA (no NRND/EOL banner), 1 uA total IQ (600 nA VOUT + 400 nA VIN), 0.7–5.5 V VIN, 1.8–5.5 V adjustable VOUT, and Typical Application Circuit with external R1/R2 FB divider.",
+      "300 DPI PNG Vision on p.3 confirmed Table 4 TPS61099 = Adjustable, Fig. 5-2 DRV 6-Pin WSON Top View & Table 5-1 pinout (1=GND, 2=VOUT, 3=FB adjustable divider, 4=EN do-not-float, 5=SW, 6=VIN, Pin 7 PowerPAD=GND).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (-0.3 to 6.0 V on VIN/SW/VOUT/FB/EN, TJ=-40..150°C), Rec Op (VIN 0.7–5.5 V, VOUT 1.8–5.5 V, L 0.7–2.2–2.86 uH, COUT 10–20–100 uF, TJ=-40..125°C), DRV Thermal Info (RθJA=71.7, RθJCtop=83.0, RθJB=33.9, RθJCbot=14.4 °C/W), TPS61099 VREF=1.00 V (0.98–1.02 V PWM / 1.03 V PFM), IQ=0.4+0.6 uA, ISD=0.5 uA, ILIM=0.8/1.0/1.25 A (>=2.5 V) & 0.5/0.75 A (<2.5 V), ILH=250/300/350 mA, VOVP=5.8 V, EN thresholds, and TSD=150°C/25°C.",
+      "300 DPI PNG Vision on p.7 Fig. 6-1 confirmed TPS61099 peak efficiency ~96% at VIN=4.2 V -> VOUT=5.0 V (IOUT=100–200 mA); p.12, p.15–16 verified 0.7 V startup (>3 kOhm), Down/Pass-Through thresholds & disabled Pass-Through OCP, Eq. 1/2/5 (1498 kHz at 3.7 V->5 V), Table 8-2 (2.2 uH >3 V / 1.0 uH <=3 V), and 20 uF nominal COUT.",
+      "300 DPI PNG Vision on p.22–23 Package Option Addendum confirmed TPS61099DRVR Active Production, WSON (DRV) 6-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, marking '1I8U'."
+    ]
+  }
+}

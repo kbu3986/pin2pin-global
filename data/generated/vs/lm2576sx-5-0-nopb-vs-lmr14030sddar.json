@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lm2576sx-5-0-nopb-vs-lmr14030sddar",
+  "category": "dcdc",
+  "part_a_slug": "lm2576sx-5-0-nopb",
+  "part_b_slug": "lmr14030sddar",
+  "part_a_opn": "LM2576SX-5.0/NOPB",
+  "part_b_opn": "LMR14030SDDAR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "BOOT",
+      "part_b_role": "BOOT",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: LM2576SX-5.0/NOPB assigns VIN (VIN) whereas LMR14030SDDAR assigns BOOT (BOOT) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "OUTPUT",
+      "part_a_role": "SW",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: LM2576SX-5.0/NOPB assigns OUTPUT (SW) whereas LMR14030SDDAR assigns VIN (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "GROUND",
+      "part_a_role": "GND",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: LM2576SX-5.0/NOPB assigns GROUND (GND) whereas LMR14030SDDAR assigns EN (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "FEEDBACK",
+      "part_a_role": "FB",
+      "part_b_name": "RT/SYNC",
+      "part_b_role": "SYNC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: LM2576SX-5.0/NOPB assigns FEEDBACK (FB) whereas LMR14030SDDAR assigns RT/SYNC (SYNC) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "ON/OFF",
+      "part_a_role": "EN",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: LM2576SX-5.0/NOPB assigns ON/OFF (EN) whereas LMR14030SDDAR assigns FB (FB) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SS",
+      "part_b_role": "SS",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin TO-263-5 vs 8-pin SOIC-8E)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin TO-263-5 vs 8-pin SOIC-8E)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin TO-263-5 vs 8-pin SOIC-8E)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Non-Sync Diode)",
+      "part_b_value": "buck (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TO-263-5 (KTT (DDPAK / TO-263, 5-Pin), EP: GND, p.3)",
+      "part_b_value": "SOIC-8E (DDA (8-Pin HSOIC PowerPAD), EP: GND, p.3)",
+      "winner": "CONTEXT",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "8 to 40 V (p.5/p.4)",
+      "part_b_value": "4 to 40 V (p.4)",
+      "winner": "B",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "45 V (p.4)",
+      "part_b_value": "44 V (p.4)",
+      "winner": "TIE",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "4.75 to 5.25 V (p.5) (Fixed)",
+      "part_b_value": "0.8 to 28 V (p.4) (Adj)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3000 mA (p.1) [Iout max]",
+      "part_b_value": "3500 mA (p.1) [Iout max]",
+      "winner": "B",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "5000 µA (p.7)",
+      "part_b_value": "40 µA (p.5)",
+      "winner": "B",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "52 kHz (p.6)",
+      "part_b_value": "500 kHz (p.6)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "77 % (p.5)",
+      "part_b_value": "92 % (p.7)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "100 µH (p.20)",
+      "part_b_value": "6.5 µH (p.18)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "N/A (Fixed)",
+      "part_b_value": "0.75 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "42.6 °C/W (p.4) · 150 °C",
+      "part_b_value": "43.2 °C/W (p.5) · 150 °C",
+      "winner": "TIE",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: LM2576SX-5.0/NOPB uses TO-263-5 (5-pin, KTT (DDPAK / TO-263, 5-Pin)) while LMR14030SDDAR uses SOIC-8E (8-pin, DDA (8-Pin HSOIC PowerPAD)); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (VIN vs BOOT), Pin 2 (SW vs VIN), Pin 3 (GND vs EN), Pin 4 (FB vs SYNC), Pin 5 (EN vs FB), Pin 6 (NONE vs SS), Pin 7 (NONE vs GND), Pin 8 (NONE vs SW). Soldering LMR14030SDDAR onto a LM2576SX-5.0/NOPB footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CRITICAL FEEDBACK LAYOUT DIFFERENCE: One converter is fixed-output while the other is adjustable; adding or removing the external R1/R2 feedback divider and feedforward capacitor requires a PCB layout change.",
+    "CRITICAL ENABLE POLARITY: LM2576SX-5.0/NOPB EN is active-low whereas LMR14030SDDAR EN is active-high; the existing enable drive will invert converter ON/OFF state.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 90% (LM2576SX-5.0/NOPB: 52 kHz p.6 vs LMR14030SDDAR: 500 kHz p.6); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (LM2576SX-5.0/NOPB: 100 µH p.20 vs LMR14030SDDAR: 6.5 µH p.18); check inductor Isat against peak switch current limit.",
+    "HIGH MINIMUM SUPPLY FLOOR: LM2576SX-5.0/NOPB requires Vin,min >= 8 V (p.5) vs 4 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "CRITICAL EN FLOATING BEHAVIOR: An unconnected EN pin defaults to 'forbidden' on LM2576SX-5.0/NOPB but 'enable' on LMR14030SDDAR; boards relying on internal EN pull resistors will change power-up state.",
+    "CAUTION EN ABS MAX: EN pin absolute maximum differs (LM2576SX-5.0/NOPB: 45 V vs LMR14030SDDAR: 44 V); tying EN directly to VIN may exceed the lower rating."
+  ],
+  "engineering_verdict": "LM2576SX-5.0/NOPB (Texas Instruments, TO-263-5) and LMR14030SDDAR (Texas Instruments, SOIC-8E) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (VIN vs BOOT), Pin 2 (SW vs VIN), Pin 3 (GND vs EN), Pin 4 (FB vs SYNC), Pin 5 (EN vs FB), Pin 6 (NONE vs SS), Pin 7 (NONE vs GND), Pin 8 (NONE vs SW); fixed vs adjustable output feedback footprint mismatch (R1/R2 divider). Specific pin conflicts: Pin 1 (VIN vs BOOT), Pin 2 (SW vs VIN), Pin 3 (GND vs EN), Pin 4 (FB vs SYNC). Power-stage deltas: buck (non-sync) vs buck (non-sync), switching frequency 52 kHz (p.6) vs 500 kHz (p.6) (9.6x ratio), typical inductor 100 µH (p.20) vs 6.5 µH (p.18), output mode fixed vs adjustable, and package θJA 42.6 vs 43.2 °C/W. Primary bench gotchas to watch: LM2576SX-5.0/NOPB \"Pin-Compatible with LM2596SX-5.0/NOPB BUT Runs at 52 kHz (Not 150 kHz) — Requires 3x Larger 100 uH Inductor!\" (p.6) and LMR14030SDDAR \"Non-Synchronous Architecture Requires External 4–5 A Schottky Catch Diode (Unlike LMR33630ADDAR)\" (p.19). BOM decision: Choose LM2576SX-5.0/NOPB when matching your existing Texas Instruments TO-263-5 (KTT (DDPAK / TO-263, 5-Pin)) qualification and -40..125 °C grade; choose LMR14030SDDAR when higher load current capacity (3500 mA) is required or light-load battery standby needs 40 µA Iq. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-02"
+}

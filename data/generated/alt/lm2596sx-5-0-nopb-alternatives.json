@@ -4,8 +4,22 @@
   "target_slug": "lm2596sx-5-0-nopb",
   "target_opn": "LM2596SX-5.0/NOPB",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LM2596SX-5.0/NOPB (Texas Instruments, TO-263-5, buck): evaluated 25 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LM2596SX-5.0/NOPB (Texas Instruments, TO-263-5, buck): evaluated 28 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "lm2576sx-5-0-nopb",
+      "alt_opn": "LM2576SX-5.0/NOPB",
+      "manufacturer": "Texas Instruments",
+      "package_code": "TO-263-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 73,
+      "key_advantage": "Texas Instruments multi-source option in TO-263-5",
+      "key_tradeoff": "Verify θJA (42.6 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": "lm2576sx-5-0-nopb-vs-lm2596sx-5-0-nopb"
+    },
     {
       "alt_slug": "ap63203wu-7",
       "alt_opn": "AP63203WU-7",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (22 µA vs 5000 µA); Synchronous rectification (no external Schottky)",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "ap63300wu-7",
-      "alt_opn": "AP63300WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (22 µA vs 5000 µA); Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Vin,max (32 V vs 40 V)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (Fixed internal divider) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

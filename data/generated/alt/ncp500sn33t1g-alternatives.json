@@ -4,7 +4,7 @@
   "target_slug": "ncp500sn33t1g",
   "target_opn": "NCP500SN33T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 37 same-category OPNs and shortlisted the top 8 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 39 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ncp114asn330t1g",
@@ -19,6 +19,20 @@
       "key_advantage": "Lower Iq (50 µA vs 195 µA); Higher Iout (300 mA vs 150 mA)",
       "key_tradeoff": "Verify θJA (236 °C/W) and latest onsemi datasheet revision",
       "vs_slug": null
+    },
+    {
+      "alt_slug": "ncp551sn33t1g",
+      "alt_opn": "NCP551SN33T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 76,
+      "key_advantage": "Lower Iq (4 µA vs 195 µA); Higher Vin,max (12 V vs 6 V)",
+      "key_tradeoff": "Verify θJA (250 °C/W) and latest onsemi datasheet revision",
+      "vs_slug": "ncp500sn33t1g-vs-ncp551sn33t1g"
     },
     {
       "alt_slug": "ap2112k-3-3trg1",
@@ -105,18 +119,18 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv70033ddcr",
-      "alt_opn": "TLV70033DDCR",
+      "alt_slug": "tps71533dckr",
+      "alt_opn": "TPS71533DCKR",
       "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
+      "package_code": "SC-70-5",
       "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 66,
-      "key_advantage": "Lower Iq (31 µA vs 195 µA); Higher Iout (200 mA vs 150 mA)",
-      "key_tradeoff": "Verify θJA (235.9 °C/W) and latest Texas Instruments datasheet revision",
-      "vs_slug": null
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 41,
+      "key_advantage": "Lower Iq (3.2 µA vs 195 µA); Higher Vin,max (24 V vs 6 V)",
+      "key_tradeoff": "Package change (TSOT-23-5 → SC-70-5) requires PCB layout mod; Lower Iout (50 mA vs 150 mA)",
+      "vs_slug": "ncp500sn33t1g-vs-tps71533dckr"
     }
   ],
   "selection_checklist": [
@@ -125,5 +139,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

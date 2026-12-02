@@ -4,7 +4,7 @@
   "target_slug": "tps79333dbvr",
   "target_opn": "TPS79333DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 37 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 39 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps73633dbvr",
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

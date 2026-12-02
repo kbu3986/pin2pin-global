@@ -1,0 +1,172 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ncp551sn33t1g-vs-tps71533dckr",
+  "category": "ldo",
+  "part_a_slug": "ncp551sn33t1g",
+  "part_b_slug": "tps71533dckr",
+  "part_a_opn": "NCP551SN33T1G",
+  "part_b_opn": "TPS71533DCKR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "Vin",
+      "part_a_role": "VIN",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: NCP551SN33T1G assigns Vin (VIN) whereas TPS71533DCKR assigns NC (NC) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "Enable",
+      "part_a_role": "EN",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: NCP551SN33T1G assigns Enable (EN) whereas TPS71533DCKR assigns NC (NC) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "N/C",
+      "part_a_role": "NC",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: NCP551SN33T1G assigns N/C (NC) whereas TPS71533DCKR assigns IN (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "Vout",
+      "part_a_role": "VOUT",
+      "part_b_name": "OUT",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Functionally identical VOUT pin (Vout vs OUT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TSOT-23-5 (TSOP-5 (Case 483, SN Suffix), EP: None, p.1)",
+      "part_b_value": "SC-70-5 (DCK (SC-70, 5-Pin), EP: None, p.4)",
+      "winner": "CONTEXT",
+      "note": "Check PCB land pattern & height profile."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.3 to 12 V (p.3/p.1)",
+      "part_b_value": "2.5 to 24 V (p.5)",
+      "winner": "B",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "12 V (p.2)",
+      "part_b_value": "24 V (p.5)",
+      "winner": "B",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±3% (p.3)",
+      "part_b_value": "3.3 V ±4% (p.7)",
+      "winner": "A",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "150 mA (p.3)",
+      "part_b_value": "50 mA (p.5)",
+      "winner": "A",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "4 µA (p.3)",
+      "part_b_value": "3.2 µA (p.7)",
+      "winner": "B",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "40 mV (p.3)",
+      "part_b_value": "415 mV (p.7)",
+      "winner": "A",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=0.1 µF · 0–3 Ω (p.9)",
+      "part_b_value": "Ceramic OK · >=0.47 µF · Low-ESR MLCC compatible",
+      "winner": "A",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "Not specified",
+      "part_b_value": "60 dB (p.7)",
+      "winner": "B",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "575 µVrms (p.7)",
+      "winner": "B",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "250 °C/W (p.2)",
+      "part_b_value": "253.8 °C/W (p.6)",
+      "winner": "TIE",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.2)",
+      "part_b_value": "150 °C (p.5)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: NCP551SN33T1G uses TSOT-23-5 (5-pin, TSOP-5 (Case 483, SN Suffix)) while TPS71533DCKR uses SC-70-5 (5-pin, DCK (SC-70, 5-Pin)); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (VIN vs NC), Pin 3 (EN vs NC), Pin 4 (NC vs VIN). Soldering TPS71533DCKR onto a NCP551SN33T1G footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 4.7x (NCP551SN33T1G: 0.1 µF p.9 vs TPS71533DCKR: 0.47 µF p.5); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: NCP551SN33T1G is rated to only 12 V rec. (12 V abs max, p.2) vs TPS71533DCKR at 24 V rec. (24 V abs max, p.5). Verify worst-case input transient spikes.",
+    "HIGH LOAD CURRENT DERATING: TPS71533DCKR supplies up to 50 mA (p.5) compared to NCP551SN33T1G at 150 mA (p.3); confirm peak inrush and thermal dissipation margin.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (NCP551SN33T1G: 40 mV p.3 vs TPS71533DCKR: 415 mV p.7); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: NCP551SN33T1G has a lower Vin,abs,max rating (12 V, p.2) than TPS71533DCKR (24 V, p.5); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 12 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: NCP551SN33T1G requires Vin,min >= 4.3 V (p.3) vs 2.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (NCP551SN33T1G: -40..85 °C Industrial (-40°C to +85°C TA; automotive NCV551 extends to +125°C TA) vs TPS71533DCKR: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); NCP551SN33T1G hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "NCP551SN33T1G (onsemi, TSOT-23-5) and TPS71533DCKR (Texas Instruments, SC-70-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (VIN vs NC), Pin 3 (EN vs NC), Pin 4 (NC vs VIN). Specific pin conflicts: Pin 1 (VIN vs NC), Pin 3 (EN vs NC), Pin 4 (NC vs VIN). Under a representative 5 V → 3.3 V rail at 50 mA (85 mW), estimated self-heating is ΔTj ≈ 21.3 °C on NCP551SN33T1G (θJA 250 °C/W) vs 21.6 °C on TPS71533DCKR (θJA 253.8 °C/W), while quiescent draw spans a 1.3x ratio (4 µA (p.3) vs 3.2 µA (p.7)). Primary bench gotchas to watch: NCP551SN33T1G \"Dropout Spec (40 mV Typ / 150 mV Max) Is Measured at Only 10 mA — Not Full 150 mA Load!\" (p.3) and TPS71533DCKR \"Non-Standard SC-70-5 Pinout (IN on Pin 4, NC on Pins 1 & 3) and No Enable/Shutdown Pin\" (p.4). BOM decision: Choose NCP551SN33T1G when load current exceeds 50 mA (up to 150 mA) or low Vin-Vout headroom requires 40 mV dropout; choose TPS71533DCKR when input rails climb above 12 V (rated to 24 V). Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-02"
+}

@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA2340UA",
+  "slug": "opa2340ua",
+  "family": "OPA2340",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C Specified; -55°C to +125°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA2340",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS073C (September 1997 – Revised August 2016)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 48
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (8-Pin SOIC)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 138.4,
+      "page": 6,
+      "condition": "D (8-pin SOIC) package for dual OPA2340 (distinct from OPA2340 DGK VSSOP-8 169.2 °C/W and single OPA340 D SOIC-8 142 °C/W)",
+      "table_ref": "Section 6.5 Thermal Information – OPA2340"
+    },
+    "theta_jc_c_per_w": {
+      "value": 89.5,
+      "page": 6,
+      "condition": "RθJC(top), D (8-pin SOIC) package for dual OPA2340",
+      "table_ref": "Section 6.5 Thermal Information – OPA2340"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Maximum junction temperature TJ = 150°C",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT A",
+        "role": "OUT_A",
+        "description": "Rail-to-rail push-pull output, channel A (within 1 mV typ of rails at RL = 100 kΩ)."
+      },
+      {
+        "pin": 2,
+        "name": "-IN A",
+        "role": "IN_NEG_A",
+        "description": "Negative (inverting) CMOS input, channel A (diode-clamped at ±0.5 V beyond rails, 10 mA max)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN A",
+        "role": "IN_POS_A",
+        "description": "Positive (noninverting) CMOS input, channel A (VCM = -0.3 V to V+ + 0.3 V)."
+      },
+      {
+        "pin": 4,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply (GND in single-supply operation)."
+      },
+      {
+        "pin": 5,
+        "name": "+IN B",
+        "role": "IN_POS_B",
+        "description": "Positive (noninverting) CMOS input, channel B (VCM = -0.3 V to V+ + 0.3 V)."
+      },
+      {
+        "pin": 6,
+        "name": "-IN B",
+        "role": "IN_NEG_B",
+        "description": "Negative (inverting) CMOS input, channel B (diode-clamped at ±0.5 V beyond rails, 10 mA max)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT B",
+        "role": "OUT_B",
+        "description": "Rail-to-rail push-pull output, channel B (within 1 mV typ of rails at RL = 100 kΩ)."
+      },
+      {
+        "pin": 8,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.7 V to 5.5 V recommended; 5.5 V abs max in Section 6.1)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Section 6.1 lists Supply Voltage MAX = 5.5 V (zero headroom above 5.5 V operating ceiling; note Section 9 p.19 CAUTION still references >7 V)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 5,
+      "condition": "Recommended operating minimum (2.7 V to 5 V specified range; functional down to 2.5 V lower operating end per Section 6.7 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Recommended operating maximum (5.5 V single supply or ±2.75 V split; full EC specified up to 5 V per p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 5.5,
+      "page": 7,
+      "condition": "5.5 MHz typ at G = 1, VS = 5 V, RL = 10 kΩ, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "slew_rate_v_per_us": {
+      "value": 6.0,
+      "page": 7,
+      "condition": "6 V/µs typ at VS = 5 V, G = 1, CL = 100 pF, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.5,
+      "page": 6,
+      "condition": "±150 µV typ / ±500 µV (0.5 mV) max at VS = 5 V, TA = 25°C (dVOS/dt = ±2.5 µV/°C typ over -40°C to +85°C; DC channel separation 0.2 µV/V typ)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 0.2,
+      "page": 6,
+      "condition": "±0.2 pA (200 fA) typ / ±10 pA max at TA = 25°C, VS = 5 V (±60 pA max over -40°C to +85°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 750,
+      "page": 7,
+      "condition": "750 µA/ch typ / 950 µA/ch max (1.5 mA typ / 1.9 mA max total dual package) at IO = 0, VS = 5 V, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 84,
+      "page": 6,
+      "condition": "84 dB typ / 70 dB min at VS = 5 V across full rail-to-rail -0.3 V < VCM < 5.3 V (92 dB typ / 80 dB min when VCM < V+ - 1.8 V; 80 dB typ / 66 dB min at 2.7 V)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 25,
+      "page": 6,
+      "condition": "25 nV/√Hz typ at f = 1 kHz, VS = 5 V, TA = 25°C (In = 3 fA/√Hz; 8 µVRMS over 0.1 kHz to 50 kHz)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 50,
+      "page": 7,
+      "condition": "±50 mA typ short-circuit current at VS = 5 V, TA = 25°C (continuous short to GND applies to ONE amplifier per package only, p.5 fn.3)",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 5.5 V Abs Max Supply Ceiling — Instant Failure in 12 V–30 V Dual SOIC-8 Sockets",
+      "severity": "CRITICAL",
+      "detail": "Although OPA2340UA shares the universal dual SOIC-8 pinout with LM358DR, TL072IDR, NE5532DR, and TLV2372IDR, Section 6.1 (p.5) sets Supply Voltage Abs Max at strictly 5.5 V with zero margin above the 5.5 V operating max (despite Section 9 p.19 CAUTION referencing legacy >7 V). Dropping OPA2340UA onto a 12 V or ±15 V rail destroys the IC immediately.",
+      "page": 5
+    },
+    {
+      "title": "Continuous Short-Circuit Rating Applies to One Channel Only (138.4 °C/W SOIC-8 Thermal Limit)",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 Footnote (3) (p.5) restricts continuous short-circuit to ground to a single amplifier per package. Because each channel can source/sink ±50 mA typ (p.7) and D SOIC-8 RθJA is 138.4 °C/W (p.6), simultaneous shorts or sustained heavy loads on both channels at 5 V can exceed TJ = 150°C (only ~470 mW package dissipation headroom at TA = 85°C).",
+      "page": 5
+    },
+    {
+      "title": "Complementary Input Stage Crossover Near (V+) - 1.3 V Degrades CMRR, Offset, and Audio THD",
+      "severity": "WARNING",
+      "detail": "The parallel PMOS/NMOS rail-to-rail input stage transitions across a 400 mV band centered near (V+) - 1.3 V (varying from V+ - 1.8 V to V+ - 0.8 V with process, Sec. 7.3.2 p.13), dropping CMRR from 92 dB typ (80 min) down to 84 dB typ (70 min at 5 V; 66 min at 2.7 V, p.6). Keep precision dual-channel common-mode signals below (V+) - 1.8 V.",
+      "page": 13
+    },
+    {
+      "title": "Low ESD Tolerance (±600 V HBM / ±250 V CDM), +85°C Spec Ceiling, and Tube Packaging (UA vs UA/2K5)",
+      "severity": "WARNING",
+      "detail": "Section 6.2 (p.5) specifies only ±600 V HBM and ±250 V CDM ESD immunity, demanding strict ESD controls (Sec. 11.7 p.22). All guaranteed over-temp EC specs (p.6–7) and POA (p.24) cover -40°C to +85°C only (despite Section 6.3 listing 125°C), and OPN OPA2340UA ships in 75-unit tubes with MSL Level 2 (order OPA2340UA/2K5 for tape-and-reel).",
+      "page": 24
+    },
+    {
+      "title": "Series Output Isolation (10–20 Ω) Recommended for Capacitive Loads & 1.5 mA Total Dual Iq",
+      "severity": "INFO",
+      "detail": "For unity-gain buffers driving sampling ADCs or capacitive cables (>100–1000 pF), add a 10 Ω to 20 Ω series output resistor (Fig. 25 p.14) to curb overshoot shown in Fig. 21 (p.11). Total dual-package quiescent draw is 1.5 mA typ (1.9 mA max @ 25°C)—substantially higher than micropower OPA2333AIDR (34 µA total) or TLV9002IDR (120 µA total).",
+      "page": 14
+    }
+  ],
+  "typical_use_cases": [
+    "Dual-channel 3.3 V/5 V SAR ADC drivers and differential front-ends needing 5.5 MHz GBWP, 6 V/µs slew rate, and 0.2 µV/V DC channel separation",
+    "Two-stage active filters (e.g., Sallen-Key or speech bandpass filters, Fig. 28 p.15) and low-distortion 5 V stereo audio lines (0.0007% THD+N)",
+    "High-impedance dual photodiode, pH, or piezoelectric sensor buffers leveraging 0.2 pA typ bias current and 0.5 mV max offset",
+    "Pin-compatible precision/speed RRIO upgrade over LMV358IDR or TLV9002IDR on 2.7 V–5 V SOIC-8 footprints"
+  ],
+  "engineering_summary": "The Texas Instruments OPA2340UA is a dual-channel, 5.5 MHz GBWP, 6 V/µs rail-to-rail input and output (RRIO) CMOS operational amplifier in the standard 8-pin SOIC (D) package specified from -40°C to +85°C (RθJA = 138.4 °C/W; operates -55°C to +125°C). Offering 0.5 mV max offset, 0.2 pA typ input bias current, 0.0007% THD+N, 0.2 µV/V DC channel isolation, and ±50 mA short-circuit drive at 750 µA/ch typ Iq, it serves 3.3 V/5 V ADC driving, active filtering, and precision audio. Designers must respect its strict 5.5 V Section 6.1 abs max supply ceiling, one-channel-only continuous short-circuit limit, ±600 V HBM ESD sensitivity, and tube/MSL-2 packaging.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 5, 6, 7, 19, 24],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.24 confirmed Active Production status for OPA2340UA (SOIC D 8-pin, marking 'OPA / 2340UA', 75 TUBE, Op temp -40 to 85°C, MSL Level-2-260C-1 YEAR; SBOS073C Rev. August 2016, 48 pages).",
+      "300 DPI PNG Vision on p.3 confirmed OPA2340 D (SOIC-8) Top View pinout (1=OUT A, 2=-IN A, 3=+IN A, 4=V-, 5=+IN B, 6=-IN B, 7=OUT B, 8=V+; no exposed pad), strictly isolated from single OPA340 DBV SOT-23-5 and SOIC-8 pinouts (AUD-02).",
+      "300 DPI PNG Vision on p.5, p.6, and p.19 confirmed Section 6.1 Abs Max Supply = 5.5 V (vs p.19 >7 V caution), one-channel-only continuous short-circuit footnote, TJ = 150°C, ESD ±600 V HBM / ±250 V CDM, and Section 6.5 OPA2340 D (SOIC-8) Thermal Info (RθJA = 138.4 °C/W, RθJC(top) = 89.5 °C/W — isolated from OPA340 SOIC-8 142 °C/W and OPA2340 DGK 169.2 °C/W).",
+      "300 DPI PNG Vision on p.6–7 confirmed Section 6.7 Electrical Characteristics: VOS = ±150 µV typ / ±500 µV max (0.5 mV), DC channel separation = 0.2 µV/V, IB = ±0.2 pA typ, en = 25 nV/√Hz @ 1 kHz, CMRR = 84 dB typ full-rail 5 V (92 dB below V+ - 1.8 V), GBW = 5.5 MHz, SR = 6 V/µs, ISC = ±50 mA, and IQ = 750 µA/ch typ / 950 µA/ch max."
+    ]
+  }
+}

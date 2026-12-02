@@ -4,7 +4,7 @@
   "target_slug": "tps63020dsjr",
   "target_opn": "TPS63020DSJR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS63020DSJR (Texas Instruments, VSON-14, buck-boost): evaluated 25 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS63020DSJR (Texas Instruments, VSON-14, buck-boost): evaluated 28 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps63001drcr",
@@ -49,6 +49,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "lm2576sx-5-0-nopb",
+      "alt_opn": "LM2576SX-5.0/NOPB",
+      "manufacturer": "Texas Instruments",
+      "package_code": "TO-263-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 28,
+      "key_advantage": "Wider Vin,max (40 V vs 5.5 V)",
+      "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (5000 µA vs 25 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "lm2596sx-5-0-nopb",
       "alt_opn": "LM2596SX-5.0/NOPB",
       "manufacturer": "Texas Instruments",
@@ -60,6 +74,20 @@
       "score": 28,
       "key_advantage": "Wider Vin,max (40 V vs 5.5 V)",
       "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (5000 µA vs 25 µA)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "lmr14030sddar",
+      "alt_opn": "LMR14030SDDAR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 28,
+      "key_advantage": "Higher Iout rating (3500 mA vs 3000 mA); Wider Vin,max (40 V vs 5.5 V)",
+      "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (40 µA vs 25 µA)",
       "vs_slug": null
     },
     {
@@ -91,34 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tps5430ddar",
-      "alt_opn": "TPS5430DDAR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8E",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 28,
-      "key_advantage": "Wider Vin,max (36 V vs 5.5 V)",
-      "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (2000 µA vs 25 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tps54331dr",
-      "alt_opn": "TPS54331DR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 28,
-      "key_advantage": "Wider Vin,max (28 V vs 5.5 V)",
-      "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (110 µA vs 25 µA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps61023drlr",
       "alt_opn": "TPS61023DRLR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.5 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

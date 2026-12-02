@@ -17,9 +17,9 @@
     "product_page_url": "https://www.ti.com/product/LMV331",
     "source_domain": "www.ti.com",
     "revision": "SLCS136V (Rev. May 2025)",
-    "verified_at": "2026-11-23",
+    "verified_at": "2026-12-02",
     "parse_source_mode": "DUAL_PATH_TEXT_VISION",
-    "page_count": 47
+    "page_count": 44
   },
   "package": {
     "code": "SOT-23-5",
@@ -178,12 +178,13 @@
     "auditor_passed": true,
     "human_reviewed": false,
     "needs_human_review": false,
-    "vision_pages_checked": [3, 4, 6, 16],
+    "vision_pages_checked": [1, 3, 4, 6, 14, 16],
     "audit_notes": [
       "Vision-verified LMV331 DBV/DCK 5-pin SOT-23 Top View on 300 DPI PNG page 3 (Table 4-1): Pin 1 = 1IN+, Pin 2 = GND, Pin 3 = 1IN-, Pin 4 = OUT, Pin 5 = VCC+ (U-pinout).",
       "Verified Absolute Maximum VCC = 5.5 V, Recommended 2.7-5.5 V, TA = -40 to 125°C, and DBV RθJA = 224 °C/W on 300 DPI PNG page 4 (Sections 5.1, 5.3, 5.4).",
       "Verified 5 V Electrical & Switching specs on 300 DPI PNG page 6 (Sections 5.7, 5.8): VIO = 7 mV max (25°C), IIB = 0.005 nA typ (5 pA), ICC = 26 µA typ, tPLH = 300 ns / tPHL = 200 ns at 100 mV overdrive.",
-      "Ordering table PNG page 16 confirms LMV331IDBVR Active, Production, SOT-23 (DBV) 5-pin, 3000 LARGE T&R, -40 to 125°C, marking R1IF/R1IK."
+      "Ordering table PNG page 16 confirms LMV331IDBVR Active, Production, SOT-23 (DBV) 5-pin, 3000 LARGE T&R, -40 to 125°C, marking R1IF/R1IK.",
+      "2026-12-02 drift audit: TI rebuilt lmv331.pdf on 2026-11-26 (-135 KB, page_count 47 -> 44 due to trimmed mechanical drawings at end). Dual-Path 300 DPI PNG Vision re-verification on pages 1, 3, 4, 6, 14, 16 confirmed revision SLCS136V (Rev. May 2025), pinout, abs max, thermal, 5 V electrical/switching specs, and Active status on p.16 are all unchanged."
     ]
   }
 }

@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LMR14030SDDAR",
+  "slug": "lmr14030sddar",
+  "family": "LMR14030",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lmr14030.pdf",
+    "product_page_url": "https://www.ti.com/product/LMR14030",
+    "source_domain": "www.ti.com",
+    "revision": "SNVSA81B (February 2015 – Revised December 2024)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "DDA (8-Pin HSOIC PowerPAD)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed bottom Thermal Pad (Pin 9) is the major heat dissipation path of the die and MUST be soldered to the PCB ground plane with thermal vias (Fig. 4-1 & Table 4-1, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 43.2,
+      "page": 5,
+      "condition": "8-pin DDA HSOIC PowerPAD JEDEC thermal resistance",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 7.8,
+      "page": 5,
+      "condition": "RθJC(bot) through exposed PowerPAD = 7.8 °C/W (RθJC(top) = 52.1 °C/W, RθJB = 16.4 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature -40°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 5.3; TSHDN = 170°C typ, p.5)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "BOOT",
+        "role": "BOOT",
+        "description": "Bootstrap capacitor pin for internal high-side N-MOSFET gate driver; connect 0.1 uF (>= 16 V X7R/X5R) ceramic cap to SW."
+      },
+      {
+        "pin": 2,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply (4.0 V to 40 V operating, 44 V abs max); bypass closely to GND with 4.7–10 uF ceramic plus 0.1 uF HF cap."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Precision active-high enable (1.20 V typ, -1.0/-3.6 uA hysteresis pull-up, 44 V abs max); float or tie to VIN to enable, pull < 1.0 V for 1 uA shutdown."
+      },
+      {
+        "pin": 4,
+        "name": "RT/SYNC",
+        "role": "SYNC",
+        "description": "Frequency-setting resistor (200 kHz–2.5 MHz, e.g., 49.9 kOhm = 500 kHz) or external clock sync (250 kHz–2.3 MHz); DO NOT float or short to GND (3.6 V abs max)."
+      },
+      {
+        "pin": 5,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback sense input (VFB = 0.750 V ±0.8% @ 25°C / ±2.0% over temp); connect to resistor divider (RFBB = 10–100 kOhm); do not short to GND."
+      },
+      {
+        "pin": 6,
+        "name": "SS",
+        "role": "SS",
+        "description": "External soft-start pin sourced by 3 uA typ current into CSS to GND (e.g., 22 nF for ~5 ms ramp; 5 V abs max)."
+      },
+      {
+        "pin": 7,
+        "name": "GND",
+        "role": "GND",
+        "description": "System ground pin; connect locally to CIN, COUT, catch-diode return, and exposed Thermal Pad (Pin 9)."
+      },
+      {
+        "pin": 8,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node connected to internal 90 mOhm high-side N-MOSFET, external Schottky catch diode, and power inductor (-3 V to 44 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 44.0,
+      "page": 4,
+      "condition": "VIN, EN, and SW to GND abs max = 44 V (BOOT to GND = 49 V; RT/SYNC abs max = 3.6 V; SS = 5 V; FB = 5.5 V)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.0,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 4.0 V (UVLO rising 3.7 V typ / 3.9 V max, 285 mV hysteresis, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 40 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 4,
+      "condition": "Minimum recommended adjustable output voltage 0.8 V (VFB reference = 0.750 V)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 28.0,
+      "page": 4,
+      "condition": "Maximum recommended adjustable output voltage 28 V (DMAX = 97% at 200 kHz, p.6)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.75,
+      "page": 5,
+      "condition": "0.750 V typ (0.744–0.756 V ±0.8% at 25°C; 0.735–0.765 V ±2.0% over -40°C to +125°C TJ)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3500,
+      "page": 1,
+      "condition": "3.5 A continuous output current (high-side MOSFET peak current limit ILIMT = 4.4–6.6 A, 5.5 A typ @ 25°C open-loop, p.5)",
+      "table_ref": "Section 1 Features & Section 5.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 40,
+      "page": 5,
+      "condition": "40 uA typ operating non-switching sleep-mode quiescent current at VFB = 1.0 V, TA = 25°C (shutdown ISHDN = 1.0 uA typ / 3.0 uA max at VEN = 0 V)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 500,
+      "page": 6,
+      "condition": "500 kHz typ (400–600 kHz) with RT = 49.9 kOhm 1%; programmable 200–2500 kHz via RT or 250–2300 kHz via SYNC (p.4, Table 6-1 p.13)",
+      "table_ref": "Section 5.6 Switching Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 92.0,
+      "page": 7,
+      "condition": "Peak ~92% at VIN = 12 V, VOUT = 5 V, fSW = 500 kHz, IOUT = 1–2 A (Fig. 5-1 & p.1; reaches ~93% at 5 V -> 3.3 V / 1 MHz in Fig. 5-3; ~87–89% at 24–36 V VIN)",
+      "table_ref": "Figure 5-1 Efficiency vs Load Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 6.5,
+      "page": 18,
+      "condition": "6.5 uH selected in 5 V / 3.5 A / 500 kHz design example (LMIN = 6.12 uH, 5 A RMS / 7 A ISAT; Fig. 5-1..7-9 test curves use 5.6 uH)",
+      "table_ref": "Section 7.2.2.3 Output Inductor Selection"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 75.6,
+      "page": 19,
+      "condition": "75.6 uF min effective COUT for 5% load-transient target (0.35–3.5 A @ 500 kHz; 7 uF ripple floor); design uses 2 x 47 uF 16 V X7R ceramic (5 mOhm ESR)",
+      "table_ref": "Section 7.2.2.4 Output Capacitor Selection"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 44.0,
+      "page": 4,
+      "condition": "EN to GND abs max = -0.3 V to 44 V (independent of VIN; recommended operating up to 40 V)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Non-Synchronous Architecture Requires External 4–5 A Schottky Catch Diode (Unlike LMR33630ADDAR)",
+      "severity": "CRITICAL",
+      "detail": "Despite its modern 40 uA sleep IQ and 2.5 MHz capability, LMR14030SDDAR integrates only the 90 mOhm high-side N-MOSFET (p.1, p.5)—an external 4–5 A Schottky catch diode rated >= 1.25x VIN(max) is mandatory (Sec. 7.2.2.5, p.19). Efficiency drops to ~83–89% at 24–36 V input compared to >94% on synchronous bucks.",
+      "page": 19
+    },
+    {
+      "title": "SOIC-8E (DDA) Pinout Mismatch vs LMR33630ADDAR, TPS5430DDAR, and TPS54331DR",
+      "severity": "CRITICAL",
+      "detail": "All four parts share the 8-pin DDA HSOIC PowerPAD footprint, but pinouts differ sharply: LMR14030SDDAR is 1=BOOT, 2=VIN, 3=EN, 4=RT/SYNC, 5=FB, 6=SS, 7=GND, 8=SW (p.3). It is completely incompatible with LMR33630ADDAR (1=PGND, 7=BOOT) and TPS5430DDAR (7=VIN, 6=GND), and differs on Pins 4 and 6 from TPS54331DR (4=SS, 6=COMP).",
+      "page": 3
+    },
+    {
+      "title": "RT/SYNC Pin Cannot Float or Short to GND & Carries a Strict 3.6 V Abs Max Rating",
+      "severity": "CRITICAL",
+      "detail": "Section 6.3.8 (p.12) mandates connecting a timing resistor RT (10.5–127 kOhm, Table 6-1 p.13) from Pin 4 (RT/SYNC) to GND—it CANNOT be left floating or shorted to GND. Moreover, RT/SYNC abs max is only 3.6 V (p.4), so 5 V external sync clocks will damage the pin without level shifting or attenuation.",
+      "page": 12
+    },
+    {
+      "title": "75 ns Minimum On-Time Limits High-VIN / High-Frequency Step-Down Ratios (Pulse Skipping)",
+      "severity": "WARNING",
+      "detail": "With TON_MIN = 75 ns typical (p.6), stepping 36–40 V down to 3.3 V or 5 V at 1–2.2 MHz exceeds the minimum duty cycle (Eq. 6, p.14), forcing pulse skipping and higher ripple. Note Figure 5-4 (p.7) limits 2.2 MHz / 3.3 V testing to VIN <= 20 V; select 350–500 kHz (RT = 49.9–71.5 kOhm) for wide 36–40 V industrial inputs.",
+      "page": 6
+    },
+    {
+      "title": "EN Pin Floats HIGH (1 uA Internal Pull-Up) & Low 0.750 V Feedback Reference",
+      "severity": "WARNING",
+      "detail": "Unlike LMR33630ADDAR (floating EN forbidden), LMR14030SDDAR includes a 1 uA internal pull-up current source on EN (plus 3.6 uA hysteresis above 1.20 V, p.5 & p.11–12), so leaving EN open enables the converter by default. When migrating from 1.0 V or 0.8 V reference bucks, recalculate RFBT/RFBB for VFB = 0.750 V (±2% over temp, p.5).",
+      "page": 11
+    }
+  ],
+  "typical_use_cases": [
+    "24 V–40 V industrial PLC, automotive-adjacent battery, and telecom 3.5 A rails needing 200 kHz–2.5 MHz frequency programming and external clock sync",
+    "Battery-backed 12 V/24 V systems requiring 40 uA light-load sleep IQ, 1 uA shutdown, precision UVLO hysteresis, and programmable external soft-start",
+    "Compact high-frequency upgrade from legacy 52–150 kHz LM2576/LM2596 TO-263 regulators using ceramic output caps and 5.6–6.8 uH inductors"
+  ],
+  "engineering_summary": "The Texas Instruments LMR14030SDDAR is an Active, 4.0 V to 40 V (44 V abs max), 3.5 A non-synchronous peak-current-mode buck converter in an 8-pin DDA HSOIC PowerPAD package (RθJA = 43.2 °C/W, RθJC(bot) = 7.8 °C/W; marking 'DB3SP'). It pairs a 90 mOhm high-side MOSFET, 40 uA sleep IQ, 1 uA shutdown, 0.750 V (±2%) reference, external soft-start, and 200 kHz–2.5 MHz RT/SYNC frequency control (500 kHz typ at RT = 49.9 kOhm, ~92% peak efficiency at 12 V -> 5 V). Designers must add a 4–5 A external Schottky diode, never float/short RT/SYNC (3.6 V abs max), respect 75 ns TON_MIN, and check DDA pinout mismatch vs LMR33630ADDAR and TPS5430DDAR before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 25],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed Active PRODUCTION DATA (SNVSA81B, Dec 2024), 4–40 V / 3.5 A / 40 uA IQ / 90 mOhm HS MOSFET / non-synchronous external catch diode schematic, and 12 V -> 5 V / 500 kHz ~92% efficiency.",
+      "300 DPI PNG Vision on p.3 confirmed Figure 4-1 & Table 4-1 DDA 8-pin HSOIC Top View pinout (1=BOOT, 2=VIN, 3=EN, 4=RT/SYNC, 5=FB, 6=SS, 7=GND, 8=SW, Pin 9 Thermal Pad = GND).",
+      "300 DPI PNG Vision on p.4–7 confirmed Abs Max (VIN/EN/SW = 44 V, BOOT = 49 V, RT/SYNC = 3.6 V, SS = 5 V, FB = 5.5 V, TJ = -40..150°C), Rec Op (VIN 4–40 V, VOUT 0.8–28 V, RT 200–2500 kHz, SYNC 250–2300 kHz), DDA Thermal Info (RθJA 43.2 °C/W, RθJC(bot) 7.8 °C/W), VFB 0.750 V (±0.8% @ 25°C / ±2% over temp), IQ 40 uA, ISHDN 1/3 uA, ILIMT 4.4–6.6 A, fSW 500 kHz @ RT 49.9 kOhm, TON_MIN 75 ns, DMAX 97%, and Fig. 5-1..5-6 efficiency (~92% 12V->5V, ~93% 5V->3.3V) & frequency foldback.",
+      "300 DPI PNG Vision on p.25 confirmed Active Production OPN LMR14030SDDAR (SO PowerPAD DDA 8-pin, RoHS Yes, MSL-2, -40 to 125°C, marking 'DB3SP'); Path A verified EN internal 1 uA pull-up (p.11), RT/SYNC no-float/no-short rule (p.12), and 5 V / 3.5 A design example L = 6.5 uH, COUT >= 75.6 uF (2x47 uF X7R), 4–5 A Schottky diode (p.18–20)."
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "target_slug": "ncp114asn330t1g",
   "target_opn": "NCP114ASN330T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP114ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 37 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP114ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 39 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2033pdbvr",
@@ -19,6 +19,20 @@
       "key_advantage": "Lower Iq (6.5 µA vs 50 µA)",
       "key_tradeoff": "Verify θJA (187.1 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": null
+    },
+    {
+      "alt_slug": "ncp551sn33t1g",
+      "alt_opn": "NCP551SN33T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 68,
+      "key_advantage": "Lower Iq (4 µA vs 50 µA); Higher Vin,max (12 V vs 5.5 V)",
+      "key_tradeoff": "Lower Iout (150 mA vs 300 mA)",
+      "vs_slug": "ncp114asn330t1g-vs-ncp551sn33t1g"
     },
     {
       "alt_slug": "ap2112k-3-3trg1",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (34 µA vs 50 µA)",
       "key_tradeoff": "Verify θJA (228.4 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "tlv75733pdbvr",
-      "alt_opn": "TLV75733PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 66,
-      "key_advantage": "Lower Iq (25 µA vs 50 µA); Higher Iout (1000 mA vs 300 mA)",
-      "key_tradeoff": "Higher dropout (300 mV vs 150 mV)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

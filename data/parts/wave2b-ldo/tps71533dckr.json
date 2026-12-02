@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS71533DCKR",
+  "slug": "tps71533dckr",
+  "family": "TPS715",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps715.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS715",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS338T (May 2001 – Revised December 2022)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 33
+  },
+  "package": {
+    "code": "SC-70-5",
+    "mfg_package_code": "DCK (SC-70, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DCK SC-70 package (2.00 mm x 1.25 mm) has no bottom exposed thermal pad; tie unused NC pins (1 and 3) to GND copper for best heat spreading (p.4)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 253.8,
+      "page": 6,
+      "condition": "Legacy chip (TPS71533DCKR without M3 suffix) DCK SC-70-5 JEDEC RθJA = 253.8 °C/W (New chip TPS71533DCKRM3 improves to 195.7 °C/W)",
+      "table_ref": "Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 73.7,
+      "page": 6,
+      "condition": "Legacy chip RθJC(top) = 73.7 °C/W for DCK SC-70-5 (New chip M3 is 88.2 °C/W; RθJB = 84.6 vs 40.7 °C/W)",
+      "table_ref": "Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Absolute maximum junction temperature -40°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 6.3)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection on fixed 3.3 V TPS71533DCKR (Pin 1 is FB on adjustable TPS71501 only); connect to GND for best thermal performance or leave floating."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin."
+      },
+      {
+        "pin": 3,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection (no Enable/Shutdown pin on TPS715); connect to GND for best thermal performance or leave floating."
+      },
+      {
+        "pin": 4,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide input supply pin (2.5 V to 24 V operating, 24 V abs max legacy / 30 V M3); bypass with >= 0.1 uF cap to GND."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (50 mA max); requires >= 0.47 uF effective (>= 1 uF nominal) low-ESR ceramic capacitor to GND."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 24.0,
+      "page": 5,
+      "condition": "Legacy chip TPS71533DCKR VIN abs max = 24 V (New chip M3 suffix raises VIN abs max to 30 V; Legacy VOUT abs max = 16.5 V vs 5.5 V max for fixed M3)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 5,
+      "condition": "Family recommended operating VIN minimum (3.0 V min at IO = 50 mA, p.7; maintain VIN >= 3.3 V + VDO for 3.3 V regulation)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 24.0,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage (24 V for both Legacy and M3 chips)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 24,
+      "condition": "Fixed 3.3 V option (Active Production OPN TPS71533DCKR, top marking 'AQI', p.24)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 4.0,
+      "page": 7,
+      "condition": "±4% over VOUT + 1 V <= VIN <= 24 V, 100 uA <= IOUT <= 50 mA, TJ = -40°C to +125°C",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 50,
+      "page": 5,
+      "condition": "50 mA continuous rated output current (Legacy brick-wall ICL = 125–750 mA at VIN >= 3.5 V; M3 tightens ICL to 125–350 mA, p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 3.2,
+      "page": 7,
+      "condition": "3.2 uA typ across 0–50 mA load (Legacy max 4.8 uA over -40..125°C / 5.8 uA at VIN = 24 V; M3 max 4.3 / 4.5 uA)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 415,
+      "page": 7,
+      "condition": "Legacy chip 415 mV typ / 750 mV max at IOUT = 50 mA, VIN = VOUT(nom) - 0.1 V (M3 reduces max dropout to 525 mV)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 60,
+      "page": 7,
+      "condition": "60 dB typ at f = 100 kHz, COUT = 10 uF",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 575,
+      "page": 7,
+      "condition": "Legacy chip 575 uVrms typ at BW = 200 Hz to 100 kHz, COUT = 10 uF, IOUT = 50 mA (New chip M3 lowers noise to 425 uVrms)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.47,
+      "page": 5,
+      "condition": "Minimum 0.47 uF effective output capacitance (1 uF nominal ceramic X7R/X5R recommended to allow 50% DC-bias derating, Footnote 3)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Non-Standard SC-70-5 Pinout (IN on Pin 4, NC on Pins 1 & 3) and No Enable/Shutdown Pin",
+      "severity": "CRITICAL",
+      "detail": "Unlike standard 5-pin LDOs (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT), Figure 5-1 (p.4) places IN on Pin 4, GND on Pin 2, OUT on Pin 5, and NC on Pins 1 and 3, with NO enable/shutdown pin at all. Dropping TPS71533DCKR onto a standard SC-70-5 or SOT-23-5 LDO footprint will short or leave VIN unconnected.",
+      "page": 4
+    },
+    {
+      "title": "Legacy Chip (TPS71533DCKR) vs New Chip (TPS71533DCKRM3) Share Identical 'AQI' Top Marking",
+      "severity": "CRITICAL",
+      "detail": "Table 9-1 (p.21) designates TPS71533DCKR as the Legacy chip (24 V VIN abs max, 253.8 °C/W RθJA, 750 mV max VDO, 575 uVrms noise, 750 mA max ICL), whereas TPS71533DCKRM3 is the redesigned New chip (30 V VIN abs max, 195.7 °C/W, 525 mV max VDO, 425 uVrms, 350 mA max ICL—but VOUT abs max drops from 16.5 V to 5.5 V). Both share marking 'AQI' (p.24).",
+      "page": 21
+    },
+    {
+      "title": "No Thermal Shutdown & Severe 253.8 °C/W RθJA Thermal Limit at High VIN",
+      "severity": "CRITICAL",
+      "detail": "TPS715 uses a brick-wall current limit (up to 750 mA on Legacy chip, p.7) with NO thermal shutdown protection (removed from Sec. 7.3.4, p.2 & p.12). Because SC-70-5 RθJA is 253.8 °C/W, stepping 24 V down to 3.3 V at just 20 mA already dissipates 414 mW (+105 °C die rise); sustained high-VIN shorts can permanently destroy the IC.",
+      "page": 6
+    },
+    {
+      "title": "No Reverse-Current Protection & Wide ±4% Accuracy with High 575 uVrms Output Noise",
+      "severity": "WARNING",
+      "detail": "Section 8.2.1.4 (p.15) warns that reverse current through the PMOS body diode is not internally limited and must stay <= 5% of rated IOUT (add an external Schottky diode per Fig. 8-3, p.16 if VOUT can exceed VIN + 0.3 V). Also budget for ±4% output tolerance (3.168–3.432 V) and 575 uVrms noise when supplying precision ADCs.",
+      "page": 15
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 12 V to 24 V battery-pack, smart-meter, and smoke-detector keep-alive 3.3 V MCU rails needing 3.2 uA quiescent current",
+    "Compact high-voltage auxiliary bias supplies (< 15–20 mA continuous at 24 V VIN) where SC-70-5 board area and low Iq outweigh tight tolerance",
+    "Direct replacement baseline when evaluating M3 process upgrade (TPS71533DCKRM3) or higher-power 80 mA TPS715A SOT-23 variants"
+  ],
+  "engineering_summary": "The Texas Instruments TPS71533DCKR is an always-on 2.5 V to 24 V input, 50 mA fixed 3.3 V (±4%) ultra-low-Iq (3.2 uA typ across 0–50 mA) LDO in a tiny 5-pin DCK SC-70-5 package (1=NC, 2=GND, 3=NC, 4=IN, 5=OUT; no EN pin). As the Legacy chip (without the M3 suffix), it carries 24 V abs max VIN, 253.8 °C/W RθJA, 415/750 mV dropout, 575 uVrms noise, and ceramic stability down to 0.47 uF effective COUT, but lacks both thermal shutdown and reverse-current protection—limiting safe continuous current sharply at 24 V input. Verify Legacy vs M3 suffix specs and thermal dissipation in the TI datasheet before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 4, 5, 6, 7, 21, 24],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed Active PRODUCTION DATA status (SLVS338T, Dec 2022), DCK SC-70-5 body 2.00 x 1.25 mm, 2.5–24 V / 50 mA / 3.2 uA IQ headline.",
+      "300 DPI PNG Vision on p.4 confirmed Figure 5-1 Fixed DCK SC-70-5 Top View pinout (1=NC, 2=GND, 3=NC, 4=IN, 5=OUT; no EN pin) and Table 5-1 Pin Functions.",
+      "300 DPI PNG Vision on p.5–7 confirmed Legacy vs New chip split: Legacy VIN abs max 24 V (30 V M3), TJ max 150 °C (rec 125 °C), RθJA 253.8 °C/W & RθJC(top) 73.7 °C/W (195.7 / 88.2 M3), ±4% VOUT, 3.2/4.8 uA IGND, 575 uVrms noise (425 M3), 60 dB PSRR @ 100 kHz, 415/750 mV VDO (525 max M3), and 0.47 uF effective / 1 uF nom COUT.",
+      "300 DPI PNG Vision on p.21 & p.24 confirmed Table 9-1 Legacy (no M3) vs New (M3) nomenclature and Active Production OPN TPS71533DCKR (SC70 DCK 5-pin, marking 'AQI', -40 to 125 °C); Path A verified ceramic stability (p.15), no reverse-current protection (p.15–16), and no thermal shutdown (p.2, p.12)."
+    ]
+  }
+}

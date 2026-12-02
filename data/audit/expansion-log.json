@@ -71,6 +71,24 @@
         "Uncovered critical real-world engineering traps via 300 DPI Vision: AP7365 Page-1 NRND banner + destructive Y vs YR SOT-89 pinout swap; TPS763 Rev K (Dec 2025) silent Legacy (SFB) vs New (RFAB) die split with conflicting ESR windows (0.3-10 vs 0-1 Ohm) and 9x load IQ jump (765 vs 85 uA); TLV743P 3.6 V VOUT abs max & VIN+0.3 V EN ceiling; TPS5430 7 V ENA abs max vs 40 V VIN & MLCC compensation trap; LMR33630A DDA PowerPAD sole-AGND & 95/66 mOhm RDS-ON downgrade vs RNX; LM2904DR 26 V supply ceiling vs 30/32 V LM358DR",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact OPN present) Wave 3A/3B/3C high-demand OPNs (5 LDO + 5 DC-DC + 5 Op-Amp/Comparator across TI, Diodes Inc, onsemi), leaving 23 pending OPNs"
       ]
+    },
+    {
+      "run_id": "2026-12-02-wave2-completion-ops-recovery",
+      "date": "2026-12-02",
+      "wave": "Wave 2 Completion (8 OPNs) + TI 18-URL Drift Audit + XRef Parity Patch",
+      "parts_added": 8,
+      "total_parts": 96,
+      "total_vs": 227,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 449,
+      "qa_gates_passed": "7/7",
+      "highlights": [
+        "Completed Wave 2B/2C/2D with 8 Dual-Path 300 DPI PNG Vision-verified OPNs (88 -> 96 parts, 203 -> 227 VS, 409 -> 449 EN pages): TPS71533DCKR, NCP551SN33T1G (LDO), LM2576SX-5.0/NOPB, LMR14030SDDAR, TPS61099DRVR (DC-DC), OPA340NA/250, OPA2340UA, TLV2462IDR (Op-Amp), leaving 15 Wave 3 pending OPNs",
+        "Audited all 18 drifted TI official PDF URLs (13 unique PDFs / 19 existing OPNs): Vision re-verified and updated page counts for LMV331IDBVR (47 -> 44p) and TPS5430DDAR (39 -> 41p) with zero electrical/pinout regressions across all 19 OPNs",
+        "Uncovered key hardware traps via independent adversarial Vision QA: TPS71533DCKR Legacy vs M3 die split & non-standard SC-70-5 pinout (no EN, no TSD); NCP551 10 mA-only dropout & ~1 V load-transient swing; LM2576 52 kHz / 100 uH & mandatory non-floating active-low ON/OFF; LMR14030 non-synchronous Schottky diode & 3.6 V RT/SYNC abs max; TPS61099 adjustable FB vs TPS610994 fixed 3.3 V OVP hazard; OPA340NA/250 SOT-23-5 pinout & 5.5 V Sec 6.1 abs max vs p.19 caution; TLV2462IDR p.1 obsolete banner scoped only to TLV2465A",
+        "Aligned client Live Comparator (xref-client.ts) DC-DC fixed-vs-adjustable FB parity with Stage 3 LEVEL_3_LAYOUT_CHANGE and generalized Stage 3 Ib >= 10x input-stage wording for CMOS-vs-CMOS pairs"
+      ]
     }
   ]
 }

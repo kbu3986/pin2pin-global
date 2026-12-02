@@ -267,8 +267,8 @@ function evaluateSinglePin(
           part_b_name: pinB.name,
           part_b_role: rB,
           status: 'CAUTION',
-          note: 'Feedback network difference: fixed internal divider vs external R1/R2 feedback resistors.',
-          roleEquivalent: true,
+          note: 'Feedback network difference: fixed internal divider vs external R1/R2 feedback resistors (PCB divider footprint change).',
+          roleEquivalent: false,
           hardMismatch: false,
           pin4NcBypass: false,
           enPolarityDiff: false,
@@ -994,9 +994,9 @@ export function comparePartsClient(
     }
 
     if (sA.vout_fixed !== sB.vout_fixed) {
-      level2Reasons.push('fixed vs adjustable feedback configuration differs');
+      level3Reasons.push('fixed vs adjustable output feedback footprint mismatch (R1/R2 divider)');
       swapRisks.push(
-        'HIGH FEEDBACK CONFIGURATION: One converter is fixed-output while the other requires an external R1/R2 divider.',
+        'CRITICAL FEEDBACK LAYOUT DIFFERENCE: One converter is fixed-output while the other requires an external R1/R2 divider footprint (PCB layout change required).',
       );
     } else if (
       sA.vref_v &&

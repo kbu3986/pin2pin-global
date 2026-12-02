@@ -1,0 +1,238 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV2462IDR",
+  "slug": "tlv2462idr",
+  "family": "TLV2462",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA, I-Suffix)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv2462.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV2462",
+    "source_domain": "www.ti.com",
+    "revision": "SLOS220J (July 1998 – Revised February 2004)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 84
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (8-Pin SOIC)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 176,
+      "page": 6,
+      "condition": "D (8) package, JEDEC Low-K test PCB (also plotted in Fig. 53 p.28: θJA = 176 °C/W)",
+      "table_ref": "Dissipation Rating Table for C and I Suffix"
+    },
+    "theta_jc_c_per_w": {
+      "value": 38.3,
+      "page": 6,
+      "condition": "θJC, D (8) package for C and I suffix",
+      "table_ref": "Dissipation Rating Table for C and I Suffix"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Maximum junction temperature TJ = 150°C",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": {
+      "value": 710,
+      "page": 6,
+      "condition": "D (8) power rating 710 mW at TA <= 25°C, derating linearly to 142 mW at TA < 125°C (Low-K PCB, θJA = 176 °C/W)",
+      "table_ref": "Dissipation Rating Table for C and I Suffix"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "1OUT",
+        "role": "OUT_A",
+        "description": "High-drive rail-to-rail push-pull output, channel 1 (±80 mA typ at 1 V from rail on 5 V)."
+      },
+      {
+        "pin": 2,
+        "name": "1IN-",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel 1 (differential input abs max -0.2 V to VDD + 0.2 V)."
+      },
+      {
+        "pin": 3,
+        "name": "1IN+",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel 1 (rail-to-rail VICR = 0 to VDD)."
+      },
+      {
+        "pin": 4,
+        "name": "GND",
+        "role": "VEE",
+        "description": "Negative power supply / ground connection."
+      },
+      {
+        "pin": 5,
+        "name": "2IN+",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel 2 (rail-to-rail VICR = 0 to VDD)."
+      },
+      {
+        "pin": 6,
+        "name": "2IN-",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel 2 (differential input abs max -0.2 V to VDD + 0.2 V)."
+      },
+      {
+        "pin": 7,
+        "name": "2OUT",
+        "role": "OUT_B",
+        "description": "High-drive rail-to-rail push-pull output, channel 2 (±80 mA typ at 1 V from rail on 5 V)."
+      },
+      {
+        "pin": 8,
+        "name": "VDD+",
+        "role": "VCC",
+        "description": "Positive power supply (2.7 V to 6 V recommended; STRICT 6 V abs max)."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 6.0,
+      "page": 6,
+      "condition": "Supply voltage VDD abs max = 6 V (zero overvoltage headroom above 6 V recommended operating max)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 7,
+      "condition": "Minimum recommended operating supply voltage (2.7 V single or ±1.35 V split)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 6.0,
+      "page": 7,
+      "condition": "Maximum recommended operating supply voltage (6 V single or ±3 V split)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 6.4,
+      "page": 10,
+      "condition": "6.4 MHz typ at VDD = 5 V, f = 10 kHz, RL = 10 kΩ, CL = 160 pF, TA = 25°C (5.2 MHz typ at VDD = 3 V, p.8)",
+      "table_ref": "Operating Characteristics, VDD = 5 V"
+    },
+    "slew_rate_v_per_us": {
+      "value": 1.6,
+      "page": 10,
+      "condition": "1.6 V/µs typ / 0.9 V/µs min at 25°C (0.8 V/µs min over -40°C to +125°C) at VDD = 5 V, VO(PP) = 2 V, RL = 10 kΩ, CL = 160 pF",
+      "table_ref": "Operating Characteristics, VDD = 5 V"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 2.0,
+      "page": 9,
+      "condition": "500 µV typ / 2000 µV (2.0 mV) max at 25°C for non-A TLV2462I (2.2 mV max over -40°C to +125°C; A-grade TLV2462AI is 1.5 mV max)",
+      "table_ref": "Electrical Characteristics, VDD = 5 V"
+    },
+    "ib_typ_pa": {
+      "value": 1300,
+      "page": 9,
+      "condition": "1.3 nA (1300 pA) typ / 14 nA max at VDD = 5 V, TA = 25°C (rises to 60 nA max over -40°C to +125°C; 4.4 nA typ / 75 nA max at 3 V, p.7)",
+      "table_ref": "Electrical Characteristics, VDD = 5 V"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 550,
+      "page": 9,
+      "condition": "0.55 mA/ch (550 µA/ch) typ / 0.65 mA/ch max at VDD = 5 V, TA = 25°C (1.0 mA/ch max over temp; 500 µA/ch typ at VDD = 3 V, p.8)",
+      "table_ref": "Electrical Characteristics, VDD = 5 V"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 85,
+      "page": 9,
+      "condition": "85 dB typ / 71 dB min at VDD = 5 V, VICR = 0 to 5 V, RS = 50 Ω, TA = 25°C (60 dB min over -40°C to +125°C for I/Q/M; 80 dB typ / 66 min at 3 V, p.8)",
+      "table_ref": "Electrical Characteristics, VDD = 5 V"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 11,
+      "page": 10,
+      "condition": "11 nV/√Hz typ at f = 1 kHz, VDD = 5 V, TA = 25°C (14 nV/√Hz at 100 Hz; In = 0.13 pA/√Hz)",
+      "table_ref": "Operating Characteristics, VDD = 5 V"
+    },
+    "iout_short_ma": {
+      "value": 100,
+      "page": 9,
+      "condition": "VDD = 5 V, TA = 25°C: IOS sinking 100 mA typ / sourcing 145 mA typ (60 mA min over full temp; IO = ±80 mA typ at 1 V from rail; at 3 V: IOS 40 mA sink / 50 mA source typ, p.7)",
+      "table_ref": "Electrical Characteristics, VDD = 5 V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Zero Headroom 6 V Supply Abs Max & Tight -0.2 V to VDD + 0.2 V Input Clamp Ceiling",
+      "severity": "CRITICAL",
+      "detail": "Absolute Maximum Ratings (p.6) cap VDD at strictly 6 V—identical to the 6 V recommended maximum (p.7)—leaving zero overvoltage headroom for rail overshoot or unregulated supplies and causing instant destruction if swapped into 12 V–32 V LM358DR or ±15 V TL072IDR sockets. Differential input voltage is also tightly rated to -0.2 V to VDD + 0.2 V (p.6).",
+      "page": 6
+    },
+    {
+      "title": "High ±80 mA / 145 mA Output Drive Easily Overheats SOIC-8 (Only 142 mW Budget at 125°C)",
+      "severity": "CRITICAL",
+      "detail": "TLV2462IDR's heavy output stage (±80 mA typ at 1 V from rail; 100 mA sink / 145 mA source IOS at 5 V, p.9) can quickly exceed TJ = 150°C in the 8-pin SOIC (D) package when driving low-impedance loads on both channels. The Low-K PCB dissipation table (p.6, Fig. 53 p.28) rates D(8) at θJA = 176 °C/W—710 mW max at 25°C, derating to just 142 mW at 125°C.",
+      "page": 6
+    },
+    {
+      "title": "High nA-Class Input Bias Current (1.3–4.4 nA Typ, Up to 60–75 nA Over Temp) & 2 mV Offset vs Page 1 Headline",
+      "severity": "WARNING",
+      "detail": "Despite being a rail-to-rail low-voltage amplifier, TLV2462IDR draws 1.3 nA (1300 pA) typ / 14 nA max at 5 V (60 nA max over -40°C to +125°C) and 4.4 nA typ / 75 nA max at 3 V (p.7, p.9)—orders of magnitude higher than pA CMOS op-amps like OPA2340UA (0.2 pA), creating significant IR error with >10 kΩ source resistances. Also note guaranteed VIO max for standard TLV2462IDR is 2.0 mV (2.2 mV over temp), NOT Page 1's 100 µV bullet.",
+      "page": 9
+    },
+    {
+      "title": "Capacitive Load Stability Requires >=20 Ω RNULL Series Resistor Above 10 pF",
+      "severity": "WARNING",
+      "detail": "Unity-gain phase margin drops to 45° at CL = 160 pF (p.10; 44° at 3 V, p.8). Application Information (p.25, Fig. 49) explicitly recommends placing at least a 20 Ω series resistor (RNULL) on the output for any direct capacitive load exceeding 10 pF to suppress high-frequency ringing or oscillation.",
+      "page": 25
+    },
+    {
+      "title": "No Shutdown Pin on TLV2462IDR & Red Obsolete Banner Applies Only to TLV2465A",
+      "severity": "INFO",
+      "detail": "Although the datasheet title advertises 'Operational Amplifiers with Shutdown,' the 8-pin dual TLV2462IDR has NO shutdown pin (shutdown exists only on TLV2460/2463/2465, p.4 & p.27). Likewise, the red Page 1 header 'Device TLV2465A is Obsolete' applies exclusively to TLV2465A; the Package Option Addendum (p.35) confirms TLV2462IDR is Active Production (MSL Level 1, marking '2462I').",
+      "page": 4
+    }
+  ],
+  "typical_use_cases": [
+    "High-current 3.3 V/5 V single-supply line drivers, headphone/buzzer drivers, and VCOM/reference buffers needing ±80 mA drive at 1 V from rail",
+    "Low-noise (11 nV/√Hz), 6.4 MHz SAR ADC input drivers and active filters in portable and industrial 2.7 V–6 V systems",
+    "Extended industrial (-40°C to +125°C) motor-control current-sense and servo buffers on standard dual SOIC-8 footprints",
+    "Pin-compatible high-drive, low-noise RRIO upgrade over LMV358IDR / TLV9002IDR where nA-level input bias current is acceptable"
+  ],
+  "engineering_summary": "The Texas Instruments TLV2462IDR is a high-output-drive, low-noise (11 nV/√Hz), 6.4 MHz GBWP, 1.6 V/µs rail-to-rail input and output (RRIO) dual operational amplifier in the standard 8-pin SOIC (D) package rated from -40°C to +125°C (θJA = 176 °C/W Low-K; 710 mW @ 25°C). Operating from 2.7 V to 6 V at 550 µA/ch typ Iq, its standout ±80 mA linear output drive (100 mA sink / 145 mA source IOS at 5 V) outperforms standard CMOS RRIO duals—but engineers must guard its strict 6 V abs max supply ceiling, 142 mW thermal limit at 125°C, nA-class input bias current (1.3–4.4 nA typ, up to 60–75 nA over temp), and >=20 Ω RNULL requirement for capacitive loads above 10 pF.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 4, 6, 7, 8, 9, 10, 28, 35],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2, and p.35 confirmed Active Production status for TLV2462IDR (SOIC D 8-pin, marking '2462I', 2500 LARGE T&R, Op temp -40 to 125°C, MSL Level-1-260C-UNLIM; SLOS220J Rev. February 2004, 84 pages) and verified the red 'Device TLV2465A is Obsolete' banner applies only to TLV2465A.",
+      "300 DPI PNG Vision on p.4 confirmed TLV2462 D (SOIC-8) Top View pinout (1=1OUT, 2=1IN-, 3=1IN+, 4=GND, 5=2IN+, 6=2IN-, 7=2OUT, 8=VDD+; no exposed pad, no SHDN pin).",
+      "300 DPI PNG Vision on p.6, p.7, and p.28 confirmed Abs Max (VDD = 6 V, VID = -0.2 V to VDD + 0.2 V, II = ±200 mA, IO = ±175 mA, TJ = 150°C), Rec Op (VDD = 2.7–6 V, VICR = 0 to VDD, I-suffix TA = -40 to 125°C), and C/I Dissipation Rating Table for D(8) (θJA = 176 °C/W Low-K, θJC = 38.3 °C/W, PD = 710 mW @ 25°C / 142 mW @ 125°C).",
+      "300 DPI PNG Vision on p.7–10 confirmed 5 V Electrical & Operating Characteristics (and 3 V comparison): VIO = 500 µV typ / 2000 µV max (2.0 mV, 2.2 mV over temp) for non-A TLV2462I, IIB = 1.3 nA (1300 pA) typ / 14 nA max @ 25°C / 60 nA max over temp at 5 V (4.4 nA typ / 75 nA max at 3 V), IOS = 100 mA sink / 145 mA source typ (IO = ±80 mA at 1 V from rail), CMRR = 85 dB typ (71 min @ 25°C, 60 min over temp), IDD = 550 µA/ch typ, GBW = 6.4 MHz (5.2 MHz @ 3 V), SR = 1.6 V/µs, and Vn = 11 nV/√Hz @ 1 kHz; Path A p.25 confirmed >=20 Ω RNULL guidance for CL > 10 pF."
+    ]
+  }
+}

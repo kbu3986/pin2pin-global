@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA340NA/250",
+  "slug": "opa340na-250",
+  "family": "OPA340",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C Specified; -55°C to +125°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa340.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA340",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS073C (September 1997 – Revised August 2016)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 48
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (5-Pin SOT-23)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 207.9,
+      "page": 5,
+      "condition": "DBV (5-pin SOT-23) package for single OPA340 (distinct from OPA340 8-pin SOIC 142 °C/W and OPA2340 8-pin SOIC 138.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information – OPA340"
+    },
+    "theta_jc_c_per_w": {
+      "value": 71.2,
+      "page": 5,
+      "condition": "RθJC(top), DBV (5-pin SOT-23) package for single OPA340",
+      "table_ref": "Section 6.4 Thermal Information – OPA340"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Maximum junction temperature TJ = 150°C",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Rail-to-rail push-pull output (swings within 1 mV typ / 5 mV max of rails into RL = 100 kΩ)."
+      },
+      {
+        "pin": 2,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply (GND in single-supply operation)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN",
+        "role": "IN_POS",
+        "description": "Positive (noninverting) CMOS input (VCM = -0.3 V to V+ + 0.3 V; diode-clamped at ±0.5 V beyond rails)."
+      },
+      {
+        "pin": 4,
+        "name": "-IN",
+        "role": "IN_NEG",
+        "description": "Negative (inverting) CMOS input (diode-clamped to rails; limit input current to 10 mA max beyond ±0.5 V)."
+      },
+      {
+        "pin": 5,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.7 V to 5.5 V recommended; 5.5 V abs max in Section 6.1)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Section 6.1 lists Supply Voltage MAX = 5.5 V (zero headroom above 5.5 V operating ceiling; note Section 9 p.19 CAUTION still references >7 V)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 5,
+      "condition": "Recommended operating minimum (2.7 V to 5 V specified range; functional down to 2.5 V lower operating end per Section 6.7 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Recommended operating maximum (5.5 V single supply or ±2.75 V split; full EC specified up to 5 V per p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 5.5,
+      "page": 7,
+      "condition": "5.5 MHz typ at G = 1, VS = 5 V, RL = 10 kΩ, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "slew_rate_v_per_us": {
+      "value": 6.0,
+      "page": 7,
+      "condition": "6 V/µs typ at VS = 5 V, G = 1, CL = 100 pF, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.5,
+      "page": 6,
+      "condition": "±150 µV typ / ±500 µV (0.5 mV) max at VS = 5 V, TA = 25°C (dVOS/dt = ±2.5 µV/°C typ over -40°C to +85°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 0.2,
+      "page": 6,
+      "condition": "±0.2 pA (200 fA) typ / ±10 pA max at TA = 25°C, VS = 5 V (±60 pA max over -40°C to +85°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 750,
+      "page": 7,
+      "condition": "750 µA/ch typ / 950 µA max at IO = 0, VS = 5 V, TA = 25°C (p.7 over-temp row contains '100 µA' typo; Fig. 9 p.9 shows ~850–950 µA at 85–125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 84,
+      "page": 6,
+      "condition": "84 dB typ / 70 dB min at VS = 5 V across full rail-to-rail -0.3 V < VCM < 5.3 V (92 dB typ / 80 dB min when VCM < V+ - 1.8 V; 80 dB typ / 66 dB min at 2.7 V)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 25,
+      "page": 6,
+      "condition": "25 nV/√Hz typ at f = 1 kHz, VS = 5 V, TA = 25°C (In = 3 fA/√Hz; 8 µVRMS over 0.1 kHz to 50 kHz)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 50,
+      "page": 7,
+      "condition": "±50 mA typ short-circuit current at VS = 5 V, TA = 25°C (continuous short to GND, one amplifier per package)",
+      "table_ref": "Section 6.7 Electrical Characteristics (continued)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "SOT-23-5 DBV Pinout Matches OPA333/TLV9001/TLV9061 — Incompatible with LMV321/TLV9001U",
+      "severity": "CRITICAL",
+      "detail": "OPA340NA/250 uses TI's standard DBV single op-amp pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+, p.3), matching OPA333AIDBVR, TLV9001IDBVR, and TLV9061IDBVR. It is NOT pin-compatible with LMV321IDBVR or TLV9001UIDBVR (1=IN+, 3=IN-, 4=OUT)—swapping into an LMV321 footprint shorts the output directly into the noninverting input.",
+      "page": 3
+    },
+    {
+      "title": "Zero Headroom 5.5 V Supply Abs Max in Section 6.1 (Contradicts Legacy 7 V Caution on p.19)",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 (p.5) caps Supply Voltage Absolute Maximum at strictly 5.5 V—identical to the 5.5 V operating maximum—leaving zero margin for 5 V rail overshoot or unregulated USB surges, even though Section 9 CAUTION (p.19) still states >7 V from legacy Rev B documentation. Treat 5.5 V as the hard ceiling and bypass V+ closely with 0.1 µF ceramic capacitance.",
+      "page": 5
+    },
+    {
+      "title": "Complementary Input Stage Crossover Near (V+) - 1.3 V Degrades CMRR, Offset, and THD",
+      "severity": "WARNING",
+      "detail": "Rail-to-rail input coverage relies on parallel PMOS and NMOS input pairs whose 400 mV handoff band sits around (V+) - 1.3 V (spanning V+ - 1.8 V to V+ - 0.8 V across process, Sec. 7.3.2 p.13). Crossing this region degrades CMRR from 92 dB typ (80 min) down to 84 dB typ (70 min at 5 V; 66 min at 2.7 V, p.6) and elevates THD; keep precision/audio VCM below (V+) - 1.8 V whenever possible.",
+      "page": 13
+    },
+    {
+      "title": "Low ESD Tolerance (±600 V HBM / ±250 V CDM), +85°C Spec Limit, and MSL Level 2 Handling",
+      "severity": "WARNING",
+      "detail": "Section 6.2 (p.5) rates ESD at only ±600 V HBM and ±250 V CDM (Sec. 11.7 p.22 cautions limited built-in ESD protection), requiring strict assembly ESD controls. Additionally, all over-temperature Electrical Characteristics (p.6–7) and the Package Option Addendum (p.24) guarantee performance only from -40°C to +85°C (despite Section 6.3 listing 125°C) and specify MSL Level 2 (1-year floor life).",
+      "page": 5
+    },
+    {
+      "title": "Capacitive Load Isolation Resistor (10–20 Ω) Recommended for Unity-Gain ADC & Cable Loads",
+      "severity": "INFO",
+      "detail": "Although unity-gain stable with pure capacitive loads up to ~1000 pF (Sec. 7.3.4 p.13), small-signal overshoot rises sharply with load capacitance (Fig. 21 p.11). Insert a 10 Ω to 20 Ω series output isolation resistor (Fig. 25 p.14) to damp ringing when buffering sampling ADCs or long traces.",
+      "page": 14
+    }
+  ],
+  "typical_use_cases": [
+    "Single-supply 2.7 V–5 V SAR ADC input buffers (e.g., 12-bit/16-bit sampling converters up to 100 kHz+) needing 1.6 µs 0.01% settling and 6 V/µs slew rate",
+    "Low-distortion 5 V audio preamplifiers and active filters leveraging 0.0007% THD+N, 5.5 MHz GBWP, and 1 mV rail-to-rail output swing",
+    "High-impedance pA/fA photodiode and sensor transimpedance stages requiring 0.2 pA typ input bias current and 0.5 mV max offset",
+    "Drop-in precision/speed upgrade on TI DBV SOT-23-5 footprints (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+) where ±50 mA drive and 500 µV VOS are needed"
+  ],
+  "engineering_summary": "The Texas Instruments OPA340NA/250 is a precision, low-distortion, 5.5 MHz GBWP, 6 V/µs rail-to-rail input and output (RRIO) single CMOS operational amplifier in a 5-pin SOT-23 (DBV) package specified from -40°C to +85°C (RθJA = 207.9 °C/W; operates -55°C to +125°C). Combining 0.5 mV max offset, 0.2 pA typ input bias current, 0.0007% THD+N, ±50 mA short-circuit drive, and 1.6 µs 0.01% settling at 750 µA typ Iq, it excels as a 3.3 V/5 V SAR ADC driver and active filter. It uses TI's standard DBV SOT-23-5 pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+—incompatible with LMV321), carries a strict 5.5 V Section 6.1 abs max supply ceiling, and has low ±600 V HBM / ±250 V CDM ESD ratings.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 5, 6, 7, 19, 24],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.24 confirmed Active Production status for OPA340NA/250 (SOT-23 DBV 5-pin, marking 'A40', 250 SMALL T&R, Op temp -40 to 85°C, MSL Level-2-260C-1 YEAR; SBOS073C Rev. August 2016, 48 pages).",
+      "300 DPI PNG Vision on p.3 confirmed OPA340 DBV SOT-23-5 Top View pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+; no exposed pad), matching OPA333/TLV9001/TLV9061 DBV and incompatible with LMV321/TLV9001U.",
+      "300 DPI PNG Vision on p.5 and p.19 confirmed Section 6.1 Abs Max Supply = 5.5 V (flagging discrepancy vs Section 9 p.19 >7 V caution), TJ = 150°C, ESD ±600 V HBM / ±250 V CDM, Rec Op 2.7–5.5 V, and Section 6.4 OPA340 DBV Thermal Info (RθJA = 207.9 °C/W, RθJC(top) = 71.2 °C/W).",
+      "300 DPI PNG Vision on p.6–7 confirmed Section 6.7 Electrical Characteristics: VOS = ±150 µV typ / ±500 µV max (0.5 mV), IB = ±0.2 pA typ / ±10 pA max, en = 25 nV/√Hz @ 1 kHz, CMRR = 84 dB typ (70 min) full-rail 5 V / 92 dB below V+ - 1.8 V, GBW = 5.5 MHz, SR = 6 V/µs, ISC = ±50 mA, IQ = 750 µA/ch typ / 950 µA max (noting p.7 over-temp '100 µA' typo), and -40°C to +85°C specified range."
+    ]
+  }
+}

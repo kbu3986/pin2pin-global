@@ -1,0 +1,228 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LM2576SX-5.0/NOPB",
+  "slug": "lm2576sx-5-0-nopb",
+  "family": "LM2576",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lm2576.pdf",
+    "product_page_url": "https://www.ti.com/product/LM2576",
+    "source_domain": "www.ti.com",
+    "revision": "SNVS107G (June 1999 – Revised March 2023)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 45
+  },
+  "package": {
+    "code": "TO-263-5",
+    "mfg_package_code": "KTT (DDPAK / TO-263, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Metal mounting tab on 5-pin KTT DDPAK/TO-263 is internally connected to GND (Pin 3); solder directly to a PCB copper plane for thermal relief (Fig. 5-2 & Table 5-1, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 42.6,
+      "page": 4,
+      "condition": "KTT 5-pin TO-263 simulated on 4-layer JESD 51-7 JEDEC board (KC TO-220 is 32.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 0.4,
+      "page": 4,
+      "condition": "RθJC(bot) through TO-263 metal tab = 0.4 °C/W (RθJC(top) = 43.3 °C/W, RθJB = 22.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature 150°C (Recommended operating TJ = -40°C to +125°C, Sec. 6.3)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Positive supply input to collector of internal NPN switch (8 V–40 V for fixed 5 V / 3 A; 45 V abs max); bypass with >= 100 uF electrolytic cap."
+      },
+      {
+        "pin": 2,
+        "name": "OUTPUT",
+        "role": "SW",
+        "description": "Emitter of internal bipolar NPN power switch; connect to external 100 uH inductor and Schottky catch diode (e.g., 1N5822 / MBR360)."
+      },
+      {
+        "pin": 3,
+        "name": "GROUND",
+        "role": "GND",
+        "description": "Ground pin internally connected to the TO-263 metal thermal tab; keep CIN ground path short."
+      },
+      {
+        "pin": 4,
+        "name": "FEEDBACK",
+        "role": "FB",
+        "description": "Output sense pin; connect directly to the regulated 5.0 V output capacitor node on fixed-voltage versions."
+      },
+      {
+        "pin": 5,
+        "name": "ON/OFF",
+        "role": "EN",
+        "description": "ACTIVE-LOW enable input (<= 0.8 V / grounded = ON; >= 2.4 V up to +VIN = OFF / 50 uA standby); DO NOT LEAVE FLOATING."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 45.0,
+      "page": 4,
+      "condition": "Standard LM2576 maximum supply voltage = 45 V (63 V applies ONLY to LM2576HV variants)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 8.0,
+      "page": 5,
+      "condition": "Guaranteed 5 V fixed regulation range 8 V <= VIN <= 40 V at 0.5 A–3 A (Page 1 diagram shows 7 V–40 V at lighter loads; higher VSAT requires more headroom than LM2596)",
+      "table_ref": "Section 6.6 Electrical Characteristics: 5 V"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "Maximum recommended operating supply voltage for non-HV LM2576 (LM2576HV extends to 60 V)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 4.75,
+      "page": 5,
+      "condition": "Fixed 5.0 V output min over -40°C to +125°C TJ, 8 V <= VIN <= 40 V, 0.5 A <= ILOAD <= 3 A (4.8 V min at 25°C)",
+      "table_ref": "Section 6.6 Electrical Characteristics: 5 V"
+    },
+    "vout_max_v": {
+      "value": 5.25,
+      "page": 5,
+      "condition": "Fixed 5.0 V output max over -40°C to +125°C TJ, 8 V <= VIN <= 40 V, 0.5 A <= ILOAD <= 3 A (5.2 V max at 25°C)",
+      "table_ref": "Section 6.6 Electrical Characteristics: 5 V"
+    },
+    "vout_fixed": true,
+    "vout_nom_v": {
+      "value": 5.0,
+      "page": 5,
+      "condition": "Fixed 5.0 V output option (Active Production OPN LM2576SX-5.0/NOPB, marking 'LM2576S -5.0 P+', p.33)",
+      "table_ref": "Section 6.6 & Package Option Addendum"
+    },
+    "vref_v": null,
+    "iout_or_isw_max_ma": {
+      "value": 3000,
+      "page": 1,
+      "condition": "3 A continuous rated load current (cycle-by-cycle switch current limit ICL = 4.2–6.9 A, 5.8 A typ @ 25°C; 3.5–7.5 A over temp, p.7)",
+      "table_ref": "Section 1 Features & Section 6.10"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 5000,
+      "page": 7,
+      "condition": "5 mA (5000 uA) typ / 10 mA max operating quiescent current (standby ISTBY = 50 uA typ / 200 uA max with ON/OFF = 5 V)",
+      "table_ref": "Section 6.10 Electrical Characteristics: All Output Voltage Versions"
+    },
+    "fsw_typ_khz": {
+      "value": 52,
+      "page": 6,
+      "condition": "Fixed 52 kHz typ oscillator (47–58 kHz @ 25°C, 42–63 kHz over temp; folds back to ~11 kHz under short/overload per Footnote 7, p.7)",
+      "table_ref": "Section 6.10 Electrical Characteristics: All Output Voltage Versions"
+    },
+    "efficiency_peak_pct": {
+      "value": 77.0,
+      "page": 5,
+      "condition": "77% typical efficiency at VIN = 12 V, VOUT = 5.0 V, ILOAD = 3 A (limited by bipolar VSAT = 1.4 V typ / 2.0 V max and external Schottky catch diode)",
+      "table_ref": "Section 6.6 Electrical Characteristics: 5 V"
+    },
+    "inductor_typ_uh": {
+      "value": 100.0,
+      "page": 20,
+      "condition": "100 uH typical inductor for fixed 5 V / 3 A continuous-mode buck design (Fig. 8-3 p.19 & Sec. 8.2.1.2.2 p.20; 3x larger than 150 kHz LM2596)",
+      "table_ref": "Section 8.2.1.2.2 & Figure 8-3"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 100.0,
+      "page": 20,
+      "condition": "Minimum 100–470 uF electrolytic for stability; Sec. 8.2.1.2.3 & Fig. 8-3 use 680–2000 uF (1000 uF typ) aluminum electrolytic with ESR >= 0.03 Ohm (p.16)",
+      "table_ref": "Section 8.2.1.2.3 Output Capacitor Selection"
+    },
+    "en_active_high": false,
+    "en_abs_max_v": {
+      "value": 45.0,
+      "page": 4,
+      "condition": "ON/OFF pin input voltage abs max is -0.3 V <= V <= +VIN (up to 45 V on non-HV LM2576; may pull directly up to +VIN without series resistor, p.17)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 2200,
+      "page": 23,
+      "condition": "Equation 11 loop-stability band up to 2200 uF (Sec. 8.2.1.2.3 selects 680–2000 uF standard aluminum electrolytic for 5 V / 3 A)",
+      "table_ref": "Section 8.2.2.2.3 Output Capacitor Selection"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Pin-Compatible with LM2596SX-5.0/NOPB BUT Runs at 52 kHz (Not 150 kHz) — Requires 3x Larger 100 uH Inductor!",
+      "severity": "CRITICAL",
+      "detail": "Although LM2576SX-5.0/NOPB shares the exact 5-pin TO-263 (KTT) pinout with LM2596SX-5.0/NOPB, its oscillator runs at 52 kHz (p.6) instead of 150 kHz. Dropping an LM2576 onto an LM2596 board's 33–47 uH inductor and 220 uF cap causes excessive ripple, core saturation, and potential instability—LM2576 requires ~100 uH and 680–1000 uF (p.19–20).",
+      "page": 6
+    },
+    {
+      "title": "INVERTED ACTIVE-LOW ON/OFF Pin (Pin 5) MUST NOT Float (Unlike LM2596!)",
+      "severity": "CRITICAL",
+      "detail": "Pin 5 (ON/OFF) is ACTIVE-LOW (<= 0.8 V grounded = ON; >= 2.4 V up to +VIN = OFF, p.7) AND explicitly cannot be left floating (Table 5-1 p.3 & Sec. 8.1.8 p.17: 'The ON/OFF pin must not be left open'). Unlike modern active-high bucks or LM2596's open-on behavior, always tie Pin 5 directly to GND when unused.",
+      "page": 3
+    },
+    {
+      "title": "Unstable Below 0.03 Ohm Output Capacitor ESR — Do Not Replace Electrolytic COUT with Pure MLCC Ceramics",
+      "severity": "CRITICAL",
+      "detail": "Section 8.1.4 (p.16) warns that reducing output capacitor ESR below 0.03 Ohm in continuous conduction mode causes loop instability. Both CIN (>= 100 uF electrolytic, p.15) and COUT (680–1000 uF aluminum electrolytic, p.19–20) rely on finite electrolytic ESR for compensation; ceramic MLCCs may only be used as small parallel high-frequency bypasses.",
+      "page": 16
+    },
+    {
+      "title": "High 1.4–2.0 V Bipolar VSAT Limits 5 V Efficiency to 77%, Requires 8 V Min VIN, and KTT Package Is RoHS Exempt / MSL-3",
+      "severity": "WARNING",
+      "detail": "The internal bipolar NPN switch drops 1.4 V typ / 2.0 V max at 3 A (p.7), capping 12 V->5 V/3 A efficiency at 77% (p.5), requiring 8 V minimum input for full 3 A regulation (vs 7 V on LM2596), and dissipating heavy heat into the GND tab. Additionally, Package Option Addendum (p.33) lists KTT TO-263 OPNs as 'ROHS Exempt' and MSL-3 (245°C, 168 hr)—verify environmental compliance for new builds.",
+      "page": 33
+    }
+  ],
+  "typical_use_cases": [
+    "Legacy 12 V–40 V industrial control, motor-drive, appliance, and test-equipment 5.0 V / 3 A step-down rails in TO-263-5",
+    "Direct maintenance BOM replacement for existing 52 kHz SIMPLE SWITCHER boards using 100 uH inductors and 1000 uF electrolytics",
+    "Migration baseline when evaluating 150 kHz LM2596SX-5.0/NOPB (passive re-tuning needed) or modern 36–60 V synchronous bucks (LMR33630 / LMR51430 / LM76003)"
+  ],
+  "engineering_summary": "The Texas Instruments LM2576SX-5.0/NOPB is a classic 52 kHz non-synchronous bipolar buck regulator in a 5-pin KTT DDPAK/TO-263 package (GND metal tab, RθJA = 42.6 °C/W, RθJC(bot) = 0.4 °C/W) delivering fixed 5.0 V (±5% over temp) at 3 A from 8 V to 40 V inputs (45 V abs max; non-HV). Despite sharing the exact TO-263-5 pinout with 150 kHz LM2596SX-5.0/NOPB, its 52 kHz switching frequency mandates bulky 100 uH inductors and 680–1000 uF aluminum electrolytic output capacitors with ESR >= 0.03 Ohm, while its active-low ON/OFF pin must never float and its 1.4–2.0 V VSAT caps 5 V efficiency at 77%. Verify magnetics, ESR stability, and RoHS Exempt status in the TI datasheet before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 33],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed Active PRODUCTION DATA (SNVS107G, Mar 2023), 40 V max for non-HV LM2576 (60 V HV), 52 kHz oscillator, 3 A output, and Typical Application Diagram (100 uH, 1000 uF, 1N5822).",
+      "300 DPI PNG Vision on p.3 confirmed Figures 5-2/5-3 & Table 5-1 KTT 5-pin DDPAK/TO-263 Top View pinout (1=VIN, 2=OUTPUT, 3=GROUND, 4=FEEDBACK, 5=ON/OFF active-low DO NOT FLOAT, TAB=GND).",
+      "300 DPI PNG Vision on p.4–7 confirmed Abs Max (LM2576 45 V vs HV 63 V, ON/OFF -0.3 V to +VIN, TJ 150°C), Rec Op (40 V max, -40..125°C), KTT Thermal Info (RθJA 42.6 °C/W, RθJC(bot) 0.4 °C/W), 5 V EC (4.75–5.25 V over temp, 8–40 V VIN, 77% eff @ 12 V/3 A), fO = 52 kHz (11 kHz short-circuit foldback), VSAT = 1.4/2.0 V, ICL = 3.5–7.5 A, IQ = 5/10 mA, ISTBY = 50/200 uA, and ON/OFF VIH 2.4 V / VIL 0.8 V.",
+      "300 DPI PNG Vision on p.33 confirmed Active Production OPN LM2576SX-5.0/NOPB (DDPAK/TO-263 KTT 5-pin, ROHS Exempt, MSL-3, -40 to 125°C, marking 'LM2576S -5.0 P+'); Path A verified >= 0.03 Ohm ESR minimum (p.16), ON/OFF no-float rule (p.17), 100 uH inductor & 100–2200 uF (680–1000 uF typ) COUT (p.19–20, p.23)."
+    ]
+  }
+}

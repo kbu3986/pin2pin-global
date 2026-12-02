@@ -4,7 +4,7 @@
   "target_slug": "ap2112k-3-3trg1",
   "target_opn": "AP2112K-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP2112K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 37 same-category OPNs and shortlisted the top 17 ranked replacements (0 Level 1 Candidate Drop-In, 17 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP2112K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 39 same-category OPNs and shortlisted the top 17 ranked replacements (0 Level 1 Candidate Drop-In, 17 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv75733pdbvr",
@@ -105,17 +105,17 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tps7a0533pdbvr",
-      "alt_opn": "TPS7A0533PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
+      "alt_slug": "ncp551sn33t1g",
+      "alt_opn": "NCP551SN33T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
       "lifecycle_status": "Active",
       "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
       "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
       "tier_tag": "Ultra-Low Iq Upgrade",
       "score": 63,
-      "key_advantage": "Lower Iq (1 µA vs 55 µA)",
-      "key_tradeoff": "Lower Iout (200 mA vs 600 mA)",
+      "key_advantage": "Lower Iq (4 µA vs 55 µA); Higher Vin,max (12 V vs 6 V)",
+      "key_tradeoff": "Lower Iout (150 mA vs 600 mA)",
       "vs_slug": null
     },
     {
@@ -251,5 +251,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-11-26"
+  "generated_at": "2026-12-02"
 }

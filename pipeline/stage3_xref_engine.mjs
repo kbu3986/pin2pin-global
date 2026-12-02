@@ -1101,9 +1101,9 @@ export function evaluateCompatibility(partA, partB, { directional = false } = {}
       const ibRatio =
         Math.max(sA.ib_typ_pa.value, sB.ib_typ_pa.value) /
         Math.max(Math.min(sA.ib_typ_pa.value, sB.ib_typ_pa.value), 0.1);
-      level2Reasons.push(`input bias current Ib differs ${fmtNum(ibRatio, 0)}x (CMOS vs bipolar input stage)`);
+      level2Reasons.push(`input bias current Ib differs ${fmtNum(ibRatio, 0)}x (significant input bias current delta — check high-impedance source error)`);
       swapRisks.push(
-        `HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by ${fmtNum(ibRatio, 0)}x (${partA.opn}: ${fmtNum(sA.ib_typ_pa.value)} pA p.${sA.ib_typ_pa.page} vs ${partB.opn}: ${fmtNum(sB.ib_typ_pa.value)} pA p.${sB.ib_typ_pa.page}); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error when swapping from CMOS/JFET to bipolar inputs.`,
+        `HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by ${fmtNum(ibRatio, 0)}x (${partA.opn}: ${fmtNum(sA.ib_typ_pa.value)} pA p.${sA.ib_typ_pa.page} vs ${partB.opn}: ${fmtNum(sB.ib_typ_pa.value)} pA p.${sB.ib_typ_pa.page}); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.`,
       );
     }
 
