@@ -1,0 +1,174 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "tps54302ddcr-vs-tps54308ddcr",
+  "category": "dcdc",
+  "part_a_slug": "tps54302ddcr",
+  "part_b_slug": "tps54308ddcr",
+  "part_a_opn": "TPS54302DDCR",
+  "part_b_opn": "TPS54308DDCR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SW / SW)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MATCH",
+      "note": "Identical pin assignment (FB / FB)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "BOOT",
+      "part_a_role": "BOOT",
+      "part_b_name": "BOOT",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (BOOT / BOOT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Synchronous)",
+      "part_b_value": "buck (Synchronous)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-6 (DDC, EP: None, p.3)",
+      "part_b_value": "SOT-23-6 (DDC, EP: None, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.5 to 28 V (p.4)",
+      "part_b_value": "4.5 to 28 V (p.4)",
+      "winner": "TIE",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "30 V (p.4)",
+      "part_b_value": "30 V (p.4)",
+      "winner": "TIE",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "0.596 to 28 V (p.5/p.12) (Adj)",
+      "part_b_value": "0.596 to 28 V (p.5/p.11) (Adj)",
+      "winner": "TIE",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3000 mA (p.1) [Iout max]",
+      "part_b_value": "3000 mA (p.1) [Iout max]",
+      "winner": "TIE",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "45 µA (p.5)",
+      "part_b_value": "300 µA (p.5)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "400 kHz (p.5)",
+      "part_b_value": "350 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "95 % (p.1)",
+      "part_b_value": "96 % (p.1)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "10 µH (p.18)",
+      "part_b_value": "10 µH (p.18)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "0.596 V (p.5)",
+      "part_b_value": "0.596 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "118.9 °C/W (p.4) · 125 °C",
+      "part_b_value": "87.1 °C/W (p.4) · 150 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "HIGH THERMAL MARGIN: Package θJA is 37% higher on TPS54302DDCR (TPS54302DDCR: 118.9 °C/W p.4 vs TPS54308DDCR: 87.1 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "BENCH VERIFICATION: Confirm thermal dissipation margin using θJA (TPS54302DDCR: 118.9 °C/W vs TPS54308DDCR: 87.1 °C/W) and worst-case ambient temperature (-40..125 °C vs -40..125 °C)."
+  ],
+  "engineering_verdict": "TPS54302DDCR (Texas Instruments, SOT-23-6) and TPS54308DDCR (Texas Instruments, SOT-23-6) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because θJA worsens 37% (thermal derating verification required). Power-stage deltas: buck (sync) vs buck (sync), switching frequency 400 kHz (p.5) vs 350 kHz (p.5) (1.1x ratio), typical inductor 10 µH (p.18) vs 10 µH (p.18), feedback Vref 0.596 V (p.5) vs 0.596 V (p.5), and package θJA 118.9 vs 87.1 °C/W. Primary bench gotchas to watch: TPS54302DDCR \"CRITICAL: EN Pin Abs Max Is ONLY 7.0 V (Rec 5.5 V) — NEVER Tie Directly to 12 V / 24 V VIN\" (p.4) and TPS54308DDCR \"CRITICAL: EN Pin Abs Max Is ONLY 7.0 V Despite 28 V/30 V VIN — NEVER Tie Directly to 12 V/24 V Bus\" (p.4). BOM decision: Choose TPS54302DDCR when light-load battery standby needs 45 µA Iq; choose TPS54308DDCR when matching your existing Texas Instruments SOT-23-6 (DDC) qualification and -40..125 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-02"
+}

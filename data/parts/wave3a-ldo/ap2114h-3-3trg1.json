@@ -1,0 +1,214 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP2114H-3.3TRG1",
+  "slug": "ap2114h-3-3trg1",
+  "family": "AP2114",
+  "manufacturer": "Diodes Incorporated",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP2114.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP2114",
+    "source_domain": "www.diodes.com",
+    "revision": "Rev. 2.2 (January 2013)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 33
+  },
+  "package": {
+    "code": "SOT-223-3",
+    "mfg_package_code": "SOT-223 (H)",
+    "pin_count": 3,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "VOUT",
+      "note": "SOT-223 (H) package thermal tab is internally connected to VOUT (Pin 2); contrast with SOT-223 (HA) variant where tab and Pin 2 are GND (Fig. 2, p.2)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 128.0,
+      "page": 7,
+      "condition": "SOT-223 junction-to-ambient thermal resistance without heatsink (θJA = 128 °C/W)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 50.9,
+      "page": 12,
+      "condition": "SOT-223 junction-to-case thermal resistance (θJC = 50.9 °C/W)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 7,
+      "condition": "Absolute maximum operating junction temperature TJ = 150 °C (internal thermal shutdown activates typ 160 °C with 25 °C hysteresis, p.12)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin on SOT-223 (H) package (classic 1117 ordering; warning: SOT-223 HA swaps Pin 1 to VIN, p.2–3)."
+      },
+      {
+        "pin": 2,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (1 A min), internally tied to the SOT-223 (H) thermal tab; stable with 4.7 uF ceramic, tantalum, or aluminum electrolytic COUT."
+      },
+      {
+        "pin": 3,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input supply pin (2.5 V to 6.0 V recommended, 6.5 V absolute maximum — NOT for 12 V rails); bypass with 4.7 uF ceramic CIN to GND."
+      }
+    ],
+    "pinout_source_page": 2,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 7,
+      "condition": "Absolute Maximum Power Supply Voltage VIN = 6.5 V (only 0.5 V margin above 6.0 V operating max; NOT compatible with 12 V / 15 V 1117 rails)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 7,
+      "condition": "Family Recommended Operating Conditions VIN min = 2.5 V; 3.3 V option requires VIN >= 3.3 V + VDROP (tested at VIN = 4.3 V, p.12)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 7,
+      "condition": "Maximum recommended operating supply voltage = 6.0 V (Line Regulation specified 4.3 V <= VIN <= 6 V, p.12)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 12,
+      "condition": "Fixed 3.3 V option (Active OPN AP2114H-3.3TRG1, SOT-223 H package, top marking 'GH12E', p.5)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.5,
+      "page": 12,
+      "condition": "±1.5% (VOUT x 98.5% to VOUT x 101.5%) at VIN = 4.3 V, 1 mA <= IOUT <= 30 mA, TA = 25°C (Note 3: production test at 25°C; over-temp guaranteed by design)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 1000,
+      "page": 12,
+      "condition": "1.0 A minimum guaranteed continuous output current at VIN = 4.3 V, VOUT = 3.25–3.35 V (thermal derating required; Note 4 p.22 recommends >= 30% margin)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 65,
+      "page": 12,
+      "condition": "65 uA typ / 90 uA max at VIN = 4.3 V, IOUT = 0 mA for 3.3 V option (higher than 60 uA typ quoted on p.1 Features for 1.2–2.5 V/ADJ options)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 450,
+      "page": 12,
+      "condition": "450 mV typ / 750 mV max at IOUT = 1 A for 3.3 V option (Fig. 32 p.21 shows ~350 mV @ -40°C, ~425 mV @ 25°C, ~480 mV @ 85°C at 1 A)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 65,
+      "page": 12,
+      "condition": "65 dB typ at f = 100 Hz and f = 1 kHz, VIN = 4.3 V, IOUT = 100 mA, 1 Vp-p ripple for 3.3 V option (rolls off to ~20–25 dB at 100 kHz, Fig. 45 p.24)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 30,
+      "page": 12,
+      "condition": "30 uVRMS typ over 10 Hz <= f <= 100 kHz at No Load (CIN = COUT = 4.7 uF ceramic)",
+      "table_ref": "AP2114-3.3 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 4.7,
+      "page": 1,
+      "condition": "Stable with 4.7 uF flexible output capacitor (Ceramic, Tantalum, or Aluminum Electrolytic; CIN = COUT = 4.7 uF ceramic in EC table p.12 & Fig. 47 p.25)",
+      "table_ref": "Features & AP2114-3.3 Electrical Characteristics"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": null,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "6.0 V Operating / 6.5 V Abs Max VIN — NOT a 12 V / 15 V Drop-In for AMS1117 or LM1117",
+      "severity": "CRITICAL",
+      "detail": "Although AP2114H-3.3TRG1 matches the classic SOT-223 1117 pinout (1=GND, 2/Tab=VOUT, 3=VIN, p.2), its Recommended Operating VIN max is only 6.0 V and Absolute Maximum VIN is 6.5 V (p.7)—leaving just 0.5 V transient margin. Dropping AP2114H onto a 9 V, 12 V, or 15 V AMS1117/LM1117/AZ1117C rail will immediately destroy the CMOS regulator; restrict strictly to <= 5.5 V nominal rails.",
+      "page": 7
+    },
+    {
+      "title": "H vs HA Suffix SOT-223 Pinout & Thermal Tab Reversal in the Same Datasheet",
+      "severity": "CRITICAL",
+      "detail": "Figure 2 (p.2) and Pin Descriptions (p.3) define two incompatible SOT-223 pinouts: AP2114H (H suffix, marking 'GH12E' p.5) uses classic 1117 ordering (1=GND, 2/Tab=VOUT, 3=VIN), whereas AP2114HA (HA suffix, marking 'GH14F') swaps every pin and ties the tab to GND (1=VIN, 2/Tab=GND, 3=VOUT). Populating HA onto an H footprint shorts VIN to GND.",
+      "page": 2
+    },
+    {
+      "title": "50 mA Foldback Short-Circuit Latch-Up Risk with Active / Current-Source Loads (Note 2)",
+      "severity": "CRITICAL",
+      "detail": "AP2114 implements deep foldback short-circuit protection down to 50 mA typ at VOUT = 0 V (p.1, p.12, Fig. 28 p.20). Note 2 (p.12) warns that VIN must be applied before a current-source load is connected; otherwise foldback can prematurely engage at ~50 mA during startup and prevent VOUT from reaching 3.3 V.",
+      "page": 12
+    },
+    {
+      "title": "High 128 °C/W Un-Heatsunk RθJA & +85°C TA Ceiling Require Heavy Copper and >= 30% Margin",
+      "severity": "WARNING",
+      "detail": "SOT-223 RθJA is 128 °C/W without heatsink (θJC = 50.9 °C/W, p.7 & p.12) and recommended TA stops at +85°C. At 5.0 V to 3.3 V, 1 A dissipates 1.7 W—impossible without substantial VOUT tab copper spreading (TJ max 150 °C, OTSD 160 °C). Figure 37 & Note 4 (p.22) show severe still-air derating at 85°C even on TO-252 and advise >= 30% thermal design margin.",
+      "page": 22
+    },
+    {
+      "title": "No Enable Pin, Shutdown Mode, or Active VOUT Discharge Exposed on 3-Pin SOT-223 Package",
+      "severity": "WARNING",
+      "detail": "Despite the datasheet title ('1A Low Noise CMOS LDO Regulator with Enable'), Pin Descriptions (p.3) and Figure 2 (p.2) expose EN only on 8-pin SOIC-8 (M) and PSOP-8 (MP) packages. On 3-pin SOT-223 (AP2114H-3.3TRG1), the device is always-on and the 0.01 uA standby current, 3.0 MΩ EN pull-down, and 60 Ω EN-low VOUT discharge (p.12) are unavailable.",
+      "page": 3
+    },
+    {
+      "title": "3.3 V Option Has 65/90 uA IQ & 65 dB PSRR (vs Page-1 60 uA / 68 dB) and 25°C-Only Test",
+      "severity": "INFO",
+      "detail": "Page 1 Features highlights 60 uA IQ and 68 dB PSRR for the 1.2–2.5 V/ADJ variants, whereas AP2114-3.3 (p.12) is rated at 65 uA typ / 90 uA max IQ and 65 dB PSRR at 100 Hz–1 kHz (dropping to ~20–25 dB at 100 kHz, Fig. 45 p.24). Note 3 (p.12) also specifies production testing at TA = 25°C only, with over-temperature limits guaranteed by design.",
+      "page": 12
+    }
+  ],
+  "typical_use_cases": [
+    "Low-dropout (450 mV typ @ 1 A), low-Iq (65 uA vs ~5 mA on 1117), low-noise (30 uVRMS) 5 V-to-3.3 V upgrade on SOT-223-3 1117 footprints",
+    "MLCC-only 5 V USB or regulated 4.5–5.5 V intermediate bus post-regulation needing 1 A capability with 4.7 uF ceramic capacitors",
+    "LCD monitors, set-top boxes, and industrial (-40°C to +85°C TA) embedded boards requiring tight ±1.5% 3.3 V rails with low dropout"
+  ],
+  "engineering_summary": "The Diodes Incorporated (BCD) AP2114H-3.3TRG1 is an Active, fixed 3.3 V (±1.5%), 1.0 A low-noise (30 uVRMS) CMOS LDO in a 3-pin SOT-223 (H) package matching the classic 1117 pinout (1=GND, 2/Tab=VOUT, 3=VIN). On 5 V rails it cuts dropout to 450 mV typ (750 mV max @ 1 A), lowers Iq to 65 uA typ, and stabilizes with 4.7 uF ceramic caps. Key limits include 6.0 V max operating / 6.5 V abs max VIN (unsuitable for 12 V rails), incompatible HA-suffix pinout reversal, 50 mA foldback startup caution, no EN pin on SOT-223, and 128 °C/W bare RθJA. Verify VIN transients and thermal copper before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 5, 7, 12, 20, 21, 22, 24, 25, 26],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 & p.5 confirmed Rev. 2.2 (Jan. 2013, BCD Semiconductor / Diodes Inc.), 4.7 uF flexible cap stability (ceramic/tantalum/Al electrolytic), -40 to +85 °C TA, and Active OPN AP2114H-3.3TRG1 (SOT-223 H, marking 'GH12E', Tape & Reel).",
+      "300 DPI PNG Vision on p.2–3 & p.26 confirmed SOT-223 (H) Top View pinout (1=GND, 2/Tab=VOUT, 3=VIN, no EN pin), caught the incompatible SOT-223 (HA) pinout/tab reversal (1=VIN, 2/Tab=GND, 3=VOUT), and confirmed EN/60 Ohm discharge are exposed only on 8-pin SOIC-8/PSOP-8 packages.",
+      "300 DPI PNG Vision on p.7 confirmed VIN abs max = 6.5 V, TJ max = 150 °C, SOT-223 θJA = 128 °C/W (no heatsink), Recommended Operating VIN = 2.5–6.0 V and TA = -40 to +85 °C.",
+      "300 DPI PNG Vision on p.12, p.20–22, and p.24–25 confirmed 3.3 V-specific Electrical Characteristics (VOUT ±1.5%, IOUT 1.0 A min, VDROP 450/750 mV @ 1 A, IQ 65/90 uA, PSRR 65 dB @ 100 Hz/1 kHz, VNOISE 30 uVRMS, ISHORT 50 mA foldback, TOTSD 160 °C / 25 °C hyst, SOT-223 θJC = 50.9 °C/W), Note 2 foldback startup warning, Note 3 25°C-only production test, Note 4 >= 30% thermal margin, and 4.7 uF CIN/COUT schematic."
+    ]
+  }
+}

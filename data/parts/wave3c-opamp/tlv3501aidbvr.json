@@ -1,0 +1,211 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV3501AIDBVR",
+  "slug": "tlv3501aidbvr",
+  "family": "TLV3501",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV3501",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS321E (March 2005 – Revised April 2016)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 33
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DBV (6-Pin SOT-23)",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 192.2,
+      "page": 4,
+      "condition": "TLV3501 DBV (SOT-23, 6 pins) package (distinct from TLV3501 D SOIC-8 = 129.5 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information: TLV3501"
+    },
+    "theta_jc_c_per_w": {
+      "value": 134.8,
+      "page": 4,
+      "condition": "RθJC(top), TLV3501 DBV (SOT-23, 6 pins) package (RθJB = 37.1 °C/W, ψJT = 28.3 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 6.4 Thermal Information: TLV3501"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Maximum junction temperature TJ = 150°C",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "-IN",
+        "role": "IN_NEG",
+        "description": "Negative (inverting) input; pin 1 oriented by NXA package marking (diode-clamped to rails ±0.3 V, <=10 mA)."
+      },
+      {
+        "pin": 2,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply / ground."
+      },
+      {
+        "pin": 3,
+        "name": "+IN",
+        "role": "IN_POS",
+        "description": "Positive (noninverting) input (beyond-the-rails common-mode range, 6 mV internal hysteresis)."
+      },
+      {
+        "pin": 4,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.7 V to 5.5 V specified; STRICT 5.5 V abs max)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Push-pull CMOS rail-to-rail comparator output (1.5 ns rise/fall; High-Z in shutdown)."
+      },
+      {
+        "pin": 6,
+        "name": "SHDN",
+        "role": "EN",
+        "description": "Active-high shutdown referenced to V+ (disabled >= (V+)-0.9 V, enabled <= (V+)-1.7 V; tie to V- when unused)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Supply voltage abs max = 5.5 V (zero overvoltage headroom above 5.5 V recommended operating maximum)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 5,
+      "condition": "Specified supply minimum 2.7 V (±1.35 V dual); Section 6.3 p.4 lists 2.2 V functional operating minimum with unspecified performance (Section 7.3.1 p.10)",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Specified and recommended operating maximum 5.5 V single supply (±2.75 V dual)",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 4.5,
+      "page": 6,
+      "condition": "4.5 ns typ / 6.4 ns max at 25°C (7 ns max over -40°C to +125°C) for ΔVIN = 100 mV, Overdrive = 20 mV (7.5 ns typ / 10 ns max @ 25°C / 12 ns max over temp at 5 mV overdrive; skew 0.5 ns; tR/tF = 1.5 ns; fMAX = 80 MHz at 50 mV OD, 5 V)",
+      "table_ref": "Section 6.7 Switching Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 6.5,
+      "page": 5,
+      "condition": "±1 mV typ / ±6.5 mV max at VCM = 0 V, IO = 0 mA, TA = 25°C (average of positive and negative switching thresholds; internal hysteresis = 6 mV typ; drift ±5 µV/°C typ)",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 2,
+      "page": 5,
+      "condition": "±2 pA typ / ±10 pA max at VCM = VCC/2, TA = 25°C (not production tested per footnote 2)",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 3200,
+      "page": 5,
+      "condition": "3.2 mA (3200 µA) typ / 5 mA max at VS = 5 V, VO = High, TA = 25°C (drops to 2 µA typ in shutdown; dynamic Iq rises above 20 mA at high toggle frequency per Fig. 14 p.9)",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 70,
+      "page": 5,
+      "condition": "70 dB typ / 57 dB min at 25°C (55 dB min over -40°C to +125°C) across VCM = -0.2 V to (V+) + 0.2 V",
+      "table_ref": "Section 6.6 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 74,
+      "page": 4,
+      "condition": "Absolute maximum output short-circuit current = 74 mA (short-circuit to ground, one comparator per package per footnote 3)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "6-Pin SOT-23 (DBV-6) Package — Incompatible With 5-Pin SOT-23-5 Comparators",
+      "severity": "CRITICAL",
+      "detail": "Despite TI's DBV code, TLV3501AIDBVR is a 6-pin SOT-23 (SOT-23-6) device (1=-IN, 2=V-, 3=+IN, 4=V+, 5=OUT, 6=SHDN; p.3 & p.19), NOT a 5-pin SOT-23-5 (p.16 text has a prose typo). Pin 1 orientation is keyed by the NXA top marking (p.3 footnote 1). It is physically and electrically incompatible with 5-pin TLV3201AIDBVR or LMV331IDBVR footprints.",
+      "page": 3
+    },
+    {
+      "title": "Zero Headroom 5.5 V Absolute Maximum Supply & Tight ±0.3 V Input Clamp Limit",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 (p.4) caps Supply Voltage abs max at strictly 5.5 V—equal to the 5.5 V recommended operating maximum (p.4–5)—leaving zero margin for 5 V rail overshoot or hot-plug spikes (unlike TLV3201's 7 V abs max). Input terminals are diode-clamped at (V-) - 0.3 V to (V+) + 0.3 V and require series current limiting <= 10 mA if overdriven (p.4, p.10 Fig. 15).",
+      "page": 4
+    },
+    {
+      "title": "Active-High SHDN Pin Referenced to V+ Must Be Tied to V- When Unused",
+      "severity": "CRITICAL",
+      "detail": "Pin 6 (SHDN) disables the comparator (2 µA Iq, High-Z output, 30 ns off / 100 ns on) when >= (V+) - 0.9 V and enables it when <= (V+) - 1.7 V (p.4–5). Because SHDN draws only 2 pA bias current, floating pin 6 causes erratic shutdown; Section 7.4.1 (p.11) explicitly requires tying SHDN to V- when unused.",
+      "page": 11
+    },
+    {
+      "title": "Push-Pull Output Prohibits Wired-AND & Dynamic Supply Current Exceeds 20 mA at High Frequency",
+      "severity": "WARNING",
+      "detail": "The push-pull CMOS output (1.5 ns rise/fall, 80 MHz max toggle, 74 mA short-circuit ceiling) cannot be wired-ANDed or pulled up to another logic rail. Static IQ is 3.2 mA typ (5 mA max)—80x higher than TLV3201—and dynamic current exceeds 20 mA at 20–100 MHz with capacitive loads (Fig. 14 p.9), requiring local 0.1 µF + 2.2 µF decoupling and an unbroken ground plane (p.15).",
+      "page": 9
+    },
+    {
+      "title": "Wide ±6.5 mV Max Offset vs 6 mV Hysteresis & Low-Overdrive Delay Expansion (12 ns Max)",
+      "severity": "WARNING",
+      "detail": "Worst-case offset voltage reaches ±6.5 mV max (±1 mV typ, p.5), comparable to its 6 mV typical internal hysteresis; Section 8.1.1 (p.12) advises adding external positive-feedback hysteresis for slow/noisy inputs. Propagation delay also slows from 4.5 ns typ (6.4 ns max @ 25°C) at 20 mV overdrive to 7.5 ns typ (10 ns max @ 25°C / 12 ns max over temp) at 5 mV overdrive (p.6).",
+      "page": 6
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-fast 4.5 ns, 80 MHz clock slicing, pulse-width monitoring, and automatic test equipment (ATE) edge detectors on 2.7 V–5.5 V rails",
+    "High-speed zero-crossing detectors, time-of-flight receivers, and wireless base-station threshold triggers",
+    "Direct rail-to-rail CMOS/TTL logic drivers and high-speed relaxation oscillators (10 MHz example, p.13) without external pull-up resistors",
+    "Duty-cycled high-speed threshold sensing utilizing the 2 µA shutdown pin (100 ns wake-up, High-Z output)"
+  ],
+  "engineering_summary": "The Texas Instruments TLV3501AIDBVR is an ultra-fast (4.5 ns typ propagation delay, 1.5 ns rise/fall, 80 MHz max toggle) rail-to-rail I/O single push-pull CMOS comparator with shutdown in a 6-pin SOT-23 (DBV-6, RθJA = 192.2 °C/W) package specified from 2.7 V to 5.5 V (-40°C to +125°C). Offering 6 mV internal hysteresis, ±2 pA typ input bias current, and 2 µA shutdown mode, it delivers 10x faster switching than TLV3201—but demands strict attention to its 6-pin SOT-23-6 footprint, zero-headroom 5.5 V abs max supply, V+-referenced SHDN pin (must tie to V- if unused), 3.2 mA static / >20 mA dynamic Iq, and ±6.5 mV max offset.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 19],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.19 (Package Option Addendum dated 10-Nov-2025) confirmed Active Production status for TLV3501AIDBVR in 6-pin SOT-23 (DBV | 6, 3000 LARGE T&R, NIPDAU, MSL Level-2-260C-1 YEAR, Op temp -40 to 125°C, marking 'NXA'; SBOS321E Mar 2005 – Rev. Apr 2016, 33 pages).",
+      "300 DPI PNG Vision on p.3 confirmed TLV3501 DBV (6-Pin SOT-23) Top View pinout (1=-IN, 2=V-, 3=+IN, 4=V+, 5=OUT, 6=SHDN; no exposed pad; pin 1 keyed by NXA marking).",
+      "300 DPI PNG Vision on p.4 confirmed Abs Max (Supply = 5.5 V with zero headroom, Input = (V-)-0.3 to (V+)+0.3 V, Iin = 10 mA, Output short circuit = 74 mA, TJ = 150°C), Rec Op (VS = 2.2 V min functional / 2.7 V nom / 5.5 V max, SHDN VIL <= (V+)-1.7 V, VIH >= (V+)-0.9 V, TA = -40°C to 125°C), and Section 6.4 TLV3501 DBV (6-pin) thermal metrics (RθJA = 192.2 °C/W, RθJC(top) = 134.8 °C/W, RθJB = 37.1 °C/W).",
+      "300 DPI PNG Vision on p.5 and p.6 confirmed VOS = ±1 mV typ / ±6.5 mV max, hysteresis = 6 mV typ, IB = ±2 pA typ / ±10 pA max, CMRR = 70 dB typ / 57 dB min (55 dB min over temp; VCM = -0.2 V to (V+)+0.2 V, noting p.5 VCM row sign typo vs CMRR/p.10), VOH/VOL = 30 mV typ / 50 mV max @ ±1 mA, IQ = 3.2 mA (3200 µA) typ / 5 mA max (2 µA in shutdown), tPD = 4.5 ns typ / 6.4 ns max @ 20 mV OD (7.5 ns typ / 10 ns max @ 5 mV OD), fMAX = 80 MHz, tR/tF = 1.5 ns; Path A p.9–15 confirmed >20 mA dynamic Iq, SHDN-to-V- rule, external hysteresis equation, and 0.1 µF + 2.2 µF layout guidance."
+    ]
+  }
+}

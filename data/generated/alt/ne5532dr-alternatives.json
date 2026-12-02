@@ -4,8 +4,36 @@
   "target_slug": "ne5532dr",
   "target_opn": "NE5532DR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for NE5532DR (Texas Instruments, SOIC-8, opamp-dual): evaluated 26 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NE5532DR (Texas Instruments, SOIC-8, opamp-dual): evaluated 29 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "opa2197idr",
+      "alt_opn": "OPA2197IDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Candidate Drop-In",
+      "score": 99,
+      "key_advantage": "Tighter Vos (0.1 mV vs 4 mV); Full Rail-to-Rail I/O swing",
+      "key_tradeoff": "Verify θJA (107.9 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": "ne5532dr-vs-opa2197idr"
+    },
+    {
+      "alt_slug": "ncs20072dr2g",
+      "alt_opn": "NCS20072DR2G",
+      "manufacturer": "onsemi",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 76,
+      "key_advantage": "Lower Iq/ch (465 µA vs 3000 µA)",
+      "key_tradeoff": "Verify θJA (131 °C/W) and latest onsemi datasheet revision",
+      "vs_slug": null
+    },
     {
       "alt_slug": "opa2134ua",
       "alt_opn": "OPA2134UA",
@@ -88,34 +116,6 @@
       "score": 74,
       "key_advantage": "Full Rail-to-Rail I/O swing; Lower Iq/ch (550 µA vs 3000 µA)",
       "key_tradeoff": "Lower Vs,max (16 V vs 30 V)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "lm2904dr",
-      "alt_opn": "LM2904DR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 72,
-      "key_advantage": "Lower Iq/ch (350 µA vs 3000 µA)",
-      "key_tradeoff": "Wider Vos (7 mV vs 4 mV)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "opa2333aidr",
-      "alt_opn": "OPA2333AIDR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 70,
-      "key_advantage": "Tighter Vos (0.01 mV vs 4 mV); Full Rail-to-Rail I/O swing",
-      "key_tradeoff": "Lower Vs,max (5.5 V vs 30 V)",
       "vs_slug": null
     },
     {

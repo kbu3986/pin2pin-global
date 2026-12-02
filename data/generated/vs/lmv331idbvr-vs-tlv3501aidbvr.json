@@ -1,0 +1,178 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lmv331idbvr-vs-tlv3501aidbvr",
+  "category": "opamp",
+  "part_a_slug": "lmv331idbvr",
+  "part_b_slug": "tlv3501aidbvr",
+  "part_a_opn": "LMV331IDBVR",
+  "part_b_opn": "TLV3501AIDBVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "1IN+",
+      "part_a_role": "IN_POS",
+      "part_b_name": "-IN",
+      "part_b_role": "IN_NEG",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: LMV331IDBVR assigns 1IN+ (IN_POS) whereas TLV3501AIDBVR assigns -IN (IN_NEG) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (GND vs V-)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "1IN-",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "+IN",
+      "part_b_role": "IN_POS",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: LMV331IDBVR assigns 1IN- (IN_NEG) whereas TLV3501AIDBVR assigns +IN (IN_POS) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "OUT",
+      "part_a_role": "OUT",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: LMV331IDBVR assigns OUT (OUT) whereas TLV3501AIDBVR assigns V+ (VCC) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VCC+",
+      "part_a_role": "VCC",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: LMV331IDBVR assigns VCC+ (VCC) whereas TLV3501AIDBVR assigns OUT (OUT) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SHDN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 6-pin SOT-23-6)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "comparator (open-collector)",
+      "part_b_value": "comparator (push-pull)",
+      "winner": "CONTEXT",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 · 1 ch (DBV, p.3)",
+      "part_b_value": "SOT-23-6 · 1 ch (DBV (6-Pin SOT-23), p.3)",
+      "winner": "CONTEXT",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.7 to 5.5 V (p.4)",
+      "part_b_value": "2.7 to 5.5 V (p.5)",
+      "winner": "TIE",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "5.5 V (p.4)",
+      "part_b_value": "5.5 V (p.4)",
+      "winner": "TIE",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "N/A (Comparator)",
+      "part_b_value": "N/A (Comparator)",
+      "winner": "CONTEXT",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "tpd: 300 ns (p.6)",
+      "part_b_value": "tpd: 4.5 ns (p.6)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "7 mV (p.6)",
+      "part_b_value": "6.5 mV (p.5)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "5 pA (p.6)",
+      "part_b_value": "2 pA (p.5)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "26 µA/ch (p.6)",
+      "part_b_value": "3200 µA/ch (p.5)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: No · OUT: No",
+      "part_b_value": "IN: Yes · OUT: Yes",
+      "winner": "B",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "Not specified · Not specified",
+      "part_b_value": "70 dB (p.5) · Not specified",
+      "winner": "CONTEXT",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "224 °C/W (p.4) · 150 °C",
+      "part_b_value": "192.2 °C/W (p.4) · 150 °C",
+      "winner": "B",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: LMV331IDBVR uses SOT-23-5 (5-pin, DBV) while TLV3501AIDBVR uses SOT-23-6 (6-pin, DBV (6-Pin SOT-23)); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (IN_POS vs IN_NEG), Pin 3 (IN_NEG vs IN_POS), Pin 4 (OUT vs VCC), Pin 5 (VCC vs OUT), Pin 6 (NONE vs EN). Soldering TLV3501AIDBVR onto a LMV331IDBVR footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CRITICAL OUTPUT STAGE DIFFERENCE: LMV331IDBVR (open-collector) vs TLV3501AIDBVR (push-pull): the open-collector/open-drain output can only sink current and requires an external pull-up resistor to reach logic-high, whereas the push-pull output actively drives both rails (a pull-up tied to a different rail can back-drive a push-pull stage).",
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (LMV331IDBVR: IN=Non-RR, OUT=Non-RR vs TLV3501AIDBVR: IN=RR, OUT=RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "HIGH SWITCHING TIMING SHIFT: Propagation delay differs by 66.7x (LMV331IDBVR: 300 ns p.6 vs TLV3501AIDBVR: 4.5 ns p.6); verify overcurrent/zero-crossing trip latency and hysteresis timing.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 123.1x (LMV331IDBVR: 26 µA/ch p.6 vs TLV3501AIDBVR: 3200 µA/ch p.5); verify battery budget and total power dissipation across all channels."
+  ],
+  "engineering_verdict": "LMV331IDBVR (Texas Instruments, SOT-23-5) and TLV3501AIDBVR (Texas Instruments, SOT-23-6) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (IN_POS vs IN_NEG), Pin 3 (IN_NEG vs IN_POS), Pin 4 (OUT vs VCC), Pin 5 (VCC vs OUT), Pin 6 (NONE vs EN). Specific pin conflicts: Pin 1 (IN_POS vs IN_NEG), Pin 3 (IN_NEG vs IN_POS), Pin 4 (OUT vs VCC), Pin 5 (VCC vs OUT). Signal-chain deltas: propagation delay 300 ns (p.6) vs 4.5 ns (p.6), supply ceiling 5.5 V (p.4) vs 5.5 V (p.5), Vos 7 mV (p.6) vs 6.5 mV (p.5), Ib 3x gap (5 vs 2 pA). Primary bench gotchas to watch: LMV331IDBVR \"Reversed U-Pinout SOT-23-5 (Pin 1 = IN+, Pin 4 = OUT) — Incompatible With TLV3201 & TLV7011\" (p.3) and TLV3501AIDBVR \"6-Pin SOT-23 (DBV-6) Package — Incompatible With 5-Pin SOT-23-5 Comparators\" (p.3). BOM decision: Choose LMV331IDBVR when ultra-low supply current (26 µA/ch) is prioritized; choose TLV3501AIDBVR when single-supply ADC headroom demands full Rail-to-Rail I/O swing or fast trip response requires 4.5 ns propagation delay. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-02"
+}

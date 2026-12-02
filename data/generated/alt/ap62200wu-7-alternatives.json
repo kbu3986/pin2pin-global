@@ -4,7 +4,7 @@
   "target_slug": "ap62200wu-7",
   "target_opn": "AP62200WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 28 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 31 same-category OPNs and shortlisted the top 13 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62300wu-7",
@@ -49,6 +49,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "tps54308ddcr",
+      "alt_opn": "TPS54308DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 68,
+      "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA); Wider Vin,max (28 V vs 18 V)",
+      "key_tradeoff": "Higher Iq (300 µA vs 135 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "tps562201ddcr",
       "alt_opn": "TPS562201DDCR",
       "manufacturer": "Texas Instruments",
@@ -75,6 +89,20 @@
       "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
       "key_tradeoff": "Verify θJA (92.6 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": "ap62200wu-7-vs-tps563201ddcr"
+    },
+    {
+      "alt_slug": "tps563200ddcr",
+      "alt_opn": "TPS563200DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 66,
+      "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
+      "key_tradeoff": "Higher Iq (190 µA vs 135 µA)",
+      "vs_slug": null
     },
     {
       "alt_slug": "tps563208ddcr",

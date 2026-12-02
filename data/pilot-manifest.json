@@ -3,11 +3,11 @@
   "locale": "en",
   "updated_at": "2026-12-02",
   "page_budget": {
-    "part_pages": 96,
-    "alt_pages": 96,
-    "vs_pages": 227,
+    "part_pages": 104,
+    "alt_pages": 104,
+    "vs_pages": 251,
     "static_hub_tool_guide_trust_pages": 30,
-    "total_en_pages": 449
+    "total_en_pages": 489
   },
   "parts": [
     {
@@ -1161,6 +1161,102 @@
       "expected_package": "SC-70-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps715.pdf",
       "hint_product_url": "https://www.ti.com/product/TPS715"
+    },
+    {
+      "idx": 97,
+      "batch": "wave3a-ldo",
+      "category": "ldo",
+      "opn": "AP2114H-3.3TRG1",
+      "slug": "ap2114h-3-3trg1",
+      "family": "AP2114",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOT-223-3",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP2114.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP2114"
+    },
+    {
+      "idx": 98,
+      "batch": "wave3b-dcdc",
+      "category": "dcdc",
+      "opn": "AP64350SP-13",
+      "slug": "ap64350sp-13",
+      "family": "AP64350",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOIC-8E",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP64350.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP64350"
+    },
+    {
+      "idx": 99,
+      "batch": "wave3c-opamp",
+      "category": "opamp",
+      "opn": "NCS20072DR2G",
+      "slug": "ncs20072dr2g",
+      "family": "NCS20072",
+      "manufacturer": "onsemi",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs20071-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs20072"
+    },
+    {
+      "idx": 100,
+      "batch": "wave3c-opamp",
+      "category": "opamp",
+      "opn": "OPA2197IDR",
+      "slug": "opa2197idr",
+      "family": "OPA2197",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa2197.pdf",
+      "hint_product_url": "https://www.ti.com/product/OPA2197"
+    },
+    {
+      "idx": 101,
+      "batch": "wave3c-opamp",
+      "category": "opamp",
+      "opn": "TLV3501AIDBVR",
+      "slug": "tlv3501aidbvr",
+      "family": "TLV3501",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV3501"
+    },
+    {
+      "idx": 102,
+      "batch": "wave3a-ldo",
+      "category": "ldo",
+      "opn": "TLV70433DBVR",
+      "slug": "tlv70433dbvr",
+      "family": "TLV704",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv704.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV704"
+    },
+    {
+      "idx": 103,
+      "batch": "wave3b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS54308DDCR",
+      "slug": "tps54308ddcr",
+      "family": "TPS54308",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54308.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS54308"
+    },
+    {
+      "idx": 104,
+      "batch": "wave3b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS563200DDCR",
+      "slug": "tps563200ddcr",
+      "family": "TPS563200",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps563200.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS563200"
     }
   ],
   "vs_pairs": [
@@ -2525,6 +2621,150 @@
       "category": "ldo",
       "part_a": "ncp551sn33t1g",
       "part_b": "tps71533dckr"
+    },
+    {
+      "slug": "ams1117-3-3-vs-ap2114h-3-3trg1",
+      "category": "ldo",
+      "part_a": "ams1117-3-3",
+      "part_b": "ap2114h-3-3trg1"
+    },
+    {
+      "slug": "ap2114h-3-3trg1-vs-ncp1117lpst33t3g",
+      "category": "ldo",
+      "part_a": "ap2114h-3-3trg1",
+      "part_b": "ncp1117lpst33t3g"
+    },
+    {
+      "slug": "ap2114h-3-3trg1-vs-ncp1117st33t3g",
+      "category": "ldo",
+      "part_a": "ap2114h-3-3trg1",
+      "part_b": "ncp1117st33t3g"
+    },
+    {
+      "slug": "ap64350sp-13-vs-lmr33630addar",
+      "category": "dcdc",
+      "part_a": "ap64350sp-13",
+      "part_b": "lmr33630addar"
+    },
+    {
+      "slug": "ap64350sp-13-vs-lmr14030sddar",
+      "category": "dcdc",
+      "part_a": "ap64350sp-13",
+      "part_b": "lmr14030sddar"
+    },
+    {
+      "slug": "ap64350sp-13-vs-tps5430ddar",
+      "category": "dcdc",
+      "part_a": "ap64350sp-13",
+      "part_b": "tps5430ddar"
+    },
+    {
+      "slug": "lm2904dr-vs-ncs20072dr2g",
+      "category": "opamp",
+      "part_a": "lm2904dr",
+      "part_b": "ncs20072dr2g"
+    },
+    {
+      "slug": "lm358dr-vs-ncs20072dr2g",
+      "category": "opamp",
+      "part_a": "lm358dr",
+      "part_b": "ncs20072dr2g"
+    },
+    {
+      "slug": "lmv358idr-vs-ncs20072dr2g",
+      "category": "opamp",
+      "part_a": "lmv358idr",
+      "part_b": "ncs20072dr2g"
+    },
+    {
+      "slug": "ne5532dr-vs-opa2197idr",
+      "category": "opamp",
+      "part_a": "ne5532dr",
+      "part_b": "opa2197idr"
+    },
+    {
+      "slug": "opa2134ua-vs-opa2197idr",
+      "category": "opamp",
+      "part_a": "opa2134ua",
+      "part_b": "opa2197idr"
+    },
+    {
+      "slug": "opa2197idr-vs-tl072idr",
+      "category": "opamp",
+      "part_a": "opa2197idr",
+      "part_b": "tl072idr"
+    },
+    {
+      "slug": "tlv3201aidbvr-vs-tlv3501aidbvr",
+      "category": "opamp",
+      "part_a": "tlv3201aidbvr",
+      "part_b": "tlv3501aidbvr"
+    },
+    {
+      "slug": "tlv3501aidbvr-vs-tlv7011dbvr",
+      "category": "opamp",
+      "part_a": "tlv3501aidbvr",
+      "part_b": "tlv7011dbvr"
+    },
+    {
+      "slug": "lmv331idbvr-vs-tlv3501aidbvr",
+      "category": "opamp",
+      "part_a": "lmv331idbvr",
+      "part_b": "tlv3501aidbvr"
+    },
+    {
+      "slug": "ap2204k-3-3trg1-vs-tlv70433dbvr",
+      "category": "ldo",
+      "part_a": "ap2204k-3-3trg1",
+      "part_b": "tlv70433dbvr"
+    },
+    {
+      "slug": "ap2127k-3-3trg1-vs-tlv70433dbvr",
+      "category": "ldo",
+      "part_a": "ap2127k-3-3trg1",
+      "part_b": "tlv70433dbvr"
+    },
+    {
+      "slug": "ap2210k-3-3trg1-vs-tlv70433dbvr",
+      "category": "ldo",
+      "part_a": "ap2210k-3-3trg1",
+      "part_b": "tlv70433dbvr"
+    },
+    {
+      "slug": "tps54302ddcr-vs-tps54308ddcr",
+      "category": "dcdc",
+      "part_a": "tps54302ddcr",
+      "part_b": "tps54308ddcr"
+    },
+    {
+      "slug": "tps54202ddcr-vs-tps54308ddcr",
+      "category": "dcdc",
+      "part_a": "tps54202ddcr",
+      "part_b": "tps54308ddcr"
+    },
+    {
+      "slug": "tps54308ddcr-vs-tps562201ddcr",
+      "category": "dcdc",
+      "part_a": "tps54308ddcr",
+      "part_b": "tps562201ddcr"
+    },
+    {
+      "slug": "tps563200ddcr-vs-tps563201ddcr",
+      "category": "dcdc",
+      "part_a": "tps563200ddcr",
+      "part_b": "tps563201ddcr"
+    },
+    {
+      "slug": "tps563200ddcr-vs-tps563208ddcr",
+      "category": "dcdc",
+      "part_a": "tps563200ddcr",
+      "part_b": "tps563208ddcr"
+    },
+    {
+      "slug": "tps54202ddcr-vs-tps563200ddcr",
+      "category": "dcdc",
+      "part_a": "tps54202ddcr",
+      "part_b": "tps563200ddcr"
     }
   ],
   "static_routes": {

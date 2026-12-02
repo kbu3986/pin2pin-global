@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS20072DR2G",
+  "slug": "ncs20072dr2g",
+  "family": "NCS20072",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA; AEC-Q100 sister NCV20072)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs20071-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs20072",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS20071/D Rev. 15 (February 2026)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 29
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "SOIC-8 NB (Case 751 / 751-07)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 131,
+      "page": 5,
+      "condition": "SOIC-8 on 1S2P multi-layer JEDEC51-7 PCB (1.0 oz Cu, 100 mm² area, Note 9); rises to 190 °C/W on 1S single-layer JEDEC51-3 PCB (300 mm², Note 8)",
+      "table_ref": "Thermal Information"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Maximum junction temperature TJ = 150°C",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": {
+      "value": 200,
+      "page": 5,
+      "condition": "Continuous Total Power Dissipation abs max = 200 mW (Note 4: continuous short circuit at elevated TA can exceed TJ = 150°C; shorting output to VDD or VSS adversely affects reliability)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT 1",
+        "role": "OUT_A",
+        "description": "Class AB rail-to-rail push-pull output, channel 1 (50 mA sink / 65 mA source typ at 36 V)."
+      },
+      {
+        "pin": 2,
+        "name": "IN- 1",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel 1 (PMOS pair with internal 5.5 V back-to-back Zener clamps + 1 kΩ resistors; limit IIN <= ±10 mA)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+ 1",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel 1 (VCM = VSS to VDD - 1.35 V; ground-sensing, NOT rail-to-rail to VDD)."
+      },
+      {
+        "pin": 4,
+        "name": "VSS",
+        "role": "VEE",
+        "description": "Negative power supply / ground."
+      },
+      {
+        "pin": 5,
+        "name": "IN+ 2",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel 2 (VCM = VSS to VDD - 1.35 V; ground-sensing, NOT rail-to-rail to VDD)."
+      },
+      {
+        "pin": 6,
+        "name": "IN- 2",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel 2 (PMOS pair with internal 5.5 V back-to-back Zener clamps + 1 kΩ resistors; limit IIN <= ±10 mA)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT 2",
+        "role": "OUT_B",
+        "description": "Class AB rail-to-rail push-pull output, channel 2 (50 mA sink / 65 mA source typ at 36 V)."
+      },
+      {
+        "pin": 8,
+        "name": "VDD",
+        "role": "VCC",
+        "description": "Positive power supply (2.7 V to 36 V single or ±1.35 V to ±18 V split; 40 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 5,
+      "condition": "Supply voltage (VDD - VSS) abs max = 40 V",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 5,
+      "condition": "Minimum operating supply voltage: 2.7 V single supply (±1.35 V split supply)",
+      "table_ref": "Operating Ranges"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 5,
+      "condition": "Maximum operating supply voltage: 36 V single supply (±18 V split supply)",
+      "table_ref": "Operating Ranges"
+    },
+    "gbwp_mhz": {
+      "value": 3,
+      "page": 11,
+      "condition": "3 MHz typ unity gain bandwidth at VS = 36 V, CL = 25 pF, RL >= 10 kΩ, TA = 25°C (also 3 MHz typ at 2.7 V p.6, 5 V p.8, 10 V p.9; phase margin 50°)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "slew_rate_v_per_us": {
+      "value": 2.4,
+      "page": 11,
+      "condition": "2.4 V/µs typ at VS = 36 V, Av = 1, CL = 20 pF, RL = 2 kΩ (2.6 V/µs at 10 V p.9; 2.7 V/µs at 5 V p.8; 2.8 V/µs headline at 2.7 V p.1 & p.6)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 3,
+      "page": 10,
+      "condition": "1.3 mV typ / ±3 mV max at 25°C (±4 mV max over -40°C to +125°C) for dual NCx20072 across 2.7 V–36 V (distinct from single NCx20071: ±3.5 mV / ±4.5 mV; drift 2 µV/°C typ)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "ib_typ_pa": {
+      "value": 5,
+      "page": 10,
+      "condition": "5 pA typ / 200 pA max at 25°C across 2.7 V–36 V (rises to 2000 pA max over -40°C to +125°C for NCx20072 at 36 V; 1500 pA max at 2.7 V–10 V, p.6–9)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 465,
+      "page": 12,
+      "condition": "465 µA/ch typ / 570 µA/ch max at 25°C (700 µA/ch max over -40°C to +125°C) for NCx20072 at VS = 36 V, no load (416 µA at 10 V p.10; 410 µA at 5 V p.8; 405 µA headline at 2.7 V p.1 & p.7)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 145,
+      "page": 11,
+      "condition": "145 dB typ / 120 dB min at 25°C (95 dB min over -40°C to +125°C) for NCx20072 at VS = 36 V, VCM = VSS + 0.2 V to VDD - 1.35 V (130 dB at 10 V p.9; 125 dB at 5 V p.8; 110 dB typ / 69 dB min over temp at 2.7 V p.6)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 30,
+      "page": 11,
+      "condition": "30 nV/√Hz typ at f = 1 kHz (20 nV/√Hz at 10 kHz; in = 90 fA/√Hz at 1 kHz) across VS = 2.7 V to 36 V (p.7, p.8, p.10, p.11)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    },
+    "iout_short_ma": {
+      "value": 50,
+      "page": 11,
+      "condition": "Output Current Capability IO at VS = 36 V: 50 mA sinking / 65 mA sourcing typ (p.18 notes IO defines short-circuit current; 50 mA sink / 60 mA source at 5 V p.8; 70 mA sink / 50 mA source at 2.7 V p.6; Abs Max IO = ±100 mA p.5)",
+      "table_ref": "Electrical Characteristics at VS = 36 V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Rail-to-Rail Output ONLY — PMOS Input Stage Stops 1.35 V Below VDD",
+      "severity": "CRITICAL",
+      "detail": "NCS20072DR2G is NOT rail-to-rail input: its single PMOS input pair (p.18) covers VCM = VSS to VDD - 1.35 V (Operating Ranges p.5; CMRR tested from VSS + 0.2 V to VDD - 1.35 V). On a 2.7 V supply, linear input range shrinks to only 1.35 V, and high-side sensing near VDD fails with rapid VOS runaway above VDD - 1.5 V (Fig. 6 p.13)—unlike true RRIO duals such as OPA2197IDR.",
+      "page": 5
+    },
+    {
+      "title": "Internal 5.5 V Back-to-Back Input Zener Clamps Need >=500 Ω Series Resistors Above 26 V VID",
+      "severity": "CRITICAL",
+      "detail": "Figure 29 (p.18) shows internal back-to-back 5.5 V Zener diodes with 1 kΩ resistors across IN+ and IN-. Differential inputs exceeding 5.5 V (e.g., comparator use or fast MUX steps) conduct clamp current; for VID > 26 V up to 36 V, Applications Information (p.18) and Abs Max Note 2 (p.5) require >=500 Ω external series resistors on both inputs to keep input current within ±10 mA.",
+      "page": 18
+    },
+    {
+      "title": "Strict 200 mW Continuous Power Dissipation Abs Max & No Safe Continuous Rail Short",
+      "severity": "CRITICAL",
+      "detail": "Absolute Maximum Ratings (p.5) cap continuous total package dissipation at just PD = 200 mW (θJA = 131 °C/W 1S2P multi-layer / 190 °C/W 1S single-layer, p.5). At 36 V, dual no-load quiescent current alone (2 x 700 µA max over temp, p.12) consumes 50.4 mW, and Note 4 (p.5) warns that continuous output shorts to ground or either rail overheat the die past 150°C and degrade reliability.",
+      "page": 5
+    },
+    {
+      "title": "30 nV/√Hz Noise, ±3 mV (±4 mV Over Temp) Offset & Slower 2.4 V/µs Slew Rate at 36 V",
+      "severity": "WARNING",
+      "detail": "Positioned as a wide-supply general-purpose CMOS amplifier rather than a precision op-amp, NCS20072DR2G exhibits ±3 mV max offset at 25°C (±4 mV over -40°C to +125°C, p.10), 30 nV/√Hz noise at 1 kHz (p.11), and slew rate tapering from 2.8 V/µs at 2.7 V down to 2.4 V/µs at 36 V (p.6, p.11)—far wider offset and noise than OPA2197IDR (±0.1 mV, 5.5 nV/√Hz, 20 V/µs).",
+      "page": 11
+    },
+    {
+      "title": "Low-Voltage CMRR Drops to 69 dB Min Over Temp at 2.7 V & 2 nA Over-Temp Bias Current",
+      "severity": "WARNING",
+      "detail": "While 36 V CMRR is 145 dB typ (120 dB min @ 25°C, 95 dB min over temp, p.11), operating at 2.7 V drops CMRR to 110 dB typ / 90 dB min at 25°C and 69 dB min across -40°C to +125°C (p.6). Input bias current rises from 5 pA typ (200 pA max @ 25°C) to 2000 pA (2 nA) max over temp at 36 V (p.10), and unity-gain phase margin is 50° at CL = 25 pF (Fig. 8 p.14).",
+      "page": 6
+    }
+  ],
+  "typical_use_cases": [
+    "Wide-supply 2.7 V to 36 V (±1.35 V to ±18 V) low-side current sensing and ground-referenced industrial signal conditioning",
+    "Cost-effective CMOS SOIC-8 replacement for bipolar LM358DR needing 5 pA bias current, 3 MHz GBWP, 2.4–2.8 V/µs slew rate, and rail-to-rail output",
+    "Power-supply feedback, notebook/portable instrumentation buffers, and general-purpose active filters spanning 3.3 V to 24 V/36 V rails",
+    "Industrial and automotive (via AEC-Q100 sister NCV20072DR2G) dual sensor interfaces operating from -40°C to +125°C"
+  ],
+  "engineering_summary": "The onsemi NCS20072DR2G is a wide-supply (2.7 V to 36 V single / ±1.35 V to ±18 V split), 3 MHz GBWP, rail-to-rail output (RRO) dual CMOS op-amp in SOIC-8 (Case 751, θJA = 131 °C/W 1S2P / 190 °C/W 1S, -40°C to +125°C). Drawing 405–465 µA/ch typ with 5 pA typ input bias current, 2.4–2.8 V/µs slew rate, 50 mA sink / 65 mA source output drive, and ±3 mV max offset, it bridges 3.3 V and 36 V designs—but engineers must guard against its non-RRIO PMOS input ceiling (VDD - 1.35 V), internal 5.5 V back-to-back input Zener clamps (requiring >=500 Ω series resistors above 26 V VID), and strict 200 mW continuous power dissipation limit.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.4 confirmed Active status and ordering entry for NCS20072DR2G (Dual, non-automotive, marking 'NCS20072', SOIC-8 Pb-Free Case 751, 2500 / Tape and Reel; NCS20071/D Rev. 15, February 2026, 29 pages).",
+      "300 DPI PNG Vision on p.3 confirmed Figure 1 Dual Channel Configuration Top View pinout (1=OUT 1, 2=IN- 1, 3=IN+ 1, 4=VSS, 5=IN+ 2, 6=IN- 2, 7=OUT 2, 8=VDD; no exposed pad).",
+      "300 DPI PNG Vision on p.5 confirmed Abs Max (VS = 40 V, VCM = VSS-0.2 to VDD+0.2 V, VID = ±VS, IIN = ±10 mA, IO = ±100 mA, PD = 200 mW continuous, TJ = 150°C, MSL Level 1), Thermal Information for SOIC-8 (θJA = 131 °C/W 1S2P multi-layer Note 9 / 190 °C/W 1S single-layer Note 8; θJC not specified), and Operating Ranges (VS = 2.7–36 V / ±1.35–±18 V, VCM = VSS to VDD - 1.35 V -> NOT rail-to-rail input, TA = -40°C to 125°C).",
+      "300 DPI PNG Vision on p.6–12 and p.18 confirmed all four supply tables (2.7 V, 5 V, 10 V, 36 V) for NCx20072: VOS = 1.3 mV typ / ±3 mV max @ 25°C (±4 mV over temp), IIB = 5 pA typ / 200 pA max @ 25°C (2000 pA over temp at 36 V), UGBW = 3 MHz (50° PM @ 25 pF), SR = 2.4 V/µs @ 36 V (2.8 V/µs @ 2.7 V), CMRR = 145 dB typ / 120 min @ 36 V (110 typ / 69 min over temp @ 2.7 V), IO = 50 mA sink / 65 mA source @ 36 V (70/50 @ 2.7 V), en = 30 nV/√Hz @ 1 kHz, IDD = 465 µA/ch typ / 570 max @ 36 V (405 µA/ch @ 2.7 V), and Fig. 29 p.18 back-to-back 5.5 V Zener + 1 kΩ input clamps requiring >=500 Ω series resistors above VID = 26 V."
+    ]
+  }
+}

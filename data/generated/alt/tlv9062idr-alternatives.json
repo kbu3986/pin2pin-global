@@ -4,7 +4,7 @@
   "target_slug": "tlv9062idr",
   "target_opn": "TLV9062IDR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV9062IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 26 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV9062IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 29 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "opa2340ua",
@@ -19,6 +19,20 @@
       "key_advantage": "Tighter Vos (0.5 mV vs 1.6 mV)",
       "key_tradeoff": "Verify θJA (138.4 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": "opa2340ua-vs-tlv9062idr"
+    },
+    {
+      "alt_slug": "opa2197idr",
+      "alt_opn": "OPA2197IDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 78,
+      "key_advantage": "Tighter Vos (0.1 mV vs 1.6 mV); Higher Vs,max (36 V vs 5.5 V)",
+      "key_tradeoff": "Verify θJA (107.9 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "opa2333aidr",

@@ -89,6 +89,24 @@
         "Uncovered key hardware traps via independent adversarial Vision QA: TPS71533DCKR Legacy vs M3 die split & non-standard SC-70-5 pinout (no EN, no TSD); NCP551 10 mA-only dropout & ~1 V load-transient swing; LM2576 52 kHz / 100 uH & mandatory non-floating active-low ON/OFF; LMR14030 non-synchronous Schottky diode & 3.6 V RT/SYNC abs max; TPS61099 adjustable FB vs TPS610994 fixed 3.3 V OVP hazard; OPA340NA/250 SOT-23-5 pinout & 5.5 V Sec 6.1 abs max vs p.19 caution; TLV2462IDR p.1 obsolete banner scoped only to TLV2465A",
         "Aligned client Live Comparator (xref-client.ts) DC-DC fixed-vs-adjustable FB parity with Stage 3 LEVEL_3_LAYOUT_CHANGE and generalized Stage 3 Ib >= 10x input-stage wording for CMOS-vs-CMOS pairs"
       ]
+    },
+    {
+      "run_id": "2026-12-02-wave3-daily-expansion",
+      "date": "2026-12-02",
+      "wave": "Wave 3A/3B/3C Daily Autonomous Expansion (8 OPNs) + Wave 4 Backlog Refill",
+      "parts_added": 8,
+      "total_parts": 104,
+      "total_vs": 251,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 489,
+      "qa_gates_passed": "7/7",
+      "highlights": [
+        "Crossed 100-part milestone with 8 Dual-Path 300 DPI PNG Vision-verified & independently adversarial-audited OPNs (96 -> 104 parts, 227 -> 251 VS, 449 -> 489 EN pages): TLV70433DBVR, AP2114H-3.3TRG1 (LDO), TPS563200DDCR, TPS54308DDCR, AP64350SP-13 (DC-DC), OPA2197IDR, TLV3501AIDBVR, NCS20072DR2G (Op-Amp/Comparator)",
+        "Caught package-hint discrepancy via 300 DPI Vision: official TI SBOS321E confirms TLV3501AIDBVR is 6-pin SOT-23-6 (DBV with Pin 6 SHDN), not 5-pin SOT-23-5, correcting backlog metadata and preventing 5-pin TLV3201 footprint mismatch",
+        "Uncovered key real-world engineering traps: TLV70433DBVR non-standard DBV pinout (1=GND/2=IN/3=OUT, no EN), Legacy-vs-M3 'PAO' die split & no thermal shutdown; AP2114H-3.3TRG1 6.5 V abs max ceiling (non-1117 HV), H-vs-HA tab reversal & 50 mA foldback latch-up; TPS563200DDCR 450 kOhm EN pulldown & 65% Dmax; TPS54308DDCR strict 7.0 V EN/FB/BOOT-SW abs max, FCCM light-load eff collapse (~17-36% @ 10 mA) & Table 7-2 C6 uF/pF typo; AP64350SP-13 Pin 6 COMP vs LMR14030 SS & RT/CLK sync disabling +/-6% FSS; OPA2197IDR 4.5 V min supply, 140C High-Z TSD & VCM crossover band; NCS20072DR2G RRO-only VCM ceiling (VDD-1.35 V), 5.5 V Zener input clamps & 200 mW PD cap",
+        "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact OPN + Active + PACKAGE_PIN_COUNTS) Wave 4A/4B/4C OPNs (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 22 OPNs"
+      ]
     }
   ]
 }

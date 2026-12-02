@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS54308DDCR",
+  "slug": "tps54308ddcr",
+  "family": "TPS54308",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps54308.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS54308",
+    "source_domain": "www.ti.com",
+    "revision": "SLUSCV2B (June 2017 – Revised August 2026)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 32
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DDC",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin thin SOT-23 (DDC / SOT-23-THIN, 2.9 mm x 2.8 mm nominal incl. leads) package without exposed thermal pad (p.1, p.3, p.29)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 87.1,
+      "page": 4,
+      "condition": "DDC (SOT-23-THN) 6-pin JEDEC thermal resistance (RθJB = 14.4 °C/W, ψJT = 0.9 °C/W, ψJB = 14.2 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 35.5,
+      "page": 4,
+      "condition": "RθJC(top), DDC (SOT-23-THN) 6-pin",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature -40°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 5.3; TSD = 165°C typ / 10°C hyst / 32768-cycle hiccup, p.5)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin: source terminal of low-side 40 mOhm power NFET and controller ground; connect sensitive FB return at a single point."
+      },
+      {
+        "pin": 2,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node connection between integrated 85 mOhm high-side NFET and 40 mOhm low-side NFET (-0.3 V to 30 V DC, -5 V to 30 V 20 ns)."
+      },
+      {
+        "pin": 3,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply voltage pin (drain of high-side power NFET; 4.5 V to 28 V recommended operating, 30 V abs max)."
+      },
+      {
+        "pin": 4,
+        "name": "FB",
+        "role": "FB",
+        "description": "Converter feedback input connected to output resistor divider (VFB = 0.596 V ±2.5% over temp; 7 V abs max)."
+      },
+      {
+        "pin": 5,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable with 0.7 uA pull-up (1.55 uA hyst); float to auto-enable, STRICTLY <= 7 V abs max (NEVER tie to 12 V/24 V VIN)."
+      },
+      {
+        "pin": 6,
+        "name": "BOOT",
+        "role": "BOOT",
+        "description": "Bootstrap supply input for high-side NFET gate driver; connect 0.1 uF ceramic capacitor between BOOT and SW (BOOT-SW abs max 7 V)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 30.0,
+      "page": 4,
+      "condition": "VIN and SW DC abs max -0.3 V to 30 V (SW 20 ns transient -5 V to 30 V); EN, FB, and BOOT-SW abs max ONLY 7 V!",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.5,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 4.5 V (VIN UVLO rising 4.1 V typ / 4.45 V max, falling 3.6 V typ, 480 mV typ hyst, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 28.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 28 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.596,
+      "page": 5,
+      "condition": "Minimum adjustable output equals internal VFB reference 0.596 V typ (Sec. 5.5 p.5 & Sec. 6.3.7–6.3.8 p.10)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "vout_max_v": {
+      "value": 28.0,
+      "page": 11,
+      "condition": "Supports up to 100% duty-cycle dropout operation when BOOT-SW > 2.1 V typ (practical VOUT <= VIN - IOUT*RDS(on); Table 7-2 p.18 covers 1.8–12 V)",
+      "table_ref": "Section 6.3.10 Bootstrap Voltage (BOOT)"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.596,
+      "page": 5,
+      "condition": "0.596 V typ (0.581 V to 0.611 V, ±2.5% over TJ = -40°C to +125°C, VIN = 12 V)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3000,
+      "page": 1,
+      "condition": "3 A continuous output current with 85 mOhm HS / 40 mOhm LS FETs (HS peak limit 4.0–5.9 A / 5 A typ; LS source valley 3.1–5.5 A / 4 A typ; LS sink 1.75–3.85 A / 2.8 A typ, p.5)",
+      "table_ref": "Section 1 Features & Section 5.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 300,
+      "page": 5,
+      "condition": "300 uA typ non-switching quiescent current at EN = 5 V, VFB = 1 V (vs 45 uA on Eco-mode TPS54302; shutdown IOFF = 2 uA typ at EN = GND)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 350,
+      "page": 5,
+      "condition": "Fixed 350 kHz typ (255–445 kHz over TJ = -40°C to +125°C) FCCM constant frequency without Eco-mode skipping (vs 400 kHz spread-spectrum on TPS54302)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 96.0,
+      "page": 1,
+      "condition": "Peak ~96% at VIN = 12 V, VOUT = 5 V, IOUT = 0.5–1 A (~94–95% at 12 V->3.3 V, ~93% at 24 V->5 V, ~92% at 24 V->3.3 V, p.1); FCCM drops 10 mA efficiency to ~36% (12 V->3.3 V) and ~17% (24 V->3.3 V) in Fig. 7-2 (p.19)",
+      "table_ref": "Page 1 Efficiency vs Output Current & Figure 7-2 (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 10.0,
+      "page": 18,
+      "condition": "10 uH for 3.3 V / 3 A design (LMIN = 9.24 uH, p.15; Table 7-2 p.18 recommends 5.6 uH @ 1.8 V, 6.8 uH @ 2.5 V, 10 uH @ 3.3 V, 15 uH @ 5 V, 22 uH @ 12 V due to 350 kHz fSW)",
+      "table_ref": "Table 7-2 Recommended Component Values"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 44.0,
+      "page": 18,
+      "condition": "Table 7-2 recommends 44 uF ceramic (2 x 22 uF 25 V X7R) for 3.3–12 V outputs and 66 uF for 1.8–2.5 V outputs (Eq. 11 transient calc 52 uF, Eq. 12 ripple floor 9.9 uF, p.17)",
+      "table_ref": "Table 7-2 Recommended Component Values"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "STRICT 7.0 V abs max (and 7.0 V rec max) on EN, FB, and BOOT-SW despite 30 V VIN rating — NEVER tie EN directly to 12 V or 24 V VIN!",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "CRITICAL: EN Pin Abs Max Is ONLY 7.0 V Despite 28 V/30 V VIN — NEVER Tie Directly to 12 V/24 V Bus",
+      "severity": "CRITICAL",
+      "detail": "Even though VIN and SW tolerate 28 V operating (30 V abs max), Pin 5 (EN) and Pin 4 (FB) are strictly capped at 7.0 V abs max (p.4). Tying EN directly to a 12 V or 24 V rail (as permitted on pin-identical TPS563200/TPS563201/TPS563208) destroys TPS54308 immediately. Float EN to auto-enable via its internal 0.7 uA pull-up (p.3, p.5, p.9) or use a VIN UVLO divider/open-drain driver.",
+      "page": 4
+    },
+    {
+      "title": "FCCM Constant 350 kHz Collapses Light-Load Efficiency (~17–36% at 10 mA) & Raises IQ 6.7x vs TPS54302",
+      "severity": "CRITICAL",
+      "detail": "TPS54308DDCR is the Forced Continuous Conduction Mode (FCCM, marking '4308') sibling of Eco-mode TPS54302DDCR. Constant 350 kHz switching prevents audible PFM noise in audio/appliance rails and keeps ripple low (Fig. 7-6..7-7, p.19), but raises non-switching IQ from 45 uA to 300 uA typ (p.5), drops 10 mA efficiency to ~36% (12 V->3.3 V) and ~17% (24 V->3.3 V, Fig. 7-2 p.19), and allows up to 2.8 A typ (3.85 A max) reverse LS sink current.",
+      "page": 19
+    },
+    {
+      "title": "0.596 V Reference Mismatch vs Pin-Identical TPS56320x (0.765–0.768 V) & AP62300 (0.800 V)",
+      "severity": "CRITICAL",
+      "detail": "Shares the SOT-23-6 pinout (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BOOT) with TPS54302, TPS563200/563201/563208, and AP62300, yet its 0.596 V VFB (p.5) is 22–26% lower than 0.765–0.800 V peers—reusing their dividers drops VOUT ~25% (or causes +28–34% overvoltage if swapped in reverse). Also completely incompatible with scrambled-pinout TSOT-23-6 AP63300/AP63203 (1=FB, 2=EN, 3=VIN, 4=GND, 5=SW, 6=BST).",
+      "page": 5
+    },
+    {
+      "title": "Lower 350 kHz fSW (No FSS) Needs Larger 10–22 uH Inductors & 110 ns tMIN_ON Limits High-VIN Low-VOUT",
+      "severity": "WARNING",
+      "detail": "Running at fixed 350 kHz (255–445 kHz, no spread spectrum unlike 400 kHz TPS54302), Table 7-2 (p.18) requires 10 uH (3.3 V), 15 uH (5 V), and 22 uH (12 V)—significantly larger than 2.2–3.3 uH on TPS56320x or 6.8–10 uH on TPS54302. Also note tMIN_ON = 110 ns typ (p.5) limits high step-down ratios at 28 V input (28 V x 110 ns x 350 kHz = 1.08 V minimum before pulse skipping).",
+      "page": 18
+    },
+    {
+      "title": "Datasheet Table 7-2 Unit Typo ('C6 (µF)' Is Actually pF) & Sec. 7.2.1 '5V' vs 3.3 V Schematic Mismatch",
+      "severity": "WARNING",
+      "detail": "Table 7-2 (p.18) misprints the optional feedforward capacitor header as 'C6 (µF)' (47, 75, 100), whereas Figure 7-1 (p.13) and Equation 16 (1/(2π*fc*100 kΩ)) show the real values are picofarads (47–100 pF) in series with R6 = 2 kΩ—installing 75 uF across R2 = 100 kΩ breaks loop stability. Likewise, Sec. 7.2.1/Fig. 7-1 titles say '5V' while the schematic and Table 7-1 implement a 3.3 V / 3 A design (R2 = 100 kΩ, R3 = 22.1 kΩ).",
+      "page": 18
+    }
+  ],
+  "typical_use_cases": [
+    "Audio, white-goods, printer, and EMI/ripple-sensitive 12 V/24 V bus 3 A step-down rails requiring constant 350 kHz FCCM without audible PFM bursts",
+    "Pin-for-pin FCCM low-ripple alternative to Eco-mode TPS54302DDCR when light-load efficiency can be traded for fixed frequency",
+    "Compact padless SOT-23-6 28 V synchronous buck with integrated 85/40 mOhm FETs, internal compensation, 5 ms soft-start, and 100% dropout mode"
+  ],
+  "engineering_summary": "The Texas Instruments TPS54308DDCR is an Active, 4.5 V to 28 V input (30 V abs max), 3 A synchronous buck in SOT-23-6 (DDC, RθJA = 87.1 °C/W, marking '4308') running fixed 350 kHz FCCM with 85/40 mOhm FETs, internal compensation, 5 ms soft-start, and ~96% peak efficiency (12 V->5 V). As the constant-frequency FCCM twin of Eco-mode TPS54302DDCR, it trades 300 uA IQ and steep light-load efficiency drop (~17–36% at 10 mA) for low ripple without audible PFM. Respect its 7.0 V abs max EN limit (float to enable), 0.596 V VFB, 10–22 uH inductors, and Table 7-2's C6 pF-vs-uF typo before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 18, 19, 25],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed PRODUCTION DATA (SLUSCV2B, June 2017 – Revised August 2026), 4.5–28 V / 3 A / 85 & 40 mOhm FETs / 350 kHz FCCM / 300 uA IQ / 2 uA shutdown / 5 ms SS, and Efficiency vs Output Current peaking ~96% (12 V->5 V) and ~94–95% (12 V->3.3 V).",
+      "300 DPI PNG Vision on p.3 confirmed Figure 4-1 & Table 4-1 DDC 6-pin SOT-23-THN Top View pinout (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BOOT) with no exposed pad and float-to-enable EN.",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (VIN/SW = 30 V, EN/FB/BOOT-SW = 7 V, TJ = -40..150°C), Rec Op (VIN 4.5–28 V, EN/FB/BOOT-SW 7 V, TJ -40..125°C), DDC Thermal Info (RθJA 87.1 °C/W, RθJC(top) 35.5 °C/W), and Sec. 5.5–5.6 specs (IQ 300 uA, IOFF 2 uA, UVLO 4.1 V / 480 mV hyst, EN 1.21/1.19 V / 0.7 uA pull-up / 1.55 uA hyst, VFB 0.596 V ±2.5%, RDS(on) 85/40 mOhm, ILIM_HS 4–5.9 A, ILIM_LS 3.1–5.5 A, ILIM_LSSOC 1.75–3.85 A, Fsw 255–445 kHz / 350 kHz typ, TSD 165°C, tSS 5 ms, tMIN_ON 110 ns).",
+      "300 DPI PNG Vision on p.18, p.19, and p.25 confirmed Table 7-2 recommended L (5.6–22 uH) & COUT (44–66 uF) while catching the 'C6 (µF)' unit misprint (really pF per Fig. 7-1 p.13 & Eq. 16), Figure 7-2 FCCM light-load efficiency collapse (~36% @ 10 mA 12 V->3.3 V, ~17% @ 10 mA 24 V->3.3 V), and Active Production OPN TPS54308DDCR (SOT-23-THIN DDC 6-pin, RoHS Yes, MSL-1, -40 to 125°C, marking '4308')."
+    ]
+  }
+}

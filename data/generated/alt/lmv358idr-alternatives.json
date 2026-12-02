@@ -4,7 +4,7 @@
   "target_slug": "lmv358idr",
   "target_opn": "LMV358IDR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for LMV358IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 26 same-category OPNs and shortlisted the top 12 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMV358IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 29 same-category OPNs and shortlisted the top 14 ranked replacements (1 Level 1 Candidate Drop-In, 11 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv9002idr",
@@ -47,6 +47,20 @@
       "key_advantage": "Tighter Vos (1.6 mV vs 7 mV); Higher GBWP (10 MHz vs 1 MHz)",
       "key_tradeoff": "Verify θJA (157.6 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": "lmv358idr-vs-tlv9062idr"
+    },
+    {
+      "alt_slug": "opa2197idr",
+      "alt_opn": "OPA2197IDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 78,
+      "key_advantage": "Tighter Vos (0.1 mV vs 7 mV); Higher GBWP (10 MHz vs 1 MHz)",
+      "key_tradeoff": "Verify θJA (107.9 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "opa2340ua",
@@ -103,6 +117,20 @@
       "key_advantage": "Higher GBWP (2.2 MHz vs 1 MHz); Full Rail-to-Rail I/O swing",
       "key_tradeoff": "Verify θJA (190 °C/W) and latest onsemi datasheet revision",
       "vs_slug": "lmv358idr-vs-mc33202dr2g"
+    },
+    {
+      "alt_slug": "ncs20072dr2g",
+      "alt_opn": "NCS20072DR2G",
+      "manufacturer": "onsemi",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 76,
+      "key_advantage": "Tighter Vos (3 mV vs 7 mV); Higher GBWP (3 MHz vs 1 MHz)",
+      "key_tradeoff": "Verify θJA (131 °C/W) and latest onsemi datasheet revision",
+      "vs_slug": "lmv358idr-vs-ncs20072dr2g"
     },
     {
       "alt_slug": "ne5532dr",

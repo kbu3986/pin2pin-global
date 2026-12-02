@@ -4,7 +4,7 @@
   "target_slug": "opa2333aidr",
   "target_opn": "OPA2333AIDR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for OPA2333AIDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 26 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for OPA2333AIDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 29 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "mc33202dr2g",
@@ -19,6 +19,20 @@
       "key_advantage": "Higher GBWP (2.2 MHz vs 0.35 MHz); Higher Vs,max (12 V vs 5.5 V)",
       "key_tradeoff": "Wider Vos (8 mV vs 0.01 mV)",
       "vs_slug": "mc33202dr2g-vs-opa2333aidr"
+    },
+    {
+      "alt_slug": "opa2197idr",
+      "alt_opn": "OPA2197IDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 76,
+      "key_advantage": "Higher GBWP (10 MHz vs 0.35 MHz); Higher Vs,max (36 V vs 5.5 V)",
+      "key_tradeoff": "Wider Vos (0.1 mV vs 0.01 mV)",
+      "vs_slug": null
     },
     {
       "alt_slug": "opa2340ua",

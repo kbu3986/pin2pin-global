@@ -4,7 +4,7 @@
   "target_slug": "ap62300wu-7",
   "target_opn": "AP62300WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62300WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 28 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62300WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 31 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62200wu-7",
@@ -47,6 +47,34 @@
       "key_advantage": "Lower Iq (45 µA vs 155 µA); Wider Vin,max (28 V vs 18 V)",
       "key_tradeoff": "Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": "ap62300wu-7-vs-tps54202ddcr"
+    },
+    {
+      "alt_slug": "tps54308ddcr",
+      "alt_opn": "TPS54308DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Voltage Margin",
+      "score": 68,
+      "key_advantage": "Wider Vin,max (28 V vs 18 V)",
+      "key_tradeoff": "Higher Iq (300 µA vs 155 µA)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "tps563200ddcr",
+      "alt_opn": "TPS563200DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 66,
+      "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
+      "key_tradeoff": "Verify θJA (87.9 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "tps563201ddcr",

@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA2197IDR",
+  "slug": "opa2197idr",
+  "family": "OPA2197",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa2197.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA2197",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS737C (January 2016 – Revised March 2018)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 56
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (8-Pin SOIC)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 107.9,
+      "page": 6,
+      "condition": "OPA2197 D (SOIC, 8 pins) package (note: distinct from single OPA197 D = 115.8 °C/W and DGK VSSOP-8 = 158 °C/W)",
+      "table_ref": "Section 6.5 Thermal Information: OPA2197"
+    },
+    "theta_jc_c_per_w": {
+      "value": 53.9,
+      "page": 6,
+      "condition": "RθJC(top), OPA2197 D (SOIC, 8 pins) package (RθJB = 48.9 °C/W, ψJT = 6.6 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 6.5 Thermal Information: OPA2197"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Maximum junction temperature TJ = 150°C (internal thermal protection shuts output to High-Z above 140°C, p.8 & p.22; p.7 footnote 1 requires TJ <= 125°C under high-current multi-channel loading)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT A",
+        "role": "OUT_A",
+        "description": "Rail-to-rail push-pull output, channel A (±65 mA short-circuit typ, 1 nF direct capacitive drive)."
+      },
+      {
+        "pin": 2,
+        "name": "-IN A",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel A (MUX-friendly full-supply differential input up to (V+) - (V-) + 0.2 V)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN A",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel A (rail-to-rail VCM = (V-) - 0.1 V to (V+) + 0.1 V, EMI/RFI filtered)."
+      },
+      {
+        "pin": 4,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply."
+      },
+      {
+        "pin": 5,
+        "name": "+IN B",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel B (rail-to-rail VCM = (V-) - 0.1 V to (V+) + 0.1 V, EMI/RFI filtered)."
+      },
+      {
+        "pin": 6,
+        "name": "-IN B",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel B (MUX-friendly full-supply differential input up to (V+) - (V-) + 0.2 V)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT B",
+        "role": "OUT_B",
+        "description": "Rail-to-rail push-pull output, channel B (±65 mA short-circuit typ, 1 nF direct capacitive drive)."
+      },
+      {
+        "pin": 8,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (4.5 V to 36 V single or ±2.25 V to ±18 V dual; 40 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 5,
+      "condition": "Supply voltage VS = (V+) - (V-) max: 40 V single supply (±20 V dual supply)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 4.5,
+      "page": 5,
+      "condition": "Minimum recommended operating supply voltage VS = (V+) - (V-): 4.5 V single supply (±2.25 V dual supply)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 5,
+      "condition": "Maximum recommended operating supply voltage VS = (V+) - (V-): 36 V single supply (±18 V dual supply)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 10,
+      "page": 8,
+      "condition": "10 MHz typ unity gain bandwidth at VS = ±4 V to ±18 V, TA = 25°C, RL = 10 kΩ (also 10 MHz typ at VS = ±2.25 V to ±4 V, p.10)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "slew_rate_v_per_us": {
+      "value": 20,
+      "page": 8,
+      "condition": "20 V/µs typ at VS = ±18 V, G = 1, 10-V step (drops to 14 V/µs typ on low supply VS = ±2.25 V to ±4 V, G = 1, 1-V step, p.10)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.1,
+      "page": 7,
+      "condition": "±25 µV typ / ±100 µV (0.1 mV) max at VS = ±18 V, TA = 25°C (±10 µV typ / ±100 µV max at VCM = (V+) - 1.5 V; drift ±0.5 µV/°C typ / ±2.5 µV/°C max over -40°C to +125°C in P-ch region, ±4.5 µV/°C max in N-ch region; Rev. C tightened max from ±250 µV to ±100 µV)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "ib_typ_pa": {
+      "value": 5,
+      "page": 7,
+      "condition": "±5 pA typ / ±20 pA max at TA = 25°C (increases to ±5 nA max over -40°C to +125°C for SOIC/VSSOP; ±15 nA max is PW TSSOP-14 only)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 1000,
+      "page": 8,
+      "condition": "1 mA (1000 µA) typ / 1.3 mA max per amplifier at IO = 0 A, TA = 25°C (1.5 mA max per amplifier over -40°C to +125°C; identical on 4.5 V–8 V table, p.10)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 140,
+      "page": 7,
+      "condition": "140 dB typ / 120 dB min at VS = ±18 V, (V-) - 0.1 V < VCM < (V+) - 3 V, TA = 25°C (126 dB typ / 110 dB min over temp; 120 dB typ / 100 dB min in N-ch region (V+) - 1.5 V < VCM < V+; drops to 110 dB typ / 90 dB min at VS = ±2.25 V, p.9)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 5.5,
+      "page": 7,
+      "condition": "5.5 nV/√Hz typ at f = 1 kHz in main P-channel region (V-) - 0.1 V < VCM < (V+) - 3 V (10.5 nV/√Hz at 100 Hz; rises to 12.5 nV/√Hz at 1 kHz and 32 nV/√Hz at 100 Hz in upper N-channel region (V+) - 1.5 V < VCM < (V+) + 0.1 V; In = 1.5 fA/√Hz)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    },
+    "iout_short_ma": {
+      "value": 65,
+      "page": 8,
+      "condition": "±65 mA typ short-circuit current at VS = ±18 V (also ±65 mA typ at VS = ±2.25 V, p.10; continuous short-circuit to ground limited to one amplifier per package per p.5 footnote 2)",
+      "table_ref": "Section 6.7 Electrical Characteristics: VS = ±4 V to ±18 V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "4.5 V Minimum Supply Excludes 3.3 V Sockets & Low-Supply Slew Rate Drops to 14 V/µs",
+      "severity": "CRITICAL",
+      "detail": "Recommended operating supply starts at 4.5 V (±2.25 V, p.5), disqualifying OPA2197IDR from 3.3 V single-supply SOIC-8 footprints (e.g., TLV9002IDR, TLV2462IDR, OPA2376). Additionally, when operated in the low-supply range (4.5 V to 8 V, Section 6.8 p.9–10), slew rate falls from 20 V/µs to 14 V/µs (1-V step) and main-region CMRR drops from 140 dB typ (120 dB min) to 110 dB typ (90 dB min).",
+      "page": 5
+    },
+    {
+      "title": "High-Voltage Self-Heating Triggers 140°C High-Z Thermal Protection & Dual-Channel TJ <= 125°C Limit",
+      "severity": "CRITICAL",
+      "detail": "With ±65 mA short-circuit drive on up to 36 V supplies and RθJA = 107.9 °C/W (SOIC-8 D, p.6), heavy simultaneous loading on both channels rapidly heats the die. Section 6.1 footnote 2 (p.5) restricts continuous output short-circuit to ONE amplifier per package, Section 6.7 footnote 1 (p.7) instructs keeping TJ <= 125°C under multi-channel high-current loads, and Section 7.3.4 (p.22) disables the output into High-Z above 140°C.",
+      "page": 22
+    },
+    {
+      "title": "Complementary Input Transition Region ((V+) - 3 V to (V+) - 1.5 V) Degrades Offset, CMRR, and Noise",
+      "severity": "WARNING",
+      "detail": "Section 7.3.6 (p.24) uses paralleled P-channel and N-channel input stages with an overlap transition band from (V+) - 3 V to (V+) - 1.5 V where CMRR is unspecified and VOS, drift, noise, and THD degrade. In the upper N-channel region ((V+) - 1.5 V to (V+) + 0.1 V, p.7), 1 kHz noise jumps from 5.5 to 12.5 nV/√Hz (32 nV/√Hz at 100 Hz), offset drift max widens from ±2.5 to ±4.5 µV/°C, and CMRR drops from 140 dB to 120 dB typ.",
+      "page": 24
+    },
+    {
+      "title": "2 kΩ Output Swing Drops 500 mV From Rails & Capacitive Loads >1 nF Need Series RISO",
+      "severity": "WARNING",
+      "detail": "While no-load rail-to-rail output reaches within 5 mV typ (25 mV max) of each rail, a 2 kΩ load increases dropout from either rail to 430 mV typ / 500 mV max (p.8). Although unity-gain stable directly up to 1 nF (p.22), Table 3 (p.23) recommends a series isolation resistor (e.g., RISO = 24 Ω for 45° PM or 100 Ω for 60° PM at 1 nF) to limit overshoot, or dual-feedback compensation (RISO = 37.4 Ω, p.30) for 10 µF reference buffers.",
+      "page": 23
+    },
+    {
+      "title": "Input Bias Current Rises 1000x to ±5 nA Over Temperature & Post-Wash Moisture Bake Advisory",
+      "severity": "INFO",
+      "detail": "Input bias current is ±5 pA typ (±20 pA max) at 25°C, but rises up to ±5 nA max across -40°C to +125°C (p.7), introducing millivolt IR errors with >100 kΩ source impedances at high ambient temperatures. Section 10.1 (p.31) also recommends driven guard rings and an 85°C, 30-minute bake after aqueous PCB cleaning to eliminate moisture-induced precision drift.",
+      "page": 7
+    }
+  ],
+  "typical_use_cases": [
+    "High-voltage ±15 V / 24 V–36 V PLC analog I/O, multiplexed DAQ front ends (MUX-friendly differential inputs), and test & measurement equipment",
+    "Low-noise (5.5 nV/√Hz), precision (±100 µV max VOS, 140 dB typ CMRR) 16-bit SAR ADC drivers and reference buffers with 1.4 µs (0.01%) 10-V step settling",
+    "High-side and low-side industrial current sensing and active filters requiring rail-to-rail input/output across 4.5 V to 36 V supplies",
+    "Precision SOIC-8 upgrade over LM358DR or TL072IDR in 4.5 V–36 V circuits needing RRIO, ±100 µV offset, and 10 MHz bandwidth"
+  ],
+  "engineering_summary": "The Texas Instruments OPA2197IDR is a 36-V (4.5 V to 36 V single / ±2.25 V to ±18 V dual) precision rail-to-rail I/O (RRIO) dual op-amp in SOIC-8 (D, RθJA = 107.9 °C/W, -40°C to +125°C). Offering ±100 µV max offset, 5.5 nV/√Hz noise at 1 kHz, 140 dB typ CMRR, 10 MHz GBWP, 20 V/µs slew rate, ±5 pA typ bias current, ±65 mA output drive, and full-rail differential inputs at 1 mA/ch typ Iq, it suits precision industrial signal chains—with key caveats on its 4.5 V min supply, (V+)-3 V to (V+)-1.5 V crossover band, 140°C High-Z thermal shutdown, and multi-channel TJ <= 125°C loading.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 34],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.34 (Package Option Addendum dated 10-Nov-2025) confirmed Active Production status for OPA2197IDR (SOIC D 8-pin, 2500 LARGE T&R, NIPDAU, MSL Level-2-260C-1 YEAR, Op temp -40 to 125°C, marking '2197'; SBOS737C Jan 2016 – Rev. Mar 2018, 56 pages).",
+      "300 DPI PNG Vision on p.3 and p.4 confirmed OPA2197 D (SOIC-8) Top View pinout (1=OUT A, 2=-IN A, 3=+IN A, 4=V-, 5=+IN B, 6=-IN B, 7=OUT B, 8=V+; no exposed pad).",
+      "300 DPI PNG Vision on p.5 and p.6 confirmed Abs Max (VS = 40 V / ±20 V, VCM = (V-)-0.5 to (V+)+0.5 V, Vid = (V+)-(V-)+0.2 V, Iin = ±10 mA, TJ = 150°C, 1-ch continuous short-circuit footnote), Rec Op (4.5 V–36 V / ±2.25 V–±18 V, TA = -40°C to +125°C), and Section 6.5 OPA2197 D (SOIC-8) thermal metrics (RθJA = 107.9 °C/W, RθJC(top) = 53.9 °C/W, RθJB = 48.9 °C/W, RθJC(bot) = N/A).",
+      "300 DPI PNG Vision on p.7–10 confirmed both high-supply (8–36 V) and low-supply (4.5–8 V) specs: VOS = ±25 µV typ / ±100 µV (0.1 mV) max, IB = ±5 pA typ (±5 nA max over temp for D), en = 5.5 nV/√Hz (12.5 nV/√Hz in N-ch region), CMRR = 140 dB typ / 120 dB min (110 dB typ at ±2.25 V), GBW = 10 MHz, SR = 20 V/µs (14 V/µs at 4.5–8 V), ISC = ±65 mA, IQ = 1 mA/ch (1000 µA/ch) typ, thermal protection = 140°C, and multi-channel TJ <= 125°C footnote; Path A p.21–24 & p.30–31 confirmed MUX-friendly inputs, thermal High-Z behavior, Table 3 RISO values, VCM crossover band, and post-wash bake note."
+    ]
+  }
+}

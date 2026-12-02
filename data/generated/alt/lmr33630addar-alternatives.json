@@ -4,8 +4,22 @@
   "target_slug": "lmr33630addar",
   "target_opn": "LMR33630ADDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LMR33630ADDAR (Texas Instruments, SOIC-8E, buck): evaluated 28 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMR33630ADDAR (Texas Instruments, SOIC-8E, buck): evaluated 31 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ap64350sp-13",
+      "alt_opn": "AP64350SP-13",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Higher Iout rating (3500 mA vs 3000 mA)",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting",
+      "vs_slug": "ap64350sp-13-vs-lmr33630addar"
+    },
     {
       "alt_slug": "lmr14030sddar",
       "alt_opn": "LMR14030SDDAR",
@@ -102,20 +116,6 @@
       "score": 45,
       "key_advantage": "Texas Instruments multi-source option in TO-263-5",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (5000 µA vs 24 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tps54302ddcr",
-      "alt_opn": "TPS54302DDCR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
-      "key_tradeoff": "Package change (SOIC-8E → SOT-23-6) requires PCB layout mod; Higher Iq (45 µA vs 24 µA)",
       "vs_slug": null
     },
     {

@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV70433DBVR",
+  "slug": "tlv70433dbvr",
+  "family": "TLV704",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv704.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV704",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS148F (September 2010 – Revised March 2023)",
+    "verified_at": "2026-12-02",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 33
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 package (2.90 mm x 1.60 mm nom, JEDEC MO-178) has no bottom exposed thermal pad; tie unused NC pins 4 and 5 to GND copper for improved thermal performance (p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 213.1,
+      "page": 5,
+      "condition": "Legacy chip (TLV70433DBVR without M3 suffix) DBV SOT-23-5 JEDEC RθJA = 213.1 °C/W (New chip TLV70433DBVRM3 improves to 170.8 °C/W)",
+      "table_ref": "Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 110.9,
+      "page": 5,
+      "condition": "Legacy chip RθJC(top) = 110.9 °C/W for DBV SOT-23-5 (New chip M3 is 68.7 °C/W; RθJB = 97.4 vs 76.7 °C/W)",
+      "table_ref": "Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature -40°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 6.3 p.5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin (non-standard SOT-23-5 position — standard 5-pin LDOs place VIN on Pin 1 and GND on Pin 2)."
+      },
+      {
+        "pin": 2,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide input supply pin (2.5 V to 24 V operating, 24 V abs max legacy / 30 V M3); bypass with >= 0.1 uF (0.047 uF effective) ceramic cap to GND."
+      },
+      {
+        "pin": 3,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (150 mA max); requires >= 0.47 uF effective (>= 1 uF nominal) low-ESR ceramic capacitor to GND."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not internally connected; leave open or tie to GND copper plane for improved thermal performance."
+      },
+      {
+        "pin": 5,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not internally connected (no Enable/Shutdown pin on TLV704); leave open or tie to GND copper plane for improved thermal performance."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 24.0,
+      "page": 4,
+      "condition": "Legacy chip TLV70433DBVR VIN abs max = 24 V (New chip M3 suffix raises VIN abs max to 30 V; Legacy VOUT abs max = 5.0 V)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 5,
+      "condition": "Family recommended operating VIN minimum (2.5 V); maintain VIN >= 3.3 V + VDO for 3.3 V regulation (Footnote 1, p.6)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 24.0,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage 24 V (both Legacy and M3 chips)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 23,
+      "condition": "Fixed 3.3 V option (Active Production OPN TLV70433DBVR, top marking 'PAO', p.23)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 6,
+      "condition": "±2% DC output accuracy specified at TJ = 25°C, VIN = VOUT(nom) + 1 V, IOUT = 1 mA (allow additional line/load/temp drift over -40°C to +125°C)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 150,
+      "page": 5,
+      "condition": "150 mA rated output current (corrected from 50 mA in Rev. F, p.2; Legacy brick-wall ICL = 160–1000 mA vs 160–500 mA on M3, p.6)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 3.2,
+      "page": 6,
+      "condition": "Legacy chip IGND = 3.2 uA typ at TJ = 25°C (max 4.5 uA at 0 mA / 5.5 uA at 100 mA; New chip M3 is 3.2/4.1 uA at 0 mA and 3.4/4.5 uA at 100 mA)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 850,
+      "page": 6,
+      "condition": "850 mV typ / 1100 mV max at IOUT = 100 mA, TJ = 25°C (75 mV @ 10 mA, 400 mV @ 50 mA; rises to ~1.6 V @ 25°C / ~1.95 V @ 85°C at 150 mA on Legacy chip, Fig. 6-9 p.8)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 60,
+      "page": 6,
+      "condition": "60 dB typ at f = 100 kHz, COUT = 10 uF (note Fig. 6-21 p.10 shows 50 mA PSRR dipping near ~18 dB around 4 kHz on Legacy chip)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.47,
+      "page": 5,
+      "condition": "Minimum 0.47 uF effective output capacitance for Legacy chip (1 uF nominal ceramic X7R/X5R recommended allowing 50% DC-bias derating, Footnote 3 & Table 5-1 p.3)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Non-Standard SOT-23-5 Pinout (1=GND, 2=IN, 3=OUT, 4/5=NC) & No Enable Pin",
+      "severity": "CRITICAL",
+      "detail": "Unlike industry-standard SOT-23-5 LDOs (1=IN, 2=GND, 3=EN, 4=NC/BP, 5=OUT), Figure 5-1 and Table 5-1 (p.3) assign 1=GND, 2=IN, 3=OUT, and 4/5=NC with no Enable/Shutdown pin. Mounting TLV70433DBVR on a standard SOT-23-5 LDO footprint reverses VIN and GND polarity and can immediately destroy the regulator.",
+      "page": 3
+    },
+    {
+      "title": "Legacy Chip (TLV70433DBVR) vs New Chip (TLV70433DBVRM3) Share Identical 'PAO' Top Marking",
+      "severity": "CRITICAL",
+      "detail": "Table 9-1 (p.21) designates TLV70433DBVR as the Legacy chip (24 V VIN abs max, 5.0 V VOUT abs max, 213.1 °C/W RθJA, 1000 mA max ICL) whereas TLV70433DBVRM3 is the redesigned New chip (30 V VIN abs max, 170.8 °C/W RθJA, 500 mA max ICL, lower high-current dropout). Both active OPNs share identical 'PAO' top marking (p.23).",
+      "page": 21
+    },
+    {
+      "title": "No Thermal Shutdown & Severe 213.1 °C/W RθJA Ceiling with Up to 1 A Brick-Wall Current Limit",
+      "severity": "CRITICAL",
+      "detail": "Revision E removed thermal shutdown from Current Limit (p.2 & Sec. 7.3.4 p.13), leaving only a brick-wall current limit up to 1000 mA on the Legacy chip (p.6). At 213.1 °C/W RθJA (p.5), keeping TJ <= 125°C at TA = 25°C allows only 469 mW (~22.7 mA continuous from 24 V to 3.3 V); sustained high-VIN shorts can destroy the package.",
+      "page": 5
+    },
+    {
+      "title": "High Dropout at 150 mA (~1.6–1.95 V Legacy) Beyond 100 mA Table Spec",
+      "severity": "WARNING",
+      "detail": "Although Rev. F expanded rated IOUT to 150 mA (p.2, p.5), Table 6.4 (p.6) specifies dropout only up to 100 mA (850 mV typ / 1100 mV max at 25°C). Figure 6-9 (p.8) shows Legacy chip dropout climbs to ~1.6 V at 25°C and ~1.95 V at 85°C at 150 mA, requiring >5.25 V input headroom and causing steep power loss.",
+      "page": 8
+    },
+    {
+      "title": "No Reverse-Current Protection, 25°C-Only ±2% Accuracy & Leakage-Null Circuit",
+      "severity": "WARNING",
+      "detail": "Section 8.2.2.3 (p.16) warns that PMOS body-diode reverse current is not internally limited and must stay <= 5% of rated IOUT (add an external Schottky diode per Fig. 8-2 if VOUT can exceed VIN + 0.3 V). Also budget for over-temperature drift beyond the 25°C-only ±2% spec (p.6) and note the leakage-null circuit active at <5 uA load, VIN > 18 V, TJ > 100°C (p.6).",
+      "page": 16
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 12 V to 24 V industrial, building-automation, and grid-infrastructure keep-alive 3.3 V MCU rails requiring 3.2 uA quiescent current",
+    "Battery-powered meters and low-duty-cycle MSP430/MCU bias supplies (< 20 mA continuous at 24 V VIN) where wide VIN and low Iq outweigh dropout",
+    "Direct Legacy baseline when evaluating the improved M3 process option (TLV70433DBVRM3) or comparing against non-standard 24 V LDOs like TPS715"
+  ],
+  "engineering_summary": "The Texas Instruments TLV70433DBVR is an Active, always-on 2.5 V to 24 V input, 150 mA fixed 3.3 V (±2% @ 25°C) ultra-low-Iq (3.2 uA typ) LDO in a 5-pin DBV SOT-23-5 package with a non-standard pinout (1=GND, 2=IN, 3=OUT, 4/5=NC; no EN pin). As the Legacy chip (without the M3 suffix), it carries 24 V VIN abs max, 213.1 °C/W RθJA, 850/1100 mV dropout at 100 mA (rising to ~1.6–1.95 V at 150 mA), up to 1000 mA brick-wall current limit, and ceramic stability down to 0.47 uF effective COUT, but lacks both thermal shutdown and reverse-current protection. Verify Legacy vs M3 suffix specs, pinout polarity, and thermal dissipation in the TI datasheet before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 8, 10, 21, 23],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 confirmed Active PRODUCTION DATA (SBVS148F, Sept 2010 – Revised March 2023), DBV SOT-23-5 body 2.90 x 1.60 mm, Rev. F IOUT update to 150 mA, and Rev. E removal of thermal shutdown from Current Limit.",
+      "300 DPI PNG Vision on p.3 confirmed Figure 5-1 DBV 5-pin SOT-23 Top View non-standard pinout (1=GND, 2=IN, 3=OUT, 4=NC, 5=NC; no EN pin) and Table 5-1 Pin Functions with >= 0.47 uF effective (>= 1 uF nom) COUT requirement.",
+      "300 DPI PNG Vision on p.4–6 confirmed Legacy vs New (M3) chip split: Legacy VIN abs max 24 V (30 V M3), VOUT abs max 5.0 V, TJ max 150 °C (rec -40..125 °C), RθJA 213.1 °C/W & RθJC(top) 110.9 °C/W (170.8 / 68.7 M3), ±2% @ 25°C VOUT, IGND 3.2 uA typ (4.5/5.5 uA max), ICL 160–1000 mA (160–500 M3), 60 dB PSRR @ 100 kHz, and VDO 850/1100 mV @ 100 mA.",
+      "300 DPI PNG Vision on p.8, p.10, p.21 & p.23 confirmed Legacy 150 mA dropout (~1.6 V @ 25°C / ~1.95 V @ 85°C, Fig. 6-9), Legacy noise/PSRR curves (unintegrated for Legacy, p.10), Table 9-1 Legacy vs M3 nomenclature (p.21), and Active Production OPN TLV70433DBVR (SOT-23 DBV 5-pin, marking 'PAO', -40 to 125 °C, p.23); Path A verified ceramic stability (p.15) and no reverse-current protection (p.16)."
+    ]
+  }
+}
