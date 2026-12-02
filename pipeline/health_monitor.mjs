@@ -301,9 +301,11 @@ async function main() {
   for (const curr of pdfChecks) {
     const prev = prevPdfMap.get(curr.url);
     if (prev && prev.ok && curr.ok) {
-      const lenChanged =
-        prev.contentLength && curr.contentLength && prev.contentLength !== curr.contentLength;
-      const etagChanged = prev.etag && curr.etag && prev.etag !== curr.etag;
+      const hasLengths = Boolean(prev.contentLength && curr.contentLength);
+      const lenChanged = hasLengths && prev.contentLength !== curr.contentLength;
+      // Only fall back to ETag comparison when Content-Length is unavailable,
+      // avoiding false-positive drift alerts from identical-size CDN mirror ETag mtime jitter.
+      const etagChanged = !hasLengths && Boolean(prev.etag && curr.etag && prev.etag !== curr.etag);
       if (lenChanged || etagChanged) {
         changedPdfs.push({
           url: curr.url,

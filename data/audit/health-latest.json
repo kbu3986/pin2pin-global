@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-02T09:17:42.704Z",
+  "checked_at": "2026-12-02T09:19:26.107Z",
   "summary": {
     "total_parts": 96,
     "total_vs_pairs": 227,
     "total_en_pages": 449,
     "unique_official_pdfs": 87,
     "broken_pdfs": 0,
-    "revision_drift_detected": 1,
+    "revision_drift_detected": 0,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,15 +14,7 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [
-      {
-        "url": "https://www.ti.com/lit/ds/symlink/tps562201.pdf",
-        "prev_length": "1691692",
-        "curr_length": "1691692",
-        "prev_etag": "\"19d02c-66178b20532cb\"",
-        "curr_etag": "\"19d02c-6618caab78053\""
-      }
-    ],
+    "revision_drifts": [],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
