@@ -16,6 +16,7 @@ npm run web:dev         # Next.js 15 로컬 개발 서버
 npm run web:build       # Next.js 15 정적 빌드(web/out) + sitemap.xml / robots.txt
 npm run qa:gate         # Stage 5: 7개 정적 HTML·링크·SEO QA 게이트
 npm run health:check    # 공식 PDF 링크·리비전 드리프트·라이브 CDN 200 OK 점검
+npm run report:telemetry # 무인 GA4·GSC API 텔레메트리 리포트(브라우저 로그인 불필요)
 npm run deploy:gh-pages # GitHub Pages 프로덕션 배포
 ```
 

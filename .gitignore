@@ -9,6 +9,9 @@ __pycache__/
 .env
 .env.local
 .env.*.local
+*-sa-key*.json
+gcp-telemetry-sa*.json
+data/audit/telemetry-report*.json
 data/raw-pdfs/
 data/pdfs/
 data/rendered-pngs/
