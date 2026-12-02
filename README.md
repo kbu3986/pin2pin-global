@@ -1,7 +1,7 @@
 # Pin2Pin Global — Datasheet-Verified Semiconductor Pinout & Cross-Reference DB
 
-[![Live Site](https://img.shields.io/badge/Live-409%20Verified%20EN%20Pages-059669?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/)
-[![Verified OPNs](https://img.shields.io/badge/Verified%20OPNs-88%20Parts%20%7C%20203%20Pin%20Diffs-0f172a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/catalog/)
+[![Live Site](https://img.shields.io/badge/Live-449%20Verified%20EN%20Pages-059669?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/)
+[![Verified OPNs](https://img.shields.io/badge/Verified%20OPNs-96%20Parts%20%7C%20227%20Pin%20Diffs-0f172a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/catalog/)
 [![Stage 5 QA Gate](https://img.shields.io/badge/Stage%205%20QA-7%2F7%20Gates%20PASS-16a34a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/methodology/)
 [![Tests](https://img.shields.io/badge/Tests-17%2F17%20node%3Atest%20PASS-16a34a?style=flat-square)](./tests/)
 [![Zero-Upload BOM](https://img.shields.io/badge/BOM%20Checker-Zero--Upload%20Browser%20Memory-0284c7?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/tools/bom-checker/)
@@ -24,11 +24,11 @@
 
 ```mermaid
 flowchart LR
-    A["Official Manufacturer PDFs (81 Live)"] --> B["Stage 0: Dual-Path Ingest (Text + 300 DPI PNG Vision)"]
+    A["Official Manufacturer PDFs (87 Live)"] --> B["Stage 0: Dual-Path Ingest (Text + 300 DPI PNG Vision)"]
     B -->|Image-Only Scan| Q["UNSUPPORTED_SCAN Quarantine"]
-    B --> C["Stage 2: Zod v2 Schema & Physics Verifier (88 OPNs)"]
-    C --> D["Stage 3: Deterministic Xref Engine (203 VS + 88 Alt)"]
-    D --> E["Next.js 15 App Router Static Export (409 EN Pages)"]
+    B --> C["Stage 2: Zod v2 Schema & Physics Verifier (96 OPNs)"]
+    C --> D["Stage 3: Deterministic Xref Engine (227 VS + 96 Alt)"]
+    D --> E["Next.js 15 App Router Static Export (449 EN Pages)"]
     E --> F["Stage 5: 7-Gate HTML, Link & SEO QA Gate"]
     F --> G["GitHub Pages Zero-Downtime CDN"]
 ```
@@ -37,7 +37,7 @@ flowchart LR
 
 ## Real Hardware Traps Caught by 300 DPI Vision
 
-Distributor parametric filters group parts by generic family name, hiding lethal package-level hazards. Across **203 verified 1:1 comparisons**, only **4 pairs (2.0%)** qualify as `LEVEL_1_CANDIDATE_DROP_IN`, while **119 (58.6%)** require passive/thermal tuning and **80 (39.4%)** require a PCB layout change:
+Distributor parametric filters group parts by generic family name, hiding lethal package-level hazards. Across **227 verified 1:1 comparisons**, only **4 pairs (1.8%)** qualify as `LEVEL_1_CANDIDATE_DROP_IN`, while **132 (58.1%)** require passive/thermal tuning and **91 (40.1%)** require a PCB layout change:
 
 | Real Trap Caught by 300 DPI Vision | Example OPN Comparison | Failure Mode Prevented |
 | :--- | :--- | :--- |
@@ -68,15 +68,15 @@ Distributor parametric filters group parts by generic family name, hiding lethal
 | **Data Provenance** | Official Manufacturer PDFs + 300 DPI PNG Vision (`Zero Scraping`) | Distributor APIs/HTML flatten package variants and strip footnoted traps. Dual-path text + Vision catches single-letter pin swaps and EOL watermarks while quarantining image-only scans (`UNSUPPORTED_SCAN`). |
 | **Part Granularity** | Strict 2-Tier `Family 1:N OPN` Schema (`schemas/part-schema.v2.mjs`) | Maps one orderable part number 1:1 to one JEDEC package, `pinout_view`, `exposed_pad.net`, and page-cited thermal/abs-max specs. Prevents false `Level 1 Drop-In` across mismatched packages. |
 | **BOM Privacy** | 100% Client-Side Browser Memory (`Zero-Upload`) | Hardware teams cannot upload proprietary manufacturing BOMs to third-party servers. Parsing CSVs strictly in-browser guarantees zero network exfiltration. |
-| **Deployment & Hosting** | Next.js 15 App Router Static Export + Stage 5 QA Gate on GitHub Pages | Pre-renders all 409 canonical EN pages at build time with zero server runtime cost, deterministic SEO/JSON-LD verification, and 100% reproducible static audits before publish. |
+| **Deployment & Hosting** | Next.js 15 App Router Static Export + Stage 5 QA Gate on GitHub Pages | Pre-renders all 449 canonical EN pages at build time with zero server runtime cost, deterministic SEO/JSON-LD verification, and 100% reproducible static audits before publish. |
 
 ---
 
 ## Live Dataset & Verification Snapshot
 
-- **88 Verified OPNs** across 3 core analog/power categories (`38 LDO`, `26 DC-DC Buck`, `24 Op-Amp / Comparator`), **15 unique JEDEC packages**, and **4 manufacturers** (Texas Instruments, Diodes Incorporated, onsemi, Advanced Monolithic Systems).
-- **88 / 88 (100%)** pinouts visually verified at 300 DPI; **81 / 81** official manufacturer PDF URLs verified live (`0` revision drifts).
-- **409 Canonical EN Pages** (`88` part specs + `88` alternative hubs + `203` alphabetical VS diffs + `11` field guides + `7` bench tools + `12` core/index/trust pages).
+- **96 Verified OPNs** across 3 core analog/power categories (`40 LDO`, `29 DC-DC Buck/Boost`, `27 Op-Amp / Comparator`), **16 unique JEDEC packages**, and **4 manufacturers** (Texas Instruments, Diodes Incorporated, onsemi, Advanced Monolithic Systems).
+- **96 / 96 (100%)** pinouts visually verified at 300 DPI; **87 / 87** official manufacturer PDF URLs verified live (`0` revision drifts).
+- **449 Canonical EN Pages** (`96` part specs + `96` alternative hubs + `227` alphabetical VS diffs + `11` field guides + `7` bench tools + `12` core/index/trust pages).
 - **Stage 5 QA Gate (7/7 PASS)** + automated `node:test` suite covering Zod v2 schema invariants, deterministic physics rules, real hardware trap cross-reference pairs, and zero-PII hygiene.
 
 ---
@@ -85,9 +85,9 @@ Distributor parametric filters group parts by generic family name, hiding lethal
 
 ```bash
 npm test                # Run zero-dependency node:test unit & integrity test suite
-npm run verify:schema   # Stage 2: Zod v2 + deterministic physics checks on all 88 Golden Parts
+npm run verify:schema   # Stage 2: Zod v2 + deterministic physics checks on all 96 Golden Parts
 npm run sync:manifest   # Sync pilot-manifest.json & backlog status from verified parts
-npm run build:xref      # Stage 3: Regenerate all 88 alt hubs & 203 alphabetical vs comparisons
+npm run build:xref      # Stage 3: Regenerate all 96 alt hubs & 227 alphabetical vs comparisons
 npm run web:dev         # Next.js 15 local development server
 npm run web:build       # Next.js 15 static export (web/out) + sitemap.xml / robots.txt
 npm run qa:gate         # Stage 5: Run all 7 automated static HTML, link & SEO QA gates

@@ -29,7 +29,7 @@ flowchart LR
     S0 --> S1["Stage 1: 구조화 추출 (페이지 인용 JSON)"]
     S1 --> S2["Stage 2: Zod v2 + 물리 정합성 검증"]
     S2 --> S3["Stage 3: 결정론적 교차참조 엔진 (a < b 슬러그)"]
-    S3 --> S4["Stage 4: Next.js 15 정적 Export (409 페이지)"]
+    S3 --> S4["Stage 4: Next.js 15 정적 Export (449 페이지)"]
     S4 --> S5["Stage 5: 7대 HTML · 링크 · SEO QA 게이트"]
 ```
 
@@ -38,7 +38,7 @@ flowchart LR
 - **2계층 엄격 OPN 스키마 (`schemas/part-schema.v2.mjs`)** – `Family 1:N OPN` 구조를 강제합니다. 모든 JSON 레코드는 단일 주문코드(OPN)와 단일 JEDEC 패키지를 1:1로 바인딩하며, `pinout_view`(`TOP_VIEW`/`BOTTOM_VIEW`), `exposed_pad.net`, `tj_max_c`, `theta_ja_c_per_w`, 정수 페이지 인용 번호를 필수 필드로 요구합니다.
 - **결정론적 물리 검증기 (`pipeline/stage2_physics_verifier.mjs`)** – `V_abs < V_rec` 모순, 핀 배열 개수와 `package.pin_count` 불일치, PDF 총 페이지 수를 초과하는 허위 인용, `UNSUPPORTED_SCAN` 잔류 레코드를 빌드 전에 즉시 차단합니다.
 - **정규화 교차참조 엔진 (`pipeline/stage3_xref_engine.mjs`)** – 모든 1:1 비교 페이지를 알파벳순 `slugA < slugB`로 정규화해 중복 URL을 원천 차단하고, 패키지·핀아웃·탭 전위·전기적 마진이 모두 일치할 때만 `LEVEL_1_CANDIDATE_DROP_IN` 판정을 허용합니다.
-- **Stage 5 자동화 QA 게이트 (`pipeline/stage5_qa_gate.mjs`)** – 빌드된 정적 산출물(`web/out`) 전체에 대해 7개 게이트를 자동 검사합니다: ① Sitemap·매니페스트 1:1 일치, ② HTML 파일 실존, ③ 렌더링 DOM 내 `NaN`/`undefined`/`[object Object]`/빈 `<td>` 0건, ④ 필수 엔지니어링 면책 조항(`AUD-04`)·Canonical·JSON-LD 무결성, ⑤ 24,781개 내부 링크 중 깨진 링크 0건, ⑥ VS 슬러그 알파벳 정렬 불변식, ⑦ 부품 페이지당 SVG 핀아웃 도면 및 12개 이상 스펙 행 존재 여부.
+- **Stage 5 자동화 QA 게이트 (`pipeline/stage5_qa_gate.mjs`)** – 빌드된 정적 산출물(`web/out`) 전체에 대해 7개 게이트를 자동 검사합니다: ① Sitemap·매니페스트 1:1 일치, ② HTML 파일 실존, ③ 렌더링 DOM 내 `NaN`/`undefined`/`[object Object]`/빈 `<td>` 0건, ④ 필수 엔지니어링 면책 조항(`AUD-04`)·Canonical·JSON-LD 무결성, ⑤ 27,210개 내부 링크 중 깨진 링크 0건, ⑥ VS 슬러그 알파벳 정렬 불변식, ⑦ 부품 페이지당 SVG 핀아웃 도면 및 12개 이상 스펙 행 존재 여부.
 
 ---
 
@@ -59,13 +59,13 @@ flowchart LR
 
 | 지표 | 실측 수치 | 검증 출처 / 게이트 |
 | :--- | :--- | :--- |
-| **검증 완료 Golden OPN** | **88종** (LDO `38` · DC-DC `26` · Op-Amp/비교기 `24`) | `data/parts/**` · `npm run verify:schema` |
-| **지원 JEDEC 패키지** | **15종** (`SOT-23-5`, `SOIC-8`, `SOT-223-3`, `TSOT-23-6` 등) | `data/parts/**` |
-| **300 DPI Vision 핀아웃 검증률** | **88 / 88 (100%)** | `package.pinout_vision_verified` |
-| **제조사 공식 PDF 생존율** | **81 / 81 (100%)** · 리비전 드리프트 `0건` | `npm run health:check` |
-| **1:1 핀 디프 비교 (`vs`)** | **203쌍** (Level 1 `4` · Level 2 `119` · Level 3 `80`) | `data/generated/xref-index.json` |
-| **정적 생성 EN 페이지** | **409페이지** (부품 `88` · 대체허브 `88` · 비교 `203` · 가이드 `11` · 도구 `7` · 코어 `12`) | `web/public/sitemap.xml` |
-| **자동화 테스트 & QA 게이트** | **`node:test` 17/17 PASS** · **Stage 5 QA 7/7 PASS** (내부 링크 24,781건, 오류 0건) | `npm test` · `npm run qa:gate` |
+| **검증 완료 Golden OPN** | **96종** (LDO `40` · DC-DC `29` · Op-Amp/비교기 `27`) | `data/parts/**` · `npm run verify:schema` |
+| **지원 JEDEC 패키지** | **16종** (`SOT-23-5`, `SOIC-8`, `SOT-223-3`, `SC-70-5`, `WSON-6` 등) | `data/parts/**` |
+| **300 DPI Vision 핀아웃 검증률** | **96 / 96 (100%)** | `package.pinout_vision_verified` |
+| **제조사 공식 PDF 생존율** | **87 / 87 (100%)** · 리비전 드리프트 `0건` | `npm run health:check` |
+| **1:1 핀 디프 비교 (`vs`)** | **227쌍** (Level 1 `4` · Level 2 `132` · Level 3 `91`) | `data/generated/xref-index.json` |
+| **정적 생성 EN 페이지** | **449페이지** (부품 `96` · 대체허브 `96` · 비교 `227` · 가이드 `11` · 도구 `7` · 코어 `12`) | `web/public/sitemap.xml` |
+| **자동화 테스트 & QA 게이트** | **`node:test` 17/17 PASS** · **Stage 5 QA 7/7 PASS** (내부 링크 27,210건, 오류 0건) | `npm test` · `npm run qa:gate` |
 | **BOM 서버 전송 바이트** | **0 bytes** (100% 브라우저 메모리 CSV 파싱 · 로컬 `.md` 리포트 생성) | `BomCheckerClient.tsx` |
 
 ---
@@ -73,7 +73,7 @@ flowchart LR
 ## 5. 엔지니어링 의사결정 및 트러블슈팅
 
 ### 의사결정 1: 정적 Export (`output: 'export'`) vs 동적 서버 DB
-- **선택**: 409개 페이지 전체를 빌드 타임에 정적 HTML/JSON으로 사전 렌더링하여 GitHub Pages에 호스팅.
+- **선택**: 449개 페이지 전체를 빌드 타임에 정적 HTML/JSON으로 사전 렌더링하여 GitHub Pages에 호스팅.
 - **근거**: 반도체 데이터시트 스펙은 리비전 단위로 드물게 갱신되는 반면, 정적 Export는 글로벌 CDN 기준 100 ms 미만의 응답 속도, DB/서버 운영 비용 0원, 그리고 배포 전 `web/out`의 모든 `<td>`와 `<a href>`를 결정론적으로 전수 감사할 수 있는 이점을 제공합니다.
 - **보완**: 자유 비교 워크벤치, 실시간 SVG 계산기 3종, Zero-Upload BOM 체커, Markdown 설계 리뷰 리포트 Export는 번들링된 검증 JSON 위에서 React 19 클라이언트로 즉시 동작합니다.
 
