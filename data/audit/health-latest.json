@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T12:16:02.731Z",
+  "checked_at": "2026-12-03T00:16:03.040Z",
   "summary": {
     "total_parts": 104,
     "total_vs_pairs": 251,
@@ -803,8 +803,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "2392725",
-        "etag": "\"248295-6618cb2b63c68\"",
-        "lastModified": "Tue, 01 Dec 2026 06:33:01 GMT"
+        "etag": "\"248295-661a0cdfe81f1\"",
+        "lastModified": "Wed, 02 Dec 2026 06:32:18 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
