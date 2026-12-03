@@ -2,6 +2,15 @@
 
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
+/** Production hostnames permitted to send GA4 telemetry (blocks localhost/dev/preview pollution). */
+export const PRODUCTION_ANALYTICS_HOSTS = [
+  'kbu3986.github.io',
+  'pin2pin.dev',
+  'www.pin2pin.dev',
+] as const;
+
+const PRODUCTION_ANALYTICS_HOST_SET: ReadonlySet<string> = new Set(PRODUCTION_ANALYTICS_HOSTS);
+
 declare global {
   interface Window {
     gtag?: (
@@ -15,11 +24,25 @@ declare global {
 }
 
 /**
+ * Returns true ONLY when the normalized hostname is an exact match in PRODUCTION_ANALYTICS_HOSTS.
+ * Normalizes lowercase, trims whitespace, strips optional numeric `:port`, and strips a trailing `.`.
+ */
+export function isProductionAnalyticsHost(hostname: string | null | undefined): boolean {
+  if (typeof hostname !== 'string') return false;
+  const trimmed = hostname.trim().toLowerCase();
+  if (!trimmed) return false;
+  const normalized = trimmed.replace(/:\d+$/, '').replace(/\.$/, '');
+  return PRODUCTION_ANALYTICS_HOST_SET.has(normalized);
+}
+
+/**
  * Safe client-side GA4 event dispatcher.
- * Silently no-ops on SSR or when GA4 / window.gtag is not configured or blocked.
+ * Silently no-ops on SSR, on non-production hostnames (e.g. localhost / preview),
+ * or when GA4 / window.gtag is not configured or blocked.
  */
 export function trackEvent(eventName: string, params: AnalyticsEventParams = {}): void {
   if (typeof window === 'undefined') return;
+  if (!isProductionAnalyticsHost(window.location?.hostname)) return;
   const gtag = window.gtag;
   if (typeof gtag !== 'function') return;
 

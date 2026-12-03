@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { CatalogPartRow, GoldenPartV2, VsComparisonV2 } from '@/types/schema';
+import type { AltHubV2, CatalogPartRow, GoldenPartV2, VsComparisonV2 } from '@/types/schema';
 import {
+  getAllAltHubs,
   getAllGuides,
   getAllParts,
   getAllVsComparisons,
@@ -26,6 +27,7 @@ import {
 import { HomeToolsSection } from '@/components/home/HomeToolsSection';
 import {
   HomeFamiliesSection,
+  type FamilyScreenRow,
   type FamilyTabSpec,
 } from '@/components/home/HomeFamiliesSection';
 import { HomeVerifyAndFaq } from '@/components/home/HomeVerifyAndFaq';
@@ -39,17 +41,23 @@ function resolveBasePath(): string {
 }
 
 const homeTitle = 'Pin2Pin Global: Semiconductor pinout and cross-reference database';
-const homeDescription =
-  'Inspect 88 OPN-exact IC pinouts, 203 side-by-side diffs, and seven browser calculators sourced directly from official manufacturer PDFs.';
 
-export const metadata: Metadata = buildPageMetadata({
-  siteUrl: siteConfig.site_url,
-  siteName: siteConfig.site_name,
-  path: '/en',
-  title: homeTitle,
-  description: homeDescription,
-  absoluteTitle: true,
-});
+function buildHomeDescription(partCount: number, vsCount: number): string {
+  return `Inspect ${partCount} OPN-exact IC pinouts, ${vsCount} side-by-side diffs, and ${SITE_TOOLS.length} browser calculators sourced directly from official manufacturer PDFs.`;
+}
+
+export function generateMetadata(): Metadata {
+  const partCount = getAllParts().length;
+  const vsCount = getAllVsComparisons().length;
+  return buildPageMetadata({
+    siteUrl: siteConfig.site_url,
+    siteName: siteConfig.site_name,
+    path: '/en',
+    title: homeTitle,
+    description: buildHomeDescription(partCount, vsCount),
+    absoluteTitle: true,
+  });
+}
 
 function shortDiffFilename(partAOpn: string, partBOpn: string): string {
   const a = partAOpn.split('-')[0].toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 7);
@@ -345,13 +353,131 @@ function buildWorkbenchItems(
   });
 }
 
+const FLAGSHIP_LDO_SLUGS = [
+  'ams1117-3-3',
+  'tlv73333pdbvr',
+  'tps7a0233pdbvr',
+  'ap2112k-3-3trg1',
+] as const;
+
+const FLAGSHIP_DCDC_SLUGS = [
+  'lm2596sx-5-0-nopb',
+  'lm2576sx-5-0-nopb',
+  'tps54302ddcr',
+  'lmr33630addar',
+  'tps61099drvr',
+] as const;
+
+const FLAGSHIP_OPAMP_SLUGS = [
+  'lm358dr',
+  'lm393dr',
+  'ne5532dr',
+  'opa340na-250',
+  'tlv9062idr',
+] as const;
+
+const HIGH_DEMAND_ALT_TARGET_SLUGS = [
+  'ams1117-3-3',
+  'lm358dr',
+  'lm393dr',
+  'tps54302ddcr',
+  'ap2112k-3-3trg1',
+  'lm2596sx-5-0-nopb',
+  'lm2576sx-5-0-nopb',
+  'tlv73333pdbvr',
+] as const;
+
+function selectCuratedFamilyRows(
+  rows: CatalogPartRow[],
+  partMap: Map<string, GoldenPartV2>,
+  flagshipSlugs: readonly string[],
+  limit = 8,
+): CatalogPartRow[] {
+  const rowBySlug = new Map(rows.map((r) => [r.slug, r]));
+  const picked: CatalogPartRow[] = [];
+  const seen = new Set<string>();
+
+  for (const slug of flagshipSlugs) {
+    if (picked.length >= limit) break;
+    const row = rowBySlug.get(slug);
+    if (row && !seen.has(row.slug)) {
+      picked.push(row);
+      seen.add(row.slug);
+    }
+  }
+
+  const remainingNewest = rows
+    .filter((r) => !seen.has(r.slug))
+    .sort((a, b) => {
+      const dateA = partMap.get(a.slug)?.datasheet.verified_at ?? '';
+      const dateB = partMap.get(b.slug)?.datasheet.verified_at ?? '';
+      return dateB.localeCompare(dateA) || a.opn.localeCompare(b.opn);
+    });
+
+  for (const row of remainingNewest) {
+    if (picked.length >= limit) break;
+    picked.push(row);
+    seen.add(row.slug);
+  }
+
+  return picked;
+}
+
+function selectAltHubRows(
+  altHubs: AltHubV2[],
+  partMap: Map<string, GoldenPartV2>,
+  preferredTargetSlugs: readonly string[],
+  limit = 8,
+): FamilyScreenRow[] {
+  const altByTarget = new Map(altHubs.map((a) => [a.target_slug, a]));
+  const picked: AltHubV2[] = [];
+  const seen = new Set<string>();
+
+  for (const slug of preferredTargetSlugs) {
+    if (picked.length >= limit) break;
+    const hub = altByTarget.get(slug);
+    if (hub && !seen.has(hub.slug)) {
+      picked.push(hub);
+      seen.add(hub.slug);
+    }
+  }
+
+  const fallbackHubs = [...altHubs]
+    .filter((hub) => !seen.has(hub.slug))
+    .sort((a, b) => b.candidates.length - a.candidates.length || a.slug.localeCompare(b.slug));
+
+  for (const hub of fallbackHubs) {
+    if (picked.length >= limit) break;
+    picked.push(hub);
+    seen.add(hub.slug);
+  }
+
+  return picked.map((hub) => {
+    const part = partMap.get(hub.target_slug);
+    const l1Count = hub.candidates.filter(
+      (c) => c.compatibility_level === 'LEVEL_1_CANDIDATE_DROP_IN',
+    ).length;
+    return {
+      label: `${hub.target_opn} alternatives`,
+      badge: part?.package.code ?? hub.category.toUpperCase(),
+      spec:
+        l1Count > 0
+          ? `${hub.candidates.length} alts · ${l1Count} L1`
+          : `${hub.candidates.length} ranked alts`,
+      href: `/en/alt/${hub.slug}/`,
+    };
+  });
+}
+
 export default function EnHomePage() {
   const basePath = resolveBasePath();
   const parts = getAllParts();
   const catalogRows = getCatalogRows();
+  const altHubs = getAllAltHubs();
   const vsList = getAllVsComparisons();
   const guides = getAllGuides();
   const latestVerifiedDate = getLatestVerifiedDate();
+  const homeDescription = buildHomeDescription(parts.length, vsList.length);
 
   const ldoRows = catalogRows.filter((r) => r.category === 'ldo');
   const dcdcRows = catalogRows.filter((r) => r.category === 'dcdc');
@@ -362,6 +488,11 @@ export default function EnHomePage() {
     .slice(0, 8);
 
   const partMap = new Map(parts.map((p) => [p.slug, p]));
+
+  const featuredLdoRows = selectCuratedFamilyRows(ldoRows, partMap, FLAGSHIP_LDO_SLUGS, 8);
+  const featuredDcdcRows = selectCuratedFamilyRows(dcdcRows, partMap, FLAGSHIP_DCDC_SLUGS, 8);
+  const featuredOpampRows = selectCuratedFamilyRows(opampRows, partMap, FLAGSHIP_OPAMP_SLUGS, 8);
+  const featuredAltRows = selectAltHubRows(altHubs, partMap, HIGH_DEMAND_ALT_TARGET_SLUGS, 8);
 
   const workbenchItems = buildWorkbenchItems(parts, catalogRows, vsList);
   const categoryCounts = {
@@ -381,7 +512,7 @@ export default function EnHomePage() {
       ctaHref: '/en/catalog/?category=ldo',
       sheetTitle: 'Verified LDO Regulators',
       sheetMeta: `${ldoRows.length} OPNs`,
-      rows: ldoRows.slice(0, 8).map((r) => ({
+      rows: featuredLdoRows.map((r) => ({
         label: r.opn,
         badge: r.package_code,
         spec: compactFamilySpec(partMap.get(r.slug), r),
@@ -396,7 +527,7 @@ export default function EnHomePage() {
       ctaHref: '/en/catalog/?category=dcdc',
       sheetTitle: 'Verified DC-DC Converters',
       sheetMeta: `${dcdcRows.length} OPNs`,
-      rows: dcdcRows.slice(0, 8).map((r) => ({
+      rows: featuredDcdcRows.map((r) => ({
         label: r.opn,
         badge: r.package_code,
         spec: compactFamilySpec(partMap.get(r.slug), r),
@@ -411,7 +542,7 @@ export default function EnHomePage() {
       ctaHref: '/en/catalog/?category=opamp',
       sheetTitle: 'Verified Op-Amps & Comparators',
       sheetMeta: `${opampRows.length} OPNs`,
-      rows: opampRows.slice(0, 8).map((r) => ({
+      rows: featuredOpampRows.map((r) => ({
         label: r.opn,
         badge: r.package_code,
         spec: compactFamilySpec(partMap.get(r.slug), r),
@@ -437,6 +568,16 @@ export default function EnHomePage() {
           href: `/en/vs/${v.slug}/`,
         };
       }),
+    },
+    {
+      id: 'alternatives',
+      label: 'Alternatives',
+      description: `${altHubs.length} ranked cross-reference hubs comparing drop-in, tuning-required, and layout-change replacements across LDO, DC-DC, and Op-Amp families. Every ranking verifies footprint parity, exposed tab nets, and datasheet thermal limits.`,
+      ctaLabel: 'Browse all alternatives',
+      ctaHref: '/en/catalog/',
+      sheetTitle: 'High-Demand Alternative Hubs',
+      sheetMeta: `${altHubs.length} alt hubs`,
+      rows: featuredAltRows,
     },
   ];
 
@@ -467,6 +608,9 @@ export default function EnHomePage() {
 
   return (
     <>
+      <style href="pin2pin-home-families-tabs" precedence="tasteskill-page">
+        {`#families .tabs[role="tablist"] { flex-wrap: wrap; }`}
+      </style>
       <JsonLd data={jsonLd} />
 
       {/* Screen 1: Hero triptych */}

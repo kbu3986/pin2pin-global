@@ -243,6 +243,21 @@ export default async function PartDetailPage({
   const relatedGuides = getRelatedGuidesForPart(part, 3);
   const quickCompareOptions = getQuickCompareOptions();
   const altHub = getAllAltHubs().find((a) => a.target_slug === part.slug) ?? null;
+  const validPartSlugs = new Set(getAllParts().map((p) => p.slug));
+  const seenPeerSlugs = new Set<string>();
+  const relatedPeerCandidates = (altHub?.candidates ?? [])
+    .filter((cand) => {
+      if (
+        cand.alt_slug === part.slug ||
+        !validPartSlugs.has(cand.alt_slug) ||
+        seenPeerSlugs.has(cand.alt_slug)
+      ) {
+        return false;
+      }
+      seenPeerSlugs.add(cand.alt_slug);
+      return true;
+    })
+    .slice(0, 4);
   const specRows = buildSpecRows(part);
   const keyKpis = buildKeyKpis(part);
   const pagePath = `/en/part/${part.slug}`;
@@ -686,6 +701,45 @@ export default async function PartDetailPage({
                   </Link>
                 );
               })}
+            </div>
+          )}
+
+          {relatedPeerCandidates.length > 0 && (
+            <div className="border-t border-slate-200 pt-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Related Verified OPN Specs
+                </h3>
+                <span className="font-mono text-[11px] text-slate-500">
+                  Top {relatedPeerCandidates.length} ranked peer{relatedPeerCandidates.length === 1 ? '' : 's'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {relatedPeerCandidates.map((cand) => {
+                  const style = getCompatibilityStyle(cand.compatibility_level);
+                  return (
+                    <Link
+                      key={cand.alt_slug}
+                      href={`/en/part/${cand.alt_slug}`}
+                      className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 hover:border-sky-500 hover:bg-white transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono text-xs font-bold text-slate-950 truncate">
+                          {cand.alt_opn}
+                        </div>
+                        <div className="text-[11px] text-slate-600 truncate">
+                          {cand.package_code} · {cand.manufacturer}
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold ${style.badgeBg} ${style.badgeText} ${style.badgeBorder}`}
+                      >
+                        {style.tierCode}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           )}
         </section>

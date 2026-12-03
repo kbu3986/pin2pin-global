@@ -8,10 +8,14 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_GSC_SITE_URL,
+  DEFAULT_PILOT_DAYS_ELAPSED,
   GA4_READONLY_SCOPE,
   GSC_READONLY_SCOPE,
   OAUTH_TOKEN_URL,
+  PILOT_LAUNCH_DATE,
+  computePilotDaysElapsed,
   createServiceAccountJwt,
+  detectLocalDevTraffic,
   evaluatePin2PinKpis,
   exchangeJwtForAccessToken,
   fetchGa4Summary,
@@ -439,5 +443,128 @@ describe('Headless Telemetry Reporter (scripts/telemetry-report.mjs)', () => {
     });
     assert.ok(stdout.includes('Pin2Pin Global Headless Telemetry Diagnostics'));
     assert.ok(!stdout.includes(pemFirstLine));
+  });
+
+  it('computes UTC pilot days elapsed from 2026-11-22 launch and clamps pre-launch dates to 0', () => {
+    assert.equal(PILOT_LAUNCH_DATE, '2026-11-22');
+    assert.equal(DEFAULT_PILOT_DAYS_ELAPSED, 10);
+
+    assert.equal(computePilotDaysElapsed(new Date('2026-12-03T00:00:00Z')), 11);
+    assert.equal(computePilotDaysElapsed(new Date('2026-12-03T23:59:59Z')), 11);
+    assert.equal(computePilotDaysElapsed('2026-12-03'), 11);
+    assert.equal(computePilotDaysElapsed(new Date('2026-12-13T00:00:00Z')), 21);
+    assert.equal(computePilotDaysElapsed('2026-12-13'), 21);
+    assert.equal(computePilotDaysElapsed(new Date('2026-11-22T00:00:00Z')), 0);
+    assert.equal(computePilotDaysElapsed(new Date('2026-11-21T23:59:59Z')), 0);
+    assert.equal(computePilotDaysElapsed(new Date('2026-10-01T00:00:00Z')), 0);
+    assert.equal(computePilotDaysElapsed(new Date('2026-12-10T00:00:00Z'), '2026-12-01'), 9);
+  });
+
+  it('detects localhost/dev GA4 traffic contamination outside non-root base paths and surfaces warnings only when >0', () => {
+    const mixedGa4 = {
+      propertyId: '111222333',
+      days: 7,
+      totals: {
+        activeUsers: 12,
+        screenPageViews: 37,
+        sessions: 14,
+        eventCount: 90,
+        keyEvents: 1,
+        userEngagementDuration: 960,
+        avgEngagementSec: 80,
+      },
+      channels: [{ channel: 'Direct', sessions: 14, activeUsers: 12, screenPageViews: 37 }],
+      topCountries: [],
+      topPages: [
+        { pagePath: '/pin2pin-global/en/', screenPageViews: 15, activeUsers: 5, sessions: 6 },
+        { pagePath: '/pin2pin-global', screenPageViews: 5, activeUsers: 2, sessions: 2 },
+        { pagePath: '/en/', screenPageViews: 12, activeUsers: 3, sessions: 4 },
+        {
+          pagePath: '/en/part/xc6206p332mr-g/',
+          screenPageViews: 5,
+          activeUsers: 2,
+          sessions: 2,
+        },
+      ],
+      topEvents: [],
+    };
+
+    const detected = detectLocalDevTraffic(mixedGa4, DEFAULT_GSC_SITE_URL);
+    assert.equal(detected.basePath, '/pin2pin-global/');
+    assert.equal(detected.suspiciousPages.length, 2);
+    assert.deepEqual(
+      detected.suspiciousPages.map((p) => p.pagePath),
+      ['/en/', '/en/part/xc6206p332mr-g/'],
+    );
+    assert.equal(detected.suspiciousViews, 17);
+
+    // Prefix fallback when siteUrl is root host + pathPrefix
+    const viaPrefix = detectLocalDevTraffic(
+      mixedGa4,
+      'https://kbu3986.github.io/',
+      '/pin2pin-global/',
+    );
+    assert.equal(viaPrefix.basePath, '/pin2pin-global/');
+    assert.equal(viaPrefix.suspiciousViews, 17);
+
+    // Root domain siteUrl (no non-root base path) does not flag `/en/`
+    const rootDomainResult = detectLocalDevTraffic(mixedGa4, 'https://pin2pin.dev/');
+    assert.equal(rootDomainResult.basePath, '/');
+    assert.equal(rootDomainResult.suspiciousViews, 0);
+    assert.deepEqual(rootDomainResult.suspiciousPages, []);
+
+    // Clean production-only GA4 traffic produces 0 suspicious views and no warning in report
+    const cleanGa4 = {
+      ...mixedGa4,
+      topPages: [
+        { pagePath: '/pin2pin-global/en/', screenPageViews: 15, activeUsers: 5, sessions: 6 },
+        { pagePath: '/pin2pin-global/', screenPageViews: 5, activeUsers: 2, sessions: 2 },
+      ],
+    };
+    const cleanDetected = detectLocalDevTraffic(cleanGa4, DEFAULT_GSC_SITE_URL);
+    assert.equal(cleanDetected.suspiciousViews, 0);
+    assert.deepEqual(cleanDetected.suspiciousPages, []);
+
+    const cleanGate = evaluatePin2PinKpis({
+      ga4: cleanGa4,
+      gsc: null,
+      pilotDaysElapsed: 11,
+      siteUrl: DEFAULT_GSC_SITE_URL,
+    });
+    assert.equal(cleanGate.localDevTraffic.suspiciousViews, 0);
+    assert.ok(!cleanGate.reasons.some((r) => r.includes('로컬 개발 트래픽')));
+    const cleanMd = formatMarkdownReport({
+      ga4: cleanGa4,
+      gsc: null,
+      gate: cleanGate,
+      siteUrl: DEFAULT_GSC_SITE_URL,
+      propertyId: '111222333',
+    });
+    assert.ok(!cleanMd.includes('로컬 개발 트래픽 혼입 경고'));
+
+    // Contaminated traffic surfaces warning cleanly in evaluatePin2PinKpis and formatMarkdownReport
+    const dirtyGate = evaluatePin2PinKpis({
+      ga4: mixedGa4,
+      gsc: null,
+      pilotDaysElapsed: 11,
+      siteUrl: DEFAULT_GSC_SITE_URL,
+    });
+    assert.equal(dirtyGate.pilotDaysElapsed, 11);
+    assert.equal(dirtyGate.localDevTraffic.suspiciousViews, 17);
+    assert.ok(dirtyGate.reasons.some((r) => r.includes('로컬 개발 트래픽') && r.includes('17 PV')));
+
+    const dirtyMd = formatMarkdownReport({
+      ga4: mixedGa4,
+      gsc: null,
+      gate: dirtyGate,
+      siteUrl: DEFAULT_GSC_SITE_URL,
+      propertyId: '111222333',
+    });
+    assert.ok(dirtyMd.includes('로컬 개발 트래픽 혼입 경고'));
+    assert.ok(dirtyMd.includes('/pin2pin-global/'));
+    assert.ok(dirtyMd.includes('`/en/`'));
+    assert.ok(dirtyMd.includes('D+11'));
+    assert.ok(!dirtyMd.includes('NaN'));
+    assert.ok(!dirtyMd.includes('undefined'));
   });
 });

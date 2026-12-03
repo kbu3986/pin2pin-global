@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronRight, Lock, ShieldCheck } from 'lucide-react';
-import { getBomIndexParts, getSiteConfig } from '@/lib/data-loader';
+import { ArrowRight, ChevronRight, Lock, ShieldCheck } from 'lucide-react';
+import {
+  getAllAltHubs,
+  getAllParts,
+  getAllVsComparisons,
+  getBomIndexParts,
+  getSiteConfig,
+} from '@/lib/data-loader';
 import { BomCheckerClient } from '@/components/tools/BomCheckerClient';
 import { DisclaimerStrip } from '@/components/DisclaimerStrip';
 import { ErrorReportButton } from '@/components/ErrorReportButton';
@@ -11,6 +17,7 @@ import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildSoftwareAppJsonLd,
+  getCompatibilityStyle,
 } from '@/lib/format';
 
 const siteConfig = getSiteConfig();
@@ -24,8 +31,121 @@ export const metadata: Metadata = buildPageMetadata({
     'Audit KiCad, Altium, PADS, and JLCPCB BOM CSVs locally in browser memory. Flag EOL parts, footprint conflicts, ESR/pinout traps, and drop-in candidates.',
 });
 
+interface AuditedLinkCard {
+  href: string;
+  title: string;
+  badge: string;
+  badgeClass: string;
+  kindLabel: string;
+  note: string;
+}
+
+const FEATURED_AUDIT_TARGETS: ReadonlyArray<{
+  kind: 'part' | 'vs' | 'alt';
+  slug: string;
+  note: string;
+}> = [
+  {
+    kind: 'part',
+    slug: 'ams1117-3-3',
+    note: 'SOT-223-3 tab ties to VOUT and requires a 22 µF solid tantalum output capacitor (not MLCC-stable).',
+  },
+  {
+    kind: 'vs',
+    slug: 'ams1117-3-3-vs-lm2937imp-3-3-nopb',
+    note: 'Identical SOT-223-3 outline with reversed pins and VOUT-vs-GND thermal tab — soldering onto 1117 pads shorts VOUT to GND.',
+  },
+  {
+    kind: 'part',
+    slug: 'lm2576sx-5-0-nopb',
+    note: 'Matches LM2596 TO-263-5 pinout, but runs at 52 kHz (100 µH inductor) and its active-low ON/OFF pin must not float.',
+  },
+  {
+    kind: 'vs',
+    slug: 'lm358dr-vs-lm393dr',
+    note: 'Identical dual SOIC-8 pinout, but push-pull linear op-amp vs uncompensated open-collector comparator needing a pull-up.',
+  },
+  {
+    kind: 'vs',
+    slug: 'tps54302ddcr-vs-tps563201ddcr',
+    note: 'Same SOT-23-6 buck footprint, but Vin max drops from 28 V to 17 V, Vout max drops to 7 V, and Vref shifts 0.596 V → 0.768 V.',
+  },
+  {
+    kind: 'vs',
+    slug: 'tps610994drvr-vs-tps61099drvr',
+    note: 'Same WSON-6 boost family: fixed 3.3 V TPS610994 grounds Pin 3 (FB), while adjustable TPS61099 requires an R1/R2 divider.',
+  },
+  {
+    kind: 'vs',
+    slug: 'ap7313-33sag-7-vs-ap7313-33srg-7',
+    note: 'Single-letter SA vs SR ordering suffix reverses SOT-23-3 Pin 1 (VIN) and Pin 3 (GND) on the exact same footprint.',
+  },
+  {
+    kind: 'alt',
+    slug: 'ams1117-3-3-alternatives',
+    note: 'Ranked SOT-223-3 and linear regulator replacements screened for thermal tab net and MLCC stability.',
+  },
+  {
+    kind: 'alt',
+    slug: 'lm358dr-alternatives',
+    note: 'Ranked dual SOIC-8 op-amp replacements compared on rail-to-rail swing, Vos, GBWP, and supply ceiling.',
+  },
+  {
+    kind: 'alt',
+    slug: 'tps54302ddcr-alternatives',
+    note: 'Ranked SOT-23-6 synchronous buck candidates checked for EN abs-max voltage, fsw, and Vin/Vout limits.',
+  },
+];
+
+function buildFrequentlyAuditedItems(): AuditedLinkCard[] {
+  const partMap = new Map(getAllParts().map((p) => [p.slug, p]));
+  const vsMap = new Map(getAllVsComparisons().map((v) => [v.slug, v]));
+  const altMap = new Map(getAllAltHubs().map((a) => [a.slug, a]));
+
+  const items: AuditedLinkCard[] = [];
+  for (const target of FEATURED_AUDIT_TARGETS) {
+    if (target.kind === 'part') {
+      const part = partMap.get(target.slug);
+      if (!part) continue;
+      items.push({
+        href: `/en/part/${part.slug}`,
+        title: part.opn,
+        badge: part.package.code,
+        badgeClass: 'bg-slate-100 text-slate-800 border-slate-300',
+        kindLabel: 'OPN Pinout',
+        note: target.note,
+      });
+    } else if (target.kind === 'vs') {
+      const vs = vsMap.get(target.slug);
+      if (!vs) continue;
+      const style = getCompatibilityStyle(vs.compatibility_level);
+      items.push({
+        href: `/en/vs/${vs.slug}`,
+        title: `${vs.part_a_opn} vs ${vs.part_b_opn}`,
+        badge: `${style.tierCode}: ${style.shortLabel}`,
+        badgeClass: `${style.badgeBg} ${style.badgeText} ${style.badgeBorder}`,
+        kindLabel: '1:1 Pin Diff',
+        note: target.note,
+      });
+    } else {
+      const alt = altMap.get(target.slug);
+      if (!alt) continue;
+      items.push({
+        href: `/en/alt/${alt.slug}`,
+        title: `${alt.target_opn} Alternatives`,
+        badge: `${alt.candidates.length} ranked`,
+        badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+        kindLabel: 'Alt Hub',
+        note: target.note,
+      });
+    }
+  }
+  return items;
+}
+
 export default function BomCheckerPage() {
   const bomParts = getBomIndexParts();
+  const frequentlyAudited = buildFrequentlyAuditedItems();
   const proWaitlistUrl =
     siteConfig.monetization.bom_pro_waitlist_url || siteConfig.error_report_issue_url;
   const pagePath = '/en/tools/bom-checker';
@@ -176,6 +296,59 @@ export default function BomCheckerPage() {
           </ul>
         </div>
       </section>
+
+      {frequentlyAudited.length > 0 && (
+        <section
+          aria-labelledby="bom-frequently-audited-h"
+          className="rounded-lg border border-slate-200 bg-white p-5 space-y-3.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="space-y-0.5">
+              <h2 id="bom-frequently-audited-h" className="text-base font-bold text-slate-950">
+                Frequently Audited OPNs &amp; Pinout Traps
+              </h2>
+              <p className="text-xs text-slate-600">
+                Datasheet-verified pinouts, high-risk same-package conflicts, and ranked replacement hubs commonly flagged during BOM reviews.
+              </p>
+            </div>
+            <Link href="/en/catalog" className="text-xs font-semibold text-sky-700 hover:underline">
+              Full OPN Catalog →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {frequentlyAudited.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group rounded-md border border-slate-200 bg-slate-50/70 p-3 hover:border-sky-600 hover:bg-white transition-colors flex flex-col justify-between gap-1.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white shrink-0">
+                      {item.kindLabel}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-slate-950 group-hover:text-sky-800 truncate">
+                      {item.title}
+                    </span>
+                  </div>
+                  <span
+                    className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold shrink-0 ${item.badgeClass}`}
+                  >
+                    {item.badge}
+                  </span>
+                </div>
+                <div className="flex items-end justify-between gap-2">
+                  <p className="text-[11px] text-slate-700 leading-relaxed">{item.note}</p>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-sky-700 group-hover:translate-x-0.5 transition-all"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <LabGearAffiliate siteConfig={siteConfig} category="ldo" />
     </div>

@@ -9,7 +9,10 @@ export const DEFAULT_GA4_MEASUREMENT_ID = 'G-Q51M6YDXDR';
 export const DEFAULT_TELEMETRY_DAYS = 7;
 export const DEFAULT_GSC_DAYS = 28;
 export const DEFAULT_SITEMAP_EXPECTED_URLS = 489;
+export const PILOT_LAUNCH_DATE = '2026-11-22';
 export const DEFAULT_PILOT_DAYS_ELAPSED = 10;
+
+const MS_PER_UTC_DAY = 24 * 60 * 60 * 1000;
 
 export const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 export const GA4_READONLY_SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
@@ -136,6 +139,118 @@ function buildUtcDateRange(days, now = new Date()) {
   return {
     startDate: formatUtcDate(start),
     endDate: formatUtcDate(end),
+  };
+}
+
+function parseUtcDayStartMs(input) {
+  if (input instanceof Date) {
+    if (Number.isNaN(input.getTime())) return null;
+    return Date.UTC(input.getUTCFullYear(), input.getUTCMonth(), input.getUTCDate());
+  }
+  if (typeof input === 'string') {
+    const trimmed = input.trim();
+    const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+    if (dateOnlyMatch) {
+      return Date.UTC(
+        Number(dateOnlyMatch[1]),
+        Number(dateOnlyMatch[2]) - 1,
+        Number(dateOnlyMatch[3]),
+      );
+    }
+    const parsed = new Date(trimmed);
+    if (Number.isNaN(parsed.getTime())) return null;
+    return Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate());
+  }
+  if (typeof input === 'number' && Number.isFinite(input)) {
+    const parsed = new Date(input);
+    if (Number.isNaN(parsed.getTime())) return null;
+    return Date.UTC(parsed.getUTCFullYear(), parsed.getUTCMonth(), parsed.getUTCDate());
+  }
+  return null;
+}
+
+/**
+ * Computes whole UTC days elapsed since launchDateIso (clamped to >= 0).
+ */
+export function computePilotDaysElapsed(now = new Date(), launchDateIso = PILOT_LAUNCH_DATE) {
+  const nowUtcMs = parseUtcDayStartMs(now);
+  const launchUtcMs = parseUtcDayStartMs(launchDateIso);
+  if (nowUtcMs === null || launchUtcMs === null) {
+    return DEFAULT_PILOT_DAYS_ELAPSED;
+  }
+  const diffDays = Math.floor((nowUtcMs - launchUtcMs) / MS_PER_UTC_DAY);
+  return Math.max(0, diffDays);
+}
+
+function resolveSiteBasePath(siteUrl = DEFAULT_GSC_SITE_URL, pathPrefix = '') {
+  let pathname = '/';
+  const rawSite = String(siteUrl ?? '').trim();
+  if (/^https?:\/\//i.test(rawSite)) {
+    try {
+      pathname = new URL(rawSite).pathname || '/';
+    } catch {
+      pathname = '/';
+    }
+  } else if (rawSite.startsWith('/')) {
+    pathname = rawSite;
+  }
+
+  const trimmedSitePath = pathname.replace(/^\/+|\/+$/g, '');
+  if (trimmedSitePath) {
+    return `/${trimmedSitePath}/`;
+  }
+
+  const cleanPrefix = normalizePathPrefix(pathPrefix);
+  if (cleanPrefix) {
+    const trimmedPrefix = cleanPrefix.replace(/^\/+|\/+$/g, '');
+    if (trimmedPrefix) {
+      return `/${trimmedPrefix}/`;
+    }
+  }
+
+  return '/';
+}
+
+/**
+ * Detects potential localhost/dev GA4 traffic contamination when siteUrl has a non-root base path
+ * (e.g., `/pin2pin-global/`) by flagging topPages paths that do not start with that base path.
+ */
+export function detectLocalDevTraffic(ga4, siteUrl = DEFAULT_GSC_SITE_URL, pathPrefix = '') {
+  const basePath = resolveSiteBasePath(siteUrl, pathPrefix);
+  if (basePath === '/' || !ga4 || !Array.isArray(ga4.topPages)) {
+    return { suspiciousPages: [], suspiciousViews: 0, basePath };
+  }
+
+  const basePathNoSlash = basePath.slice(0, -1);
+  const suspiciousPages = [];
+  let suspiciousViews = 0;
+
+  for (const entry of ga4.topPages) {
+    const rawPath = String(entry?.pagePath ?? '').trim();
+    if (!rawPath) continue;
+
+    const matchesBase =
+      rawPath === basePathNoSlash ||
+      rawPath.startsWith(basePath) ||
+      rawPath.startsWith(`${basePathNoSlash}?`) ||
+      rawPath.startsWith(`${basePathNoSlash}#`);
+
+    if (!matchesBase) {
+      const views = toFiniteNumber(entry?.screenPageViews, 0);
+      suspiciousPages.push({
+        pagePath: rawPath,
+        screenPageViews: views,
+        activeUsers: toFiniteNumber(entry?.activeUsers, 0),
+        sessions: toFiniteNumber(entry?.sessions, 0),
+      });
+      suspiciousViews += views;
+    }
+  }
+
+  return {
+    suspiciousPages,
+    suspiciousViews,
+    basePath,
   };
 }
 
@@ -878,8 +993,11 @@ export function evaluatePin2PinKpis({
   gsc = null,
   submittedUrls = DEFAULT_SITEMAP_EXPECTED_URLS,
   pilotDaysElapsed = DEFAULT_PILOT_DAYS_ELAPSED,
+  siteUrl = gsc?.siteUrl || DEFAULT_GSC_SITE_URL,
+  pathPrefix = gsc?.pathPrefix || '',
 } = {}) {
   const safePilotDays = toNonNegativeInt(pilotDaysElapsed, DEFAULT_PILOT_DAYS_ELAPSED);
+  const localDevTraffic = detectLocalDevTraffic(ga4, siteUrl, pathPrefix);
 
   const gscSubmitted =
     typeof gsc?.sitemapTotals?.submitted === 'number' && gsc.sitemapTotals.submitted > 0
@@ -1017,13 +1135,25 @@ export function evaluatePin2PinKpis({
     reasons.push(`GA4 오가닉 검색(Organic Search) 세션 비중: ${organicSharePct}%.`);
   }
 
+  if (localDevTraffic.suspiciousViews > 0) {
+    const samplePaths = localDevTraffic.suspiciousPages
+      .slice(0, 3)
+      .map((p) => `\`${p.pagePath}\``)
+      .join(', ');
+    reasons.push(
+      `GA4 로컬 개발 트래픽 혼입 감지: 기준 경로(\`${localDevTraffic.basePath}\`) 외 ${localDevTraffic.suspiciousPages.length}개 경로에서 ${localDevTraffic.suspiciousViews.toLocaleString('en-US')} PV 발생(${samplePaths}). localhost 테스트 유입 및 호스트 가드를 점검하세요.`,
+    );
+  }
+
   return {
     verdict,
+    pilotDaysElapsed: safePilotDays,
     indexRatePct,
     monthlyProjectedPv,
     organicSharePct,
     avgEngagementSec,
     pendingSitemaps,
+    localDevTraffic,
     reasons,
   };
 }
@@ -1074,7 +1204,10 @@ export function formatMarkdownReport({
   gscDays = DEFAULT_GSC_DAYS,
   errors = [],
 } = {}) {
-  const effectiveGate = gate || evaluatePin2PinKpis({ ga4, gsc });
+  const effectiveGate = gate || evaluatePin2PinKpis({ ga4, gsc, siteUrl, pathPrefix });
+  const localDevTraffic =
+    effectiveGate.localDevTraffic || detectLocalDevTraffic(ga4, siteUrl, pathPrefix);
+  const effectivePilotDays = effectiveGate.pilotDaysElapsed ?? DEFAULT_PILOT_DAYS_ELAPSED;
   const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
   const lines = [];
 
@@ -1088,6 +1221,9 @@ export function formatMarkdownReport({
   }
   lines.push(
     `| **GA4 속성 ID** | ${propertyId ? `\`${escapeCell(propertyId)}\`` : `미설정 (선택 항목 · \`${DEFAULT_GA4_MEASUREMENT_ID}\`)`} |`,
+  );
+  lines.push(
+    `| **파일럿 경과 일수** | D+${fmtInt(effectivePilotDays)} (런칭 \`${PILOT_LAUNCH_DATE}\` 기준 · D+21 게이트) |`,
   );
   lines.push(
     `| **조회 기간** | GSC 최근 ${fmtInt(gsc?.days ?? gscDays)}일${ga4 ? ` · GA4 최근 ${fmtInt(ga4.days ?? days)}일` : ' · GA4 생략(미설정)'} |`,
@@ -1221,6 +1357,17 @@ export function formatMarkdownReport({
       `| ${fmtInt(ga4.totals?.activeUsers)} | ${fmtInt(ga4.totals?.screenPageViews)} | ${fmtInt(ga4.totals?.sessions)} | ${fmtSec(ga4.totals?.avgEngagementSec)} | ${fmtInt(ga4.totals?.eventCount)} | ${fmtInt(ga4.totals?.keyEvents)} |`,
     );
     lines.push('');
+
+    if (localDevTraffic.suspiciousViews > 0) {
+      const samplePaths = localDevTraffic.suspiciousPages
+        .slice(0, 3)
+        .map((p) => `\`${escapeCell(p.pagePath)}\``)
+        .join(', ');
+      lines.push(
+        `- **로컬 개발 트래픽 혼입 경고** – 기준 경로(\`${escapeCell(localDevTraffic.basePath)}\`) 외 ${fmtInt(localDevTraffic.suspiciousPages.length)}개 경로에서 ${fmtInt(localDevTraffic.suspiciousViews)} PV가 감지되었습니다(${samplePaths}). 프로덕션 호스트 외 GA4 전송 차단 상태를 확인하세요.`,
+      );
+      lines.push('');
+    }
 
     if (Array.isArray(ga4.channels) && ga4.channels.length > 0) {
       lines.push('#### 유입 채널별 현황');
@@ -1517,7 +1664,7 @@ function printUsage() {
       'Options:',
       '  --doctor                 Verify env vars and service account JSON without printing secrets',
       '  --days <n>               Lookback window in days (default: GA4 7d, GSC 28d)',
-      '  --pilot-days <n>         Pilot days elapsed for 21-day KPI gate (default: 10)',
+      `  --pilot-days <n>         Pilot days elapsed for 21-day KPI gate (default: auto from ${PILOT_LAUNCH_DATE})`,
       '  --property <id>          Override PIN2PIN_GA4_PROPERTY_ID (numeric ID, or "none" to skip)',
       '  --site <url>             Override PIN2PIN_GSC_SITE_URL',
       '  --path-prefix <prefix>   Override PIN2PIN_GSC_PATH_PREFIX (e.g. /pin2pin-global/)',
@@ -1552,7 +1699,7 @@ export async function runCli(
     cli.pilotDays ??
     toNonNegativeInt(
       pickEnvValue(env, fileEnv, ['PIN2PIN_PILOT_DAYS_ELAPSED']),
-      DEFAULT_PILOT_DAYS_ELAPSED,
+      computePilotDaysElapsed(),
     );
 
   if (cli.doctor) {
@@ -1638,6 +1785,8 @@ export async function runCli(
     gsc,
     submittedUrls: config.sitemapExpectedUrls,
     pilotDaysElapsed,
+    siteUrl,
+    pathPrefix,
   });
 
   const generatedAt = new Date().toISOString();
@@ -1648,6 +1797,7 @@ export async function runCli(
           siteUrl,
           pathPrefix: pathPrefix || null,
           propertyId: propertyId || null,
+          pilotDaysElapsed,
           days: { ga4: propertyId ? ga4Days : null, gsc: gscDays },
           ga4,
           gsc,

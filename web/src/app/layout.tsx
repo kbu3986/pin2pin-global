@@ -47,6 +47,10 @@ export default function RootLayout({
     ''
   ).trim();
 
+  const ga4LoaderScript = ga4Id
+    ? `(function(){if(['kbu3986.github.io','pin2pin.dev','www.pin2pin.dev'].indexOf(window.location.hostname.toLowerCase().replace(/\\.$/,''))!==-1){window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;var s=document.createElement('script');s.async=true;s.src=${JSON.stringify(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`)};document.head.appendChild(s);gtag('js',new Date());gtag('config',${JSON.stringify(ga4Id).replace(/</g, '\\u003c')},{anonymize_ip:true});}})();`
+    : '';
+
   const rawBasePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').trim().replace(/\/+$/, '');
   const basePath =
     rawBasePath && rawBasePath !== '/'
@@ -80,18 +84,12 @@ export default function RootLayout({
         />
         {/* AdSense Auto Ads is intentionally NOT loaded here: it lives in app/en/layout.tsx so that
             404.html and the root redirect index.html (thin / no-content pages) never serve ads. */}
-        {ga4Id && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(ga4Id)},{anonymize_ip:true});`,
-              }}
-            />
-          </>
+        {ga4LoaderScript && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: ga4LoaderScript,
+            }}
+          />
         )}
       </head>
       <body>{children}</body>
