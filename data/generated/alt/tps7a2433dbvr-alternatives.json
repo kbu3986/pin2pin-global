@@ -4,7 +4,7 @@
   "target_slug": "tps7a2433dbvr",
   "target_opn": "TPS7A2433DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2433DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 41 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2433DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps70933dbvr",
@@ -18,6 +18,20 @@
       "score": 68,
       "key_advantage": "Lower Iq (1.3 µA vs 2 µA); Higher Vin,max (30 V vs 18 V)",
       "key_tradeoff": "Lower Iout (150 mA vs 200 mA); Higher dropout (960 mV vs 160 mV)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "ncp718asn330t1g",
+      "alt_opn": "NCP718ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 66,
+      "key_advantage": "Higher Iout (300 mA vs 200 mA); Higher Vin,max (24 V vs 18 V)",
+      "key_tradeoff": "Higher Iq (4 µA vs 2 µA); Higher dropout (275 mV vs 160 mV)",
       "vs_slug": null
     },
     {
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv70233dbvr",
-      "alt_opn": "TLV70233DBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 63,
-      "key_advantage": "Higher Iout (300 mA vs 200 mA)",
-      "key_tradeoff": "Higher Iq (35 µA vs 2 µA); Lower Vin,max (5.5 V vs 18 V)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps76333dbvr",
       "alt_opn": "TPS76333DBVR",
       "manufacturer": "Texas Instruments",
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (18 V rec / 20 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-02"
+  "generated_at": "2026-12-03"
 }

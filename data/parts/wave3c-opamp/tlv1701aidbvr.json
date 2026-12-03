@@ -1,0 +1,200 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV1701AIDBVR",
+  "slug": "tlv1701aidbvr",
+  "family": "TLV1701",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C Specified; -55°C to +150°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv1701.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV1701",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS589D (December 2013 – Revised June 2015)",
+    "verified_at": "2026-12-03",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 39
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (5-Pin SOT-23)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 233.1,
+      "page": 6,
+      "condition": "TLV1701 DBV (SOT-23, 5 pins) package (note: distinct from DRL SOT553 = 271.5 °C/W and DCK SC70 = 283.6 °C/W in Section 7.4)",
+      "table_ref": "Section 7.4 Thermal Information: TLV1701"
+    },
+    "theta_jc_c_per_w": {
+      "value": 156.4,
+      "page": 6,
+      "condition": "RθJC(top), TLV1701 DBV (SOT-23, 5 pins) package (RθJB = 60.6 °C/W, ψJT = 35.7 °C/W, ψJB = 59.7 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 7.4 Thermal Information: TLV1701"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Maximum junction temperature TJ = 150°C (operating range -55°C to +150°C; specified over -40°C to +125°C)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Noninverting comparator input (U-pinout matching LMV331IDBVR: Pin 1 is IN+, NOT OUT; rail-to-rail VCM = V- to V+)."
+      },
+      {
+        "pin": 2,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply / ground."
+      },
+      {
+        "pin": 3,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting comparator input (rail-to-rail VCM = V- to V+; diode-clamped to rails, limit overdrive current <= 10 mA)."
+      },
+      {
+        "pin": 4,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Open-collector comparator output (sinks only; requires external pull-up resistor up to +36 V above V- regardless of V+)."
+      },
+      {
+        "pin": 5,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.2 V to 36 V single or ±1.1 V to ±18 V dual; 40 V abs max)."
+      }
+    ],
+    "pinout_source_page": 5,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 6,
+      "condition": "Absolute maximum supply voltage: +40 V single supply (±20 V dual supply)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.2,
+      "page": 6,
+      "condition": "Minimum recommended and specified supply voltage VS = (VS+) - (VS-): 2.2 V single supply (±1.1 V dual)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 6,
+      "condition": "Maximum recommended and specified supply voltage VS = (VS+) - (VS-): 36 V single supply (±18 V dual)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 560,
+      "page": 7,
+      "condition": "Low-to-high propagation delay tpLH = 560 ns typ (high-to-low tpHL = 460 ns typ; tR = 365 ns typ, tF = 240 ns typ) at TA = 25°C, VS = 2.2 V to 36 V, 100 mV overdrive, CL = 15 pF, RPULLUP = 5.1 kΩ, VS = VPULLUP",
+      "table_ref": "Section 7.7 Switching Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 3.5,
+      "page": 7,
+      "condition": "±0.5 mV typ / ±3.5 mV max at TA = 25°C, VS = 2.2 V (±0.3 mV / 300 µV typ, ±2.5 mV max at TA = 25°C, VS = 36 V; ±5.5 mV max over -40°C to +125°C; drift ±4 µV/°C typ / ±20 µV/°C max)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 5000,
+      "page": 7,
+      "condition": "5 nA (5000 pA) typ / 15 nA max at TA = 25°C (20 nA max over -40°C to +125°C; input offset current IOS = 0.5 nA typ)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 55,
+      "page": 7,
+      "condition": "55 µA typ / 75 µA max per channel at TA = 25°C, IO = 0 A (100 µA max over -40°C to +125°C)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": false,
+    "output_type": "open-collector",
+    "cmrr_typ_db": null,
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 20,
+      "page": 7,
+      "condition": "20 mA typ short-circuit sink current (open-collector sinks only; output leakage 70 nA typ when VIN+ > VIN-; continuous short-circuit to ground rated per p.6 footnote 3)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "U-Pinout SOT-23-5 (Pin 1 = IN+, Pin 4 = OUT) Matches LMV331 — Incompatible With TLV3201 & TLV7011",
+      "severity": "CRITICAL",
+      "detail": "TLV1701AIDBVR uses the U-pinout (1=IN+, 2=V-, 3=IN-, 4=OUT, 5=V+, p.5), matching LMV331IDBVR and LMV321IDBVR, whereas TLV3201AIDBVR, TLV7011DBVR, and TLV3501AIDBVR put OUT on Pin 1 and IN+ on Pin 3. Installing TLV1701AIDBVR on a Pin-1-OUT SOT-23-5 footprint shorts the comparator output directly onto an input net.",
+      "page": 5
+    },
+    {
+      "title": "Open-Collector Output Needs External Pull-Up & Has Up to 900 mV Low Saturation (Not Push-Pull)",
+      "severity": "CRITICAL",
+      "detail": "TLV1701AIDBVR has an open-collector output that only sinks current (20 mA typ short-circuit sink, 70 nA typ off-state leakage, p.7) and requires an external pull-up resistor. While this enables wired-OR fault buses and level shifting up to +36 V above V- regardless of V+ (p.1), it cannot actively drive high, exhibits up to 600 mV (IO = 0 mA) to 900 mV (IO <= 4 mA) max low-state output voltage from V- at VS = 36 V (p.7), and leaves outputs floating without Rp.",
+      "page": 7
+    },
+    {
+      "title": "No Internal Hysteresis — External Feedback Rh Must Satisfy Rh > 100 × Rp to Avoid Threshold Error",
+      "severity": "WARNING",
+      "detail": "TLV1701 lacks built-in hysteresis, so noisy or slowly varying inputs cause output chatter unless external positive-feedback hysteresis (Rh) is added (Section 9.2, p.13–14). Section 9.2.2 (p.14) warns that the open-collector pull-up resistor Rp forms a voltage divider with Rh at logic high, requiring Rh > 100 × Rp to prevent upper-threshold error; Section 11.1 (p.15) also recommends 0.1 µF decoupling close to VS and optionally <=1000 pF across inputs for slow signals.",
+      "page": 14
+    },
+    {
+      "title": "5 nA (5000 pA) Input Bias Current & Diode-Clamped Inputs Limit High-Impedance Sources",
+      "severity": "WARNING",
+      "detail": "Unlike 1 pA CMOS comparators (e.g., TLV3201AIDBVR), TLV1701AIDBVR draws 5 nA typ / 15 nA max input bias current at 25°C (20 nA max over -40°C to +125°C, p.7), creating millivolt threshold shifts across >100 kΩ resistor dividers. While inputs exhibit no phase inversion beyond supply rails (Section 8.3.1, p.12), ESD clamps at (VS-) - 0.5 V and (VS+) + 0.5 V require series current limiting to <= 10 mA (p.6 footnote 2).",
+      "page": 7
+    },
+    {
+      "title": "SOT-23-5 Thermal Limit (RθJA = 233.1 °C/W) Under High-Voltage Sinking & 560 ns / 365 ns Switching Speed",
+      "severity": "INFO",
+      "detail": "In DBV (SOT-23-5, RθJA = 233.1 °C/W, p.6), sinking up to 20 mA short-circuit current from a 24 V–36 V pull-up rail rapidly drives TJ toward 150°C. Also note switching is governed by RPULLUP × CL (tpLH = 560 ns, tpHL = 460 ns, tR = 365 ns, tF = 240 ns at 100 mV overdrive, RPULLUP = 5.1 kΩ, CL = 15 pF, p.7)—more than 10x slower than push-pull TLV3201AIDBVR.",
+      "page": 6
+    }
+  ],
+  "typical_use_cases": [
+    "High-voltage (2.2 V to 36 V) overvoltage, undervoltage, and wired-OR window comparators in industrial 12 V / 24 V systems",
+    "Direct 36-V-capable rail-to-rail-input SOT-23-5 upgrade over 5.5 V LMV331IDBVR sharing the identical U-pinout",
+    "Cross-domain logic level translation pulling open-collector OUT to any rail up to +36 V above V- independent of supply voltage",
+    "Low-power (55 µA typ) zero-crossing detectors, overcurrent monitors, and single-relay drivers across -40°C to +125°C"
+  ],
+  "engineering_summary": "The Texas Instruments TLV1701AIDBVR is a 2.2 V to 36 V (±1.1 V to ±18 V, 40 V abs max), 55 µA micropower single rail-to-rail-input, open-collector comparator in SOT-23-5 (DBV, RθJA = 233.1 °C/W, -40°C to +125°C). Offering 560 ns typ L-to-H / 460 ns H-to-L delay, ±3.5 mV max offset at 2.2 V (±2.5 mV at 36 V), phase-inversion-free inputs, and level-shifting outputs pullable up to +36 V above V-, it matches LMV331IDBVR's U-pinout (Pin 1=IN+, Pin 4=OUT; incompatible with TLV3201/TLV7011) and requires an external pull-up, external hysteresis (Rh > 100×Rp), and margin for 5 nA typ bias current and up to 900 mV saturation.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 5, 6, 7, 17],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.17 (Package Option Addendum dated 29-Nov-2026) confirmed Active Production status for TLV1701AIDBVR (SOT-23 DBV 5-pin, 3000 LARGE T&R, NIPDAU | SN, MSL Level-1-260C-UNLIM, Op temp -40 to 125°C, marking 'ZAYF'; SBOS589D Dec 2013 – Rev. June 2015, 39 pages).",
+      "300 DPI PNG Vision on p.5 confirmed TLV1701 DBV (SOT-23-5) Top View U-pinout (1=IN+, 2=V-, 3=IN-, 4=OUT, 5=V+; no exposed pad — matches LMV331IDBVR, permuted on pins 1/3/4 vs TLV3201AIDBVR and TLV7011DBVR).",
+      "300 DPI PNG Vision on p.6 confirmed Abs Max (VS = +40 V / ±20 V, Vsignal = (VS-)-0.5 to (VS+)+0.5 V, Iin = ±10 mA, TJ = 150°C), Rec Op (2.2 V–36 V / ±1.1 V–±18 V, specified -40°C to +125°C), and Section 7.4 TLV1701 DBV (3rd column, SOT-23 5-pin) thermal metrics (RθJA = 233.1 °C/W, RθJC(top) = 156.4 °C/W, RθJB = 60.6 °C/W, RθJC(bot) = N/A).",
+      "300 DPI PNG Vision on p.7 confirmed Sections 7.6 & 7.7: VOS = ±0.5 mV typ / ±3.5 mV max at 2.2 V (±0.3 mV typ / ±2.5 mV max at 36 V; ±5.5 mV max over temp), VCM = (V-) to (V+) (rail_to_rail_in=true), IB = 5 nA (5000 pA) typ / 15 nA max (20 nA over temp), open-collector VO max = 600 mV (IO=0) / 900 mV (IO<=4 mA) at 36 V (rail_to_rail_out=false, output_type=open-collector), ISC sink = 20 mA typ, IQ = 55 µA typ / 75 µA max (100 µA over temp), tpLH = 560 ns / tpHL = 460 ns / tR = 365 ns / tF = 240 ns at 100 mV OD, RPULLUP = 5.1 kΩ, CL = 15 pF; CMRR not specified (null); Path A p.12–15 confirmed no phase inversion, Rh > 100×Rp hysteresis rule, and layout guidance."
+    ]
+  }
+}

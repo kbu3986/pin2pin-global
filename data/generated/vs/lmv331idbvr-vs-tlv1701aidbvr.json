@@ -1,0 +1,169 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lmv331idbvr-vs-tlv1701aidbvr",
+  "category": "opamp",
+  "part_a_slug": "lmv331idbvr",
+  "part_b_slug": "tlv1701aidbvr",
+  "part_a_opn": "LMV331IDBVR",
+  "part_b_opn": "TLV1701AIDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "1IN+",
+      "part_a_role": "IN_POS",
+      "part_b_name": "IN+",
+      "part_b_role": "IN_POS",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS pin (1IN+ vs IN+)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (GND vs V-)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "1IN-",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "IN-",
+      "part_b_role": "IN_NEG",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG pin (1IN- vs IN-)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "OUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT / OUT)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VCC+",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (VCC+ vs V+)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "comparator (open-collector)",
+      "part_b_value": "comparator (open-collector)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 · 1 ch (DBV, p.3)",
+      "part_b_value": "SOT-23-5 · 1 ch (DBV (5-Pin SOT-23), p.5)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.7 to 5.5 V (p.4)",
+      "part_b_value": "2.2 to 36 V (p.6)",
+      "winner": "B",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "5.5 V (p.4)",
+      "part_b_value": "40 V (p.6)",
+      "winner": "B",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "N/A (Comparator)",
+      "part_b_value": "N/A (Comparator)",
+      "winner": "CONTEXT",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "tpd: 300 ns (p.6)",
+      "part_b_value": "tpd: 560 ns (p.7)",
+      "winner": "A",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "7 mV (p.6)",
+      "part_b_value": "3.5 mV (p.7)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "5 pA (p.6)",
+      "part_b_value": "5000 pA (p.7)",
+      "winner": "A",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "26 µA/ch (p.6)",
+      "part_b_value": "55 µA/ch (p.7)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: No · OUT: No",
+      "part_b_value": "IN: Yes · OUT: No",
+      "winner": "B",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "Not specified · Not specified",
+      "part_b_value": "Not specified · Not specified",
+      "winner": "CONTEXT",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "224 °C/W (p.4) · 150 °C",
+      "part_b_value": "233.1 °C/W (p.6) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL SUPPLY VOLTAGE RATING: LMV331IDBVR is limited to 5.5 V max (5.5 V abs max, p.4) whereas TLV1701AIDBVR supports up to 36 V (40 V abs max, p.6). Installing a 5.5 V CMOS part on a 12 V–24 V rail causes instant breakdown.",
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (LMV331IDBVR: IN=Non-RR, OUT=Non-RR vs TLV1701AIDBVR: IN=RR, OUT=Non-RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 1000x (LMV331IDBVR: 5 pA p.6 vs TLV1701AIDBVR: 5000 pA p.7); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 2.1x (LMV331IDBVR: 26 µA/ch p.6 vs TLV1701AIDBVR: 55 µA/ch p.7); verify battery budget and total power dissipation across all channels.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: LMV331IDBVR has a lower Vs,abs,max rating (5.5 V, p.4) than TLV1701AIDBVR (40 V, p.6); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 5.5 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: LMV331IDBVR requires Vs,min >= 2.7 V (p.4) vs 2.2 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor."
+  ],
+  "engineering_verdict": "LMV331IDBVR (Texas Instruments, SOT-23-5) and TLV1701AIDBVR (Texas Instruments, SOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because supply voltage Vs,max drops >=20%; rail-to-rail input/output swing differs; input bias current Ib differs 1000x (significant input bias current delta — check high-impedance source error). Signal-chain deltas: propagation delay 300 ns (p.6) vs 560 ns (p.7), supply ceiling 5.5 V (p.4) vs 36 V (p.6), Vos 7 mV (p.6) vs 3.5 mV (p.7), Ib 1000x gap (5 vs 5000 pA). Primary bench gotchas to watch: LMV331IDBVR \"Reversed U-Pinout SOT-23-5 (Pin 1 = IN+, Pin 4 = OUT) — Incompatible With TLV3201 & TLV7011\" (p.3) and TLV1701AIDBVR \"U-Pinout SOT-23-5 (Pin 1 = IN+, Pin 4 = OUT) Matches LMV331 — Incompatible With TLV3201 & TLV7011\" (p.5). BOM decision: Choose LMV331IDBVR when high-impedance sensors require pA-class input bias (5 pA) or ultra-low supply current (26 µA/ch) is prioritized; choose TLV1701AIDBVR when supply rails exceed 5.5 V (rated up to 36 V). Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.5) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-03"
+}

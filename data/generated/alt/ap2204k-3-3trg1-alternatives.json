@@ -4,7 +4,7 @@
   "target_slug": "ap2204k-3-3trg1",
   "target_opn": "AP2204K-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP2204K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 41 same-category OPNs and shortlisted the top 14 ranked replacements (0 Level 1 Candidate Drop-In, 12 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP2204K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 14 ranked replacements (0 Level 1 Candidate Drop-In, 12 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps70933dbvr",
@@ -33,6 +33,20 @@
       "key_advantage": "Lower Iq (2 µA vs 20 µA); Higher Iout (200 mA vs 150 mA)",
       "key_tradeoff": "Lower Vin,max (18 V vs 24 V)",
       "vs_slug": "ap2204k-3-3trg1-vs-tps7a2433dbvr"
+    },
+    {
+      "alt_slug": "ncp718asn330t1g",
+      "alt_opn": "NCP718ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 71,
+      "key_advantage": "Lower Iq (4 µA vs 20 µA); Higher Iout (300 mA vs 150 mA)",
+      "key_tradeoff": "Verify θJA (235 °C/W) and latest onsemi datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "tps7a0533pdbvr",
@@ -103,20 +117,6 @@
       "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (260 mV vs 360 mV)",
       "key_tradeoff": "Higher Iq (35 µA vs 20 µA); Lower Vin,max (5.5 V vs 24 V)",
       "vs_slug": "ap2204k-3-3trg1-vs-tlv70233dbvr"
-    },
-    {
-      "alt_slug": "ap2112k-3-3trg1",
-      "alt_opn": "AP2112K-3.3TRG1",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 65,
-      "key_advantage": "Higher Iout (600 mA vs 150 mA); Lower dropout (250 mV vs 360 mV)",
-      "key_tradeoff": "Higher Iq (55 µA vs 20 µA); Lower Vin,max (6 V vs 24 V)",
-      "vs_slug": null
     },
     {
       "alt_slug": "ncp551sn33t1g",
@@ -209,5 +209,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (24 V rec / 38 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-02"
+  "generated_at": "2026-12-03"
 }

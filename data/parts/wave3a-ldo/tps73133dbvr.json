@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS73133DBVR",
+  "slug": "tps73133dbvr",
+  "family": "TPS731",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps731.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS731",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS034P (September 2003 – Revised April 2026)",
+    "verified_at": "2026-12-03",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 package (2.9 mm x 2.8 mm nom incl. pins, JEDEC MO-178, DBV0005A, 1.45 mm max height, p.1 & p.31) has no bottom exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 207.2,
+      "page": 4,
+      "condition": "Worst-case Legacy silicon DBV SOT-23-5 JEDEC RθJA = 207.2 °C/W (New silicon M3 improves to 185.2 °C/W; non-M3 TPS73133DBVR may ship with either Legacy CSO:DLN or New CSO:RFB silicon, Table 8-1 p.22)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 124.2,
+      "page": 4,
+      "condition": "Worst-case Legacy silicon DBV RθJC(top) = 124.2 °C/W (New silicon M3 is 82.9 °C/W; RθJB = 35 °C/W Legacy vs 53.1 °C/W New)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature -55°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 5.3 p.4; thermal shutdown TSD = 160°C typ / 140°C reset, p.5)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply pin (1.7 V to 5.5 V operating, 6.0 V abs max); input capacitor not required for stability, but 0.1 uF to 1 uF low-ESR ceramic recommended near pin (p.19)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; tie directly to PCB ground plane and capacitor return paths (p.20)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable input (>= 1.7 V ON, <= 0.5 V shutdown, 6.0 V abs max, no internal pull resistor); may tie to IN if shutdown unused, but see reverse-current and slow-ramp overshoot caveats (p.3, p.17)."
+      },
+      {
+        "pin": 4,
+        "name": "NR",
+        "role": "BYPASS",
+        "description": "Noise-reduction bypass pin on fixed-voltage TPS73133 (pin is FB on adjustable TPS73101); optional 0.01 uF ceramic cap to GND cuts output noise ~3.2x to 28.05 uVRMS (p.3, p.5, p.16)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (150 mA max); capacitor-free NMOS voltage-follower topology is stable with 0 uF or any capacitor type/ESR (p.1, p.3)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Absolute maximum input voltage VIN = -0.3 V to 6 V (note VOUT abs max is 5.5 V; suppress transients near 5.5 V DC operating max, Sec. 6.4.1 p.17)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 1.7,
+      "page": 4,
+      "condition": "Family recommended operating VIN minimum = 1.7 V; for fixed 3.3 V regulation maintain VIN >= VOUT + VDO (Footnote 1, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended DC operating input voltage = 5.5 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 25,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TPS73133DBVR, SOT-23 DBV 5-pin, top marking 'T34', p.25; Table 8-1 p.22)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "±1.0% max overall accuracy over VIN (VOUT + 0.5 V to 5.5 V), IOUT (10 mA to 150 mA), and TJ (-40°C to +125°C); ±0.5% max nominal at TJ = 25°C",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 150,
+      "page": 4,
+      "condition": "150 mA continuous rated output current (ICL = 150 mA min / 360 mA typ / 500 mA max at 0.9*VOUT; foldback ISC = 200 mA typ at VOUT = 0 V, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 400,
+      "page": 5,
+      "condition": "IGND = 400 uA typ at IOUT = 10 mA for both legacy silicon (550 uA max) and new silicon (630 uA max); rises to 550 uA typ / 750 uA max at IOUT = 150 mA (4 MHz charge pump)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.02,
+      "page": 5,
+      "condition": "ISHDN = 0.02 uA typ / 1 uA max at VEN <= 0.5 V, VOUT <= VIN <= 5.5 V (legacy silicon specified -40°C to +100°C; new silicon specified full -40°C to +125°C)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 30,
+      "page": 5,
+      "condition": "VDO = 30 mV typ / 100 mV max at IOUT = 150 mA (VIN = VOUT(nom) - 0.1 V); ZO(DO) = 0.25 ohm typ (note transient dropout boundary is ~2x DC dropout, p.19)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 58,
+      "page": 5,
+      "condition": "58 dB typ at f = 100 Hz, IOUT = 150 mA (drops to 37 dB typ at f = 10 kHz, IOUT = 150 mA)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 28.05,
+      "page": 5,
+      "condition": "8.5 * VOUT = 28.05 uVRMS typ for 3.3 V with COUT = 10 uF and CNR = 0.01 uF (BW = 10 Hz to 100 kHz); 27 * VOUT = 89.1 uVRMS without CNR (p.5, Sec. 6.3.1 p.16)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0,
+      "page": 3,
+      "condition": "Capacitor-free NMOS voltage-follower topology requires 0 uF output capacitance for stability with capacitors of all types/ESR; optional ~1 uF ceramic reduces transient undershoot (p.1, p.3, p.19)",
+      "table_ref": "Table 4-1 Pin Functions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": true,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Enable pin VEN abs max = -0.3 V to 6 V (Table 5.5 p.5 lists VEN(high) operating range 1.7 V to VIN)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "Tying EN to VIN Defeats Reverse-Current Blocking & Risks Slow-Ramp Overshoot",
+      "severity": "CRITICAL",
+      "detail": "Sections 6.3.3–6.3.4 (p.17) explain that NMOS reverse-current blocking (IREV = 0.1 uA typ / 10 uA max, p.5) requires EN driven <= 0.5 V before VIN collapses so pass-FET gate charge is discharged. Hard-tying EN to VIN can leave the NMOS enhanced after VIN removal (allowing reverse current into low-Z VIN) and can cause output overshoot on VIN ramps slower than a few ms. Even when blocked, the 80 kΩ internal divider draws ~41 uA from OUT (Fig. 6-1 p.15).",
+      "page": 17
+    },
+    {
+      "title": "Foldback Current Limit Reaches 0 mA Below -0.2 V VOUT (Dual-Supply Lockout)",
+      "severity": "CRITICAL",
+      "detail": "Section 6.3.2 (p.17) and Figure 5-17 (p.8) show foldback current limit reduces IOUT below VOUT = 0.5 V (ISC = 200 mA typ at 0 V) and reaches 0 mA near VOUT = -0.2 V. If OUT is pulled below -0.2 V before EN goes high (for example in dual positive/negative supply systems), TPS73133 may fail to start up; sequence TPS731 on first or clamp OUT with a Schottky diode.",
+      "page": 17
+    },
+    {
+      "title": "Mixed Legacy (CSO: DLN) vs New (CSO: RFB) Silicon Share Identical 'T34' Top Marking",
+      "severity": "WARNING",
+      "detail": "Table 8-1 (p.22) states non-M3 TPS73133DBVR reels may ship with either Legacy silicon (RθJA = 207.2 °C/W, RθJC(top) = 124.2 °C/W, IGND max 550 uA @ 10 mA, ISHDN rated to 100°C) or New silicon (185.2 / 82.9 °C/W, IGND max 630 uA @ 10 mA, ISHDN to 125°C), whereas TPS73133DBVRM3 locks to New silicon only. Both active OPNs carry identical 'T34' marking (p.25); verify reel CSO label and design thermals for 207.2 °C/W.",
+      "page": 22
+    },
+    {
+      "title": "High 400–550 uA Charge-Pump Quiescent Current & No Active Output Pulldown",
+      "severity": "WARNING",
+      "detail": "The internal 4 MHz NMOS charge pump draws 400 uA typ (550/630 uA max) at 10 mA and 550 uA typ (750 uA max) at 150 mA (p.5), making TPS73133 unsuitable for uA-class battery keep-alive rails. Section 7.2.2.3 (p.19) also notes there is no active output pulldown on overvoltage/load dump, so fast 150 mA-to-0 mA steps with COUT overshoot and decay only through 80 kΩ || RLOAD.",
+      "page": 19
+    },
+    {
+      "title": "Transient Dropout Boundary Is ~2x DC Dropout & Pin 4 NR Cap Controls Output Noise",
+      "severity": "INFO",
+      "detail": "While DC dropout is ultra-low (30 mV typ / 100 mV max @ 150 mA, p.5), Section 7.2.2.2 (p.19) warns that full-scale load steps need ~2x DC dropout headroom to avoid ~hundred-microsecond transient recovery. Leaving Pin 4 (NR) open gives 89.1 uVRMS noise (27 * VOUT), whereas adding a 0.01 uF ceramic cap to GND cuts noise ~3.2x to 28.05 uVRMS (8.5 * VOUT, 10 Hz–100 kHz, p.5 & p.16).",
+      "page": 19
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-low-dropout (30 mV typ @ 150 mA) 3.5 V–3.8 V to 3.3 V post-regulation for RF, VCO, and precision analog rails",
+    "Space-constrained or unknown-load-capacitance PCBs leveraging capacitor-free NMOS stability with standard SOT-23-5 NR pinout",
+    "Low-noise (28 uVRMS with 0.01 uF CNR) ±1% 3.3 V instrumentation and wireless-infrastructure rails with active EN sequencing",
+    "Lower-current (150 mA) pin-compatible counterpart to TI TPS73633DBVR (400 mA) when lower dropout at 150 mA is prioritized"
+  ],
+  "engineering_summary": "The Texas Instruments TPS73133DBVR is an Active, 150 mA fixed 3.3 V (±1% overall, ±0.5% @ 25°C) capacitor-free NMOS LDO in a standard 5-pin DBV SOT-23-5 package (1=IN, 2=GND, 3=EN, 4=NR, 5=OUT). Its 4 MHz charge-pump NMOS follower delivers 30 mV typ (100 mV max) dropout at 150 mA, 28.05 uVRMS noise with 0.01 uF CNR, and reverse-current blocking when disabled. Key limits include 400–550 uA charge-pump Iq, no active output pulldown, EN-low-before-VIN-collapse sequencing for reverse blocking, -0.2 V foldback startup lockout, and mixed Legacy/New silicon reels (207.2 vs 185.2 °C/W). Verify silicon CSO, EN sequencing, and transients before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 15, 17, 19, 22, 23, 24, 25],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 & p.23 confirmed Active PRODUCTION DATA (SBVS034P, Sept 2003 – Revised April 2026), capacitor-free NMOS 150 mA LDO in DBV SOT-23-5 (2.9 x 2.8 mm incl. pins), and Rev. O/P additions of New silicon (M3) specs.",
+      "300 DPI PNG Vision on p.3 confirmed Figure 4-1 & Table 4-1 DBV 5-pin SOT-23 Top View pinout (1=IN, 2=GND, 3=EN, 4=NR/FB [NR on fixed TPS73133], 5=OUT; no exposed pad) and 0 uF minimum COUT stability.",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (VIN/VEN/VNR = 6 V, VOUT = 5.5 V, TJ = -55 to 150 °C), Rec Op (1.7–5.5 V, 150 mA, TJ = -40 to 125 °C), Thermal split (Legacy RθJA 207.2 / RθJC(top) 124.2 °C/W vs New M3 185.2 / 82.9 °C/W), and EC specs (±0.5% @ 25°C, ±1% overall, VDO 30/100 mV @ 150 mA, IGND 400 uA typ [550 Legacy / 630 New max @ 10 mA], ISHDN 0.02/1 uA, IREV 0.1/10 uA, PSRR 58 dB @ 100 Hz / 37 dB @ 10 kHz, VN 8.5*VOUT = 28.05 uVRMS with 0.01 uF CNR, VEN >= 1.7 V / <= 0.5 V, TSD 160/140 °C).",
+      "300 DPI PNG Vision on p.15, p.17, p.19, p.22 & p.24–25 confirmed Fig. 6-1 block diagram (4 MHz charge pump, 80 kΩ divider, no discharge FET), EN-low-before-VIN-collapse reverse blocking & -0.2 V foldback lockout (p.17), no active output pulldown & ~2x DC transient dropout boundary (p.19), Table 8-1 mixed Legacy/New CSO:DLN/RFB nomenclature for non-M3 OPNs (p.22), and Active Production OPN TPS73133DBVR (SOT-23 DBV 5-pin, -40 to 125 °C, marking 'T34', p.25)."
+    ]
+  }
+}

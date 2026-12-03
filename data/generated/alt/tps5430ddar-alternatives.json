@@ -4,8 +4,22 @@
   "target_slug": "tps5430ddar",
   "target_opn": "TPS5430DDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS5430DDAR (Texas Instruments, SOIC-8E, buck): evaluated 31 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS5430DDAR (Texas Instruments, SOIC-8E, buck): evaluated 33 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "tps5450ddar",
+      "alt_opn": "TPS5450DDAR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "NRND",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Lifecycle Warning (EOL/NRND)",
+      "score": 77,
+      "key_advantage": "Higher Iout rating (5000 mA vs 3000 mA)",
+      "key_tradeoff": "[NRND] Not recommended for new production designs; Higher Iq (3000 µA vs 2000 µA)",
+      "vs_slug": "tps5430ddar-vs-tps5450ddar"
+    },
     {
       "alt_slug": "ap64350sp-13",
       "alt_opn": "AP64350SP-13",
@@ -63,6 +77,20 @@
       "vs_slug": "lmr14030sddar-vs-tps5430ddar"
     },
     {
+      "alt_slug": "lmr16030pddar",
+      "alt_opn": "LMR16030PDDAR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (40 µA vs 2000 µA); Wider Vin,max (60 V vs 36 V)",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting",
+      "vs_slug": "lmr16030pddar-vs-tps5430ddar"
+    },
+    {
       "alt_slug": "lmr33630addar",
       "alt_opn": "LMR33630ADDAR",
       "manufacturer": "Texas Instruments",
@@ -103,20 +131,6 @@
       "key_advantage": "Lower Iq (110 µA vs 2000 µA)",
       "key_tradeoff": "Package change (SOIC-8E → SOIC-8) requires PCB layout mod; Lower Vin,max (28 V vs 36 V)",
       "vs_slug": "tps5430ddar-vs-tps54331dr"
-    },
-    {
-      "alt_slug": "ap62200wu-7",
-      "alt_opn": "AP62200WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (135 µA vs 2000 µA); Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3000 mA)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +139,5 @@
     "Check feedback reference Vref (1.221 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-02"
+  "generated_at": "2026-12-03"
 }

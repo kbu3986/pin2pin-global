@@ -4,7 +4,7 @@
   "target_slug": "ap62200wu-7",
   "target_opn": "AP62200WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 31 same-category OPNs and shortlisted the top 13 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 33 same-category OPNs and shortlisted the top 13 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62300wu-7",
@@ -195,5 +195,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-02"
+  "generated_at": "2026-12-03"
 }

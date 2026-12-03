@@ -1,0 +1,209 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP7370-33SA-7",
+  "slug": "ap7370-33sa-7",
+  "family": "AP7370",
+  "manufacturer": "Diodes Incorporated",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "NRND",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP7370.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP7370",
+    "source_domain": "www.diodes.com",
+    "revision": "DS41820 Rev. 2-3 (April 2024)",
+    "verified_at": "2026-12-03",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 17
+  },
+  "package": {
+    "code": "SOT-23-3",
+    "mfg_package_code": "SA (SOT23)",
+    "pin_count": 3,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 3-pin SOT23 (SA) package (2.90 mm x 1.30 mm body typ, 2.40 mm lead span, p.13) has no exposed thermal pad (only U-DFN2020-6 Type C has a GND exposed pad, p.2)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 205,
+      "page": 2,
+      "condition": "SOT23 package junction-to-ambient thermal resistance θJA = 205 °C/W (vs 155 °C/W SOT25, 126 °C/W SOT89, 54 °C/W U-DFN2020-6)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 37,
+      "page": 2,
+      "condition": "SOT23 package junction-to-case thermal resistance θJC = 37 °C/W (vs 23 °C/W SOT25, 26 °C/W SOT89, 9.5 °C/W U-DFN2020-6)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Absolute maximum operating junction temperature TJ = +150 °C (Recommended operating TJ = -40°C to +125°C, p.2; TOTSD = +160°C typ / +20°C hyst, p.3)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin (bottom-left in SOT23 Top View; WARNING: Pins 1 & 3 are reversed vs Diodes AP7333/AP7313 SA suffix which place VIN on Pin 1 and GND on Pin 3, p.1–2)."
+      },
+      {
+        "pin": 2,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (bottom-right in SOT23 Top View; 300 mA rated subject to VIN-dependent current limit and SOT23 thermal derating; bypass with 1.0 uF ceramic COUT, p.1–3)."
+      },
+      {
+        "pin": 3,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply pin (top-center in SOT23 Top View; 3.2 V to 18 V recommended operating, 20 V abs max; bypass with 1.0 uF ceramic CIN to GND, p.1–2)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 20,
+      "page": 2,
+      "condition": "Absolute maximum supply input voltage VIN = 20 V (2 V transient headroom above 18 V recommended max)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.2,
+      "page": 2,
+      "condition": "Family recommended operating VIN minimum = 3.2 V; for fixed 3.3 V regulation maintain VIN >= 3.3 V + VDROP (EC tested at VIN = VOUT + 1 V = 4.3 V, p.3)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 18,
+      "page": 2,
+      "condition": "Maximum recommended operating supply input voltage = 18 V",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 11,
+      "condition": "Fixed 3.3 V output option (NRND OPN AP7370-33SA-7, SOT23 SA package, top marking ID 'B8N', p.9 & p.11)",
+      "table_ref": "Marking Information"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.0,
+      "page": 3,
+      "condition": "±1.0% (VOUT x 99% to VOUT x 101%) for VOUT > 2.5 V over TA = -40°C to +85°C, VIN = VOUT + 1 V, IOUT = 10 mA (VOUT <= 2.5 V options are ±2.0%)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 300,
+      "page": 3,
+      "condition": "300 mA rated load for VOUT > 2.5 V (Load Reg 1–300 mA at VIN = VOUT + 2 V; ILIMIT >= 350 mA at VIN = VOUT + 2.5 V, p.3; Note: ILIMIT folds down with high VIN to ~80 mA at 18 V, p.5)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 1.5,
+      "page": 3,
+      "condition": "IGND = 1.5 uA typ / 2.5 uA max at IOUT = 0 A in regulation (spikes to ~24 uA in 2.2–3.3 V dropout, p.6; rises to 250 uA typ / 300 uA max at IOUT = 300 mA, p.3)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 500,
+      "page": 3,
+      "condition": "VDROP = 500 mV typ / 600 mV max at IOUT = 100 mA (3.0 V <= VOUT < 5.0 V, Notes 5–6); rises at 300 mA load to ~1450 mV @ 25°C and ~1800 mV @ 100°C (p.5–6)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 60,
+      "page": 8,
+      "condition": "~60 dB typ at f = 100 Hz (~45 dB at 1 kHz, ~27 dB at 10 kHz, dipping near ~5–7 dB around 55 kHz) for IOUT = 10 mA, VIN = 5.3 V + 0.5 Vp-p (read from Performance Characteristics curve; not in EC table)",
+      "table_ref": "Performance Characteristics (PSRR vs Frequency)"
+    },
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 3,
+      "condition": "Compatible with low-ESR ceramic capacitor; CIN = COUT = 1.0 uF ceramic specified in Typical Applications Circuit (p.1) and Electrical Characteristics (p.3)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": true,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "NRND Lifecycle Status — Diodes Incorporated Directs New Designs to AP7375",
+      "severity": "CRITICAL",
+      "detail": "Page 1 displays a red 'NOT RECOMMENDED FOR NEW DESIGN — USE AP7375' banner and every page carries a full-page NRND watermark (DS41820 Rev. 2-3, April 2024). Do not design AP7370-33SA-7 into new projects; restrict to legacy BOM maintenance or migrate to AP7375 / an Active wide-VIN LDO after re-verifying pinout and electrical margins.",
+      "page": 1
+    },
+    {
+      "title": "Diodes 'SA' SOT23 Pinout Collision (1=GND, 2=VOUT, 3=VIN vs AP7333/AP7313 SA 1=IN, 3=GND)",
+      "severity": "CRITICAL",
+      "detail": "Pages 1–2 assign AP7370-33SA-7 SOT23 (SA) as 1=GND, 2=VOUT, 3=VIN (matching SOT23R / AP7313-33SRG-7 and AP2210N-3.3TRG1), which REVERSES Pins 1 and 3 compared to Diodes AP7333-33SAG-7 and AP7313-33SAG-7 despite sharing the identical 'SA' package code. Populating onto an AP7333/AP7313 SA footprint reverse-biases VIN/GND and destroys the part.",
+      "page": 1
+    },
+    {
+      "title": "Current Limit Collapses with High VIN (~80–135 mA at 12–18 V) & 205 °C/W SOT23 Thermal Wall",
+      "severity": "CRITICAL",
+      "detail": "Although rated 300 mA with ILIMIT >= 350 mA at VIN = 5.8 V (p.3), the Page 5 'Current Limit vs Input Voltage (VOUT = 3.3V)' plot shows current limit dropping steeply to ~200 mA at 10 V, ~135 mA at 12 V, and ~80 mA at 18 V (and ~210 mA at TA = 125°C, p.4). Combined with SOT23 θJA = 205 °C/W (p.2), continuous current from 12–18 V must be heavily derated (< 30–50 mA).",
+      "page": 5
+    },
+    {
+      "title": "Steep 300 mA Dropout (~1.45 V @ 25°C / ~1.8 V @ 100°C) Beyond 100 mA Table Spec",
+      "severity": "WARNING",
+      "detail": "The Electrical Characteristics table (p.3) reports VDROP only at 100 mA (500 mV typ / 600 mV max). The Page 5–6 dropout curves for VOUT = 3.3 V show VDROP climbs to ~900 mV at 200 mA and ~1.45 V at 25°C / ~1.8 V at 100°C at 300 mA, demanding > 5.1 V input headroom for full-load regulation.",
+      "page": 6
+    },
+    {
+      "title": "1.5 uA No-Load Iq Jumps 167x to 250–300 uA Under Load & Spikes to ~24 uA in Dropout",
+      "severity": "WARNING",
+      "detail": "The 1.5 uA typ (2.5 uA max) quiescent current applies only at 0 mA in regulation (p.3). At 300 mA load IGND rises to 250 uA typ / 300 uA max (p.3), and the Page 6 'Ground Current vs Input Voltage' curve reveals a ~16x spike up to ~24 uA in the 2.2–3.3 V dropout zone, accelerating deep-discharge battery drain.",
+      "page": 6
+    },
+    {
+      "title": "Always-On 3-Pin Part (No EN Pin on Any Package) & ~11 V Reverse-Blocking Ceiling",
+      "severity": "INFO",
+      "detail": "Despite Page 1 text mentioning a chip enable circuit, Pages 1–2 show no EN pin is exposed on SOT23, SOT25 (pins 3/4 or 4/5 are NC), SOT89, or U-DFN2020-6; AP7370-33SA-7 is always-on with no shutdown mode. Page 6 shows reverse current stays < 0.7 uA up to VOUT = 11 V (at VIN = 4.3 V) before rising sharply above ~11 V.",
+      "page": 2
+    }
+  ],
+  "typical_use_cases": [
+    "Legacy BOM maintenance and cross-referencing of existing 12 V / 18 V always-on 3.3 V keep-alive rails in SOT-23-3 (1=GND, 2=VOUT, 3=VIN)",
+    "Low-duty-cycle metering, weighing-scale, and battery-pack bias rails (< 30 mA continuous from 12–18 V) where 1.5 uA no-load Iq is required",
+    "Migration baseline when replacing NRND AP7370-33SA-7 footprints with Diodes AP7375 or Active wide-VIN SOT-23-3 LDOs"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP7370-33SA-7 is an NRND (Not Recommended for New Design — Use AP7375, p.1) 3.2 V to 18 V input (20 V abs max), fixed 3.3 V (±1.0%) always-on LDO in a 3-pin SOT-23-3 (SA) package with 1=GND, 2=VOUT, 3=VIN pinout. It offers 1.5 uA no-load Iq, 1 uF ceramic stability, and reverse-current protection, but carries major traps: NRND lifecycle status, reversed Pins 1 & 3 vs Diodes AP7333/AP7313 'SA' packages, VIN-dependent current-limit collapse down to ~80 mA at 18 V, 205 °C/W SOT23 θJA, ~1.45–1.8 V dropout at 300 mA, and a ~24 uA dropout Iq spike. Avoid for new designs and verify pinout and AP7375 migration before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 8, 9, 11, 13],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed DS41820 Rev. 2-3 (April 2024), red 'NOT RECOMMENDED FOR NEW DESIGN — USE AP7375' banner + full-page NRND watermarks, SOT23 Top View pinout (1=GND, 2=VOUT, 3=VIN), and 1.0 uF CIN/COUT typical circuit.",
+      "300 DPI PNG Vision on p.2–3 confirmed Pin Descriptions table (SOT23: 1=GND, 2=VOUT, 3=VIN; no EN pin on any package), Abs Max (VIN=20 V, IOUT=500 mA, TJ=+150 °C, SOT23 θJA=205 °C/W & θJC=37 °C/W), Rec Op (VIN 3.2–18 V, TJ -40 to +125 °C), and EC table (@TA -40 to +85 °C: VOUT ±1% for >2.5 V, ILIMIT >= 350 mA, VDROP 500/600 mV @ 100 mA, IGND 1.5/2.5 uA @ 0 A & 250/300 uA @ 300 mA, TOTSD +160 °C / 20 °C hyst).",
+      "300 DPI PNG Vision on p.4–6 & p.8 caught critical curve-only traps: VIN-dependent ILIMIT collapse (~200 mA @ 10 V, ~135 mA @ 12 V, ~80 mA @ 18 V, p.5), high 300 mA dropout (~1.45 V @ 25°C / ~1.8 V @ 100°C, p.5–6), ~24 uA no-load IGND dropout spike & <0.7 uA reverse-current blocking up to ~11 V (p.6), and ~60 dB @ 100 Hz / ~45 dB @ 1 kHz PSRR (p.8).",
+      "300 DPI PNG Vision on p.9, p.11 & p.13 confirmed exact OPN AP7370-33SA-7 (SA = SOT23, 3000/T&R, top marking ID 'B8N', p.11) and SOT23 package outline dimensions (2.90 x 1.30 mm body, 2.40 mm span, no exposed pad, p.13)."
+    ]
+  }
+}

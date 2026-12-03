@@ -1,0 +1,192 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "tps5430ddar-vs-tps5450ddar",
+  "category": "dcdc",
+  "part_a_slug": "tps5430ddar",
+  "part_b_slug": "tps5450ddar",
+  "part_a_opn": "TPS5430DDAR",
+  "part_b_opn": "TPS5450DDAR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "BOOT",
+      "part_a_role": "BOOT",
+      "part_b_name": "BOOT",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (BOOT / BOOT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (NC / NC)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (NC / NC)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "VSENSE",
+      "part_a_role": "FB",
+      "part_b_name": "VSENSE",
+      "part_b_role": "FB",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VSENSE / FB)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "ENA",
+      "part_a_role": "EN",
+      "part_b_name": "ENA",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (ENA / EN)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "PH",
+      "part_a_role": "SW",
+      "part_b_name": "PH",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (PH / SW)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Non-Sync Diode)",
+      "part_b_value": "buck (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOIC-8E (DDA (8-Pin HSOIC PowerPAD), EP: GND, p.3)",
+      "part_b_value": "SOIC-8E (DDA (8-Pin HSOIC PowerPAD), EP: GND, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "5.5 to 36 V (p.4)",
+      "part_b_value": "5.5 to 36 V (p.4)",
+      "winner": "TIE",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "40 V (p.4)",
+      "part_b_value": "40 V (p.4)",
+      "winner": "TIE",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "1.221 to 31.3 V (p.5) (Adj)",
+      "part_b_value": "1.221 to 31.3 V (p.6) (Adj)",
+      "winner": "TIE",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3000 mA (p.1) [Iout max]",
+      "part_b_value": "5000 mA (p.1) [Iout max]",
+      "winner": "B",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "2000 µA (p.5)",
+      "part_b_value": "3000 µA (p.6)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "500 kHz (p.5)",
+      "part_b_value": "500 kHz (p.6)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "92.5 % (p.1)",
+      "part_b_value": "92.5 % (p.18)",
+      "winner": "TIE",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "15 µH (p.14)",
+      "part_b_value": "15 µH (p.14)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1.221 V (p.5)",
+      "part_b_value": "1.221 V (p.6)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "42.3 °C/W (p.4) · 150 °C",
+      "part_b_value": "42.3 °C/W (p.4) · 150 °C",
+      "winner": "TIE",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CAUTION CURRENT RATING BASIS: TPS5430DDAR specifies 3000 mA (continuous Iout, p.1) vs TPS5450DDAR 5000 mA (continuous Iout, p.1). Verify continuous load current and peak inductor saturation margin (Isat >= Iout + ΔIL/2).",
+    "CAUTION LIFECYCLE STATUS (NRND): TPS5450DDAR is flagged NRND by Texas Instruments; do not design into new production layouts — evaluate Active alternatives."
+  ],
+  "engineering_verdict": "TPS5430DDAR (Texas Instruments, SOIC-8E) and TPS5450DDAR (Texas Instruments, SOIC-8E) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because current rating or switch-limit basis differs. Power-stage deltas: buck (non-sync) vs buck (non-sync), switching frequency 500 kHz (p.5) vs 500 kHz (p.6) (1x ratio), typical inductor 15 µH (p.14) vs 15 µH (p.14), feedback Vref 1.221 V (p.5) vs 1.221 V (p.6), and package θJA 42.3 vs 42.3 °C/W. Primary bench gotchas to watch: TPS5430DDAR \"7 V Abs Max ENA Pin Trap & Float-to-Enable — Tying ENA to 12 V/24 V VIN Destroys TPS5430DDAR\" (p.4) and TPS5450DDAR \"7 V Abs Max ENA Pin Trap & Float-to-Enable — Tying ENA to 12 V/24 V VIN Destroys TPS5450DDAR\" (p.4). BOM decision: Choose TPS5430DDAR when matching your existing Texas Instruments SOIC-8E (DDA (8-Pin HSOIC PowerPAD)) qualification and -40..125 °C grade; choose TPS5450DDAR when higher load current capacity (5000 mA) is required. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-03"
+}

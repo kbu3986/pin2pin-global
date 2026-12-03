@@ -107,6 +107,23 @@
         "Uncovered key real-world engineering traps: TLV70433DBVR non-standard DBV pinout (1=GND/2=IN/3=OUT, no EN), Legacy-vs-M3 'PAO' die split & no thermal shutdown; AP2114H-3.3TRG1 6.5 V abs max ceiling (non-1117 HV), H-vs-HA tab reversal & 50 mA foldback latch-up; TPS563200DDCR 450 kOhm EN pulldown & 65% Dmax; TPS54308DDCR strict 7.0 V EN/FB/BOOT-SW abs max, FCCM light-load eff collapse (~17-36% @ 10 mA) & Table 7-2 C6 uF/pF typo; AP64350SP-13 Pin 6 COMP vs LMR14030 SS & RT/CLK sync disabling +/-6% FSS; OPA2197IDR 4.5 V min supply, 140C High-Z TSD & VCM crossover band; NCS20072DR2G RRO-only VCM ceiling (VDD-1.35 V), 5.5 V Zener input clamps & 200 mW PD cap",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact OPN + Active + PACKAGE_PIN_COUNTS) Wave 4A/4B/4C OPNs (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 22 OPNs"
       ]
+    },
+    {
+      "run_id": "2026-12-03-wave3-completion-daily-expansion",
+      "date": "2026-12-03",
+      "wave": "Wave 3 Completion (7 OPNs) + Wave 4C Start (1 OPN)",
+      "parts_added": 8,
+      "total_parts": 112,
+      "total_vs": 275,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 529,
+      "qa_gates_passed": "7/7",
+      "highlights": [
+        "Completed Wave 3A/3B/3C and started Wave 4C with 8 Dual-Path 300 DPI PNG Vision-verified & independently adversarial-audited OPNs (104 -> 112 parts, 251 -> 275 VS, 489 -> 529 EN pages): TPS73133DBVR, AP7370-33SA-7, NCP718ASN330T1G (LDO), TPS5450DDAR, LMR16030PDDAR (DC-DC), OPA2376AIDR, TLV1701AIDBVR, OPA2188AIDR (Op-Amp/Comparator); 14 pending OPNs remain in Wave 4 backlog",
+        "Caught 2 live NRND lifecycle traps via 300 DPI Vision: TI 24-Mar-2026 Addendum marks tape-and-reel TPS5450DDAR as NRND while 75-unit tube TPS5450DDA stays Active; Diodes DS41820 Rev. 2-3 carries a bold red Page-1 NRND banner ('USE AP7375') across AP7370-33SA-7",
+        "Uncovered critical pinout & electrical traps via 300 DPI PNG Vision: AP7370-33SA-7 reverses SOT-23-3 SA Pins 1 & 3 (1=GND, 2=VOUT, 3=VIN) vs AP7333/AP7313 SA and suffers curve-only ILIMIT collapse (~135 mA @ 12 V, ~80 mA @ 18 V); TPS73133DBVR (Rev. P Apr 2026) ships mixed Legacy/New silicon (207.2 vs 185.2 C/W, 'T34') and loses reverse-current blocking if EN is tied to VIN; NCP718ASN330T1G has zero-margin 24 V VIN abs max, EN latch-up NOT guaranteed (Note 2), and Version-A 100 Ohm active discharge ('GAJ'); LMR16030PDDAR Pin 6 is open-drain PGOOD (4.0 ms fixed SS) vs S-variant SS with strict 3.6 V RT/SYNC abs max & 90 ns TON_MIN; TPS5450DDAR enforces 7.0 V ENA abs max & 330 uF POSCAP ESR compensation; TLV1701AIDBVR uses LMV331 U-pinout open-collector (permuted vs TLV3201); OPA2188AIDR is RRO-only (VCM <= V+-1.5 V), -40..+105 C ceiling, with Rev. C IQ (415/510 uA) superseding stale p.1 475 uA; OPA2376AIDR RRIO precision degrades above (V+)-1.3 V with +30/-50 mA asymmetric ISC"
+      ]
     }
   ]
 }

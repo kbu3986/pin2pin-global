@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS5450DDAR",
+  "slug": "tps5450ddar",
+  "family": "TPS5450",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "NRND",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps5450.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS5450",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS757E (March 2007 – Revised July 2022)",
+    "verified_at": "2026-12-03",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 30
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "DDA (8-Pin HSOIC PowerPAD)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed PowerPAD (Pin 9) MUST be soldered to the PCB ground plane and tied directly to Pin 6 (GND) for proper electrical and thermal operation (p.3, p.12, p.19)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 42.3,
+      "page": 4,
+      "condition": "Standard JEDEC board for 8-pin DDA HSOIC PowerPAD (drops to 30 °C/W on 4-layer 2 oz Cu custom board with 4 thermal vias per Footnote 4, p.5; RθJB = 20.8 °C/W, ψJT = 4.9 °C/W, ψJB = 20.7 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 0.8,
+      "page": 4,
+      "condition": "RθJC(bot) through exposed PowerPAD = 0.8 °C/W (RθJC(top) = 46.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum virtual junction temperature -40°C to +150°C (recommended continuous TJ -40°C to +125°C in Sec. 6.3; thermal shutdown 135°C min / 162°C typ, 14°C hysteresis, p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "BOOT",
+        "role": "BOOT",
+        "description": "High-side FET gate-driver boost capacitor pin; connect 0.01 uF (10 nF) low-ESR X7R/X5R ceramic cap to PH (BOOT-PH abs max 10 V, p.4)."
+      },
+      {
+        "pin": 2,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not connected internally."
+      },
+      {
+        "pin": 3,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not connected internally."
+      },
+      {
+        "pin": 4,
+        "name": "VSENSE",
+        "role": "FB",
+        "description": "Feedback voltage input connected to external output resistor divider (VREF = 1.221 V typ, 1.196–1.245 V over temp; 3 V abs max, p.4 & p.6)."
+      },
+      {
+        "pin": 5,
+        "name": "ENA",
+        "role": "EN",
+        "description": "Active-high enable with internal pullup current source (float = ON; <0.5 V OFF, >1.3 V ON; STRICT 7 V ABS MAX—never tie to 12/24 V VIN!)."
+      },
+      {
+        "pin": 6,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power and analog ground; must connect directly to the exposed PowerPAD (Pin 9) for proper electrical and thermal operation."
+      },
+      {
+        "pin": 7,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply voltage (5.5 V to 36 V recommended, 40 V abs max; bypass closely to GND with >= 4.7 uF X5R/X7R ceramic cap)."
+      },
+      {
+        "pin": 8,
+        "name": "PH",
+        "role": "SW",
+        "description": "Source of integrated 110 mOhm high-side power N-MOSFET; connects to external 40 V/5 A Schottky catch diode (e.g., B540A/B540C) and output inductor."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "VIN (-0.3 V to 40 V) and PH steady-state (-0.6 V to 40 V, -1.2 V < 10 ns) abs max; BOOT-PH 10 V; ENA 7 V; VSENSE 3 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 5.5 V (VIN UVLO rising 5.3 V typ / 5.5 V max, 330 mV typ hysteresis, p.6)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 36.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 36 V (Footnote 2 warns approaching 40 V VIN abs max may overstress PH)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 1.221,
+      "page": 6,
+      "condition": "Adjustable down to VREF = 1.221 V typ (subject to 150 ns typ / 200 ns max tON(min): VOUTMIN ~ 0.12 * VINMAX at high VIN per Eq. 14, p.16)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "vout_max_v": {
+      "value": 31.3,
+      "page": 6,
+      "condition": "Constrained by 87% min / 89% typ maximum duty cycle (Eq. 13 p.16: ~31.3 V theoretical ceiling at 36 V light load minus FET/diode drops)",
+      "table_ref": "Section 6.5 Electrical Characteristics & Sec. 8.2.2.9.1"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.221,
+      "page": 6,
+      "condition": "1.221 V typ (1.202–1.239 V at TJ = 25°C ±1.5%; 1.196–1.245 V over IO = 0–5 A and -40°C to +125°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 5000,
+      "page": 1,
+      "condition": "5 A continuous (6 A peak) output current; cycle-by-cycle HS peak current limit 6.0 A min / 7.5 A typ / 9.0 A max with 16 ms typ hiccup mode (p.6)",
+      "table_ref": "Section 1 Features & Section 6.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 3000,
+      "page": 6,
+      "condition": "High 3.0 mA typ / 4.4 mA max non-switching VIN quiescent current at VSENSE = 2 V, PH open (shutdown ISD = 18 uA typ / 50 uA max at ENA = 0 V)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 500,
+      "page": 6,
+      "condition": "Fixed 500 kHz typ (400–600 kHz min/max) internal free-running oscillator; not externally adjustable (Sec. 8.2.2.1, p.13)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 92.5,
+      "page": 18,
+      "condition": "Peak ~92.5% at VIN = 12 V, VOUT = 5 V, fSW = 500 kHz, IO ~ 1–1.2 A (p.1 & Fig. 8-2 p.18; ~86% at 5 A; ~89.5% peak at 24 V -> 5 V and ~88.8% at 28 V -> 5 V)",
+      "table_ref": "Figure 8-2 Efficiency vs. Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 15.0,
+      "page": 14,
+      "condition": "15 uH chosen in 10–31 V -> 5 V / 5 A ref circuit (LMIN = 10.4 uH, Sumida CDRH1127/LD-150 >= 5.65 A ISAT/IRMS; general TPS5450 range 10–100 uH, p.12 & p.14)",
+      "table_ref": "Section 8.2.2.5 Inductor Selection"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 330.0,
+      "page": 15,
+      "condition": "330 uF polymer/tantalum output cap (Sanyo POSCAP 10TPB330M, <= 35–40 mOhm ESR, 3 A ripple) chosen in 5 V / 5 A ref design to keep crossover in 3–30 kHz window (Sec. 8.2.2.6, p.14–15)",
+      "table_ref": "Section 8.2.2.6 Capacitor Selection"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "ENA to GND abs max is strictly -0.3 V to 7.0 V (DO NOT connect ENA directly to 12 V/24 V VIN!)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "7 V Abs Max ENA Pin Trap & Float-to-Enable — Tying ENA to 12 V/24 V VIN Destroys TPS5450DDAR",
+      "severity": "CRITICAL",
+      "detail": "Although VIN withstands 40 V abs max, Pin 5 (ENA) is strictly capped at -0.3 V to 7.0 V abs max (p.4)! ENA includes an internal pullup current source (~5 uA) so leaving it open enables the IC; TI recommends open-drain or open-collector logic pulling below 0.5 V for 18 uA shutdown (Sec. 7.3.3, p.10). Never tie ENA to 12 V or 24 V rails.",
+      "page": 4
+    },
+    {
+      "title": "TPS5450DDAR Tape-and-Reel OPN Is NRND (Only 75-Unit Tube TPS5450DDA Remains Active)",
+      "severity": "CRITICAL",
+      "detail": "Per TI's 24-Mar-2026 Package Option Addendum (p.23), all 2,500-unit tape-and-reel orderables (TPS5450DDAR, TPS5450DDAR.A, TPS5450DDARG4) are marked NRND (Not Recommended for New Designs), whereas 75-unit tube variants (TPS5450DDA/DDAG4) remain Active. For new high-volume SMT designs, migrate to active synchronous 36–40 V / 5 A converters.",
+      "page": 23
+    },
+    {
+      "title": "Internal Type-III Voltage-Mode Compensation Requires ESR-Matched Bulk Cap (Unstable With Bare MLCCs)",
+      "severity": "CRITICAL",
+      "detail": "The internal voltage-mode Type-III compensator (zeros at 2.17/2.59 kHz, poles at 24/54/440 kHz, p.16–17) expects a polymer/tantalum capacitor (e.g., 330 uF POSCAP, <= 40 mOhm ESR, p.15) placing crossover in 3–30 kHz with an ESR zero near 24–54 kHz. Unlike TPS5430, TPS5450's datasheet provides no ceramic-only compensation schematic; bare MLCCs risk oscillation.",
+      "page": 15
+    },
+    {
+      "title": "Non-Synchronous 5 A Architecture Needs 40 V/5 A Schottky Diode, Draws 3 mA IQ & Runs Hot",
+      "severity": "CRITICAL",
+      "detail": "TPS5450DDAR integrates only a 110 mOhm typ (230 mOhm max) high-side NFET and requires an external 40 V/5 A Schottky catch diode (e.g., B540A/B540C, p.12 & p.16) plus 3.0 mA typ (4.4 mA max) non-switching IQ (p.6). Section 10.3 (p.21) predicts ~2 W IC loss at 24 V->5 V/5 A, demanding 2 oz Cu + thermal vias (30 °C/W custom vs 42.3 °C/W JEDEC) to stay below 125°C TJ.",
+      "page": 16
+    },
+    {
+      "title": "Pin-Compatible With TPS5430DDAR Only (Conflicts With LMR14030/LMR16030/LMR33630) & 200 ns tON(min)",
+      "severity": "WARNING",
+      "detail": "Shares exact 8-pin DDA pinout (1=BOOT, 2–3=NC, 4=VSENSE, 5=ENA, 6=GND, 7=VIN, 8=PH, DAP=GND) with 3 A TPS5430DDAR (upgrade catch diode and inductor to >= 5.65 A ISAT when swapping up), but conflicts with LMR14030/LMR16030 (2=VIN, 7=GND) and LMR33630 (1=PGND, 2=VIN). Also respect 200 ns max tON(min) (Eq. 14, p.16: VOUT >= ~0.12*VIN, blocking 36 V->3.3 V).",
+      "page": 3
+    }
+  ],
+  "typical_use_cases": [
+    "Pin-compatible 5 A continuous (6 A peak) current upgrade on legacy TPS5430DDAR 8-pin DDA PowerPAD 12 V / 24 V boards (with 5 A Schottky diode and inductor)",
+    "Legacy 12 V and 24 V industrial distributed power buses stepping down to 5 V or 12 V rails where POSCAP/electrolytic bulk caps are standard",
+    "High-current point-of-load regulators, LCD/plasma displays, and battery chargers needing fixed 500 kHz voltage feed-forward buck regulation"
+  ],
+  "engineering_summary": "The Texas Instruments TPS5450DDAR is an NRND (tape-and-reel; tube TPS5450DDA remains Active) 5.5 V to 36 V (40 V abs max), 5 A continuous (6 A peak) non-synchronous buck converter in an 8-pin DDA HSOIC PowerPAD package (RθJA = 42.3 °C/W JEDEC / 30 °C/W custom 2 oz board; marking '5450'). It integrates a 110 mOhm high-side NFET, fixed 500 kHz oscillator, 1.221 V reference, and 8 ms slow-start (~92.5% peak at 12 V->5 V). Pin-identical to 3 A TPS5430DDAR (1=BOOT, 4=VSENSE, 5=ENA, 6=GND, 7=VIN, 8=PH, DAP=GND), it requires a 40 V/5 A Schottky diode, ESR-matched output cap (330 uF POSCAP), strict <= 7 V ENA protection, and thermal/tON(min) derating.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 6, 12, 18, 23, 24],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed PRODUCTION DATA (SLVS757E, Mar 2007 – Rev Jul 2022), 5.5–36 V / 5 A continuous (6 A peak) / 110 mOhm HS NFET / 500 kHz / 18 uA shutdown / external Schottky Simplified Schematic, and ~92.5% peak efficiency curve at 12 V -> 5 V.",
+      "300 DPI PNG Vision on p.3 confirmed DDA 8-pin HSOIC Top View pinout (1=BOOT, 2=NC, 3=NC, 4=VSENSE, 5=ENA, 6=GND, 7=VIN, 8=PH, PowerPAD Pin 9 = GND) matching TPS5430DDAR exactly.",
+      "300 DPI PNG Vision on p.4 & p.6 confirmed Abs Max (VIN/PH = 40 V, PH <10 ns = -1.2 V, ENA = 7 V, BOOT-PH = 10 V, VSENSE = 3 V, TJ = -40..150°C), Rec Op (5.5–36 V, TJ = -40..125°C), Thermal Info (RθJA = 42.3 °C/W standard / 30 °C/W custom 2 oz board, RθJC(bot) = 0.8 °C/W, RθJC(top) = 46.4 °C/W), IQ = 3.0/4.4 mA, ISD = 18/50 uA, UVLO = 5.3/5.5 V, VREF = 1.221 V (±1.5% @ 25°C), fSW = 400–600 kHz (500 kHz typ), tON(min) = 150/200 ns, DMAX = 87%/89%, ENA 0.5/1.3 V, tSS = 8 ms, ILIM = 6.0–9.0 A (7.5 A typ), hiccup = 16 ms, TSD = 135/162°C, and rDS(on) = 110/230 mOhm (150 mOhm @ 5.5 V).",
+      "300 DPI PNG Vision on p.12, p.18, p.23, and p.24 confirmed Fig. 8-1 10–31 V -> 5 V/5 A ref design (15 uH L1, 330 uF C3, B540C Schottky, 0.01 uF BOOT cap, 10 k/3.16 k divider), Fig. 8-2 efficiency curves (~92.5% @ 12 V, ~89.5% @ 24 V, ~88.8% @ 28 V), and 24-Mar-2026 Package Option Addendum showing TPS5450DDAR (2500 LARGE T&R, marking '5450', MSL-1) is NRND while 75-unit tube TPS5450DDA remains Active."
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "target_slug": "tps70933dbvr",
   "target_opn": "TPS70933DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS70933DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 41 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS70933DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a0233pdbvr",
@@ -46,6 +46,20 @@
       "score": 65,
       "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (170 mV vs 960 mV)",
       "key_tradeoff": "Higher Iq (60 µA vs 1.3 µA); Lower Vin,max (6 V vs 30 V)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "ncp718asn330t1g",
+      "alt_opn": "NCP718ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 65,
+      "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (275 mV vs 960 mV)",
+      "key_tradeoff": "Higher Iq (4 µA vs 1.3 µA); Lower Vin,max (24 V vs 30 V)",
       "vs_slug": null
     },
     {
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv75533pdbvr",
-      "alt_opn": "TLV75533PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 65,
-      "key_advantage": "Higher Iout (500 mA vs 150 mA); Lower dropout (150 mV vs 960 mV)",
-      "key_tradeoff": "Higher Iq (25 µA vs 1.3 µA); Lower Vin,max (5.5 V vs 30 V)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ap2204k-3-3trg1",
       "alt_opn": "AP2204K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -139,5 +139,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (30 V rec / 32 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-02"
+  "generated_at": "2026-12-03"
 }

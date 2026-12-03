@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCP718ASN330T1G",
+  "slug": "ncp718asn330t1g",
+  "family": "NCP718",
+  "manufacturer": "onsemi",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp718-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp718",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCP718/D Rev. 11 (September 2023)",
+    "verified_at": "2026-12-03",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 10
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOT-23-5, Case 419AE)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Low-profile 5-pin TSOT-23-5 (Case 419AE-01, JEDEC MO-193, 2.90 x 1.60 mm body BSC, 1.00 mm max height, p.8) has no exposed thermal pad (only WDFN6 2x2 mm has a GND EXP pad, p.2); Pin 4 (NC) may tie to GND for thermal relief."
+    },
+    "theta_ja_c_per_w": {
+      "value": 235,
+      "page": 2,
+      "condition": "TSOT-23-5 junction-to-air thermal resistance RθJA = 235 °C/W (3.6x higher than WDFN6 2x2 mm at 65 °C/W)",
+      "table_ref": "Table 3. Thermal Characteristics"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Absolute maximum junction temperature TJ(MAX) = 150 °C (limit operating TJ to +125 °C for reliable operation, p.3 & p.6; thermal shutdown TSD = 165 °C typ / 25 °C hyst, p.3)",
+      "table_ref": "Table 2. Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide input supply pin (2.5 V to 24 V operating and abs max — zero margin above 24 V); bypass with >= 1 uF X5R/X7R ceramic capacitor to GND (p.2, p.6)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power supply ground pin; route with wide low-impedance PCB traces to CIN and COUT returns (p.2, p.6)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable pin (VEN_HI >= 1.2 V ON, VEN_LO <= 0.4 V shutdown, VEN abs max = VIN + 0.3 V); WARNING: JEDEC JESD78 latch-up is NOT guaranteed on EN pin (Table 2 Note 2 p.2)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection on fixed-voltage NCP718ASN330T1G (ADJ pin on adjustable versions); leave open or tie to GND copper plane to improve thermal dissipation (Table 1 p.2)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (300 mA rated, subject to SOA & 235 °C/W thermal limits; VOUT abs max = min(VIN + 0.3 V, 6 V); 100 Ω active discharge when disabled on Version A; >= 1 uF ceramic COUT, p.2–3, p.6–7)."
+      }
+    ],
+    "pinout_source_page": 2,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 24,
+      "page": 2,
+      "condition": "Input voltage VIN abs max = -0.3 V to 24 V — equal to 24 V max operating VIN with zero transient surge margin (Note 1: respect SOA)",
+      "table_ref": "Table 2. Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 3,
+      "condition": "Family operating input voltage minimum = 2.5 V; for fixed 3.3 V regulation maintain VIN >= VOUT + VDO (Table 4 tested at VIN = VOUT + 1.0 V)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 24,
+      "page": 3,
+      "condition": "Maximum operating input voltage = 24 V (note ±2% VOUT accuracy & 10 mV line regulation in Table 4 are specified only up to VIN = 16 V, and VIN abs max is 24 V)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 7,
+      "condition": "Fixed 3.3 V option (Active OPN NCP718ASN330T1G, TSOT-23-5, top marking 'GAJ', Version A with Active Output Discharge, p.7)",
+      "table_ref": "Ordering Information"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 3,
+      "condition": "±2% for VOUT >= 1.8 V over -40°C <= TJ <= 125°C, VOUT + 1 V < VIN < 16 V, 0.1 mA < IOUT < 300 mA (VOUT < 1.8 V options are ±3%; Note 3: production test at 25°C, over-temp by design/char)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 300,
+      "page": 3,
+      "condition": "300 mA rated continuous output current (ILIM = 300 mA min to 800 mA max at VIN = VOUT + 1 V, Note 5: Respect SOA; SOA reduces current limit to ~230 mA at VDIF = 20 V, Fig. 9 p.5)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 4.0,
+      "page": 3,
+      "condition": "IQ = 4.0 uA typ / 8.0 uA max at IOUT = 0 mA over -40°C <= TJ <= 125°C (ground current rises under load to IGND = 50 uA typ @ 10 mA and 300 uA typ @ 300 mA, p.3)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.1,
+      "page": 3,
+      "condition": "Disable current IDIS = 0.1 uA typ / 1.0 uA max at VEN = 0 V, VIN = 5 V (rises to ~0.7 uA typ at VIN = 24 V, TJ = 125°C, Fig. 5 p.4)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 275,
+      "page": 3,
+      "condition": "TSOT-23-5 specific dropout for 3.3 V–4.9 V options: VDO = 275 mV typ / 440 mV max at IOUT = 300 mA, VDO = VIN - (VOUT(nom) - 3%) (WDFN6 is 285/450 mV)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 60,
+      "page": 3,
+      "condition": "60 dB typ at f = 1 kHz, VIN = 3.5 V + 100 mVpp, VOUT = 2.5 V, IOUT = 1 mA, COUT = 1 uF (Fig. 11–12 p.5 show PSRR dipping to ~10–35 dB around 100–200 kHz at 100 mA)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 36,
+      "page": 3,
+      "condition": "36 uVRMS typ specified at VOUT = 1.2 V, IOUT = 10 mA, BW = 100 Hz to 100 kHz (p.3); scales linearly with VOUT/VADJ (~30 uVRMS * VOUT = ~99 uVRMS at VOUT = 3.3 V, p.6)",
+      "table_ref": "Table 4. Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 6,
+      "condition": "Stable with standard ceramic X5R/X7R capacitors >= 1 uF with no minimum ESR requirement (CIN >= 1 uF X5R/X7R ceramic also recommended, p.2 & p.6)",
+      "table_ref": "Applications Information - Output Decoupling (COUT)"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 24.3,
+      "page": 2,
+      "condition": "VEN abs max = -0.3 V to VIN + 0.3 V (24.3 V at VIN = 24 V; CAUTION: never exceed VIN + 0.3 V when VIN is low/unpowered; latch-up NOT guaranteed on EN pin, Note 2 p.2)",
+      "table_ref": "Table 2. Absolute Maximum Ratings"
+    },
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "Zero Margin Above 24 V Abs Max VIN & ±2% Accuracy Specified Only Up to VIN = 16 V",
+      "severity": "CRITICAL",
+      "detail": "Table 2 (p.2) rates VIN absolute maximum at 24 V—identical to the 24 V maximum operating VIN in Table 4 (p.3)—leaving zero overvoltage headroom for nominal 24 V industrial bus tolerances or load-dump spikes (clamp VIN or restrict nominal bus to <= 18–20 V). Furthermore, Table 4 specifies ±2% VOUT accuracy and 10 mV line regulation only for VOUT + 1 V <= VIN <= 16 V.",
+      "page": 2
+    },
+    {
+      "title": "EN Abs Max Tracks VIN + 0.3 V & JEDEC JESD78 Latch-Up Is NOT Guaranteed on EN Pin",
+      "severity": "CRITICAL",
+      "detail": "Table 2 (p.2) clamps Enable Voltage to -0.3 V to VIN + 0.3 V (forbidding pre-biasing EN from an active MCU GPIO while VIN is 0 V), and Footnote 2 explicitly warns 'Latch-up is not guaranteed on ENABLE pin' under JESD78. Always sequence VIN ahead of EN or add series impedance/clamping so EN cannot forward-bias into an unpowered input.",
+      "page": 2
+    },
+    {
+      "title": "High 235 °C/W TSOT-23-5 RθJA & Internal SOA Foldback Severely Derate High-VIN Load",
+      "severity": "CRITICAL",
+      "detail": "TSOT-23-5 RθJA is 235 °C/W (Table 3 p.2—3.6x worse than WDFN6 at 65 °C/W), limiting continuous dissipation at TA = 25°C (TJ <= 125°C) to 425 mW (~20.5 mA from 24 V -> 3.3 V or ~49 mA from 12 V). Even under 20% duty pulsed loads, Figure 9 (p.5) shows SOA current limiting folds down from ~520 mA at VDIF = 2 V to ~230 mA at VDIF = 20 V.",
+      "page": 2
+    },
+    {
+      "title": "Version 'A' 100 Ω Active Discharge vs Version 'B' (NCP718BSN330T1G) & No Reverse Blocking",
+      "severity": "WARNING",
+      "detail": "NCP718ASN330T1G ('A' version, marking 'GAJ', p.7) includes a 100 Ω active output discharge FET when VEN = 0 V (Fig. 2 p.2, Table 4 p.3), unlike 'B' version NCP718BSN330T1G (marking 'GCH'). In back-biased or backup-rail designs, both the 100 Ω shutdown pulldown and the PMOS body diode (VOUT abs max = VIN + 0.3 V, max 6 V, p.2) will sink reverse current.",
+      "page": 7
+    },
+    {
+      "title": "4.0 uA No-Load Iq Rises to 50–300 uA Under Load & 36 uVRMS Noise Scales to ~99 uVRMS at 3.3 V",
+      "severity": "WARNING",
+      "detail": "Table 4's 4.0 uA typ (8.0 uA max) IQ applies only at IOUT = 0 mA; ground current jumps to 50 uA typ at 10 mA and 300 uA typ at 300 mA (p.3). Similarly, Table 4 quotes 36 uVRMS output noise at VOUT = 1.2 V; Page 6 explains noise amplifies by VOUT/VADJ (~30 uVRMS * VOUT), yielding ~99 uVRMS at VOUT = 3.3 V.",
+      "page": 3
+    },
+    {
+      "title": "Thin 1.00 mm TSOT-23-5 (Case 419AE, MO-193) Height vs 1.45 mm SOT-23-5 (MO-178)",
+      "severity": "INFO",
+      "detail": "TSOT-23-5 (SN suffix, Case 419AE-01, JEDEC MO-193, p.8) matches the standard 0.95 mm-pitch 5-pin LDO pinout (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT) in a lower 1.00 mm max profile (vs 1.45 mm SOT-23-5 MO-178). Verify solder-fillet pad compatibility before substituting across SOT-23-5/TSOT-23-5 footprints; Pin 4 (NC) can tie to GND for thermal relief (p.2).",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-low-Iq (4.0 uA no-load, 0.1 uA disable) 12 V–18 V multicell battery, wireless-charger, and portable-equipment 3.3 V rails with EN control",
+    "Compact low-profile (< 1.0 mm height) 5-pin TSOT-23-5 keep-alive supplies needing integrated soft-start and 100 Ω active output discharge",
+    "Low-dropout (275 mV typ @ 300 mA in TSOT-23-5) wide-VIN alternative on standard 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT footprints when VIN <= 16–20 V"
+  ],
+  "engineering_summary": "The onsemi NCP718ASN330T1G is an Active, 2.5–24 V, 300 mA fixed 3.3 V (±2%, -40..+125°C TJ, VIN <= 16 V) low-Iq (4.0 uA typ no-load) LDO in a 1.00 mm TSOT-23-5 (Case 419AE; 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT) with soft-start and Version-A 100 Ω active discharge. It delivers 275 mV typ (440 mV max) dropout at 300 mA and 1 uF ceramic stability, but has key limits: 24 V VIN abs max leaves zero surge margin, VEN <= VIN + 0.3 V with EN latch-up NOT guaranteed (p.2), 235 °C/W RθJA plus SOA foldback derate high-VIN load, and noise scales to ~99 uVRMS at 3.3 V. Verify VIN clamping, EN sequencing, and thermals before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 confirmed Active NCP718/D Rev. 11 (Sept 2023), TSOT-23-5 (SN Suffix, Case 419AE) Top View pinout & Table 1 Pin Functions (1=IN, 2=GND, 3=EN, 4=NC/ADJ, 5=OUT; no exposed pad), Fig. 2 Version-A Active Discharge block diagram, Table 2 Abs Max (VIN=-0.3..24 V, VEN=-0.3..VIN+0.3 V, VOUT=-0.3..min(VIN+0.3 V, 6 V), TJ(MAX)=150 °C, Note 2 EN latch-up NOT guaranteed), and Table 3 TSOT-23-5 RθJA = 235 °C/W (vs WDFN6 65 °C/W).",
+      "300 DPI PNG Vision on p.3 confirmed Table 4 Electrical Characteristics (-40..125 °C TJ, VIN 2.5–24 V, ±2% accuracy for VOUT >= 1.8 V up to VIN = 16 V, TSOT-23-5 VDO 275/440 mV @ 300 mA for 3.3–4.9 V [vs WDFN6 285/450 mV], ILIM 300–800 mA, IDIS 0.1/1.0 uA, IQ 4.0/8.0 uA @ 0 mA, IGND 50 uA @ 10 mA & 300 uA @ 300 mA, PSRR 60 dB @ 1 kHz, VN 36 uVRMS @ 1.2 V, VEN_HI >= 1.2 V / VEN_LO <= 0.4 V, Rdis 100 Ω, TSD 165 °C / 25 °C hyst).",
+      "300 DPI PNG Vision on p.4–6 confirmed Fig. 5 IDIS ~0.7 uA at 24 V/125 °C, Fig. 9 SOA current limit foldback (~230 mA at VDIF = 20 V), Fig. 11–12 PSRR curves, >= 1 uF X5R/X7R ceramic stability with no min ESR, and p.6 noise scaling formula (30 uVRMS * VOUT = ~99 uVRMS at 3.3 V).",
+      "300 DPI PNG Vision on p.7–8 confirmed exact Active OPN NCP718ASN330T1G (3.3 V, marking 'GAJ', With Active Output Discharge, TSOT-23-5 Pb-Free, 3000/T&R; vs NCP718BSN330T1G 'GCH' without discharge) and Case 419AE-01 JEDEC MO-193 TSOT-23-5 dimensions (2.90 x 1.60 mm body, 1.00 mm max height)."
+    ]
+  }
+}

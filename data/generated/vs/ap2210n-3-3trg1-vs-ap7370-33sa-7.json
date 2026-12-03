@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap2210n-3-3trg1-vs-ap7370-33sa-7",
+  "category": "ldo",
+  "part_a_slug": "ap2210n-3-3trg1",
+  "part_b_slug": "ap7370-33sa-7",
+  "part_a_opn": "AP2210N-3.3TRG1",
+  "part_b_opn": "AP7370-33SA-7",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "VOUT",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VOUT / VOUT)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-3 (N (SOT-23-3), EP: None, p.1)",
+      "part_b_value": "SOT-23-3 (SA (SOT23), EP: None, p.1)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.5 to 13.2 V (p.4)",
+      "part_b_value": "3.2 to 18 V (p.2)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "15 V (p.4)",
+      "part_b_value": "20 V (p.2)",
+      "winner": "B",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±1% (p.11)",
+      "part_b_value": "3.3 V ±1% (p.3)",
+      "winner": "TIE",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "300 mA (p.1)",
+      "part_b_value": "300 mA (p.3)",
+      "winner": "TIE",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "100 µA (p.11)",
+      "part_b_value": "1.5 µA (p.3)",
+      "winner": "B",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "250 mV (p.11)",
+      "part_b_value": "500 mV (p.3)",
+      "winner": "A",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "ESR-Sensitive · >=1 µF · 0.025–15 Ω (p.22)",
+      "part_b_value": "Ceramic OK · >=1 µF · Low-ESR MLCC compatible",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "75 dB (p.11)",
+      "part_b_value": "60 dB (p.8)",
+      "winner": "A",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "Not specified",
+      "winner": "CONTEXT",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "200 °C/W (p.4)",
+      "part_b_value": "205 °C/W (p.2)",
+      "winner": "TIE",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.4)",
+      "part_b_value": "150 °C (p.2)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL CAPACITOR ESR OSCILLATION RISK: AP7370-33SA-7 is stable with low-ESR ceramic MLCCs (>= 1 µF, p.3), whereas AP2210N-3.3TRG1 is NOT ceramic-cap stable (ESR window: 0.025–15 Ω (p.22)). Using an ultra-low-ESR MLCC on AP2210N-3.3TRG1 can trigger control-loop oscillation.",
+    "HIGH INPUT VOLTAGE RATING DROP: AP2210N-3.3TRG1 is rated to only 13.2 V rec. (15 V abs max, p.4) vs AP7370-33SA-7 at 18 V rec. (20 V abs max, p.2). Verify worst-case input transient spikes.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (AP2210N-3.3TRG1: 250 mV p.11 vs AP7370-33SA-7: 500 mV p.3); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: AP2210N-3.3TRG1 has a lower Vin,abs,max rating (15 V, p.4) than AP7370-33SA-7 (20 V, p.2); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 15 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: AP7370-33SA-7 requires Vin,min >= 3.2 V (p.2) vs 2.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "CAUTION LIFECYCLE STATUS (NRND): AP7370-33SA-7 is flagged NRND by Diodes Incorporated; do not design into new production layouts — evaluate Active alternatives."
+  ],
+  "engineering_verdict": "AP2210N-3.3TRG1 (Diodes Incorporated, SOT-23-3) and AP7370-33SA-7 (Diodes Incorporated, SOT-23-3) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because ceramic output capacitor ESR stability difference; Vin,max rating drops >=20%; dropout voltage headroom differs (250 mV / 2x). Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 51 °C on AP2210N-3.3TRG1 (θJA 200 °C/W) vs 52.3 °C on AP7370-33SA-7 (θJA 205 °C/W), while quiescent draw spans a 66.7x ratio (100 µA (p.11) vs 1.5 µA (p.3)). Primary bench gotchas to watch: AP2210N-3.3TRG1 \"SOT-23-3 Pinout (1=GND, 2=VOUT, 3=VIN) Reversed vs AP7333-SA, AP7313-SA, and LM3480\" (p.1) and AP7370-33SA-7 \"NRND Lifecycle Status — Diodes Incorporated Directs New Designs to AP7375\" (p.1). BOM decision: Choose AP2210N-3.3TRG1 when low Vin-Vout headroom requires 250 mV dropout; choose AP7370-33SA-7 when battery sleep budget demands 1.5 µA Iq or input rails climb above 13.2 V (rated to 18 V). Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.1) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-03"
+}
