@@ -4,7 +4,7 @@
   "target_slug": "tps54231dr",
   "target_opn": "TPS54231DR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS54231DR (Texas Instruments, SOIC-8, buck): evaluated 33 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS54231DR (Texas Instruments, SOIC-8, buck): evaluated 36 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps54331dr",
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }

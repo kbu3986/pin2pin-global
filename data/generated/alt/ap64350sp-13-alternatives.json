@@ -4,8 +4,22 @@
   "target_slug": "ap64350sp-13",
   "target_opn": "AP64350SP-13",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 33 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 36 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ap64200sp-13",
+      "alt_opn": "AP64200SP-13",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 71,
+      "key_advantage": "Diodes Incorporated multi-source option in SOIC-8E",
+      "key_tradeoff": "Lower Iout rating (2000 mA vs 3500 mA)",
+      "vs_slug": "ap64200sp-13-vs-ap64350sp-13"
+    },
     {
       "alt_slug": "lmr14030sddar",
       "alt_opn": "LMR14030SDDAR",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ap62300wu-7",
-      "alt_opn": "AP62300WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 44,
-      "key_advantage": "Diodes Incorporated multi-source option in TSOT-23-6",
-      "key_tradeoff": "Package change (SOIC-8E → TSOT-23-6) requires PCB layout mod; Higher Iq (155 µA vs 22 µA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps5450ddar",
       "alt_opn": "TPS5450DDAR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }

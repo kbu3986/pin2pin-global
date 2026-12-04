@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA376AIDBVR",
+  "slug": "opa376aidbvr",
+  "family": "OPA376",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C Specified; +150°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa376.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA376",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS406G (June 2007 – Revised December 2015)",
+    "verified_at": "2026-12-04",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 52
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (5-Pin SOT-23)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 273.8,
+      "page": 7,
+      "condition": "OPA376 DBV (SOT-23, 5 pins) package (distinct from OPA376 DCK SC70-5 = 267.0 °C/W, OPA376 D SOIC-8 = 100.1 °C/W, and dual OPA2376 D = 111.1 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information: OPA376"
+    },
+    "theta_jc_c_per_w": {
+      "value": 126.8,
+      "page": 7,
+      "condition": "RθJC(top), OPA376 DBV (SOT-23, 5 pins) package (RθJB = 85.9 °C/W, ψJT = 10.9 °C/W, ψJB = 84.9 °C/W, RθJC(bot) = n/a)",
+      "table_ref": "Section 6.4 Thermal Information: OPA376"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Maximum junction temperature TJ = 150°C (operating TA = -40°C to +150°C; electrical parameters specified over -40°C to +125°C, p.9)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Rail-to-rail push-pull output (10 mV typ / 20 mV max from rail at RL = 10 kΩ, 25°C; +30 mA / -50 mA short-circuit typ)."
+      },
+      {
+        "pin": 2,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply (ground in single-supply operation)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN",
+        "role": "IN_POS",
+        "description": "Noninverting input (rail-to-rail VCM = (V-) - 0.1 V to (V+) + 0.1 V; precision VOS/CMRR/PSRR region VCM < (V+) - 1.3 V)."
+      },
+      {
+        "pin": 4,
+        "name": "-IN",
+        "role": "IN_NEG",
+        "description": "Inverting input (rail-to-rail VCM = (V-) - 0.1 V to (V+) + 0.1 V; diode-clamped to rails, limit overdrive current <= 10 mA)."
+      },
+      {
+        "pin": 5,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.2 V to 5.5 V single or ±1.1 V to ±2.75 V dual; 7 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 7,
+      "page": 6,
+      "condition": "Supply voltage VS = (V+) - (V-) max: 7 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.2,
+      "page": 6,
+      "condition": "Minimum recommended and specified supply voltage VS = (V+) - (V-): 2.2 V single supply (±1.1 V dual; functional operating range 2 V to 5.5 V, p.9)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 6,
+      "condition": "Maximum recommended and specified supply voltage VS = (V+) - (V-): 5.5 V single supply (±2.75 V dual)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 5.5,
+      "page": 8,
+      "condition": "5.5 MHz typ gain-bandwidth product at VS = 5.5 V, CL = 100 pF, RL = 10 kΩ, TA = 25°C",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "slew_rate_v_per_us": {
+      "value": 2,
+      "page": 8,
+      "condition": "2 V/µs typ slew rate at G = 1, VS = 5.5 V, CL = 100 pF, TA = 25°C (2-V step settling 1.6 µs to 0.1%, 2 µs to 0.01%)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.025,
+      "page": 8,
+      "condition": "5 µV typ / 25 µV (0.025 mV) max e-trim input offset voltage at TA = 25°C, VCM = VS/2 (drift 0.26 µV/°C typ / 1 µV/°C max over -40°C to +85°C; 0.32 µV/°C typ / 2 µV/°C max over -40°C to +125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 0.2,
+      "page": 8,
+      "condition": "0.2 pA typ / 10 pA max at TA = 25°C (increases with temperature over -40°C to +125°C; see Typical Characteristics Figure 11, p.11)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 760,
+      "page": 9,
+      "condition": "760 µA typ / 950 µA max per amplifier at TA = 25°C, IO = 0, VS = 5.5 V, VCM < (V+) - 1.3 V (1 mA max over -40°C to +125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 90,
+      "page": 8,
+      "condition": "90 dB typ / 76 dB min over (V-) < VCM < (V+) - 1.3 V at TA = 25°C (not specified in upper crossover region above (V+) - 1.3 V)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 7.5,
+      "page": 8,
+      "condition": "7.5 nV/√Hz typ input voltage noise density at f = 1 kHz (0.1 Hz to 10 Hz = 0.8 µVPP; input current noise in = 2 fA/√Hz at 1 kHz)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 30,
+      "page": 9,
+      "condition": "+30 mA sourcing / -50 mA sinking typ short-circuit current (asymmetric drive; continuous short-circuit to ground per p.6 footnote 3)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "SOT-23-5 (DBV) Pinout Differs From LMV321/AS321 & Its Own SC70-5 (DCK) Sibling",
+      "severity": "CRITICAL",
+      "detail": "OPA376AIDBVR uses TI's standard DBV SOT-23-5 pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+, p.3), matching OPA333AIDBVR, TLV9001IDBVR, and TLV9061IDBVR—but permuted relative to LMV321IDBVR/AS321KTR-G1 AND its own OPA376AIDCKR SC70-5 package (1=+IN, 2=V-, 3=-IN, 4=OUT, 5=V+, p.3). Direct substitution onto a permuted SOT-23-5 footprint shorts OUT directly into +IN.",
+      "page": 3
+    },
+    {
+      "title": "Upper Common-Mode Region Above (V+) - 1.3 V Degrades VOS, CMRR, and PSRR",
+      "severity": "CRITICAL",
+      "detail": "Although input common-mode range extends 100 mV beyond both rails ((V-) - 0.1 V to (V+) + 0.1 V, p.8), CMRR (76 dB min / 90 dB typ), PSRR (5 µV/V typ / 20 µV/V max), and IQ (760 µA typ) are specified ONLY for VCM < (V+) - 1.3 V (p.8–9). Section 7.3.4 (p.15, Figure 23) warns that input offset voltage rises sharply above (V+) - 1 V, so precision measurements should stay below (V+) - 1.3 V.",
+      "page": 15
+    },
+    {
+      "title": "High SOT-23-5 Thermal Resistance (RθJA = 273.8 °C/W) Constrains High-Ambient Output Drive",
+      "severity": "WARNING",
+      "detail": "OPA376AIDBVR's 5-pin SOT-23 package has RθJA = 273.8 °C/W (RθJC(top) = 126.8 °C/W, p.7)—nearly 2.7x higher than single OPA376AIDR in SOIC-8 (100.1 °C/W). At TA = +125°C (TJ(max) = 150°C), total allowable dissipation is only ~91 mW, so sustained heavy sourcing/sinking or continuous short-circuit (+30 mA / -50 mA typ, p.9) can exceed TJ limits rapidly.",
+      "page": 7
+    },
+    {
+      "title": "Unity-Gain Capacitive Load Limit (250 pF), 7 V Abs Max Ceiling & Diode-Clamped Inputs",
+      "severity": "WARNING",
+      "detail": "With RO = 150 Ω (p.9), unity-gain (+1 V/V) pure capacitive load drive is capped at 250 pF; larger loads require a 10–20 Ω series output resistor RS (Section 7.3.3, p.15, Figure 22). Supply is strictly 2.2 V to 5.5 V (7 V abs max, p.6)—excluding 12 V–32 V SOT-23-5 sockets—and input signals exceeding the rails by >0.5 V must be current-limited to <= 10 mA (p.6 & p.16).",
+      "page": 15
+    },
+    {
+      "title": "Post-Wash Moisture Bake (85°C / 30 min) & Driven Guard Rings Required to Hold 25 µV Precision",
+      "severity": "INFO",
+      "detail": "To preserve 5 µV typ / 25 µV max e-trim offset and 0.2 pA typ input bias current, Section 10.1 (p.21) recommends placing low-ESR 0.1 µF ceramic bypass capacitors directly at the supply pins, using driven guard rings around high-impedance input traces, and baking PCBs at 85°C for 30 minutes after aqueous cleaning to eliminate moisture-induced offset drift.",
+      "page": 21
+    }
+  ],
+  "typical_use_cases": [
+    "Low-noise (7.5 nV/√Hz, 0.8 µVPP 0.1–10 Hz), precision 16-bit and 24-bit SAR/delta-sigma ADC single-channel buffers on 2.2 V–5.5 V rails",
+    "Compact handheld medical instrumentation, portable test equipment, and high-impedance sensor front ends in SOT-23-5",
+    "Low-distortion (0.00027% THD+N at 1 kHz) audio preamplifiers and Butterworth/Chebyshev anti-aliasing active filters",
+    "Precision e-trim (25 µV max VOS, 5.5 MHz GBW) SOT-23-5 upgrade over TLV9001IDBVR or faster alternative to OPA333AIDBVR on standard DBV footprints"
+  ],
+  "engineering_summary": "The Texas Instruments OPA376AIDBVR is a 2.2 V to 5.5 V (±1.1 V to ±2.75 V) e-trim precision, low-noise rail-to-rail I/O (RRIO) single CMOS op-amp in SOT-23-5 (DBV, RθJA = 273.8 °C/W, -40°C to +125°C specified). Delivering 25 µV max offset (0.26 µV/°C typ drift), 7.5 nV/√Hz noise at 1 kHz, 0.2 pA typ bias current, 5.5 MHz GBWP, 2 V/µs slew rate, and 0.00027% THD+N at 760 µA typ Iq, it excels in compact 3.3 V/5 V ADC buffers and sensor front ends—provided designers verify its standard DBV pinout (1=OUT, 3=+IN, NOT LMV321/SC70-5), stay below (V+) - 1.3 V for precision VCM, isolate capacitive loads above 250 pF, and respect its 273.8 °C/W thermal resistance.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 6, 7, 8, 9, 27],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.27 (Package Option Addendum dated 29-Nov-2026) confirmed Active Production status for OPA376AIDBVR (SOT-23 DBV 5-pin, 3000 LARGE T&R, NIPDAU, MSL Level-2-260C-1 YEAR, Op temp -40 to 125°C, marking 'BUQ'; SBOS406G June 2007 – Rev. Dec 2015, 52 pages).",
+      "300 DPI PNG Vision on p.3 confirmed OPA376 DBV (5-Pin SOT-23) Top View pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+; no exposed pad) and explicitly distinguished it from permuted OPA376 DCK (SC70-5: 1=+IN, 2=V-, 3=-IN, 4=OUT, 5=V+).",
+      "300 DPI PNG Vision on p.6 and p.7 confirmed Abs Max (VS = 7 V, Vsignal = (V-)-0.5 to (V+)+0.5 V, Iin = ±10 mA, TJ = 150°C, continuous short-circuit footnote), Rec Op (2.2 V–5.5 V / ±1.1 V–±2.75 V, TA = -40°C to +150°C), and Section 6.4 OPA376 DBV (SOT-23-5) thermal metrics (RθJA = 273.8 °C/W, RθJC(top) = 126.8 °C/W, RθJB = 85.9 °C/W, ψJT = 10.9 °C/W, ψJB = 84.9 °C/W, RθJC(bot) = n/a — distinct from DCK = 267.0 °C/W and D SOIC-8 = 100.1 °C/W).",
+      "300 DPI PNG Vision on p.8 and p.9 confirmed Electrical Characteristics: VOS = 5 µV typ / 25 µV (0.025 mV) max, dVOS/dT = 0.26 µV/°C typ / 1 µV/°C max (-40 to 85°C), IB = 0.2 pA typ / 10 pA max, en = 7.5 nV/√Hz (1 kHz), 0.1–10 Hz = 0.8 µVPP, VCM = (V-)-0.1 to (V+)+0.1 V (RRIO), CMRR = 76 dB min / 90 dB typ for VCM < (V+)-1.3 V, GBW = 5.5 MHz, SR = 2 V/µs, RO = 150 Ω, output swing 10 mV typ / 20 mV max at 10 kΩ (SOT23-5), ISC = +30 / -50 mA, IQ = 760 µA typ / 950 µA max at 25°C (1 mA max over -40 to 125°C); Path A p.15–16 & p.21 confirmed 250 pF unity-gain cap limit + 10–20 Ω RS, VCM > (V+)-1 V offset rise, input clamp limit, and post-wash 85°C 30-min bake."
+    ]
+  }
+}

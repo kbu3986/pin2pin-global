@@ -1,0 +1,252 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LP5907MFX-3.3/NOPB",
+  "slug": "lp5907mfx-3-3-nopb",
+  "family": "LP5907",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lp5907.pdf",
+    "product_page_url": "https://www.ti.com/product/LP5907",
+    "source_domain": "www.ti.com",
+    "revision": "SNVS798Q (April 2012 – Revised July 2025)",
+    "verified_at": "2026-12-04",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 52
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 package (2.9 mm x 2.8 mm nom incl. pins, DBV0005A, JEDEC MO-178, 1.45 mm max height, p.1 & p.37) has no exposed thermal pad (only 4-pin DQN X2SON has a bottom thermal pad, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 193.4,
+      "page": 5,
+      "condition": "DBV (SOT-23, 5 pins) JEDEC junction-to-ambient thermal resistance RθJA = 193.4 °C/W (RθJB = 45.8 °C/W, ψJT = 8.4 °C/W, ψJB = 45.3 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 102.1,
+      "page": 5,
+      "condition": "DBV (SOT-23, 5 pins) junction-to-case (top) thermal resistance RθJC(top) = 102.1 °C/W (RθJC(bot) = n/a)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature TJMAX = 150 °C (recommended operating TJ = -40°C to +125°C, TA = -40°C to +85°C, Sec. 5.3 p.4; thermal shutdown TSD = 160°C typ / 15°C hyst, p.5)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input voltage supply (2.2 V to 5.5 V operating, 6 V abs max); bypass with >= 1 uF (>= 0.7 uF effective) ceramic capacitor within 1 cm of pin (p.3–4, p.6, p.15)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Common ground reference pin; route CIN and COUT ground returns via wide, short copper trace directly to Pin 2 (p.3, p.17)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable input (VIH >= 1.2 V ON, VIL <= 0.4 V OFF, 6 V abs max); internal 1 MΩ pulldown holds regulator OFF when floating and activates 230 Ω output discharge when low (p.3–4, p.6, p.11)."
+      },
+      {
+        "pin": 4,
+        "name": "N/C",
+        "role": "NC",
+        "description": "No internal electrical connection; unlike bypass-cap LDOs (e.g., LP2985/TPS731), no noise-bypass capacitor is required on Pin 4 (p.1, p.3)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (250 mA max); requires 0.7 uF to 10 uF effective COUT (5–500 mΩ ESR, up to 10 cm remote placement) and includes 230 Ω typ automatic discharge when disabled (p.3, p.5–6, p.16)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Absolute maximum input voltage VIN = -0.3 V to 6 V (Footnote 2: Abs Max VOUT is lesser of VIN + 0.3 V or 6 V)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.2,
+      "page": 4,
+      "condition": "Family recommended operating VIN minimum = 2.2 V (no dedicated UVLO, Sec. 6.4.2 p.12); for fixed 3.3 V regulation maintain VIN >= VOUT + VDO (EC tested at VIN = VOUT + 1 V, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating input supply voltage = 5.5 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 22,
+      "condition": "Fixed 3.3 V output option (Active Production OPN LP5907MFX-3.3/NOPB, SOT-23 DBV 5-pin, top marking 'LLVB', 3000/LARGE T&R, Op temp -40 to 125 °C, Addendum-Page 2)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 5,
+      "condition": "±2% VOUT tolerance over VIN = (VOUT + 1 V) to 5.5 V, IOUT = 1 mA to 250 mA, TJ = -40°C to +125°C for VOUT >= 1.8 V (VOUT < 1.8 V SOT-23/X2SON options are ±3%)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 250,
+      "page": 5,
+      "condition": "250 mA rated continuous output current (ISC short-circuit / current limit = 250 mA min / 500 mA typ at TA = 25°C, Footnote 8)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 12,
+      "page": 5,
+      "condition": "IQ = 12 uA typ / 25 uA max at VEN = 1.2 V, IOUT = 0 mA (IG ground current = 14 uA typ @ 0 mA; IQ rises to 250 uA typ / 425 uA max at IOUT = 250 mA)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.2,
+      "page": 5,
+      "condition": "IQ disabled = 0.2 uA typ / 1 uA max at VEN = 0.3 V",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 120,
+      "page": 5,
+      "condition": "VDO = 120 mV typ / 200 mV max at IOUT = 250 mA (DSBGA; Fig. 5-18 p.9 ~128 mV @ 250 mA) and 50 mV typ @ 100 mA; CAUTION: SOT-23 (DBV) specifies VDO MAX = 250 mV at 250 mA with no separate SOT-23 typ listed",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 82,
+      "page": 5,
+      "condition": "82 dB typ at f = 1 kHz, IOUT = 20 mA (90 dB @ 100 Hz, 65 dB @ 10 kHz, 60 dB @ 100 kHz; verified by design, Fig. 5-19/5-20 p.10)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 6.5,
+      "page": 5,
+      "condition": "6.5 uVRMS typ at IOUT = 250 mA, BW = 10 Hz to 100 kHz with no bypass capacitor (rises to 10 uVRMS typ at IOUT = 1 mA; verified by design, Fig. 5-17 p.9)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.7,
+      "page": 6,
+      "condition": "Minimum effective output capacitance COUT = 0.7 uF over full tolerance, temperature, and DC-bias derating (nominal 1 uF typ X7R/X5R ceramic recommended; Rev. Q raised Footnote 1 min from 0.5 uF to 0.7 uF)",
+      "table_ref": "Section 5.6 Output and Input Capacitors"
+    },
+    "esr_min_ohm": {
+      "value": 0.005,
+      "page": 6,
+      "condition": "Minimum output/input capacitor ESR = 5 mΩ (0.005 Ω) for stability (Sec. 5.6 p.6 & Sec. 7.2.2.5 p.15; typical 1 uF MLCC ESR is 20–40 mΩ, p.15)",
+      "table_ref": "Section 5.6 Output and Input Capacitors"
+    },
+    "esr_max_ohm": {
+      "value": 0.5,
+      "page": 6,
+      "condition": "Maximum output/input capacitor ESR = 500 mΩ (0.5 Ω) for stability (Sec. 5.6 p.6 & Sec. 7.2.2.5 p.15)",
+      "table_ref": "Section 5.6 Output and Input Capacitors"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Enable input voltage VEN abs max = -0.3 V to 6 V (independent of VIN; operating VEN = 0 V to 5.5 V; internal 1 MΩ pulldown draws 5.5 uA typ at VEN = 5.5 V, p.4 & p.6)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": {
+      "value": 10,
+      "page": 6,
+      "condition": "Maximum output capacitance COUT MAX = 10 uF for stability and 1% EN start-up overshoot limit (Sec. 5.6 p.6, Sec. 5.5 p.6, Sec. 7.2.2.5 p.15)",
+      "table_ref": "Section 5.6 Output and Input Capacitors"
+    },
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 0.7–10 uF Effective COUT Window & Explicit 5–500 mΩ ESR Requirement",
+      "severity": "CRITICAL",
+      "detail": "Section 5.6 (p.6) bounds output capacitance to 0.7 uF min (raised from 0.5 uF in Rev. Q, p.20) through 10 uF max, with ESR strictly between 5 mΩ and 500 mΩ. DC-bias derating on compact 1 uF X5R 0402/0201 ceramics at 3.3 V can drop effective capacitance below 0.7 uF, while > 10 uF bulk load capacitance or paralleled ultra-low-ESR (< 5 mΩ) MLCC arrays can destabilize the loop.",
+      "page": 6
+    },
+    {
+      "title": "No Dedicated UVLO & No Reverse-Current Protection (230 Ω Shutdown Pulldown)",
+      "severity": "CRITICAL",
+      "detail": "Section 6.4.2 (p.12) warns LP5907 lacks dedicated UVLO circuitry, so internal circuits are not fully functional below VIN = 2.2 V during slow supply brownouts. Section 5.1 Footnote 2 (p.4) also clamps VOUT abs max to min(VIN + 0.3 V, 6 V), and the internal 230 Ω automatic discharge FET pulls OUT to GND when VEN < VIL (p.3, p.5), precluding back-powered or backup-battery output rails.",
+      "page": 12
+    },
+    {
+      "title": "SOT-23 (DBV) Max Dropout Is 250 mV (vs 200 mV DSBGA) & RθJA = 193.4 °C/W",
+      "severity": "WARNING",
+      "detail": "Page 1 cites 120 mV typ dropout, but Section 5.5 (p.5) specifies 120 mV typ / 200 mV max only for DSBGA while rating SOT-23 (DBV) at 250 mV max at 250 mA with no separate SOT-23 typ value. With DBV RθJA = 193.4 °C/W (p.5) and TA max = 85 °C / TJ max = 125 °C (p.4), 5.0 V -> 3.3 V at 250 mA dissipates 425 mW (ΔT = 82.2 °C), requiring TA derating down to ~42.8 °C unless copper spreading reduces RθJA.",
+      "page": 5
+    },
+    {
+      "title": "Internal 1 MΩ EN Pulldown Defaults OFF & Draws 5.5 uA at 5.5 V; Load IQ Jumps to 250 uA",
+      "severity": "WARNING",
+      "detail": "Pin 3 (EN) includes an internal 1 MΩ pulldown resistor (p.3, p.6, p.16) that holds the LDO OFF if left floating (unlike self-enabled parts) and adds IEN = 5.5 uA typ when tied to VIN = 5.5 V on top of 12 uA typ no-load IQ. Under full 250 mA load, IQ climbs ~21x to 250 uA typ / 425 uA max (p.5).",
+      "page": 6
+    },
+    {
+      "title": "Light-Load Noise Rises to 10 uVRMS (vs 6.5 uVRMS @ 250 mA) & Remote COUT < 35 nH Limit",
+      "severity": "WARNING",
+      "detail": "The headline < 6.5 uVRMS (10 Hz–100 kHz) output noise applies at IOUT = 250 mA; at 1 mA light load it increases to 10 uVRMS typ (p.5). Although remote COUT placement up to 10 cm is allowed, Section 7.2.2.7 (p.16) mandates keeping trace parasitic inductance < 35 nH and CIN >= total COUT for clean load-transient recovery.",
+      "page": 5
+    },
+    {
+      "title": "Active Production OPN, but TI Recommends TPS7A20 as a Newer Portfolio Device",
+      "severity": "INFO",
+      "detail": "LP5907MFX-3.3/NOPB is Active Production (Rev. Q July 2025, marking 'LLVB', p.22) on the standard 5-pin SOT-23-5 footprint (1=IN, 2=GND, 3=EN, 4=N/C, 5=OUT) without needing a Pin 4 bypass cap. However, Page 1 Features points designers to the newer TPS7A20 (300 mA, lower IQ/noise, wider COUT stability) when starting greenfield designs.",
+      "page": 1
+    }
+  ],
+  "typical_use_cases": [
+    "Low-noise RF, PLL/VCO, GNSS, and analog sensor 3.3 V rails (< 6.5–10 uVRMS, 82 dB PSRR @ 1 kHz) without an external bypass capacitor",
+    "Compact smartphone, wearable, and camera-module subsystems leveraging remote 1 uF ceramic COUT placement up to 10 cm away",
+    "Battery-powered 3.7 V–5.0 V to 3.3 V sub-250 mA loads requiring 12 uA no-load IQ, fail-safe OFF floating EN, and 230 Ω active output discharge",
+    "Pin-compatible 5-pin SOT-23-5 (1=IN, 2=GND, 3=EN, 4=N/C, 5=OUT) upgrade or second-source against TPS7A20 / TLV755P / NCP163"
+  ],
+  "engineering_summary": "The Texas Instruments LP5907MFX-3.3/NOPB is an Active, 2.2–5.5 V, 250 mA fixed 3.3 V (±2%, -40..+125°C TJ / -40..+85°C TA) low-noise LDO in a 5-pin DBV SOT-23-5 package (1=IN, 2=GND, 3=EN, 4=N/C, 5=OUT). Without an external bypass cap, it achieves 6.5 uVRMS noise at 250 mA (10 uVRMS @ 1 mA), 82 dB PSRR at 1 kHz, 12 uA no-load IQ, 1 MΩ fail-safe EN pulldown, and 230 Ω active output discharge. Key limits include a strict 0.7–10 uF effective COUT and 5–500 mΩ ESR window, no dedicated UVLO, no reverse-current protection, 250 mV max SOT-23 dropout, and 193.4 °C/W RθJA. Verify COUT DC-bias derating, ESR, and thermals before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 9, 10, 22, 37],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed LP5907 SNVS798Q (April 2012 – Revised July 2025, 52 pages, PRODUCTION DATA), DBV (SOT-23, 5) 2.9 x 2.8 mm package, and Page 1 portfolio pointer to TPS7A20.",
+      "300 DPI PNG Vision on p.3 confirmed Figure 4-3 DBV 5-Pin SOT-23 Top View pinout & Table 4-2 Pin Functions (1=IN, 2=GND, 3=EN [internal 1 MΩ pulldown], 4=N/C, 5=OUT [internal 230 Ω discharge]; no exposed pad on SOT-23).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VIN/VEN = -0.3..6 V, VOUT = -0.3..min(VIN+0.3 V, 6 V), TJMAX = 150 °C), Rec Op (VIN 2.2–5.5 V, VEN 0–5.5 V, IOUT 0–250 mA, TJ -40..125 °C, TA -40..85 °C), DBV Thermal Info (RθJA = 193.4 °C/W, RθJC(top) = 102.1 °C/W, RθJB = 45.8 °C/W), EC specs (±2% for >= 1.8 V, IQ 12/25 uA @ 0 mA & 250/425 uA @ 250 mA, disabled 0.2/1 uA, VDO 50 mV typ @ 100 mA / 120 mV typ 200 mV max @ 250 mA DSBGA / 250 mV max SOT-23, ISC 250/500 mA, PSRR 82 dB @ 1 kHz, eN 6.5 uVRMS @ 250 mA & 10 uVRMS @ 1 mA, RAD 230 Ω, TSD 160 °C / 15 °C hyst, VIL <= 0.4 V / VIH >= 1.2 V, IEN 5.5 uA @ 5.5 V), and Sec. 5.6 COUT 0.7–10 uF & ESR 5–500 mΩ.",
+      "300 DPI PNG Vision on p.9–10, p.22 & p.37 confirmed Fig. 5-17 noise density, Fig. 5-18 dropout (~128 mV @ 250 mA), Fig. 5-19/5-20 PSRR, exact Active Production OPN LP5907MFX-3.3/NOPB on Addendum-Page 2 (p.22, dated 7-Nov-2025, SOT-23 DBV 5-pin, 3000/LARGE T&R, -40 to 125 °C, marking 'LLVB'), and DBV0005A JEDEC MO-178 SOT-23 1.45 mm max height outline (p.37)."
+    ]
+  }
+}

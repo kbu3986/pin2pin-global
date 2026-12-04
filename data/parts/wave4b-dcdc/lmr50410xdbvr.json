@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LMR50410XDBVR",
+  "slug": "lmr50410xdbvr",
+  "family": "LMR50410",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 150,
+    "grade_label": "Extended Industrial (-40°C to +150°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lmr50410.pdf",
+    "product_page_url": "https://www.ti.com/product/LMR50410",
+    "source_domain": "www.ti.com",
+    "revision": "SLUSDW3A (April 2020 – Revised November 2020)",
+    "verified_at": "2026-12-04",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 35
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DBV",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin standard-height SOT-23-6 (DBV, 2.90 mm x 1.60 mm body, 1.45 mm max height, JEDEC MO-178) without exposed thermal pad (p.1, p.3, p.28, p.32)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 173.0,
+      "page": 4,
+      "condition": "DBV (SOT-23-6) 6-pin JESD 51-7 4-layer JEDEC simulated RθJA = 173 °C/W (RθJB = 31 °C/W, ψJT = 20 °C/W p.4; ψJB = 30 °C/W p.5; text notes ~80 °C/W achievable on 2-layer application PCB)",
+      "table_ref": "Section 7.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 116.0,
+      "page": 4,
+      "condition": "RθJC(top), DBV (SOT-23-6) 6-pin",
+      "table_ref": "Section 7.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum and recommended operating junction temperature -40°C to +150°C (Sec. 7.1 & Sec. 7.3 p.4; TSD-Rising = 170°C typ / recovery 158°C typ, p.5)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "CB",
+        "role": "BOOT",
+        "description": "Bootstrap capacitor connection for high-side FET driver; connect a 100 nF (>= 16 V X7R/X5R) ceramic capacitor to SW (CB-SW abs max 5.5 V)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power ground terminal connected internally to low-side 240 mOhm FET source; connect directly to CIN and COUT ground."
+      },
+      {
+        "pin": 3,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback input to converter resistor divider (VFB = 1.00 V ±1%, 0.99–1.01 V over -40°C to +150°C TJ; 5.5 V abs max); never short to GND."
+      },
+      {
+        "pin": 4,
+        "name": "EN",
+        "role": "EN",
+        "description": "Precision active-high enable (1.23 V typ rising, 1.10 V falling, 130 mV hyst); DO NOT FLOAT; can tie to VIN, MUST NOT exceed VIN + 0.3 V."
+      },
+      {
+        "pin": 5,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply terminal (4 V to 36 V recommended, 38 V abs max) for internal bias LDO and 450 mOhm HS FET; bypass directly to GND with >= 2.2 uF CIN."
+      },
+      {
+        "pin": 6,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switching output (source of 450 mOhm HS FET / drain of 240 mOhm LS FET; -0.3 V to VIN+0.3 V DC, -3.5 V to 38 V < 10 ns); connect to power inductor."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 38.0,
+      "page": 4,
+      "condition": "VIN to GND abs max -0.3 V to 38 V; EN and SW DC abs max -0.3 V to VIN + 0.3 V (SW < 10 ns transient -3.5 V to 38 V); FB and CB-SW = 5.5 V",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.0,
+      "page": 4,
+      "condition": "Minimum recommended input voltage 4.0 V (VIN UVLO rising 3.55–4.0 V / 3.75 V typ, falling 3.25–3.65 V / 3.45 V typ, 0.3 V hyst, p.5)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 36.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 36 V",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "Minimum recommended adjustable output voltage 1.0 V (equals internal 1.00 V VFB reference; 60 ns tON-MIN with frequency foldback, p.6 & p.12)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 28.0,
+      "page": 4,
+      "condition": "Maximum recommended output voltage 28 V (fn. 4: max VOUT ensured up to 90% of VIN in production; DMAX = 98% typ via TOFF_MIN foldback to ~133 kHz, p.6 & p.12)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "1.00 V typ (0.99 V min to 1.01 V max, ±1% over TJ = -40°C to +150°C, VIN = 4–36 V; closed-loop PFM VOUT regulation -1.5% to +2.5% in Sec. 7.8 p.6)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1000,
+      "page": 4,
+      "condition": "1 A continuous output current with 450 mOhm HS / 240 mOhm LS FETs (HS peak limit ISC = 1.25–1.9 A / 1.6 A typ; LS valley limit ILS-LIMIT = 0.9–1.3 A / 1.1 A typ, p.5)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions & Section 7.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 80,
+      "page": 5,
+      "condition": "PFM variant operating non-switching IQ-nonSW = 80 uA typ / 120 uA max at VEN = 3.3 V, VFB = 1.1 V (in-regulation ISUPPLY = 90 uA typ @ 12 V->3.3 V / 0 A / RFBT 1 MOhm p.6; shutdown ISD = 3/10 uA p.5)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 700,
+      "page": 6,
+      "condition": "700 kHz typ (600–800 kHz over TJ = -40°C to +150°C, VIN = 4–36 V); frequency foldback activates at tON-MIN = 60 ns or tOFF-MIN = 110 ns (down to ~133 kHz, p.12–13)",
+      "table_ref": "Section 7.7 Switching Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 97.0,
+      "page": 7,
+      "condition": "PFM variant peaks ~97% at VIN = 14 V -> VOUT = 12 V (Fig. 7-3), ~95% at 8 V -> 5 V and ~94% at 12 V -> 5 V (Fig. 7-2 & p.1), ~92% at 8 V -> 3.3 V (Fig. 7-1); holds ~75–85% at 1 mA (12 V -> 5 V/12 V)",
+      "table_ref": "Figure 7-1..7-3 Efficiency versus Load Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 15.0,
+      "page": 16,
+      "condition": "15 uH for 5 V / 1 A @ 700 kHz in Table 9-1 (p.16), Sec. 9.2.2.4 (p.18, LMIN = 15.36 uH, >= 1.5 A RMS / 2.5 A Isat), and Sec. 9.2.3 curves (p.21); Table 9-1 lists 10 uH for 3.3 V and 33 uH for 12 V",
+      "table_ref": "Table 9-1 L and COUT Typical Values"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 14.3,
+      "page": 19,
+      "condition": "14.3 uF min effective COUT from Eq. 12 for 0–1 A transient (8% / 400 mV overshoot; 2.38 uF ripple floor from Eq. 11); Table 9-1 (p.16) & Sec. 9.2.2.5 select 22 uF 10 V X7R for 3.3–5 V (32 uF / 25 V for 12 V)",
+      "table_ref": "Section 9.2.2.5 Output Capacitor Selection"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 38.0,
+      "page": 4,
+      "condition": "EN to GND abs max is VIN + 0.3 V (up to 38 V when VIN = 38 V; rec max = VIN <= 36 V) — NEVER drive EN > VIN + 0.3 V or apply EN while VIN = 0 V (Sec. 7.3 fn.2 p.4 & Sec. 8.3.3 p.11)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Scrambled SOT-23-6 Pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW) Incompatible with TPS5430x/TPS56220x/AP6320x",
+      "severity": "CRITICAL",
+      "detail": "LMR50410XDBVR uses TI's LMR14010A/TPS560430 SOT-23-6 pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW, Fig. 6-1 p.3), which is completely incompatible with both TPS54302/TPS54308/TPS562208/TPS563208 (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BOOT) and Diodes AP63203/AP63300 (1=FB, 2=EN, 3=VIN, 4=GND, 5=SW, 6=BST). Cross-populating onto those footprints shorts VIN/SW/GND/EN immediately.",
+      "page": 3
+    },
+    {
+      "title": "EN Pin CANNOT Float (High-Z Forbidden) & Must NEVER Exceed VIN + 0.3 V During Sequencing",
+      "severity": "CRITICAL",
+      "detail": "Table 6-1 (p.3) and Sec. 8.3.3 (p.11) explicitly forbid floating Pin 4 (EN) because it is a high-Z precision input (10 nA typ / 200 nA max leakage, p.5). Even more critically, EN abs max is VIN + 0.3 V (not an independent 38 V clamp, Sec. 7.1 & 7.3 fn.2 p.4): applying a 3.3 V/5 V logic enable while VIN = 0 V violates abs max and risks back-power damage.",
+      "page": 4
+    },
+    {
+      "title": "PFM Variant ('4AXA') vs FPWM Sibling LMR50410XFDBVR ('4AXF'): Light-Load Ripple, +2.5% Uplift & 1.00 V VFB",
+      "severity": "CRITICAL",
+      "detail": "Table 5 (p.3) & Addendum (p.28) split LMR50410 into 700 kHz PFM LMR50410XDBVR (marking '4AXA') and 700 kHz FPWM LMR50410XFDBVR ('4AXF'). PFM delivers 80 uA IQ and ~75–85% 1 mA efficiency (Fig. 7-2..7-3 p.7), but allows PFM burst ripple and -1.5% to +2.5% VOUT uplift at no load (Fig. 7-4..7-5 p.7; Sec. 7.8 p.6 vs ±1.5% on FPWM). Note VFB is 1.00 V ±1% (unlike 0.8 V / 0.768 V / 0.596 V peers).",
+      "page": 3
+    },
+    {
+      "title": "High JEDEC RθJA (173 °C/W), 450/240 mOhm FETs & Taller 1.45 mm DBV Package vs 1.1 mm DDC",
+      "severity": "WARNING",
+      "detail": "The padless DBV SOT-23-6 package lists 173 °C/W on a 4-layer JEDEC board (~80 °C/W achievable on a copper-poured 2-layer PCB via GND/VIN/SW pins, Sec. 7.4 p.4 & Sec. 11.1 p.24). Combined with 450 mOhm HS / 240 mOhm LS FETs (p.5), full 1 A load at 24–36 V VIN needs careful thermal copper area; DBV is also 1.45 mm tall (MO-178, p.32) vs 1.1 mm for thin DDC/TSOT-23-6.",
+      "page": 4
+    },
+    {
+      "title": "Datasheet Figure 9-1 Schematic Prints 4.7 uH / 10 uF vs Table 9-1's Verified 15 uH / 22 uF for 700 kHz 5 V",
+      "severity": "WARNING",
+      "detail": "Figure 9-1 (p.16) misprints L = 4.7 uH and COUT = 10 uF for a 12 V -> 5 V schematic, contradicting Table 9-1 directly below it (15 uH, 22 uF / 10 V for 5 V @ 700 kHz), Sec. 9.2.2.4–9.2.2.5 (LMIN = 15.36 uH -> 15 uH; COUT min = 14.3 uF -> 22 uF, p.18–19), and Sec. 9.2.3 curves (p.21). Also verify 5.5 V abs max on FB & CB-SW and 90% production max VOUT/VIN guarantee (p.4).",
+      "page": 16
+    }
+  ],
+  "typical_use_cases": [
+    "24 V industrial PLC, DCS, smart meter, and appliance 1 A synchronous buck rails (3.3 V, 5 V, 12 V) requiring wide 4–36 V input",
+    "Always-on battery or low-standby industrial supplies needing 80 uA PFM IQ, ~75–85% 1 mA light-load efficiency, and 1.00 V ±1% reference",
+    "Compact pin-compatible synchronous upgrade for LMR14010A / TPS560430 SOT-23-6 (DBV) footprints with 60 ns tON-MIN and 98% max duty foldback"
+  ],
+  "engineering_summary": "The Texas Instruments LMR50410XDBVR is an Active, 4 V to 36 V input (38 V abs max), 1 A synchronous buck converter in a 6-pin DBV SOT-23-6 package (RθJA = 173 °C/W JEDEC / ~80 °C/W app PCB, marking '4AXA') running 700 kHz PFM with 450/240 mOhm FETs, 1.00 V ±1% VFB, 80 uA IQ, 60 ns tON-MIN, and up to ~97% peak efficiency (14 V->12 V). Pin-compatible with LMR14010A/TPS560430 (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW), it is incompatible with TPS5430x/TPS56220x/AP6320x footprints. Never float EN or drive EN > VIN + 0.3 V, distinguish PFM ('4AXA') from FPWM LMR50410XFDBVR ('4AXF'), and follow Table 9-1's 15 uH / 22 uF (not Fig. 9-1's 4.7 uH).",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 16, 19, 28],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed PRODUCTION DATA (SLUSDW3A, Apr 2020 – Rev Nov 2020), 4–36 V VIN, 1 A, 60 ns tON-MIN, 700 kHz, -40..150°C TJ, 98% DMAX, ±1% VREF, LMR14010A/TPS560430 pin compatibility, and 5 V efficiency curve.",
+      "300 DPI PNG Vision on p.3 confirmed Table 5 Device Comparison distinguishing LMR50410XDBVR (700 kHz PFM) vs LMR50410XFDBVR (700 kHz FPWM), plus Fig. 6-1 & Table 6-1 DBV SOT-23-6 Top View pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW) with EN explicitly marked 'Do not float'.",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VIN = 38 V, EN & SW = VIN+0.3 V, SW <10 ns = -3.5..38 V, FB & CB-SW = 5.5 V, TJ = -40..150°C), Rec Op (VIN 4–36 V, EN 0..VIN with fn.2 <= VIN+0.3 V, VOUT 1–28 V with fn.4 90% max in production, IOUT 1 A), DBV Thermal Info (RθJA 173 °C/W JEDEC / ~80 °C/W 2-layer note, RθJC(top) 116 °C/W, RθJB 31 °C/W, ψJT 20 °C/W, ψJB 30 °C/W), and Sec. 7.5–7.8 specs (UVLO 3.75/3.45 V, IQ-nonSW 80/120 uA PFM, ISUPPLY 90 uA, ISD 3/10 uA, VEN 1.23/1.10 V / 10–200 nA leakage, VFB 0.99–1.01 V, ISC 1.25–1.9 A, ILS-LIMIT 0.9–1.3 A, RDS-ON 450/240 mOhm, TSD 170/158°C, tON-MIN 60 ns, tOFF-MIN 110 ns, tSS 1.8 ms, tHC 135 ms, FOSC 600–800 kHz / 700 kHz typ, DMAX 98%).",
+      "300 DPI PNG Vision on p.7, p.16, p.19, and p.28 confirmed Fig. 7-1..7-5 PFM vs FPWM efficiency (~97% peak 14 V->12 V, ~95% 8 V->5 V, ~94% 12 V->5 V, ~92% 8 V->3.3 V) and PFM no-load uplift, Table 9-1 (10/15/33 uH & 22–32 uF) vs Fig. 9-1's 4.7 uH/10 uF typo, Sec. 9.2.2.5 Eq. 12 COUT min 14.3 uF (22 uF X7R selected), and 15-Jul-2026 Package Option Addendum confirming Active Production OPN LMR50410XDBVR (SOT-23 DBV 6-pin, 3000 LARGE T&R, RoHS Yes, MSL-1, -40 to 150°C, marking '4AXA' vs '4AXF' on FPWM LMR50410XFDBVR)."
+    ]
+  }
+}

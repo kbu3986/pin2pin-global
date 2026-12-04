@@ -1,0 +1,210 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AS321KTR-G1",
+  "slug": "as321ktr-g1",
+  "family": "AS321",
+  "manufacturer": "Diodes Incorporated",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AS321.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AS321",
+    "source_domain": "www.diodes.com",
+    "revision": "DS36976 Rev. 3 - 2 (March 2018)",
+    "verified_at": "2026-12-04",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 10
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "SOT25 (K)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 260,
+      "page": 3,
+      "condition": "θJA Thermal Resistance to Ambient, SOT25 (SOT-23-5) package",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 101,
+      "page": 4,
+      "condition": "θJC Thermal Resistance (Junction to Case), SOT25 (SOT-23-5) package, typ",
+      "table_ref": "Electrical Characteristics"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Operating Junction Temperature TJ max = +150°C (recommended ambient TA = -40°C to +85°C)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "INPUT +",
+        "role": "IN_POS",
+        "description": "Noninverting input (permuted 321/LMV321 SOT-23-5 layout; VCM = 0 V to VCC - 1.5 V, NOT rail-to-rail to VCC; tolerates up to +36 V independent of VCC per Note 7)."
+      },
+      {
+        "pin": 2,
+        "name": "VEE",
+        "role": "VEE",
+        "description": "Negative power supply (ground in single-supply operation)."
+      },
+      {
+        "pin": 3,
+        "name": "INPUT -",
+        "role": "IN_NEG",
+        "description": "Inverting input (VCM = 0 V to VCC - 1.5 V, -0.3 V min; tolerates up to +36 V independent of VCC per Note 7)."
+      },
+      {
+        "pin": 4,
+        "name": "OUTPUT",
+        "role": "OUT",
+        "description": "Class-B push-pull output (VOH = 28 V typ / 27 V min at VCC = 30 V, RL = 10 kΩ; VOL = 5 mV typ / 20 mV max at 5 V, 10 kΩ; NOT rail-to-rail high)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (3 V to 36 V single or ±1.5 V to ±18 V dual; 40 V abs max)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 3,
+      "condition": "Power Supply Voltage VS (VCC - VEE) absolute maximum = 40 V (VID = 40 V, VIN = -0.3 to 40 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 3,
+      "page": 3,
+      "condition": "Minimum recommended operating supply voltage VCC = 3 V single supply (±1.5 V dual, p.1)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 3,
+      "condition": "Maximum recommended operating supply voltage VCC = 36 V single supply (±18 V dual, p.1)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 0.7,
+      "page": 5,
+      "condition": "0.7 MHz (~700 kHz) typ unity-gain crossover read from Open Loop Gain vs. Frequency curve (VCC = 30 V, VEE = 0 V, RL = 2 kΩ, CL = 100 pF; phase margin ΦM = 60° typ, p.4; not tabulated in Electrical Characteristics)",
+      "table_ref": "Performance Characteristics: Open Loop Gain vs. Frequency"
+    },
+    "slew_rate_v_per_us": {
+      "value": 0.25,
+      "page": 5,
+      "condition": "0.25 V/µs typ derived from Voltage Follower Pulse Response curve (2.5 V step from 0.5 V to 3.0 V in 10 µs rising and falling; corroborated by Large Signal Frequency Response on p.6; not tabulated in Electrical Characteristics)",
+      "table_ref": "Performance Characteristics: Voltage Follower Pulse Response"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 5,
+      "page": 4,
+      "condition": "2 mV typ / 5 mV max at TA = +25°C (7 mV max over -40°C to +85°C), VO = 1.4 V, RS = 0 Ω, VCC = 5 V to 30 V (Note 6; ΔVIO/ΔT = 7 µV/°C typ)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 20000,
+      "page": 4,
+      "condition": "20 nA (20,000 pA) typ / 100 nA max at TA = +25°C, VCM = 0 V (200 nA max over -40°C to +85°C; IIO = 5 nA typ / 30 nA max at 25°C, 100 nA max over temp)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 350,
+      "page": 4,
+      "condition": "0.35 mA (350 µA) typ / 0.80 mA max at TA = +25°C, VCC = 5 V, RL = ∞ (0.45 mA typ / 1.0 mA max over -40°C to +85°C; at VCC = 30 V: 0.45 mA typ / 1.2 mA max at 25°C, 0.65 mA typ / 1.5 mA max over temp)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": false,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 70,
+      "page": 4,
+      "condition": "70 dB typ / 60 dB min at TA = +25°C (60 dB min over -40°C to +85°C), VCM = 0 V to (VCC - 1.5) V, RS <= 10 kΩ",
+      "table_ref": "Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 40,
+      "page": 4,
+      "condition": "40 mA typ / 60 mA max output short-circuit current to ground at VCC = 15 V, TA = +25°C (ISOURCE = 40 mA typ / 20 mA min; ISINK = 15 mA typ / 10 mA min at VO = 2 V, 50 µA typ / 12 µA min at VO = 0.2 V)",
+      "table_ref": "Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Permuted 321/LMV321 SOT-23-5 Pinout (1=INPUT+, 4=OUTPUT) Conflicts With Standard DBV Op-Amps",
+      "severity": "CRITICAL",
+      "detail": "AS321KTR-G1 uses the industry-standard 321/LMV321 SOT-23-5 (SOT25) pinout (1=INPUT+, 2=VEE, 3=INPUT-, 4=OUTPUT, 5=VCC, p.1 & p.3), matching LMV321IDBVR but permuted relative to OPA376AIDBVR, OPA333AIDBVR, TLV9001IDBVR, and TLV9061IDBVR (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+). Direct substitution onto a standard DBV footprint shorts OUTPUT into -IN and swaps +IN/OUT.",
+      "page": 1
+    },
+    {
+      "title": "Not Rail-to-Rail Input or Output — Loses 1.5 V Input & 2–4 V Positive Output Headroom",
+      "severity": "CRITICAL",
+      "detail": "Implementing the bipolar LM321/LM358 architecture, AS321 inputs include ground (0 V) but cap VCM at VCC - 1.5 V (-0.3 V min, Note 7, p.4), while positive output VOH stops at 28 V typ / 27 V min on VCC = 30 V with RL = 10 kΩ (26 V min at 2 kΩ, p.4). On 3.3 V or 5 V rails, linear swing headroom is severely compressed compared with RRO/RRIO SOT-23-5 parts like LMV321IDBVR.",
+      "page": 4
+    },
+    {
+      "title": "Weak Sink Current Near Ground (12 µA Min / 50 µA Typ at VO = 0.2 V) & Class-B Crossover Distortion",
+      "severity": "WARNING",
+      "detail": "Below ~0.7 V (p.6 Output Characteristics: Current Sinking), the output pull-down transitions from the NPN transistor to a 50 µA internal sink current source (p.3 Functional Block Diagram), dropping sink capability from 15 mA typ (10 mA min) at VO = 2 V down to just 50 µA typ / 12 µA min at VO = 0.2 V (p.4). Add an external pull-down resistor to VEE when sinking near ground or reducing Class-B crossover distortion.",
+      "page": 4
+    },
+    {
+      "title": "Narrower -40°C to +85°C Rating, High RθJA (260 °C/W) & Design-Guaranteed-Only Over-Temp Specs",
+      "severity": "WARNING",
+      "detail": "AS321KTR-G1 is rated only to +85°C ambient (p.3 & p.7)—40°C below +125°C SOT-23-5 op-amps like LMV321IDBVR and OPA376AIDBVR—and Note 5 (p.4) notes that over-temperature limits (-40°C to +85°C) are guaranteed by design, not production-tested. With θJA = 260 °C/W (p.3), high-rail (24–36 V) load or short-circuit dissipation quickly approaches TJ = +150°C.",
+      "page": 3
+    },
+    {
+      "title": "Curve-Only GBWP (~0.7 MHz) & Slew Rate (~0.25 V/µs); Avoid NRND Sibling AS321KTR-E1",
+      "severity": "INFO",
+      "detail": "DS36976 omits GBWP, slew rate, and voltage noise from Electrical Characteristics (p.4)—0.7 MHz GBWP and 0.25 V/µs slew rate are derived from Page 5 Performance Characteristics curves, and 20 nA typ (100 nA max) bias current with 5 mV max VOS limits high-Z precision. Per Page 7 Ordering Information (Note 8), Lead-Free AS321KTR-E1 (marking E6T) is NRND; order Green AS321KTR-G1 (marking G6T, In Production).",
+      "page": 7
+    }
+  ],
+  "typical_use_cases": [
+    "Single-channel 12 V–36 V battery charger voltage/current feedback and low-side ground-referenced sensing in SOT-23-5",
+    "Compact general-purpose industrial controllers and active low-pass filters operating from 3 V to 36 V (±1.5 V to ±18 V)",
+    "Space-saving single-amplifier replacement for a half-LM358 stage on permuted 321/LMV321 SOT-23-5 footprints",
+    "High-voltage (up to 36 V) DC summing amplifiers and fixed current sources where rail-to-rail upper swing is not required"
+  ],
+  "engineering_summary": "The Diodes Incorporated AS321KTR-G1 is a wide-supply (3 V to 36 V single / ±1.5 V to ±18 V dual, 40 V abs max) general-purpose bipolar single op-amp in SOT-23-5 (SOT25, θJA = 260 °C/W, -40°C to +85°C, Active Green replacement for NRND AS321KTR-E1). Delivering 350 µA typ Iq at 5 V, 2 mV typ / 5 mV max offset, 20 nA typ bias current, ~0.7 MHz curve-derived GBWP, and ~0.25 V/µs slew rate with ground-sensing inputs, it brings classic LM358/LM321 ruggedness to SOT-23-5—provided designers match its permuted 321/LMV321 pinout (1=INPUT+, 4=OUTPUT), account for non-rail-to-rail upper input/output headroom (VCC - 1.5 V / 2–4 V dropout), and respect its 50 µA near-ground sink limit.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 and p.7 (DS36976 Rev. 3 - 2, March 2018, 10 pages) confirmed Active ('In Production') Green status for AS321KTR-G1 (SOT25, -40 to +85°C, 3000 T&R, marking 'G6T'), while Lead-Free AS321KTR-E1 ('E6T') is NRND per Note 8.",
+      "300 DPI PNG Vision on p.1 (Pin Assignments Top View), p.3 (Functional Block Diagram), and p.8 (Package Outline Dimensions: 2.82–3.10 x 1.50–1.70 mm, 0.95 mm pitch, 1.45 mm max height = standard JEDEC SOT-23-5) confirmed permuted 321/LMV321 pinout: 1=INPUT+, 2=VEE, 3=INPUT-, 4=OUTPUT, 5=VCC (no exposed pad).",
+      "300 DPI PNG Vision on p.3 and p.4 confirmed Abs Max (VS = 40 V, VID = 40 V, VIN = -0.3 to 40 V, θJA = 260 °C/W, TJ = +150°C), Rec Op (VCC = 3 to 36 V, TA = -40 to +85°C), and Electrical Characteristics (VIO = 2 mV typ / 5 mV max at 25°C, 7 mV over temp; IBIAS = 20 nA -> 20000 pA typ / 100 nA max; VCM = 0 to VCC-1.5 V -> rail_to_rail_in=false; VOH = 28 V typ / 27 V min at 30 V, 10 kΩ -> rail_to_rail_out=false; ICC = 0.35 mA -> 350 µA typ at 5 V, 0.45 mA at 30 V; CMRR = 70 dB typ / 60 dB min; ISC = 40 mA typ / 60 mA max at 15 V; ISINK = 50 µA typ / 12 µA min at VO = 0.2 V; ΦM = 60° typ; θJC = 101 °C/W typ; Note 5 over-temp guaranteed by design).",
+      "300 DPI PNG Vision + vector inspection on p.5 and p.6 curves verified GBWP = 0.7 MHz (~700 kHz 0 dB crossing on Open Loop Gain vs. Frequency at VCC=30 V, RL=2 kΩ, CL=100 pF) and Slew Rate = 0.25 V/µs (2.5 V / 10 µs rising & falling edges on Voltage Follower Pulse Response, corroborated by p.6 Large Signal Frequency Response); left input_noise_nv_rt_hz null since DS36976 does not specify input voltage noise."
+    ]
+  }
+}

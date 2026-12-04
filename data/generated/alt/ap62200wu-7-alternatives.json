@@ -4,7 +4,7 @@
   "target_slug": "ap62200wu-7",
   "target_opn": "AP62200WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 33 same-category OPNs and shortlisted the top 13 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 36 same-category OPNs and shortlisted the top 13 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62300wu-7",
@@ -91,6 +91,20 @@
       "vs_slug": "ap62200wu-7-vs-tps563201ddcr"
     },
     {
+      "alt_slug": "tps562208ddcr",
+      "alt_opn": "TPS562208DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 66,
+      "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
+      "key_tradeoff": "Higher Iq (350 µA vs 135 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "tps563200ddcr",
       "alt_opn": "TPS563200DDCR",
       "manufacturer": "Texas Instruments",
@@ -102,20 +116,6 @@
       "score": 66,
       "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
       "key_tradeoff": "Higher Iq (190 µA vs 135 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tps563208ddcr",
-      "alt_opn": "TPS563208DDCR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 66,
-      "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
-      "key_tradeoff": "Higher Iq (350 µA vs 135 µA)",
       "vs_slug": null
     },
     {
@@ -195,5 +195,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }

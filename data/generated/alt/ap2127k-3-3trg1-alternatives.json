@@ -4,7 +4,7 @@
   "target_slug": "ap2127k-3-3trg1",
   "target_opn": "AP2127K-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP2127K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 13 ranked replacements (7 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP2127K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 14 ranked replacements (9 Level 1 Candidate Drop-In, 4 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2033pdbvr",
@@ -63,6 +63,34 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "lp5907mfx-3-3-nopb",
+      "alt_opn": "LP5907MFX-3.3/NOPB",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 94,
+      "key_advantage": "Lower Iq (12 µA vs 60 µA); Lower dropout (120 mV vs 170 mV)",
+      "key_tradeoff": "Lower Iout (250 mA vs 300 mA)",
+      "vs_slug": "ap2127k-3-3trg1-vs-lp5907mfx-3-3-nopb"
+    },
+    {
+      "alt_slug": "ncp163asn330t1g",
+      "alt_opn": "NCP163ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 94,
+      "key_advantage": "Lower Iq (12 µA vs 60 µA); Lower dropout (105 mV vs 170 mV)",
+      "key_tradeoff": "Lower Iout (250 mA vs 300 mA)",
+      "vs_slug": "ap2127k-3-3trg1-vs-ncp163asn330t1g"
+    },
+    {
       "alt_slug": "tlv73333pdbvr",
       "alt_opn": "TLV73333PDBVR",
       "manufacturer": "Texas Instruments",
@@ -103,20 +131,6 @@
       "key_advantage": "Lower Iq (35 µA vs 60 µA)",
       "key_tradeoff": "Higher dropout (260 mV vs 170 mV)",
       "vs_slug": "ap2127k-3-3trg1-vs-tlv70233dbvr"
-    },
-    {
-      "alt_slug": "ncp718asn330t1g",
-      "alt_opn": "NCP718ASN330T1G",
-      "manufacturer": "onsemi",
-      "package_code": "TSOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 69,
-      "key_advantage": "Lower Iq (4 µA vs 60 µA); Higher Vin,max (24 V vs 6 V)",
-      "key_tradeoff": "Higher dropout (275 mV vs 170 mV)",
-      "vs_slug": null
     },
     {
       "alt_slug": "tps7a2433dbvr",
@@ -195,5 +209,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }

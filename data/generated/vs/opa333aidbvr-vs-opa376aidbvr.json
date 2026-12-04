@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "opa333aidbvr-vs-opa376aidbvr",
+  "category": "opamp",
+  "part_a_slug": "opa333aidbvr",
+  "part_b_slug": "opa376aidbvr",
+  "part_a_opn": "OPA333AIDBVR",
+  "part_b_opn": "OPA376AIDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT / OUT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "V-",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V- / VEE)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "+IN",
+      "part_a_role": "IN_POS",
+      "part_b_name": "+IN",
+      "part_b_role": "IN_POS",
+      "status": "MATCH",
+      "note": "Identical pin assignment (+IN / IN_POS)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "-IN",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "-IN",
+      "part_b_role": "IN_NEG",
+      "status": "MATCH",
+      "note": "Identical pin assignment (-IN / IN_NEG)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "V+",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V+ / VCC)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 · 1 ch (DBV, p.3)",
+      "part_b_value": "SOT-23-5 · 1 ch (DBV (5-Pin SOT-23), p.3)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "1.8 to 5.5 V (p.5)",
+      "part_b_value": "2.2 to 5.5 V (p.6)",
+      "winner": "A",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "7 V (p.5)",
+      "part_b_value": "7 V (p.6)",
+      "winner": "TIE",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "0.35 MHz (p.7)",
+      "part_b_value": "5.5 MHz (p.8)",
+      "winner": "B",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 0.16 V/µs (p.7)",
+      "part_b_value": "SR: 2 V/µs (p.8)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "0.01 mV (p.7)",
+      "part_b_value": "0.025 mV (p.8)",
+      "winner": "A",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "70 pA (p.7)",
+      "part_b_value": "0.2 pA (p.8)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "17 µA/ch (p.7)",
+      "part_b_value": "760 µA/ch (p.9)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: Yes · OUT: Yes",
+      "winner": "TIE",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "130 dB (p.7) · Not specified",
+      "part_b_value": "90 dB (p.8) · 7.5 nV/√Hz (p.8)",
+      "winner": "A",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "220.8 °C/W (p.6) · 150 °C",
+      "part_b_value": "273.8 °C/W (p.7) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CAUTION BANDWIDTH & PHASE MARGIN: GBWP differs by 15.7x (OPA333AIDBVR: 0.35 MHz p.7 vs OPA376AIDBVR: 5.5 MHz p.8); higher-bandwidth replacements can oscillate with capacitive loads or stray feedback capacitance without an isolation resistor.",
+    "CAUTION SLEW RATE DIFFERENCE: Slew rate differs by 12.5x (OPA333AIDBVR: 0.16 V/µs p.7 vs OPA376AIDBVR: 2 V/µs p.8); check full-power bandwidth SR / (2π·Vpeak).",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 350x (OPA333AIDBVR: 70 pA p.7 vs OPA376AIDBVR: 0.2 pA p.8); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 44.7x (OPA333AIDBVR: 17 µA/ch p.7 vs OPA376AIDBVR: 760 µA/ch p.9); verify battery budget and total power dissipation across all channels."
+  ],
+  "engineering_verdict": "OPA333AIDBVR (Texas Instruments, SOT-23-5) and OPA376AIDBVR (Texas Instruments, SOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because GBWP differs 15.7x; slew rate differs 12.5x; input bias current Ib differs 350x (significant input bias current delta — check high-impedance source error). Signal-chain deltas: GBWP 0.35 MHz (p.7) vs 5.5 MHz (p.8), supply ceiling 5.5 V (p.5) vs 5.5 V (p.6), Vos 0.01 mV (p.7) vs 0.025 mV (p.8), Ib 350x gap (70 vs 0.2 pA). Primary bench gotchas to watch: OPA333AIDBVR \"Weak ±5 mA Output Drive and 350 kHz / 0.16 V/µs Speed Limit vs Pin-Identical TLV9001/TLV9061\" (p.7) and OPA376AIDBVR \"SOT-23-5 (DBV) Pinout Differs From LMV321/AS321 & Its Own SC70-5 (DCK) Sibling\" (p.3). BOM decision: Choose OPA333AIDBVR when DC precision demands <= 0.01 mV max Vos or ultra-low supply current (17 µA/ch) is prioritized; choose OPA376AIDBVR when closed-loop signal bandwidth requires 5.5 MHz GBWP or high-impedance sensors require pA-class input bias (0.2 pA). Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-04"
+}

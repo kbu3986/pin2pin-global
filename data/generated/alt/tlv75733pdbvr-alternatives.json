@@ -4,8 +4,36 @@
   "target_slug": "tlv75733pdbvr",
   "target_opn": "TLV75733PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV75733PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV75733PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 11 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "lp5907mfx-3-3-nopb",
+      "alt_opn": "LP5907MFX-3.3/NOPB",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 68,
+      "key_advantage": "Lower Iq (12 µA vs 25 µA); Lower dropout (120 mV vs 300 mV)",
+      "key_tradeoff": "Lower Iout (250 mA vs 1000 mA)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "ncp163asn330t1g",
+      "alt_opn": "NCP163ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 68,
+      "key_advantage": "Lower Iq (12 µA vs 25 µA); Lower dropout (105 mV vs 300 mV)",
+      "key_tradeoff": "Lower Iout (250 mA vs 1000 mA)",
+      "vs_slug": null
+    },
     {
       "alt_slug": "tps7a0533pdbvr",
       "alt_opn": "TPS7A0533PDBVR",
@@ -105,20 +133,6 @@
       "vs_slug": "tlv70033ddcr-vs-tlv75733pdbvr"
     },
     {
-      "alt_slug": "tlv73333pdbvr",
-      "alt_opn": "TLV73333PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 65,
-      "key_advantage": "Lower dropout (125 mV vs 300 mV)",
-      "key_tradeoff": "Higher Iq (34 µA vs 25 µA); Lower Iout (300 mA vs 1000 mA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tlv70233dbvr",
       "alt_opn": "TLV70233DBVR",
       "manufacturer": "Texas Instruments",
@@ -131,6 +145,20 @@
       "key_advantage": "Texas Instruments multi-source option in SOT-23-5",
       "key_tradeoff": "Higher Iq (35 µA vs 25 µA); Lower Iout (300 mA vs 1000 mA)",
       "vs_slug": "tlv70233dbvr-vs-tlv75733pdbvr"
+    },
+    {
+      "alt_slug": "ap7366-33w5-7",
+      "alt_opn": "AP7366-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "NRND",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Lifecycle Warning (EOL/NRND)",
+      "score": 45,
+      "key_advantage": "Lower dropout (210 mV vs 300 mV)",
+      "key_tradeoff": "[NRND] Not recommended for new production designs; Higher Iq (60 µA vs 25 µA)",
+      "vs_slug": "ap7366-33w5-7-vs-tlv75733pdbvr"
     }
   ],
   "selection_checklist": [
@@ -139,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }

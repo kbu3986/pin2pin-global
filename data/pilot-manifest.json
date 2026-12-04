@@ -1,13 +1,13 @@
 {
   "manifest_version": "2.2.0",
   "locale": "en",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "page_budget": {
-    "part_pages": 112,
-    "alt_pages": 112,
-    "vs_pages": 275,
+    "part_pages": 120,
+    "alt_pages": 120,
+    "vs_pages": 299,
     "static_hub_tool_guide_trust_pages": 30,
-    "total_en_pages": 529
+    "total_en_pages": 569
   },
   "parts": [
     {
@@ -1353,6 +1353,102 @@
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps731.pdf",
       "hint_product_url": "https://www.ti.com/product/TPS731"
+    },
+    {
+      "idx": 113,
+      "batch": "wave4b-dcdc",
+      "category": "dcdc",
+      "opn": "AP64200SP-13",
+      "slug": "ap64200sp-13",
+      "family": "AP64200",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOIC-8E",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP64200.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP64200"
+    },
+    {
+      "idx": 114,
+      "batch": "wave4a-ldo",
+      "category": "ldo",
+      "opn": "AP7366-33W5-7",
+      "slug": "ap7366-33w5-7",
+      "family": "AP7366",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP7366.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP7366"
+    },
+    {
+      "idx": 115,
+      "batch": "wave4c-opamp",
+      "category": "opamp",
+      "opn": "AS321KTR-G1",
+      "slug": "as321ktr-g1",
+      "family": "AS321",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AS321.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AS321"
+    },
+    {
+      "idx": 116,
+      "batch": "wave4b-dcdc",
+      "category": "dcdc",
+      "opn": "LMR50410XDBVR",
+      "slug": "lmr50410xdbvr",
+      "family": "LMR50410",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lmr50410.pdf",
+      "hint_product_url": "https://www.ti.com/product/LMR50410"
+    },
+    {
+      "idx": 117,
+      "batch": "wave4a-ldo",
+      "category": "ldo",
+      "opn": "LP5907MFX-3.3/NOPB",
+      "slug": "lp5907mfx-3-3-nopb",
+      "family": "LP5907",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lp5907.pdf",
+      "hint_product_url": "https://www.ti.com/product/LP5907"
+    },
+    {
+      "idx": 118,
+      "batch": "wave4a-ldo",
+      "category": "ldo",
+      "opn": "NCP163ASN330T1G",
+      "slug": "ncp163asn330t1g",
+      "family": "NCP163",
+      "manufacturer": "onsemi",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp163-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp163"
+    },
+    {
+      "idx": 119,
+      "batch": "wave4c-opamp",
+      "category": "opamp",
+      "opn": "OPA376AIDBVR",
+      "slug": "opa376aidbvr",
+      "family": "OPA376",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa376.pdf",
+      "hint_product_url": "https://www.ti.com/product/OPA376"
+    },
+    {
+      "idx": 120,
+      "batch": "wave4b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS562208DDCR",
+      "slug": "tps562208ddcr",
+      "family": "TPS562208",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps562208.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS562208"
     }
   ],
   "vs_pairs": [
@@ -3005,6 +3101,150 @@
       "category": "ldo",
       "part_a": "tps73133dbvr",
       "part_b": "tps79333dbvr"
+    },
+    {
+      "slug": "ap64200sp-13-vs-ap64350sp-13",
+      "category": "dcdc",
+      "part_a": "ap64200sp-13",
+      "part_b": "ap64350sp-13"
+    },
+    {
+      "slug": "ap64200sp-13-vs-lmr33630addar",
+      "category": "dcdc",
+      "part_a": "ap64200sp-13",
+      "part_b": "lmr33630addar"
+    },
+    {
+      "slug": "ap64200sp-13-vs-lmr14030sddar",
+      "category": "dcdc",
+      "part_a": "ap64200sp-13",
+      "part_b": "lmr14030sddar"
+    },
+    {
+      "slug": "ap2112k-3-3trg1-vs-ap7366-33w5-7",
+      "category": "ldo",
+      "part_a": "ap2112k-3-3trg1",
+      "part_b": "ap7366-33w5-7"
+    },
+    {
+      "slug": "ap7366-33w5-7-vs-tlv75533pdbvr",
+      "category": "ldo",
+      "part_a": "ap7366-33w5-7",
+      "part_b": "tlv75533pdbvr"
+    },
+    {
+      "slug": "ap7366-33w5-7-vs-tlv75733pdbvr",
+      "category": "ldo",
+      "part_a": "ap7366-33w5-7",
+      "part_b": "tlv75733pdbvr"
+    },
+    {
+      "slug": "as321ktr-g1-vs-lmv321idbvr",
+      "category": "opamp",
+      "part_a": "as321ktr-g1",
+      "part_b": "lmv321idbvr"
+    },
+    {
+      "slug": "as321ktr-g1-vs-tlv9001uidbvr",
+      "category": "opamp",
+      "part_a": "as321ktr-g1",
+      "part_b": "tlv9001uidbvr"
+    },
+    {
+      "slug": "as321ktr-g1-vs-opa333aidbvr",
+      "category": "opamp",
+      "part_a": "as321ktr-g1",
+      "part_b": "opa333aidbvr"
+    },
+    {
+      "slug": "lmr50410xdbvr-vs-tps54202ddcr",
+      "category": "dcdc",
+      "part_a": "lmr50410xdbvr",
+      "part_b": "tps54202ddcr"
+    },
+    {
+      "slug": "lmr50410xdbvr-vs-tps54302ddcr",
+      "category": "dcdc",
+      "part_a": "lmr50410xdbvr",
+      "part_b": "tps54302ddcr"
+    },
+    {
+      "slug": "lmr50410xdbvr-vs-tps54308ddcr",
+      "category": "dcdc",
+      "part_a": "lmr50410xdbvr",
+      "part_b": "tps54308ddcr"
+    },
+    {
+      "slug": "lp5907mfx-3-3-nopb-vs-ncp163asn330t1g",
+      "category": "ldo",
+      "part_a": "lp5907mfx-3-3-nopb",
+      "part_b": "ncp163asn330t1g"
+    },
+    {
+      "slug": "ap2127k-3-3trg1-vs-lp5907mfx-3-3-nopb",
+      "category": "ldo",
+      "part_a": "ap2127k-3-3trg1",
+      "part_b": "lp5907mfx-3-3-nopb"
+    },
+    {
+      "slug": "lp5907mfx-3-3-nopb-vs-tlv73333pdbvr",
+      "category": "ldo",
+      "part_a": "lp5907mfx-3-3-nopb",
+      "part_b": "tlv73333pdbvr"
+    },
+    {
+      "slug": "ap2127k-3-3trg1-vs-ncp163asn330t1g",
+      "category": "ldo",
+      "part_a": "ap2127k-3-3trg1",
+      "part_b": "ncp163asn330t1g"
+    },
+    {
+      "slug": "ncp163asn330t1g-vs-tlv70033ddcr",
+      "category": "ldo",
+      "part_a": "ncp163asn330t1g",
+      "part_b": "tlv70033ddcr"
+    },
+    {
+      "slug": "ncp163asn330t1g-vs-tlv70233dbvr",
+      "category": "ldo",
+      "part_a": "ncp163asn330t1g",
+      "part_b": "tlv70233dbvr"
+    },
+    {
+      "slug": "opa333aidbvr-vs-opa376aidbvr",
+      "category": "opamp",
+      "part_a": "opa333aidbvr",
+      "part_b": "opa376aidbvr"
+    },
+    {
+      "slug": "opa340na-250-vs-opa376aidbvr",
+      "category": "opamp",
+      "part_a": "opa340na-250",
+      "part_b": "opa376aidbvr"
+    },
+    {
+      "slug": "opa376aidbvr-vs-tlv9001idbvr",
+      "category": "opamp",
+      "part_a": "opa376aidbvr",
+      "part_b": "tlv9001idbvr"
+    },
+    {
+      "slug": "tps562208ddcr-vs-tps563201ddcr",
+      "category": "dcdc",
+      "part_a": "tps562208ddcr",
+      "part_b": "tps563201ddcr"
+    },
+    {
+      "slug": "tps562208ddcr-vs-tps563208ddcr",
+      "category": "dcdc",
+      "part_a": "tps562208ddcr",
+      "part_b": "tps563208ddcr"
+    },
+    {
+      "slug": "tps54202ddcr-vs-tps562208ddcr",
+      "category": "dcdc",
+      "part_a": "tps54202ddcr",
+      "part_b": "tps562208ddcr"
     }
   ],
   "static_routes": {

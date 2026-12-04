@@ -4,7 +4,7 @@
   "target_slug": "tps7a0233pdbvr",
   "target_opn": "TPS7A0233PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0233PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 44 same-category OPNs and shortlisted the top 11 ranked replacements (2 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0233PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 11 ranked replacements (2 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2033pdbvr",
@@ -105,8 +105,8 @@
       "vs_slug": "tlv75533pdbvr-vs-tps7a0233pdbvr"
     },
     {
-      "alt_slug": "tlv73333pdbvr",
-      "alt_opn": "TLV73333PDBVR",
+      "alt_slug": "lp5907mfx-3-3-nopb",
+      "alt_opn": "LP5907MFX-3.3/NOPB",
       "manufacturer": "Texas Instruments",
       "package_code": "SOT-23-5",
       "lifecycle_status": "Active",
@@ -114,8 +114,8 @@
       "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
       "tier_tag": "Higher Current / Margin",
       "score": 70,
-      "key_advantage": "Higher Iout (300 mA vs 200 mA); Lower dropout (125 mV vs 270 mV)",
-      "key_tradeoff": "Higher Iq (34 µA vs 0.025 µA)",
+      "key_advantage": "Higher Iout (250 mA vs 200 mA); Lower dropout (120 mV vs 270 mV)",
+      "key_tradeoff": "Higher Iq (12 µA vs 0.025 µA)",
       "vs_slug": null
     },
     {
@@ -167,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-03"
+  "generated_at": "2026-12-04"
 }
