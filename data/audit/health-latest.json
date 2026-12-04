@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T12:16:32.443Z",
+  "checked_at": "2026-12-04T00:18:42.116Z",
   "summary": {
     "total_parts": 112,
     "total_vs_pairs": 275,
@@ -702,9 +702,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3071549",
-        "etag": "\"2ede3d-660af61a4e5fd\"",
-        "lastModified": "Fri, 20 Nov 2026 06:30:34 GMT"
+        "contentLength": "3071538",
+        "etag": "\"2ede32-661b4e66ee4e9\"",
+        "lastModified": "Thu, 03 Dec 2026 06:30:48 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
