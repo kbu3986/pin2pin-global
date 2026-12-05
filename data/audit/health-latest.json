@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T03:18:08.891Z",
+  "checked_at": "2026-12-05T12:16:21.522Z",
   "summary": {
     "total_parts": 128,
     "total_vs_pairs": 323,
@@ -1003,8 +1003,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1527700",
-        "etag": "\"174f94-661b509724d72\"",
-        "lastModified": "Thu, 03 Dec 2026 06:40:35 GMT"
+        "etag": "\"174f94-661c902cb9491\"",
+        "lastModified": "Fri, 04 Dec 2026 06:30:23 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps563208.pdf",
