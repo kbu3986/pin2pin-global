@@ -4,7 +4,7 @@
   "target_slug": "az1117ch-3-3trg1",
   "target_opn": "AZ1117CH-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AZ1117CH-3.3TRG1 (Diodes Incorporated, SOT-223-3, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 3 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AZ1117CH-3.3TRG1 (Diodes Incorporated, SOT-223-3, fixed-ldo): evaluated 50 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 3 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv1117-33idcyr",
@@ -32,6 +32,20 @@
       "score": 68,
       "key_advantage": "Lower Iq (65 µA vs 4000 µA); Higher Iout (1000 mA vs 800 mA)",
       "key_tradeoff": "Lower Vin,max (6 V vs 15 V)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "tlv1117lv33dcyr",
+      "alt_opn": "TLV1117LV33DCYR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-223-3",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 68,
+      "key_advantage": "Lower Iq (50 µA vs 4000 µA); Higher Iout (1000 mA vs 800 mA)",
+      "key_tradeoff": "Lower Vin,max (5.5 V vs 15 V)",
       "vs_slug": null
     },
     {
@@ -139,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (15 V rec / 18 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-05"
 }

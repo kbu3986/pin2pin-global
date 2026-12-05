@@ -1,0 +1,220 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV1117LV33DCYR",
+  "slug": "tlv1117lv33dcyr",
+  "family": "TLV1117LV",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV1117LV",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS160C (May 2011 – Revised January 2023)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 25
+  },
+  "package": {
+    "code": "SOT-223-3",
+    "mfg_package_code": "DCY (SOT-223, 4-Pin incl. Tab)",
+    "pin_count": 3,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "VOUT",
+      "note": "SOT-223 thermal tab (Pin 4 in TI DCY0004A JEDEC TO-261 notation, 6.50 x 3.50 mm body, 1.8 mm max height, p.1, p.3 & p.22) is internally connected to OUT (Pin 2 / VOUT, Fig. 5-1 & Fig. 8-4 p.15); never tie Tab to GND."
+    },
+    "theta_ja_c_per_w": {
+      "value": 62.9,
+      "page": 4,
+      "condition": "DCY (SOT-223, 4 pins) JEDEC junction-to-ambient thermal resistance RθJA = 62.9 °C/W (RθJB = 12 °C/W [mislabeled RθJC(top) in Table 6.4], ψJT = 6.1 °C/W, ψJB = 11.9 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 47.2,
+      "page": 4,
+      "condition": "DCY (SOT-223, 4 pins) junction-to-case (top) thermal resistance θJCtop = 47.2 °C/W",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature TJ = -55°C to +150°C (recommended operating TJ = -40°C to +125°C, Sec. 6.5 p.5 & Sec. 8.5.1.1 p.14; thermal shutdown TSD = 165°C typ / 145°C reset, p.5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin (Pin 1 on classic 1117 SOT-223 footprint); connect COUT ground directly to Pin 1 and keep separate VIN/VOUT ground planes joined at Pin 1 for optimal PSRR (p.3, p.14–15)."
+      },
+      {
+        "pin": 2,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (1 A max), internally tied to SOT-223 Tab (Pin 4); stable at 0 mA load with >= 1 uF nom (>= 0.5 uF eff) X5R/X7R ceramic cap (0 Ω ESR); do NOT use electrolytic COUT (p.3, p.13–14)."
+      },
+      {
+        "pin": 3,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Low-voltage input supply (2.0 V to 5.5 V operating, 6.0 V abs max — NOT 15–20 V like standard 1117s); 0.1–1.0 uF low-ESR ceramic bypass recommended (>= 0.1 uF required if source impedance > 2 Ω, p.3–4, p.13–14)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Absolute maximum VIN = -0.3 V to 6 V and VOUT = -0.3 V to 6 V (CRITICAL: far lower than 15–20 V legacy 1117 regulators)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.0,
+      "page": 4,
+      "condition": "Family recommended operating VIN minimum = 2.0 V (UVLO rising = 1.95 V typ, p.5); for fixed 3.3 V regulation maintain VIN >= VOUT + VDO (>= 3.755 V typ / 4.0 V max at 1 A)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage = 5.5 V",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 18,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TLV1117LV33DCYR, SOT-223 DCY 4-pin, top marking 'TJ', 2500/LARGE T&R, Op temp -40 to 125 °C, Addendum-Page 1)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.5,
+      "page": 5,
+      "condition": "±1.5% DC output accuracy for VOUT > 2 V at TA = 25°C, VIN = VOUT(nom) + 1.5 V, IOUT = 10 mA (no full-temp/load min/max accuracy band listed; line reg 1/5 mV, load reg 1/35 mV over 0–1 A)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 1000,
+      "page": 4,
+      "condition": "1 A continuous rated output current (ICL = 1.1 A min at VOUT = 0.9*VOUT(nom), p.5; ~1.67–1.76 A typ in Fig. 6-8 p.7 [y-axis misprinted mA])",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 50,
+      "page": 5,
+      "condition": "IQ = 50 uA typ / 100 uA max at IOUT = 0 mA (stable at 0 mA load; CAUTION: Fig. 6-7 p.7 shows ground current increases linearly with load to ~550 uA at IOUT = 1 A)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 455,
+      "page": 5,
+      "condition": "VDO = 455 mV typ / 700 mV max at IOUT = 1 A for VOUT >= 3.3 V, VIN = 0.98 * VOUT(nom) (365 mV typ @ 800 mA, 230 mV typ @ 500 mA, 90 mV typ @ 200 mA; VOUT < 3.3 V is 570/800 mV @ 1 A)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 65,
+      "page": 5,
+      "condition": "65 dB typ in Table 6.5 at VIN = 3.3 V, VOUT = 1.8 V, IOUT = 500 mA, f = 100 Hz (Page 1 Features cites 65 dB @ 1 kHz; Fig. 6-9–6-11 p.7 show ~70–80 dB @ 100 Hz, ~65 dB @ 1–10 kHz, ~50 dB @ 100 kHz)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 60,
+      "page": 5,
+      "condition": "60 uVRMS typ (BW = 10 Hz to 100 kHz, VIN = 2.8 V, VOUT = 1.8 V, IOUT = 500 mA; spectral density in Fig. 6-12 p.7)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.5,
+      "page": 13,
+      "condition": "Effective output capacitance must exceed 0.5 uF over DC bias, temperature, and aging (1.0 uF nominal X5R/X7R ceramic required; 0 Ω ESR stable; do NOT use electrolytic COUT, Sec. 8.3 p.14)",
+      "table_ref": "Section 8.2.2.1 Input and Output Capacitor Requirements"
+    },
+    "esr_min_ohm": {
+      "value": 0,
+      "page": 1,
+      "condition": "Internally compensated to be stable with 0 Ω ESR ceramic capacitors (Page 1 Features & Sec. 8.2.2.1 p.13)",
+      "table_ref": "Section 1 Features"
+    },
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "6 V Abs Max / 5.5 V Operating VIN Limit Destroys 9–15 V Legacy 1117 Boards",
+      "severity": "CRITICAL",
+      "detail": "Despite sharing the classic 3-pin SOT-223-3 1117 footprint (1=GND, 2/Tab=OUT, 3=IN, p.3), TLV1117LV is strictly a low-voltage 2.0–5.5 V LDO with a 6.0 V absolute maximum rating on VIN and VOUT (Sec. 6.1 & 6.3 p.4). Dropping TLV1117LV33DCYR onto a 9 V or 12 V board designed for LM1117, AMS1117, or standard TLV1117 (15–20 V rated) causes immediate catastrophic overvoltage failure.",
+      "page": 4
+    },
+    {
+      "title": "Electrolytic Output Capacitors Forbidden & Effective COUT Must Exceed 0.5 uF",
+      "severity": "CRITICAL",
+      "detail": "Unlike legacy bipolar 1117s requiring 0.2–10 Ω tantalum/electrolytic ESR, TLV1117LV is 0 Ω ESR ceramic-compensated and Section 8.3 (p.14) explicitly directs: 'Use a ceramic output capacitor. Do not use an electrolytic output capacitor.' Section 8.2.2.1 (p.13–14) requires >= 1.0 uF nominal X5R/X7R (> 0.5 uF effective after DC bias/temp/aging) and >= 0.1 uF ceramic CIN if input source impedance exceeds 2 Ω.",
+      "page": 14
+    },
+    {
+      "title": "Unlimited PMOS Body-Diode Reverse Current (<= 50 mA Limit) & VOUT Thermal Tab",
+      "severity": "CRITICAL",
+      "detail": "Section 7.3.1 (p.11) warns the PMOS pass transistor has an internal body diode from OUT to IN that conducts without current limiting whenever VOUT > VIN; limit extended reverse current externally to <= 5% of rated output current (50 mA) or fit an external Schottky bypass diode. As on standard 1117 SOT-223 parts, the Tab (Pin 4) is internally tied to OUT (Pin 2, p.3 & Fig. 8-4 p.15) and must never be grounded.",
+      "page": 11
+    },
+    {
+      "title": "5 V to 3.3 V at 1 A Dissipates 1.7 W — Exceeds 125°C TJ at 62.9 °C/W JEDEC RθJA",
+      "severity": "WARNING",
+      "detail": "Although rated to 1 A continuous with 455 mV typ / 700 mV max dropout (p.5), regulating 5.0 V down to 3.3 V at 1 A dissipates PD = 1.7 W (Eq. 1 p.15). At JEDEC RθJA = 62.9 °C/W (p.4), ΔT = 106.9°C pushes TJ to 131.9°C (> 125°C max recommended TJ, p.14) even at TA = 25°C. Continuous 1 A operation requires large VOUT tab copper/thermal vias, lower VIN (e.g., 4.1–4.3 V), or current derating.",
+      "page": 4
+    },
+    {
+      "title": "±1.5% Accuracy Rated Only at 25°C / 10 mA & Quiescent Current Rises to ~550 uA at 1 A",
+      "severity": "WARNING",
+      "detail": "Section 6.5 (p.5) evaluates ±1.5% DC output accuracy at TA = 25°C, VIN = VOUT + 1.5 V, and IOUT = 10 mA without specifying a combined full-temperature/full-load accuracy band (budget additional 35 mV max load reg [~1.06%] and 5 mV line reg). Also, while no-load IQ is 50 uA typ / 100 uA max at 0 mA, Figure 6-7 (p.7) shows ground current scales linearly with load up to ~550 uA at 1 A.",
+      "page": 5
+    },
+    {
+      "title": "Active Production OPN ('TJ' Marking), TI Points to TLV761 Upgrade & Minor Datasheet Errata",
+      "severity": "INFO",
+      "detail": "TLV1117LV33DCYR is Active Production (Rev. C Jan 2023, Addendum p.18 dated 14-Jun-2026, marking 'TJ'), while Page 1 Features points greenfield designs to TLV761 as an upgraded drop-in. Watch three minor TI datasheet errata confirmed visually: Table 6.4 (p.4) mislabels RθJB = 12 °C/W as RθJC(top), Fig. 6-8 (p.7) misprints 1.67–1.76 A current limit as 'mA', and PSRR is cited at 100 Hz (p.5) vs 1 kHz (p.1).",
+      "page": 1
+    }
+  ],
+  "typical_use_cases": [
+    "Low-standby-power (50 uA no-load IQ, 0 mA stable) 5 V-to-3.3 V drop-in upgrade over legacy 5–10 mA bipolar 1117 SOT-223 regulators",
+    "High-current (up to 1 A) 4.1 V–5.5 V to 3.3 V switching-regulator post-regulation leveraging 65 dB PSRR and 455 mV typ dropout",
+    "Cost-optimized consumer, set-top box, PC peripheral, and modem rails eliminating bulky tantalum capacitors with 1 uF 0 Ω ESR ceramic COUT",
+    "Zero-minimum-load 3.3 V standby rails transitioning cleanly from < 1 mA sleep currents to 500 mA–1 A active bursts"
+  ],
+  "engineering_summary": "The TI TLV1117LV33DCYR is an Active, 1 A low-input-voltage (2.0–5.5 V, 6 V abs max) fixed 3.3 V PMOS LDO in the classic 1117 SOT-223-3 (DCY) footprint (1=GND, 2/Tab=OUT, 3=IN). Compared to legacy 5 mA bipolar 1117s, it cuts no-load IQ to 50 uA typ (100 uA max), operates stably at 0 mA load with 0 Ω ESR ceramic COUT (>= 1 uF nom, > 0.5 uF eff), and lowers 1 A dropout to 455 mV typ (700 mV max) with 65 dB PSRR and 1.95 V UVLO. Key traps: 6 V abs max VIN (unsafe on 9–12 V 1117 boards), forbidden electrolytic COUT, unlimited PMOS body diode, 62.9 °C/W derating at 5 V->3.3 V/1 A, and ~550 uA load IQ. Verify VIN, ceramic COUT, and thermals before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 11, 13, 14, 15, 16, 18, 22],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed Active PRODUCTION DATA (SBVS160C, May 2011 – Revised January 2023, 25 pages), DCY (SOT-223, 4) 6.50 x 3.50 mm body, 2–5.5 V VIN / 6 V abs max, 0 mA load stability, 0 Ω ESR ceramic compensation, and Rev. C portfolio pointer to TLV761.",
+      "300 DPI PNG Vision on p.3, p.15 & p.22 confirmed Figure 5-1 & Table 5-1 DCY SOT-223 Top View pinout (1=GND, 2/Tab=OUT, 3=IN), Fig. 8-4 VOUT thermal tab layout, and DCY0004A JEDEC TO-261 1.8 mm max height outline.",
+      "300 DPI PNG Vision on p.4–7 confirmed Abs Max (VIN/VOUT = -0.3..6 V, TJ = -55..150 °C), Rec Op (VIN 2–5.5 V, IOUT 0–1 A), DCY Thermal Info (RθJA = 62.9 °C/W, θJCtop = 47.2 °C/W, RθJB = 12 °C/W [mislabeled RθJC(top)], ψJT = 6.1 °C/W, ψJB = 11.9 °C/W), EC specs (±1.5% @ 25°C/10 mA for VOUT > 2 V, line reg 1/5 mV, load reg 1/35 mV, VDO 455/700 mV @ 1 A for VOUT >= 3.3 V, ICL 1.1 A min, IQ 50/100 uA @ 0 mA, PSRR 65 dB @ 100 Hz [~65 dB @ 1–10 kHz in Fig. 6-9–6-11], Vn 60 uVRMS, tSTR 100 us, UVLO 1.95 V, TSD 165/145 °C, TJ -40..125 °C), and Fig. 6-7 (~550 uA IQ @ 1 A) / Fig. 6-8 (1.67–1.76 A current limit misprinted mA).",
+      "300 DPI PNG Vision on p.11, p.13–14, p.16 & p.18 confirmed Fig. 7-2 PMOS block diagram & unlimited reverse body diode (<= 5% rated IOUT external limit, p.11), >= 1.0 uF nom (> 0.5 uF eff) ceramic COUT & >= 0.1 uF CIN for > 2 Ω source (p.13–14), explicit prohibition against electrolytic COUT (Sec. 8.3 p.14), and Active Production OPN TLV1117LV33DCYR on Addendum-Page 1 (p.18, dated 14-Jun-2026, SOT-223 DCY 4-pin, 2500/LARGE T&R, -40 to 125 °C, marking 'TJ')."
+    ]
+  }
+}

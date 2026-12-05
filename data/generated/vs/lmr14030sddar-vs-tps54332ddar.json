@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lmr14030sddar-vs-tps54332ddar",
+  "category": "dcdc",
+  "part_a_slug": "lmr14030sddar",
+  "part_b_slug": "tps54332ddar",
+  "part_a_opn": "LMR14030SDDAR",
+  "part_b_opn": "TPS54332DDAR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "BOOT",
+      "part_a_role": "BOOT",
+      "part_b_name": "BOOT",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (BOOT / BOOT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "RT/SYNC",
+      "part_a_role": "SYNC",
+      "part_b_name": "SS",
+      "part_b_role": "SS",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: LMR14030SDDAR assigns RT/SYNC (SYNC) whereas TPS54332DDAR assigns SS (SS) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "VSENSE",
+      "part_b_role": "FB",
+      "status": "CAUTION",
+      "note": "Reference voltage differs (0.75 V vs 0.8 V): recalculate external R1/R2 divider to maintain target VOUT."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "SS",
+      "part_a_role": "SS",
+      "part_b_name": "COMP",
+      "part_b_role": "COMP",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 6: LMR14030SDDAR assigns SS (SS) whereas TPS54332DDAR assigns COMP (COMP) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "PH",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Functionally identical SW pin (SW vs PH)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Non-Sync Diode)",
+      "part_b_value": "buck (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOIC-8E (DDA (8-Pin HSOIC PowerPAD), EP: GND, p.3)",
+      "part_b_value": "SOIC-8E (DDA (8-Pin SO PowerPAD), EP: GND, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4 to 40 V (p.4)",
+      "part_b_value": "3.5 to 28 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "44 V (p.4)",
+      "part_b_value": "30 V (p.4)",
+      "winner": "A",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "0.8 to 28 V (p.4) (Adj)",
+      "part_b_value": "0.8 to 24.3 V (p.1/p.8) (Adj)",
+      "winner": "A",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3500 mA (p.1) [Iout max]",
+      "part_b_value": "3500 mA (p.1) [Iout max]",
+      "winner": "TIE",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "40 µA (p.5)",
+      "part_b_value": "82 µA (p.6)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "500 kHz (p.6)",
+      "part_b_value": "1000 kHz (p.6)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "92 % (p.7)",
+      "part_b_value": "89.5 % (p.22)",
+      "winner": "A",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "6.5 µH (p.18)",
+      "part_b_value": "2.5 µH (p.16)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "0.75 V (p.5)",
+      "part_b_value": "0.8 V (p.6)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "43.2 °C/W (p.5) · 150 °C",
+      "part_b_value": "48.7 °C/W (p.5) · 150 °C",
+      "winner": "A",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 4 (SYNC vs SS), Pin 6 (SS vs COMP). Soldering TPS54332DDAR onto a LMR14030SDDAR footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "HIGH VREF MISMATCH: Feedback reference differs (LMR14030SDDAR: 0.75 V p.5 vs TPS54332DDAR: 0.8 V p.6); dropping in without recalculating R1/R2 will output the wrong voltage rail.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 50% (LMR14030SDDAR: 500 kHz p.6 vs TPS54332DDAR: 1000 kHz p.6); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (LMR14030SDDAR: 6.5 µH p.18 vs TPS54332DDAR: 2.5 µH p.16); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (LMR14030SDDAR: 40 V p.4 vs TPS54332DDAR: 28 V p.4); verify line transients stay below Vin,abs,max.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TPS54332DDAR has a lower Vin,abs,max rating (30 V, p.4) than LMR14030SDDAR (44 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 30 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: LMR14030SDDAR requires Vin,min >= 4 V (p.4) vs 3.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (LMR14030SDDAR: -40..125 °C Extended Industrial (-40°C to +125°C TJ) vs TPS54332DDAR: -40..150 °C Extended Industrial (-40°C to +150°C TJ)); LMR14030SDDAR hot limit only 125 °C — verify product ambient qualification before swapping.",
+    "CAUTION EN ABS MAX: EN pin absolute maximum differs (LMR14030SDDAR: 44 V vs TPS54332DDAR: 6 V); tying EN directly to VIN may exceed the lower rating."
+  ],
+  "engineering_verdict": "LMR14030SDDAR (Texas Instruments, SOIC-8E) and TPS54332DDAR (Texas Instruments, SOIC-8E) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 4 (SYNC vs SS), Pin 6 (SS vs COMP). Specific pin conflicts: Pin 4 (SYNC vs SS), Pin 6 (SS vs COMP). Power-stage deltas: buck (non-sync) vs buck (non-sync), switching frequency 500 kHz (p.6) vs 1000 kHz (p.6) (2x ratio), typical inductor 6.5 µH (p.18) vs 2.5 µH (p.16), feedback Vref 0.75 V (p.5) vs 0.8 V (p.6), and package θJA 43.2 vs 48.7 °C/W. Primary bench gotchas to watch: LMR14030SDDAR \"Non-Synchronous Architecture Requires External 4–5 A Schottky Catch Diode (Unlike LMR33630ADDAR)\" (p.19) and TPS54332DDAR \"Strict 6.0 V Abs Max on EN Pin (Float-to-Enable) — Tying EN to 12 V/24 V VIN Destroys IC\" (p.4). BOM decision: Choose LMR14030SDDAR when bus voltage exceeds 28 V (rated to 40 V) or programmed output rails exceed 24.3 V (up to 28 V); choose TPS54332DDAR when matching your existing Texas Instruments SOIC-8E (DDA (8-Pin SO PowerPAD)) qualification and -40..150 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-05"
+}

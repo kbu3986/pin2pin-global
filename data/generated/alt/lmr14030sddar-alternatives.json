@@ -4,7 +4,7 @@
   "target_slug": "lmr14030sddar",
   "target_opn": "LMR14030SDDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LMR14030SDDAR (Texas Instruments, SOIC-8E, buck): evaluated 36 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMR14030SDDAR (Texas Instruments, SOIC-8E, buck): evaluated 39 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap64200sp-13",
@@ -49,6 +49,20 @@
       "vs_slug": "lm2576sx-5-0-nopb-vs-lmr14030sddar"
     },
     {
+      "alt_slug": "lm2596dsadjr4g",
+      "alt_opn": "LM2596DSADJR4G",
+      "manufacturer": "onsemi",
+      "package_code": "TO-263-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "onsemi multi-source option in TO-263-5",
+      "key_tradeoff": "Package change (SOIC-8E → TO-263-5) requires PCB layout mod; Higher Iq (5000 µA vs 40 µA)",
+      "vs_slug": "lm2596dsadjr4g-vs-lmr14030sddar"
+    },
+    {
       "alt_slug": "lmr16030pddar",
       "alt_opn": "LMR16030PDDAR",
       "manufacturer": "Texas Instruments",
@@ -91,32 +105,18 @@
       "vs_slug": "lmr14030sddar-vs-tps5430ddar"
     },
     {
-      "alt_slug": "ap62200wu-7",
-      "alt_opn": "AP62200WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
+      "alt_slug": "tps54332ddar",
+      "alt_opn": "TPS54332DDAR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8E",
       "lifecycle_status": "Active",
       "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
       "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
       "tier_tag": "Functional Alternative (Layout Change)",
       "score": 45,
-      "key_advantage": "Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (135 µA vs 40 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "ap62300wu-7",
-      "alt_opn": "AP62300WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (155 µA vs 40 µA)",
-      "vs_slug": null
+      "key_advantage": "Texas Instruments multi-source option in SOIC-8E",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Higher Iq (82 µA vs 40 µA)",
+      "vs_slug": "lmr14030sddar-vs-tps54332ddar"
     },
     {
       "alt_slug": "tps54231dr",
@@ -153,5 +153,5 @@
     "Check feedback reference Vref (0.75 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-05"
 }

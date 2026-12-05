@@ -1,0 +1,254 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP64500SP-13",
+  "slug": "ap64500sp-13",
+  "family": "AP64500",
+  "manufacturer": "Diodes Incorporated",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP64500.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP64500",
+    "source_domain": "www.diodes.com",
+    "revision": "DS41979 Rev. 5 - 2 (December 2024)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 26
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "SO-8EP (SP)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed bottom thermal pad (Pin 9; 3.05 x 2.41 mm typ, p.25) is the die heat path and MUST be electrically connected to GND and soldered to 2 oz PCB ground planes with thermal vias (p.1, p.3, p.23)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 45.0,
+      "page": 5,
+      "condition": "SO-8EP mounted on FR-4 substrate, four-layer PC board, 2 oz copper, minimum recommended pad layout (Note 6)",
+      "table_ref": "Thermal Resistance"
+    },
+    "theta_jc_c_per_w": {
+      "value": 5.0,
+      "page": 5,
+      "condition": "SO-8EP junction-to-case thermal resistance through exposed pad",
+      "table_ref": "Thermal Resistance"
+    },
+    "tj_max_c": {
+      "value": 160,
+      "page": 5,
+      "condition": "Absolute maximum junction temperature +160°C (Recommended operating TJ = -40°C to +125°C, TA = -40°C to +85°C, p.5; TSD = +160°C typ / +25°C hyst, p.6 & p.13)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "BST",
+        "role": "BOOT",
+        "description": "High-side N-MOSFET gate drive boost input; connect 100 nF ceramic capacitor from BST to SW (VSW - 0.3 V to VSW + 6.0 V abs max, p.3, p.5, p.16)."
+      },
+      {
+        "pin": 2,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply pin (3.8 V to 40 V operating; 42 V DC / 45 V 400 ms abs max); bypass closely to GND with > 10 uF low-ESR ceramic rated > 2.5 A RMS (p.3, p.5, p.16)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Precision active-high enable/UVLO input (1.18 V rising / 1.09 V falling, 1.5/5.5 uA pull-up, 42 V abs max); tie to VIN or float for automatic startup (p.3–6, p.11–12)."
+      },
+      {
+        "pin": 4,
+        "name": "RT/CLK",
+        "role": "SYNC",
+        "description": "Frequency-setting resistor (100 kHz–2.2 MHz, RT[kOhm] = 100000/fSW[kHz], 200 kOhm = 500 kHz) or external clock sync (> 3.5 V high); DO NOT float (6.0 V abs max, p.5, p.14)."
+      },
+      {
+        "pin": 5,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback sense input (VFB = 800 mV ±1% CCM: 792–808 mV across -40..85°C TA & 3.8–40 V VIN; OVP at 0.88 V / +10%); connect to output divider (6.0 V abs max, p.4–6, p.12)."
+      },
+      {
+        "pin": 6,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "External Type-II loop compensation pin; connect R5 + C5 (and optional C6) to GND (e.g., 15.8 kOhm + 2.7 nF for 5 V / 500 kHz; 6.0 V abs max, p.2, p.5, p.14, p.17–22)."
+      },
+      {
+        "pin": 7,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power ground return; connect closely to CIN, COUT, and exposed thermal pad (Pin 9) on multi-layer 2 oz copper PCB ground planes (p.3, p.23)."
+      },
+      {
+        "pin": 8,
+        "name": "SW",
+        "role": "SW",
+        "description": "Power switching output between integrated 45 mOhm HS and 20 mOhm LS MOSFETs (-0.3 V to VIN + 0.3 V DC, -2.5 V to VIN + 2.0 V 20 ns, p.5–6)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 42.0,
+      "page": 5,
+      "condition": "VIN DC abs max -0.3 V to +42.0 V (-0.3 V to +45.0 V for 400 ms); EN abs max 42.0 V; RT/CLK, FB, COMP, and BST-SW abs max 6.0 V",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.8,
+      "page": 5,
+      "condition": "Minimum recommended operating supply voltage 3.8 V (VIN UVLO rising 3.5 V typ / 3.7 V max, 400 mV typ hyst -> 3.1 V falling, p.6 & p.12)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 5,
+      "condition": "Maximum recommended operating supply voltage 40 V",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 5,
+      "condition": "Minimum recommended adjustable output voltage 0.8 V (equals internal 800 mV VFB reference)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 39.0,
+      "page": 5,
+      "condition": "Maximum recommended output voltage 39 V (Low-Dropout ~100% effective duty LDO mode refreshes BST for 300 ns if VBST-SW < 2.3 V, p.16)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 6,
+      "condition": "800 mV typ (792–808 mV, ±1.0% across -40°C to +85°C TA and 3.8–40 V VIN in CCM; OVP triggers at 0.88 V / +10% until within +5%, p.4 & p.12)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 5000,
+      "page": 1,
+      "condition": "5 A continuous output current with integrated 45 mOhm HS / 20 mOhm LS MOSFETs (HS peak limit 6.8–9.2 A / 8 A typ; LS valley limit 9 A typ; 512-cycle hiccup / 8192-cycle off, p.6 & p.13)",
+      "table_ref": "Features & Electrical Characteristics"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 25,
+      "page": 6,
+      "condition": "25 uA typ PFM no-load non-switching quiescent current (VEN = Floating, R2 = OPEN, VBST - VSW = 5 V; shutdown ISHDN = 1 uA typ / 3 uA max at VEN = 0 V)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 500,
+      "page": 6,
+      "condition": "500 kHz typ (450–550 kHz) with RT = 200 kOhm (±1%); programmable 100–2200 kHz via RT (RT[kOhm] = 100000 / fSW[kHz], ±6% FSS active) or external clock sync (FSS disabled), p.6 & p.14",
+      "table_ref": "Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 94.0,
+      "page": 7,
+      "condition": "Peak ~94% at VIN = 12 V, VOUT = 5 V, fSW = 500 kHz, L = 3.6 uH, IOUT ~ 2–3 A (~92% at 12 V->3.3 V in Fig. 4; ~90% at 24 V->5 V and ~86.5% at 24 V->3.3 V in Fig. 5); PFM reaches ~85% at 5 mA (12 V->5 V)",
+      "table_ref": "Figure 4 & Figure 5 Efficiency vs. Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 3.6,
+      "page": 14,
+      "condition": "3.6 uH for 5.0 V / 5 A @ 500 kHz in Fig. 1 (p.2) & Table 1 (p.14); Table 1 lists 1.5 uH (1.2 V), 2.2 uH (1.5–1.8 V), 3.3 uH (2.5–3.3 V), 3.6 uH (5.0 V), and 10.0 uH (12.0 V); general range 1–10 uH with DC rating >= 6.75 A (+35%) & DCR < 10 mOhm, p.15",
+      "table_ref": "Table 1 Recommended Components Selections"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 66.0,
+      "page": 14,
+      "condition": "Fig. 1 (p.2) and all Table 1 rows (p.14) specify 3 x 22 uF = 66 uF nominal ceramic COUT (~45 uF effective under 5 V DC bias, p.20); Sec. 14 (p.16) notes 22–68 uF ceramic for most applications subject to Eq. 11 load-transient floor",
+      "table_ref": "Table 1 Recommended Components Selections & Section 14"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 42.0,
+      "page": 5,
+      "condition": "EN/UVLO abs max -0.3 V to +42.0 V (may tie directly to VIN up to 40 V operating; internal 1.5 uA pull-up + 4 uA hysteresis enables device if floated, p.3–6 & p.11–12)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Steep SO-8EP Thermal Derating Above ~44–58°C Ambient — 5 A Rating Drops to ~2.5–2.8 A at 85°C TA",
+      "severity": "CRITICAL",
+      "detail": "Despite 45/20 mΩ synchronous FETs and a soldered GND exposed pad (θJA = 45 °C/W, θJC = 5 °C/W on 4-layer 2 oz FR-4, p.5), Figure 24 (p.13, VIN = 12 V, 500 kHz) reveals full 5.0 A continuous load holds only up to ~44°C TA at 5 V (~54–58°C at 1.2–3.3 V) before hitting +125°C max operating TJ. At +85°C TA, continuous current derates to ~2.5 A (5 V) / ~2.8 A (1.2–3.3 V). Never skimp on 2 oz copper planes and dense thermal vias under Pin 9 (p.23), or +160°C TSD trips early.",
+      "page": 13
+    },
+    {
+      "title": "Pin 6 (COMP) Needs External Type-II RC Network & Breaks Drop-In Swaps vs LMR14030/LMR16030/TPS5450",
+      "severity": "CRITICAL",
+      "detail": "AP64500SP-13 (SO-8EP) matches 7 of 8 pins and the GND exposed pad of LMR14030SDDAR (Pin 6 = SS) and LMR16030PDDAR (Pin 6 = PGOOD), yet Pin 6 is external Type-II COMP (internal soft-start is fixed at 4 ms, p.6 — 2x longer than 2 ms on AP64200/AP64350) and AP64500 is synchronous (no external Schottky diode). Leaving an SS cap or PGOOD pull-up on Pin 6 without R5 + C5 (Table 1 p.14; Sec. 16 p.17–22) breaks loop stability; also pin-incompatible with TPS5450DDAR and LMR33630ADDAR.",
+      "page": 3
+    },
+    {
+      "title": "RT/CLK Cannot Float, External Sync Needs >3.5 V Logic (6.0 V Abs Max), & Sync Disables ±6% FSS",
+      "severity": "CRITICAL",
+      "detail": "Section 11 (p.14) prohibits floating Pin 4 (RT/CLK): always connect RT[kΩ] = 100000 / fSW[kHz] (e.g., 200 kΩ for 500 kHz, 100 kHz–2.2 MHz). External clock synchronization requires logic high > 3.5 V (< 0.4 V low, >= 80 ns pulse, 6.0 V abs max, p.5 & p.14) — so 3.3 V MCU GPIO clocks cannot reliably lock the PLL, external sync automatically disables ±6% Frequency Spread Spectrum (FSS), and SW rising edge syncs to falling CLK edge with 66 ns delay.",
+      "page": 14
+    },
+    {
+      "title": "100 ns Minimum On-Time Caps High-VIN / High-Frequency Step-Down Ratios & 39 V Max Operating VOUT",
+      "severity": "CRITICAL",
+      "detail": "With tON_MIN = 100 ns typ (p.6), operating near 2.2 MHz from a 24–40 V bus violates minimum duty cycle (e.g., 36 V × 100 ns × 2.2 MHz ≈ 7.9 V min VOUT before pulse skipping). For 24–40 V inputs regulating 3.3 V or 5 V without pulse skipping, program fSW near 300–500 kHz (RT = 200–330 kΩ). Also note Page 5 limits recommended operating VOUT to 39 V (vs 40 V VIN max), and BST refreshes via a 300 ns Q2 pulse whenever VBST-SW < 2.3 V in LDO dropout mode (p.16).",
+      "page": 6
+    },
+    {
+      "title": "Pin-Identical to AP64350SP-13 / AP64200SP-13, Yet L, COUT, COMP & 4 ms Soft-Start Differ",
+      "severity": "WARNING",
+      "detail": "Although pin-for-pin and 0.800 V VFB identical to 2 A AP64200SP-13 and 3.5 A AP64350SP-13, AP64500SP-13 uses 45/20 mΩ FETs, 6.8–9.2 A HS peak limit (9 A LS valley), 4 ms soft-start (vs 2 ms), smaller Table 1 inductors (3.6 uH @ 5 V vs 5.5/10 uH; >= 6.75 A DC rating & < 10 mΩ DCR, p.15), 3 x 22 uF COUT (vs 2 x 22 uF), and recalculated Type-II COMP (15.8 kΩ + 2.7 nF @ 5 V, p.14). Also note Table 1 prints R1 = 115.8 kΩ for 5 V while Fig. 1/28/29 show 115 kΩ.",
+      "page": 14
+    },
+    {
+      "title": "950 mA PFM Light-Load Pulses Increase Ripple, Float-to-Enable EN Pull-Up & >2.5 A RMS CIN Sizing",
+      "severity": "WARNING",
+      "detail": "AP64500 enters PFM automatically at light load (950 mA peak / 0 mA ZC, ~85% at 5 mA, 25 uA IQ, p.6 & p.11), raising light-load output ripple to ~40–50 mVpp (Fig. 14 p.8) vs FCCM bucks. EN floats HIGH via a 1.5 uA internal pull-up (+4 uA hysteresis above 1.18 V, p.6 & p.11–12), and Sec. 13 (p.16) mandates low-ESR input capacitance (> 10 uF ceramic) rated above half of 5 A (> 2.5 A RMS ripple current).",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Wide 12 V/24 V/36 V industrial, power-tool, laser-printer, and distributed-bus synchronous buck rails up to 5 A (derated above ~44–58°C TA)",
+    "EMI-sensitive home audio, appliance, and networking rails leveraging ringing-free multi-level gate drive and ±6% Frequency Spread Spectrum",
+    "Higher-current pin-for-pin upgrade from AP64200SP-13 (2 A) or AP64350SP-13 (3.5 A) in SOIC-8E after resizing L, COUT, CIN, and Type-II COMP"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP64500SP-13 is an Active, 3.8 V to 40 V input (42 V DC / 45 V 400 ms abs max), 5 A synchronous buck converter in an 8-pin SO-8EP (SOIC-8E) package (θJA = 45 °C/W, θJC = 5 °C/W, Pin 9 EP = GND) integrating 45/20 mΩ FETs, 25 uA PFM IQ, 0.800 V ±1% VFB, 4 ms soft-start, 100 kHz–2.2 MHz RT/CLK (500 kHz at RT = 200 kΩ, ~94% peak at 12 V->5 V, ~85% at 5 mA), ±6% FSS, and LDO dropout mode. Pin-identical to AP64200SP-13/AP64350SP-13, it requires external Type-II COMP on Pin 6, must never float RT/CLK, needs >3.5 V sync clocks, respects 100 ns tON_MIN, and thermally derates 5 A above ~44–58°C TA (to ~2.5–2.8 A at 85°C).",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 13, 14, 15, 16, 24, 25],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.3 & p.4 confirmed Active status (no NRND banner; DS41979 Rev. 5 - 2, December 2024, 26 pp), 3.8–40 V / 5 A / 45 & 20 mOhm synchronous FETs / 25 uA IQ / 0.8 V ±1% / 100 kHz–2.2 MHz / ±6% FSS / up to 85% at 5 mA, SO-8EP TOP VIEW pinout (1=BST, 2=VIN, 3=EN, 4=RT/CLK, 5=FB, 6=COMP, 7=GND, 8=SW, Pin 9 EXPOSED PAD = GND), and Functional Block Diagram (0.88 V OVP, 1.5 uA + 4 uA EN pull-up, RT = 0.089 V/A).",
+      "300 DPI PNG Vision on p.2, p.7–8, p.13 & p.14–16 confirmed Fig. 1 Typical Application Circuit (5 V, L = 3.6 uH, C2 = 3x22 uF, C1 = 10 uF, RT = 200 kOhm, R5 = 15.8 kOhm, C5 = 2.7 nF, C6 = 39 pF opt), Fig. 2, 4 & 5 Efficiency (~94% peak 12 V->5 V, ~92% 12 V->3.3 V, ~90% 24 V->5 V, ~86.5% 24 V->3.3 V, ~85% at 5 mA), Fig. 14–15 light/full-load ripple (~40–50 mVpp PFM at 50 mA), Fig. 24 thermal derating (5 A derates above ~44°C TA at 5 V / ~54–58°C at 1.2–3.3 V down to ~2.5–2.8 A at 85°C TA on 45 °C/W PCB), Table 1 selections (1.5–10 uH, 3x22 uF, Type-II COMP), Sec. 11 RT/CLK no-float / >3.5 V sync / FSS-disabled-on-sync rules, and Sec. 12–15 inductor/cap/LDO specs.",
+      "300 DPI PNG Vision on p.5–6 confirmed Abs Max (VIN 42 V DC / 45 V 400 ms, EN 42 V, RT/CLK/FB/COMP/BST-SW 6.0 V, TJ +160°C, HBM 2 kV / CDM 500 V), Thermal Resistance (θJA 45 °C/W, θJC 5 °C/W on 4-layer 2 oz FR-4), Rec Op (VIN 3.8–40 V, VOUT 0.8–39 V, TA -40..+85°C, TJ -40..+125°C), and Electrical Characteristics (ISHDN 1/3 uA, IQ 25 uA, UVLO 3.5/3.7 V / 400 mV hyst, RDS(on) 45/20 mOhm, IPEAK_LIMIT 6.8–9.2 A / 8 A typ, IVALLEY_LIMIT 9 A, IPFMPK 950 mA, IZC 0 mA, fSW 450–550 kHz @ RT 200 kOhm, tON_MIN 100 ns, VFB 792–808 mV, VEN_H 1.18/1.25 V, VEN_L 1.03/1.09 V, IEN 1.5/5.5 uA, tSS 4 ms, TSD +160°C / +25°C hyst).",
+      "300 DPI PNG Vision on p.24–25 confirmed Active orderable part number AP64500SP-13 (SO-8EP, Package Code SP, 4000 13-inch Tape & Reel, marking 'AP64500' + YYWWXXE) and SO-8EP outline dimensions (4.90 x 3.85 mm body, 6.00 mm span, 1.27 mm pitch, 3.05 x 2.41 mm typ exposed pad, MSL 1, p.25)."
+    ]
+  }
+}

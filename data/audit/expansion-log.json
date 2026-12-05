@@ -142,6 +142,23 @@
         "Uncovered key real-world engineering traps & datasheet errata: LP5907 strict 0.7-10 uF / 5-500 mOhm ESR window, no UVLO, SOT-23 250 mV max dropout (vs 120/200 mV DSBGA) & 1 MOhm EN pulldown; AP7366 p.8 COUT/ESR spec conflict, TSHDN=150 C = TJ max & EN/OUT <= VIN+0.3 V; NCP163 SOT23-5L 218 C/W RthetaJA, 105/175 mV dropout (vs 80 mV WLCSP headline) & ~1.0-1.18 mA IGND surge @ 250 mA; TPS562208 FCCM 350 uA IQ / ~15-20% 10 mA eff & Fig. 7-1 R1=3.09 kOhm typo (vs Table 7-2 3.74 kOhm); LMR50410X scrambled DBV pinout (1=CB..6=SW), no-float EN <= VIN+0.3 V & Fig. 9-1 4.7 uH/10 uF typo (vs Table 9-1 15 uH/22 uF); AP64200SP-13 Pin 6 Type-II COMP, no-float RT/CLK (>3.5 V ext sync disables +/-6% FSS) & 100 ns tON_MIN; OPA376AIDBVR standard DBV pinout (vs permuted AS321/LMV321/SC70-5) & RRIO precision VCM < (V+)-1.3 V; AS321KTR-G1 non-RRIO (VCM <= VCC-1.5 V) & 50 uA near-ground sink collapse",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 5A/5B/5C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 21 OPNs"
       ]
+    },
+    {
+      "run_id": "2026-12-05-wave4-completion-wave5-start",
+      "date": "2026-12-05",
+      "wave": "Wave 4 Completion (6 OPNs) + Wave 5 Start (2 OPNs)",
+      "parts_added": 8,
+      "total_parts": 128,
+      "total_vs": 323,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 609,
+      "qa_gates_passed": "7/7",
+      "highlights": [
+        "Crossed 600 EN pages (120 -> 128 parts, 299 -> 323 VS, 569 -> 609 EN pages) completing Wave 4 and starting Wave 5 with 8 Dual-Path 300 DPI PNG Vision-verified & cross-audited Active OPNs (0 defects): TPS73233DBVR, TLV1117LV33DCYR, AP7387-33W5-7 (LDO), TPS54332DDAR, LM2596DSADJR4G, AP64500SP-13 (DC-DC), TLV3202AIDR, NCS2200SN2T1G (Comparator); 13 pending Wave 5 OPNs remain",
+        "Uncovered severe pinout & voltage traps via 300 DPI Vision: NCS2200SN2T1G Style 2 (Pin 2=VEE, Pin 5=VCC, 'CAJ') vs Style 1 NCS2200SN1T1G ('CAI') supply-rail reversal plus zero-headroom 6.0 V abs max & push-pull vs NCS2202 open-drain; TLV3202AIDR 5.5 V max push-pull comparator on 36 V LM393/op-amp SOIC-8 pinout with looser 5/6 mV dual offset, ±1000 V CDM & MSL-2; TLV1117LV33DCYR strict 6.0 V abs max on classic 15–20 V 1117 SOT-223-3 footprint (VOUT tab, forbidden electrolytic COUT); AP7387-33W5-7 always-on SOT25 (Pins 3 & 4 NC, no EN), severe high-VIN thermal wall (< 13 mA @ 24 V / < 5 mA @ 60 V), 1.1–1.7 V dropout & 10 uF vs 1 uF COUT conflict",
+        "Documented critical DC-DC & LDO traps and official datasheet errata: TPS73233DBVR EN-tied-to-VIN defeating reverse-current blocking, -0.2 V foldback lockout, 50 nF·Ω MLCC ringing & mixed Legacy/New silicon ('T40', 205.9 vs 185.2 C/W); TPS54332DDAR strict 6.0 V EN abs max on 28 V VIN, 1 MHz / 135 ns tON(min) blocking 24–28 V->1.8/2.5 V, no internal SS (<= 27 nF) & Fig. 8-1 20 V B320A diode hazard; LM2596DSADJR4G 1.5–2.0 V VSAT (73% eff vs TI 80%, >= 8.5 V VIN), inverted active-low float=ON pin, >= 0.05 Ohm ESR floor + mandatory CFF & Fig. 31/p.17/Case 936A typos; AP64500SP-13 SO-8EP thermal derating above ~44–58 C TA (~2.5–2.8 A @ 85 C), Pin 6 external Type-II COMP, no-float RT/CLK (>3.5 V sync disables ±6% FSS) & 100 ns tON_MIN"
+      ]
     }
   ]
 }

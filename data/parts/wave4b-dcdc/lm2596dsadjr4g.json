@@ -1,0 +1,235 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LM2596DSADJR4G",
+  "slug": "lm2596dsadjr4g",
+  "family": "LM2596",
+  "manufacturer": "onsemi",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/lm2596-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/lm2596",
+    "source_domain": "www.onsemi.com",
+    "revision": "LM2596/D Rev. 2 (November 2026)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 27
+  },
+  "package": {
+    "code": "TO-263-5",
+    "mfg_package_code": "D2PAK 5-Lead (Case 936A-02)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "D2PAK (Case 936A-02) metal heatsink tab is internally connected to Pin 3 (GND) (p.1; p.1 cites 'terminal 6' while p.26 outline labels the tab 'TERMINAL 4'). Solder directly to >= 0.4 in2 (ideally >= 2 in2) 2 oz PCB GND copper pour (p.16)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 70.0,
+      "page": 2,
+      "condition": "Case 936A (D2PAK) free-standing junction-to-ambient thermal resistance (TO-220 Case 314B/314D is 65 °C/W); p.16 mandates >= 0.4 in2 (ideally >= 2 in2) of 2 oz Cu PCB heatsink area",
+      "table_ref": "Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 5.0,
+      "page": 2,
+      "condition": "Case 936A (D2PAK) junction-to-case thermal resistance RθJC = 5.0 °C/W",
+      "table_ref": "Maximum Ratings"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Absolute maximum junction temperature 150°C (Operating Ratings TJ = -40°C to +125°C, p.3; p.17 recommends conservative TJ <= 110°C for lifetime)",
+      "table_ref": "Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "Vin",
+        "role": "VIN",
+        "description": "Positive input supply to internal 3.0 A bipolar NPN switch (4.5–40 V operating, 45 V abs max; >= 8.5 V for 5 V/3 A; bypass closely with >= 100 uF low-ESR electrolytic CIN, p.2–4, p.9)."
+      },
+      {
+        "pin": 2,
+        "name": "Output",
+        "role": "SW",
+        "description": "Emitter of internal bipolar NPN power switch (VSAT = 1.5 V typ / 2.0 V max @ 3 A; -1.0 V steady-state abs max); keep copper area minimal and tie to 33 uH inductor and Schottky diode (p.2–4, p.8)."
+      },
+      {
+        "pin": 3,
+        "name": "GND",
+        "role": "GND",
+        "description": "Circuit ground pin internally connected to the D2PAK Case 936A metal heatsink tab; solder tab to large PCB GND copper pour (>= 0.4–2.0 in2, p.1, p.3, p.16)."
+      },
+      {
+        "pin": 4,
+        "name": "Feedback",
+        "role": "FB",
+        "description": "Error amplifier input for external divider R2/R1 (VFB = 1.23 V typ, 1.18–1.28 V ±4% over temp; R1 = 1–5 kOhm, plus CFF 0.6–40 nF across R2 for loop stability, p.3–4, p.9–11)."
+      },
+      {
+        "pin": 5,
+        "name": "ON/OFF",
+        "role": "EN",
+        "description": "ACTIVE-LOW logic shutdown input (VTH = 1.6 V typ; <= 0.8 V or LEFT OPEN = ON; >= 2.4 V up to +VIN = OFF / 80 uA typ standby; abs max -0.3 V to +VIN, p.2–4)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 45.0,
+      "page": 2,
+      "condition": "Maximum supply voltage Vin = 45 V; ON/OFF pin = -0.3 V <= V <= +Vin; Output steady-state = -1.0 V",
+      "table_ref": "Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.5,
+      "page": 3,
+      "condition": "Operating Ratings Vin = 4.5 V to 40 V (p.3; Fig. 11 p.6 shows ~3.5 V typ min startup at 1.23 V/0.5 A; guaranteed 5.0 V / 3.0 A regulation requires 8.5 V <= Vin <= 40 V per EC p.4 & Fig. 15 p.7 due to 1.5–2.0 V Vsat)",
+      "table_ref": "Operating Ratings & Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 3,
+      "condition": "Maximum recommended operating supply voltage 40 V (in inverting buck-boost mode, |Vin| + |Vout| <= 40 V, p.18)",
+      "table_ref": "Operating Ratings"
+    },
+    "vout_min_v": {
+      "value": 1.23,
+      "page": 1,
+      "condition": "Adjustable output voltage range 1.23 V to 37 V (p.1 Features; equals VFB_nom = 1.23 V, p.4)",
+      "table_ref": "Features & Electrical Characteristics"
+    },
+    "vout_max_v": {
+      "value": 37.0,
+      "page": 1,
+      "condition": "Adjustable output voltage range 1.23 V to 37 V (p.1 Features; 95% typ max duty cycle on p.4 minus 1.5–2.0 V Vsat and inductor drops; Fig. 30 p.21 shows 1.2–35 V @ 3 A)",
+      "table_ref": "Features & Electrical Characteristics"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.23,
+      "page": 4,
+      "condition": "VFB_nom = 1.23 V typ at Vin = 12 V, ILoad = 0.5 A, Vout = 5.0 V (1.193–1.267 V ±3% @ 25°C; 1.18–1.28 V ±4% over -40°C to +125°C, 8.5–40 V, 0.5–3 A; Fig. 1 block diagram prints 1.235 V)",
+      "table_ref": "System Parameters Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3000,
+      "page": 1,
+      "condition": "Guaranteed 3.0 A continuous output load current (peak switch current limit ICL = 4.2–6.9 A / 5.6 A typ @ 25°C; 3.5–7.5 A over -40°C to +125°C, p.4)",
+      "table_ref": "Features & Electrical Characteristics"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 5000,
+      "page": 4,
+      "condition": "5.0 mA (5000 uA) typ / 10 mA max non-switching IQ with Feedback = +12 V (Note 5); Fig. 6 (p.5) shows ground-pin IQ climbs to ~14 mA at 12 V->5 V/3 A and ~19 mA near 8 V from NPN base drive (standby Istby = 80 uA typ / 250 uA max @ ON/OFF = 5 V)",
+      "table_ref": "System Parameters Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 150,
+      "page": 4,
+      "condition": "Fixed 150 kHz typ oscillator (135–165 kHz ±10% @ 25°C; 120–180 kHz ±20% over -40°C to +125°C despite ±15% text on p.1); folds back to ~30 kHz on short/overload (Note 2, p.4)",
+      "table_ref": "System Parameters Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 73.0,
+      "page": 4,
+      "condition": "73% typical efficiency at Vin = 12 V, Vout = 5.0 V, ILoad = 3.0 A (Test Circuit Fig. 15; 7 percentage points lower than TI LM2596's 80% due to higher 1.5 V typ / 2.0 V max bipolar Vsat)",
+      "table_ref": "System Parameters Electrical Characteristics"
+    },
+    "inductor_typ_uh": {
+      "value": 33.0,
+      "page": 10,
+      "condition": "33 uH (region L40, >= 3.5 A rated, e.g., Coilcraft DO5040H-333ML) for 12 V->5 V/3 A in Fig. 1 (p.2), Fig. 15 (p.7), Sec. 4 (p.10), Table 3 (p.13), and Fig. 31 (p.22); Fig. 18 spans 15–220 uH",
+      "table_ref": "Procedure Step 4 & Figure 18"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 220.0,
+      "page": 10,
+      "condition": "220 uF to 1500 uF low-ESR aluminum electrolytic required for loop stability (Sec. 5 p.10, Table 1 p.11: 220–470 uF/35 V for 12 V->4–6 V, up to 1500 uF/35 V at 40 V->2 V); p.14 warns ESR < 0.05 Ohm risks oscillation",
+      "table_ref": "Procedure Step 5 & Table 1"
+    },
+    "en_active_high": false,
+    "en_abs_max_v": {
+      "value": 45.0,
+      "page": 2,
+      "condition": "ON/OFF pin input voltage abs max is -0.3 V <= V <= +Vin (up to 45 V; higher than TI LM2596's 25 V cap on ON/OFF)",
+      "table_ref": "Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": {
+      "value": 1500,
+      "page": 10,
+      "condition": "Procedure Step 5 (p.10) & Table 1 (p.11) bound recommended low-ESR electrolytic Cout between 220 uF and 1500 uF (40 V -> 2 V @ 3 A uses 1500 uF/35 V/24 mOhm Nichicon PM)",
+      "table_ref": "Procedure Step 5 & Table 1"
+    },
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Higher 1.5–2.0 V Bipolar VSAT Caps 5 V/3 A Efficiency at 73% (vs 80% on TI LM2596) & Demands >= 8.5 V VIN & Heatsinking",
+      "severity": "CRITICAL",
+      "detail": "Unlike TI's LM2596 (1.16 V typ VSAT, 80% eff, 7 V min VIN for 5 V), onsemi's LM2596DSADJR4G specifies VSAT = 1.5 V typ / 1.8 V max @ 25°C / 2.0 V max over temp at 3.0 A (p.4), dropping 12 V -> 5 V / 3 A efficiency to 73% typ and requiring >= 8.5 V VIN for guaranteed 5 V regulation (p.4, Fig. 15 p.7). With RθJA = 70 °C/W free-standing (p.2) and ~2.2–2.7 W IC dissipation (Eq. p.17), solder the GND tab to >= 0.4 in2 (ideally >= 2 in2) of 2 oz Cu (p.16) to stay below 110–125°C TJ.",
+      "page": 4
+    },
+    {
+      "title": "INVERTED ACTIVE-LOW ON/OFF Pin (Float = ON, High = OFF) & +VIN Abs Max Differs From Modern Bucks & LM2576",
+      "severity": "CRITICAL",
+      "detail": "Pin 5 (ON/OFF) is ACTIVE-LOW (<= 0.8 V over temp OR left floating = ON; >= 2.4 V up to +VIN = OFF / 80 uA typ standby, p.3–4), inverted relative to modern active-high bucks. Unlike LM2576 (floating forbidden), onsemi LM2596 explicitly stays ON when Pin 5 is left open (p.3), and rates ON/OFF up to +VIN (45 V abs max, p.2) vs TI LM2596's 25 V cap.",
+      "page": 3
+    },
+    {
+      "title": "Output Cap ESR Floor (>= 0.05 Ohm) + Mandatory Feedforward Cap (CFF) Across R2 — Pure MLCC Ceramics Oscillate",
+      "severity": "CRITICAL",
+      "detail": "LM2596's internally compensated voltage-mode loop relies on output capacitor ESR: p.14 explicitly warns that ESR below 0.05 Ohm (such as bare MLCC ceramics or ultra-low-ESR tantalum alone) risks feedback-loop oscillation! Use 220–1500 uF low-ESR aluminum electrolytic (Table 1 p.11; parallel 10–20% tantalum below -25°C, p.14) AND install a 0.6–40 nF feedforward capacitor CFF across R2 (e.g., 5–15 nF for 5 V, p.10–11) — absent on fixed-output LM2596SX-5.0/NOPB boards.",
+      "page": 14
+    },
+    {
+      "title": "Adjustable-Only Pin 4 (VREF = 1.23 V ±4%) Incompatible With Fixed-5 V Boards & Requires External 40 V Schottky + 33 uH",
+      "severity": "CRITICAL",
+      "detail": "LM2596DSADJR4G is adjustable-only (VFB = 1.23 V typ, 1.18–1.28 V over temp, p.4; R1 = 1–5 kOhm, p.9) and CANNOT drop onto fixed-5.0 V LM2596SX-5.0/NOPB footprints where Pin 4 connects straight to VOUT (clamping VOUT to ~1.23 V!). Non-synchronous operation mandates a fast Schottky catch diode (e.g., 40 V/3 A 1N5822 or MBRS340T3, >= 1.25x VIN(max) and >= 1.2x ILOAD, p.9 & Table 2 p.12; never 1N400x/1N540x, p.15) and a 33 uH / 3.5 A+ inductor (150 kHz vs 100 uH on 52 kHz LM2576).",
+      "page": 4
+    },
+    {
+      "title": "High Switching Ground Current (~14–19 mA vs 5 mA IQ), ±20% fOSC Over Temp & Datasheet Errata (Fig. 31 / p.17 / Case 936A)",
+      "severity": "WARNING",
+      "detail": "While non-switching IQ is 5.0 mA typ / 10 mA max (p.4), Figure 6 (p.5) shows ground-pin current rises to ~14 mA at 12 V -> 5 V / 3 A (and ~19 mA near 8 V) from NPN base drive; fosc spans 120–180 kHz (±20%) over temp despite ±15% text on p.1. Also note datasheet typos: Fig. 31 (p.22) prints Vout = Vref + (1 + R2/R1) instead of Vref * (1 + R2/R1) (correct on p.7 & p.9), p.17 heatsink eq. prints RθJA instead of RθJC, and p.26 Case 936A labels the GND tab 'Terminal 4' vs 'Terminal 6' on p.1.",
+      "page": 5
+    }
+  ],
+  "typical_use_cases": [
+    "Wide 8.5 V–40 V industrial control, battery-charger, and pre-regulator step-down rails requiring adjustable 1.23 V–37 V output at up to 3.0 A",
+    "Direct second-source adjustable TO-263-5 / D2PAK-5 replacement on existing 150 kHz LM2596-ADJ boards (after verifying 1.5–2.0 V VSAT thermal margin)",
+    "Positive-to-negative inverting buck-boost (-12 V / 0.7 A, |Vin|+|Vout| <= 40 V) and high-voltage industrial rails where Pb-free MSL-1 D2PAK ruggedness is valued"
+  ],
+  "engineering_summary": "The onsemi LM2596DSADJR4G is an Active, Pb-free, MSL-1, 150 kHz non-synchronous bipolar buck regulator in 5-lead D2PAK (TO-263-5 Case 936A-02; GND tab, RθJA = 70 °C/W, RθJC = 5.0 °C/W, marking 'LM 2596-ADJ') delivering adjustable 1.23–37 V (VFB = 1.23 V ±4%) at 3.0 A from 4.5–40 V inputs (45 V abs max; >= 8.5 V for 5 V/3 A). Pin-compatible with TO-263-5 LM2596-ADJ (1=Vin, 2=Output, 3=GND, 4=Feedback, 5=ON/OFF active-low float=ON), its higher 1.5–2.0 V VSAT caps 12 V->5 V/3 A efficiency at 73% (vs 80% on TI LM2596), demanding >= 0.4–2 in2 copper heatsinking, 33 uH L, 40 V Schottky diode, 220–1500 uF electrolytic COUT (ESR >= 0.05 Ohm), and CFF across R2.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 17, 22, 23, 24, 26],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.23, and p.24 confirmed onsemi LM2596/D Rev. 2 (November 2026, updated 11/4/2026, 27 pp), Active Pb-free MSL-1 OPN LM2596DSADJR4G (D2PAK, 800/Tape & Reel, marking 'LM 2596-ADJ / AWLYWWG'), adjustable 1.23–37 V / 3.0 A / 40 V / 150 kHz / 80 uA standby, and D2PAK Top View pinout (1=Vin, 2=Output, 3=Ground, 4=Feedback, 5=ON/OFF, heatsink tab connected to Pin 3).",
+      "300 DPI PNG Vision on p.2–4 confirmed Maximum Ratings (Vin = 45 V, ON/OFF = -0.3 V..+Vin, Output steady-state = -1.0 V, Case 936A D2PAK RθJA = 70 °C/W & RθJC = 5.0 °C/W, TJ = 150°C, ESD HBM 2.0 kV), Pin Function Description (Pin 5 ON/OFF active-low, VTH 1.6 V typ, open = ON), Operating Ratings (TJ -40..+125°C, Vin 4.5–40 V), and Electrical Characteristics (VFB_nom = 1.23 V, VFB = 1.193–1.267 V @ 25°C / 1.18–1.28 V over temp @ 8.5–40 V, η = 73% @ 12 V->5 V/3 A, Ib = 25/200 nA, fosc = 135–165 kHz @ 25°C / 120–180 kHz over temp / 30 kHz short foldback, Vsat = 1.5/1.8/2.0 V @ 3 A, DC = 95%, ICL = 3.5–7.5 A / 5.6 A typ, IQ = 5/10 mA, Istby = 80/250 uA, VIH = 2.2/2.4 V, VIL = 1.0/0.8 V).",
+      "300 DPI PNG Vision on p.5–7, p.10–12, p.17, and p.22 confirmed Fig. 6 switching ground-pin IQ (~14 mA at 12 V->5 V/3 A, ~19 mA near 8 V), Fig. 11 min startup (~3.5 V at 1.23 V/0.5 A), Fig. 15 5 V/3 A test circuit (33 uH, 220 uF, 100 uF, 1N5822, CFF), Sec. 4–6 & Table 1 (33 uH L40, 220–1500 uF Nichicon PM electrolytic, CFF 0.6–40 nF), Table 2 Schottky/fast diodes, p.17 thermal procedure (and RθJA typo in heatsink formula), and Fig. 31 BOM (and Vref + formula typo); Path A verified >= 0.05 Ohm COUT ESR minimum (p.14) and >= 0.4–2.0 in2 2 oz Cu heatsinking (p.16).",
+      "300 DPI PNG Vision on p.26 confirmed D2PAK 5-LEAD CASE 936A-02 Issue E mechanical outline (9.804–10.236 mm width, 9.042–9.347 mm body, 4.318–4.572 mm height, 1.702 mm lead pitch, 10.490 x 8.380 mm pad footprint) and noted its legacy 'TERMINAL 4' tab label vs 'terminal 6' on p.1."
+    ]
+  }
+}

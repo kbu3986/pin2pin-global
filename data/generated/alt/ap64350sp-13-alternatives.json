@@ -4,8 +4,22 @@
   "target_slug": "ap64350sp-13",
   "target_opn": "AP64350SP-13",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 36 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 39 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ap64500sp-13",
+      "alt_opn": "AP64500SP-13",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 73,
+      "key_advantage": "Higher Iout rating (5000 mA vs 3500 mA)",
+      "key_tradeoff": "Verify θJA (45 °C/W) and latest Diodes Incorporated datasheet revision",
+      "vs_slug": "ap64350sp-13-vs-ap64500sp-13"
+    },
     {
       "alt_slug": "ap64200sp-13",
       "alt_opn": "AP64200SP-13",
@@ -77,6 +91,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "lm2596dsadjr4g",
+      "alt_opn": "LM2596DSADJR4G",
+      "manufacturer": "onsemi",
+      "package_code": "TO-263-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "onsemi multi-source option in TO-263-5",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (5000 µA vs 22 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "lm2596sx-5-0-nopb",
       "alt_opn": "LM2596SX-5.0/NOPB",
       "manufacturer": "Texas Instruments",
@@ -88,34 +116,6 @@
       "score": 45,
       "key_advantage": "Texas Instruments multi-source option in TO-263-5",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (5000 µA vs 22 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "lmr16030pddar",
-      "alt_opn": "LMR16030PDDAR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8E",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Wider Vin,max (60 V vs 40 V)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (40 µA vs 22 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "ap62200wu-7",
-      "alt_opn": "AP62200WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 44,
-      "key_advantage": "Diodes Incorporated multi-source option in TSOT-23-6",
-      "key_tradeoff": "Package change (SOIC-8E → TSOT-23-6) requires PCB layout mod; Higher Iq (135 µA vs 22 µA)",
       "vs_slug": null
     },
     {
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-05"
 }

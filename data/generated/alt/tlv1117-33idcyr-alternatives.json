@@ -4,7 +4,7 @@
   "target_slug": "tlv1117-33idcyr",
   "target_opn": "TLV1117-33IDCYR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV1117-33IDCYR (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV1117-33IDCYR (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 50 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "az1117ch-3-3trg1",
@@ -77,6 +77,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "tlv1117lv33dcyr",
+      "alt_opn": "TLV1117LV33DCYR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-223-3",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 65,
+      "key_advantage": "Lower Iq (50 µA vs 65 µA); Higher Iout (1000 mA vs 800 mA)",
+      "key_tradeoff": "Lower Vin,max (5.5 V vs 15 V)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ncp1117lpst33t3g",
       "alt_opn": "NCP1117LPST33T3G",
       "manufacturer": "onsemi",
@@ -103,20 +117,6 @@
       "key_advantage": "Texas Instruments multi-source option in SOT-223-3",
       "key_tradeoff": "Not drop-in: fixed LDO output voltage rail mismatch (3.3 V vs 5 V); Higher Iq (5000 µA vs 65 µA)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "ap7361c-33e-13",
-      "alt_opn": "AP7361C-33E-13",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-223-3",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 44,
-      "key_advantage": "Higher Iout (1000 mA vs 800 mA); Lower dropout (340 mV vs 800 mV)",
-      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Lower Vin,max (6 V vs 15 V)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (15 V rec / 16 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-05"
 }

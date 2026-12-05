@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV3202AIDR",
+  "slug": "tlv3202aidr",
+  "family": "TLV3202",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA; AEC-Q100 sister TLV3202-Q1)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV3202",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS561C (March 2012 – Revised May 2024)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 40
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (8-Pin SOIC, D0008A)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-pin SOIC (D0008A, JEDEC MS-012 variation AA, 4.90 x 3.91 x 1.75 mm max) has no exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 143.6,
+      "page": 4,
+      "condition": "TLV3202 D (SOIC, 8 pins) package (distinct from DGK VSSOP-8 = 201.9 °C/W; Rev. C corrected prior Rev. B column transposition per p.22)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 97.2,
+      "page": 4,
+      "condition": "RθJC(top), TLV3202 D (SOIC, 8 pins) package (RθJB = 84.2 °C/W, ψJT = 45.5 °C/W, ψJB = 83.7 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Maximum junction temperature TJ = 150°C (operating abs max -55°C to +125°C; specified -40°C to +125°C)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "1OUT",
+        "role": "OUT_A",
+        "description": "Push-pull CMOS output, comparator 1 (actively drives high to VCC and low to GND; 48 mA sink / 60 mA source typ at 5 V)."
+      },
+      {
+        "pin": 2,
+        "name": "1IN-",
+        "role": "IN_NEG_A",
+        "description": "Negative (inverting) input, comparator 1 (VCM = VEE - 0.2 V to VCC + 0.2 V; ESD diode-clamped, limit overdrive current <= 10 mA)."
+      },
+      {
+        "pin": 3,
+        "name": "1IN+",
+        "role": "IN_POS_A",
+        "description": "Positive (noninverting) input, comparator 1 (VCM = VEE - 0.2 V to VCC + 0.2 V; phase-inversion free)."
+      },
+      {
+        "pin": 4,
+        "name": "GND",
+        "role": "VEE",
+        "description": "Negative power supply / ground."
+      },
+      {
+        "pin": 5,
+        "name": "2IN+",
+        "role": "IN_POS_B",
+        "description": "Positive (noninverting) input, comparator 2 (VCM = VEE - 0.2 V to VCC + 0.2 V; phase-inversion free)."
+      },
+      {
+        "pin": 6,
+        "name": "2IN-",
+        "role": "IN_NEG_B",
+        "description": "Negative (inverting) input, comparator 2 (VCM = VEE - 0.2 V to VCC + 0.2 V; ESD diode-clamped, limit overdrive current <= 10 mA)."
+      },
+      {
+        "pin": 7,
+        "name": "2OUT",
+        "role": "OUT_B",
+        "description": "Push-pull CMOS output, comparator 2 (actively drives high to VCC and low to GND; 48 mA sink / 60 mA source typ at 5 V)."
+      },
+      {
+        "pin": 8,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (2.7 V to 5.5 V single or ±1.35 V to ±2.75 V dual; 7 V abs max)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 7,
+      "page": 4,
+      "condition": "Absolute maximum supply voltage = 7 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 4,
+      "condition": "Recommended and specified operating minimum: 2.7 V single supply (±1.35 V dual; Section 7.4 p.11 notes off below 2.7 V, Section 8.1.1 p.12 notes 2.5 V room-temp operation)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Recommended and specified operating maximum: 5.5 V single supply (±2.75 V dual)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 43,
+      "page": 5,
+      "condition": "VCC = 5 V, 100 mV input overdrive, CL = 15 pF, Low-to-High tPD = 43 ns typ / 50 ns max at 25°C (55 ns max over -40°C to +125°C; 42 ns typ H-to-L; 47 ns L-to-H / 45 ns H-to-L at 20 mV OD; 2 ns skew; tR = 2.9 ns, tF = 3.7 ns; at 2.7 V p.6: 42 ns L-to-H / 38 ns H-to-L at 100 mV OD)",
+      "table_ref": "Section 6.6 Switching Characteristics: VCC = 5V"
+    },
+    "vos_max_mv": {
+      "value": 5,
+      "page": 5,
+      "condition": "VIO-TLV3202 (dual): 1 mV typ / 5 mV max at VCC = 5 V (and 2.7 V p.6), VCM = VCC/2, TA = 25°C (6 mV max over -40°C to +125°C; drift 1 µV/°C typ / 10 µV/°C max; looser than single TLV3201 3 mV / 4 mV max)",
+      "table_ref": "Section 6.5 Electrical Characteristics: VCC = 5V"
+    },
+    "ib_typ_pa": {
+      "value": 1,
+      "page": 5,
+      "condition": "1 pA typ / 50 pA max at VCC = 5 V (and 2.7 V p.6), VCM = VCC/2, TA = 25°C (5 nA max over -40°C to +125°C; IIO = 1 pA typ / 50 pA max @ 25°C, 2.5 nA max over temp)",
+      "table_ref": "Section 6.5 Electrical Characteristics: VCC = 5V"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 40,
+      "page": 5,
+      "condition": "40 µA/ch typ / 50 µA/ch max at VCC = 5 V, TA = 25°C (65 µA/ch max over -40°C to +125°C; per-channel per p.1 Features, yielding 80 µA typ / 100 µA max @ 25°C and 130 µA max over temp total for dual TLV3202; 36 µA/ch typ / 46 µA/ch max at 2.7 V p.6)",
+      "table_ref": "Section 6.5 Electrical Characteristics: VCC = 5V"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 70,
+      "page": 5,
+      "condition": "70 dB typ / 60 dB min at VCC = 5 V, -0.2 V < VCM < 5.2 V, TA = 25°C (68 dB typ / 56 dB min at VCC = 2.7 V, -0.2 V < VCM < 2.9 V, p.6)",
+      "table_ref": "Section 6.5 Electrical Characteristics: VCC = 5V"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 48,
+      "page": 5,
+      "condition": "ISC per comparator at VCC = 5 V, TA = 25°C: 48 mA typ / 40 mA min sinking and 60 mA typ / 52 mA min sourcing (19 mA sink / 21 mA source at 2.7 V p.6; Abs Max package short-circuit to ground = 100 mA p.4)",
+      "table_ref": "Section 6.5 Electrical Characteristics: VCC = 5V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Standard Dual SOIC-8 Pinout Matches 36 V LM393 & Dual Op-Amps — Fatal Supply, Wired-AND & Oscillation Trap",
+      "severity": "CRITICAL",
+      "detail": "TLV3202AIDR uses the standard dual SOIC-8 pinout (1=1OUT, 2=1IN-, 3=1IN+, 4=GND, 5=2IN+, 6=2IN-, 7=2OUT, 8=VCC, p.3), matching 30–36 V open-collector LM393DR/LM2903DR and linear dual op-amps (LM358DR/TLV9002IDR/OPA2197IDR). Dropping TLV3202AIDR onto a 12 V/24 V LM393 rail instantly violates its 7 V abs max; wired-ANDing its active push-pull outputs causes 48–60 mA/ch bus contention; and installing it in linear negative-feedback op-amp sockets causes violent oscillation.",
+      "page": 3
+    },
+    {
+      "title": "Dual TLV3202 Has Looser 5 mV (6 mV Over Temp) Max Offset, 80 µA Total IQ & Lower ±1000 V CDM ESD",
+      "severity": "CRITICAL",
+      "detail": "Despite Page 1 headlining 1 mV offset and 40 µA/ch, Sections 6.5/6.7 (p.5–6) specify VIO-TLV3202 up to 5 mV max at 25°C (6 mV max over -40°C to +125°C)—67% wider than single TLV3201 (3 mV / 4 mV). Because IQ is specified per channel, total dual-package quiescent draw is 80 µA typ / 100 µA max at 25°C (130 µA max over temp at 5 V), and Section 6.2 (p.4) lowers CDM ESD rating to ±1000 V (half of TLV3201's ±2000 V).",
+      "page": 5
+    },
+    {
+      "title": "Dual Simultaneous Output Shorts (~120 mA) Exceed 100 mA Abs Max & Fast 2.9 ns Edges Need Local Decoupling",
+      "severity": "WARNING",
+      "detail": "Each comparator sources 60 mA typ (sinks 48 mA typ) at 5 V (p.5), so shorting both outputs simultaneously to GND (~120 mA) exceeds the 100 mA package short-circuit abs max (p.4) and adds ~86°C die rise at RθJA = 143.6 °C/W. Furthermore, 2.9 ns rise / 3.7 ns fall edges generate brief VCC-to-GND shoot-through current pulses (Section 8.1.3, p.15); place a low-ESR 0.1 µF ceramic cap directly across pins 4 and 8 over an unbroken ground plane (p.18).",
+      "page": 4
+    },
+    {
+      "title": "Back-to-Back Input ESD Clamps + 1 kΩ Resistors Limit Differential Input Overdrive Beyond Supply",
+      "severity": "WARNING",
+      "detail": "Although inputs handle common-mode voltages 200 mV beyond both rails without phase inversion (Figure 8-1, p.12), Figure 8-2 (p.12) shows internal clamp diodes and 1 kΩ series resistors protecting the differential core. Section 8.1.1 explicitly warns against differential voltages exceeding VCC, and Section 6.1 footnote 2 (p.4) requires limiting input current to <= 10 mA whenever signals swing more than 0.5 V past either rail.",
+      "page": 12
+    },
+    {
+      "title": "Minimal 1.2 mV Internal Hysteresis & MSL Level-2 (1 Year) Handling for SOIC-8 (D) Package",
+      "severity": "INFO",
+      "detail": "Internal hysteresis is only 1.2 mV typ (p.5), so slow or noisy waveforms require external positive-feedback hysteresis (Section 8.1.2, p.13–15) or <=1000 pF across inputs (p.18) to prevent output chatter. Also note on the Package Option Addendum (p.23) that TLV3202AIDR (SOIC-8 D, NIPDAU finish, marking 'TL3202') carries MSL Level-2-260C-1 YEAR moisture sensitivity—stricter than MSL Level-1 on VSSOP-8 DGK or single SOT-23-5 TLV3201AIDBVR.",
+      "page": 23
+    }
+  ],
+  "typical_use_cases": [
+    "High-speed 2.7 V–5.5 V dual window comparators, PWM current-limit protection, and fault monitors at 43 ns delay",
+    "Direct 3.3 V / 5 V CMOS/TTL dual zero-crossing detectors and Schmitt triggers without external pull-up resistors",
+    "Battery-powered dual-channel optical receivers, time-of-flight front ends, and high-speed sampling edge slicers",
+    "Low-power (80 µA total typ) industrial SOIC-8 upgrade over bipolar LM393DR on strictly <=5.5 V non-wired-AND boards"
+  ],
+  "engineering_summary": "The Texas Instruments TLV3202AIDR is a dual high-speed (43 ns typ L-to-H / 42 ns H-to-L at 5 V, 100 mV overdrive), micropower (40 µA/ch typ, 80 µA total) rail-to-rail-input, push-pull CMOS comparator in an 8-pin SOIC (D, RθJA = 143.6 °C/W) package specified from 2.7 V to 5.5 V (-40°C to +125°C). Offering 1 pA typ bias current, 200 mV beyond-the-rail phase-inversion-free inputs, and 1.2 mV internal hysteresis, it fits standard dual SOIC-8 footprints—but engineers must guard against 5.5 V max supply vs 36 V LM393 sockets, push-pull wired-AND contention, looser 5 mV (6 mV over temp) dual offset vs single TLV3201, and MSL Level-2 handling.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 12, 22, 23, 37],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.22, p.23 (Package Option Addendum dated 29-Nov-2026), and p.37 confirmed Active Production status for TLV3202AIDR in SOIC (D) 8-pin (D0008A, JEDEC MS-012 variation AA, 2500 LARGE T&R, NIPDAU, MSL Level-2-260C-1 YEAR, -40 to 125°C, marking 'TL3202'; SBOS561C March 2012 – Revised May 2024, 40 pages; AEC-Q100 sister TLV3202-Q1 on p.24).",
+      "300 DPI PNG Vision on p.3 confirmed Figure 5-2 & Pin Functions: TLV3202 Top View pinout (1=1OUT, 2=1IN-, 3=1IN+, 4=GND, 5=2IN+, 6=2IN-, 7=2OUT, 8=VCC; no exposed pad; identical to LM393DR and dual op-amps).",
+      "300 DPI PNG Vision on p.4 & p.22 confirmed Abs Max (Supply = 7 V, Signal inputs = -0.5 to VCC+0.5 V / ±10 mA, Output short circuit = 100 mA to GND, TJ = 150°C), ESD (HBM ±2000 V, CDM ±1000 V for TLV3202 vs ±2000 V for TLV3201), Rec Op (2.7 V–5.5 V / ±1.35 V–±2.75 V, -40°C to +125°C), and Rev C corrected Section 6.4 TLV3202 D (SOIC-8) thermal metrics (RθJA = 143.6 °C/W, RθJC(top) = 97.2 °C/W, RθJB = 84.2 °C/W, ψJT = 45.5 °C/W, ψJB = 83.7 °C/W).",
+      "300 DPI PNG Vision on p.5, p.6, and p.12 confirmed VIO-TLV3202 = 1 mV typ / 5 mV max @ 25°C (6 mV over temp, distinct from TLV3201 3 mV/4 mV), hysteresis = 1.2 mV typ, IB = 1 pA typ / 50 pA max (5 nA over temp), VCM = VEE-0.2 to VCC+0.2 V, CMRR = 70 dB typ / 60 min @ 5 V (68/56 @ 2.7 V), push-pull VOL = 175/190 mV & VOH = 120/140 mV @ 4 mA / 5 V, ISC per comparator = 48 mA sink / 60 mA source @ 5 V (19/21 mA @ 2.7 V), IQ = 40 µA/ch typ / 50 max (65 over temp) @ 5 V (36/46/60 @ 2.7 V), tPD = 43 ns L-to-H / 42 ns H-to-L @ 100 mV OD, 5 V (47/45 ns @ 20 mV OD, 50 ns max @ 25°C / 55 ns over temp; tR = 2.9 ns, tF = 3.7 ns), and Figure 8-2 internal clamp + 1 kΩ input network."
+    ]
+  }
+}

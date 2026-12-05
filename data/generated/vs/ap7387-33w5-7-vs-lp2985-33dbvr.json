@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap7387-33w5-7-vs-lp2985-33dbvr",
+  "category": "ldo",
+  "part_a_slug": "ap7387-33w5-7",
+  "part_b_slug": "lp2985-33dbvr",
+  "part_a_opn": "AP7387-33W5-7",
+  "part_b_opn": "LP2985-33DBVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "ON/OFF",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: AP7387-33W5-7 assigns NC (NC) whereas LP2985-33DBVR assigns ON/OFF (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "BYPASS",
+      "part_b_role": "BYPASS",
+      "status": "CAUTION",
+      "note": "Pin 4 differs (NC/NC vs BYPASS/BYPASS): safe only if PCB leaves Pin 4 floating or decoupled via 10 nF to GND; if PCB ties NC pin directly to GND/VIN, trace cut is mandatory."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "VOUT",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VOUT / VOUT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 (W5 (SOT25), EP: None, p.1)",
+      "part_b_value": "SOT-23-5 (DBV, EP: None, p.3)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "5 to 60 V (p.3)",
+      "part_b_value": "2.5 to 16 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "80 V (p.3)",
+      "part_b_value": "16 V (p.4)",
+      "winner": "A",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±2% (p.4)",
+      "part_b_value": "3.3 V ±1.5% (p.5)",
+      "winner": "B",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "150 mA (p.4)",
+      "part_b_value": "150 mA (p.4)",
+      "winner": "TIE",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "2 µA (p.4)",
+      "part_b_value": "69 µA (p.6)",
+      "winner": "A",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "1100 mV (p.4)",
+      "part_b_value": "180 mV (p.6)",
+      "winner": "B",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=10 µF · Low-ESR MLCC compatible",
+      "part_b_value": "Ceramic OK · >=2.2 µF · 0–1 Ω (p.4)",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "70 dB (p.4)",
+      "part_b_value": "78 dB (p.7)",
+      "winner": "B",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "30 µVrms (p.7)",
+      "winner": "B",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "150 °C/W (p.3)",
+      "part_b_value": "178.6 °C/W (p.5)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.3)",
+      "part_b_value": "125 °C (p.4)",
+      "winner": "A",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 3 (NC vs EN). Soldering LP2985-33DBVR onto a AP7387-33W5-7 footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "HIGH PIN 4 (NC vs BYPASS/NR) CHECK: One device uses Pin 4 as an internal bandgap bypass/noise-reduction node while the other is NC. Verify Pin 4 is NOT tied to GND or VIN on the existing PCB before swapping; add a 10 nF bypass cap if low noise is required.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 4.5x (AP7387-33W5-7: 10 µF p.10 vs LP2985-33DBVR: 2.2 µF p.4); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: LP2985-33DBVR is rated to only 16 V rec. (16 V abs max, p.4) vs AP7387-33W5-7 at 60 V rec. (80 V abs max, p.3). Verify worst-case input transient spikes.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (AP7387-33W5-7: 1100 mV p.4 vs LP2985-33DBVR: 180 mV p.6); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: LP2985-33DBVR has a lower Vin,abs,max rating (16 V, p.4) than AP7387-33W5-7 (80 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 16 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: AP7387-33W5-7 requires Vin,min >= 5 V (p.3) vs 2.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP7387-33W5-7: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ) vs LP2985-33DBVR: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); AP7387-33W5-7 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "AP7387-33W5-7 (Diodes Incorporated, SOT-23-5) and LP2985-33DBVR (Texas Instruments, SOT-23-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 3 (NC vs EN). Specific pin conflicts: Pin 3 (NC vs EN). Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 38.3 °C on AP7387-33W5-7 (θJA 150 °C/W) vs 45.5 °C on LP2985-33DBVR (θJA 178.6 °C/W), while quiescent draw spans a 34.5x ratio (2 µA (p.4) vs 69 µA (p.6)). Primary bench gotchas to watch: AP7387-33W5-7 \"Always-On SOT25 Pinout Has NO Enable Pin (Pins 3 & 4 Are NC) — Breaks Standard SOT-23-5 Swaps\" (p.2) and LP2985-33DBVR \"Non-M3 OPN Ships Either Legacy Bipolar or New CMOS Silicon\" (p.30). BOM decision: Choose AP7387-33W5-7 when battery sleep budget demands 2 µA Iq or input rails climb above 16 V (rated to 60 V); choose LP2985-33DBVR when low Vin-Vout headroom requires 180 mV dropout. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-05"
+}

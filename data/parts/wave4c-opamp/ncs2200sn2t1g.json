@@ -1,0 +1,207 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS2200SN2T1G",
+  "slug": "ncs2200sn2t1g",
+  "family": "NCS2200",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 105,
+    "grade_label": "Industrial (-40°C to +105°C TA; AEC-Q100 sister NCV2200SN2T1G rated to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2200-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/amplifiers-comparators/comparators/ncs2200",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS2200/D Rev. 22 (November 2026)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 20
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin TSOP-5 / TSOT-23-5 (Case 483 Issue P, 3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch) has no exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 238,
+      "page": 3,
+      "condition": "TSOP-5 (Case 483) thermal resistance junction-to-ambient RθJA = 238 °C/W (distinct from DFN = 215, SC70-5 = 283, UDFN = 350 °C/W)",
+      "table_ref": "Maximum Ratings"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Operating junction temperature TJ max = 150°C",
+      "table_ref": "Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "Output",
+        "role": "OUT",
+        "description": "Complementary push-pull CMOS rail-to-rail output (actively drives high to VCC and low to VEE up to ±5 mA; Style 2 pinout)."
+      },
+      {
+        "pin": 2,
+        "name": "VEE",
+        "role": "VEE",
+        "description": "Negative power supply / ground (Style 2 pinout ONLY — REVERSED on Style 1 NCS2200SN1T1G where Pin 2 = VCC)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Non-inverting comparator input (rail-to-rail VCM = VEE to VCC, extends 0.1 V beyond rails without phase inversion)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting comparator input (rail-to-rail VCM = VEE to VCC, extends 0.1 V beyond rails without phase inversion)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (0.85 V to 6.0 V operating; STRICT 6.0 V abs max; REVERSED on Style 1 NCS2200SN1T1G where Pin 5 = VEE)."
+      }
+    ],
+    "pinout_source_page": 2,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 6,
+      "page": 3,
+      "condition": "Absolute maximum supply voltage (VCC to VEE) = 6.0 V (zero overvoltage headroom above 6.0 V operating maximum)",
+      "table_ref": "Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 0.85,
+      "page": 4,
+      "condition": "Guaranteed sub-1 V minimum operating supply voltage VCC = 0.85 V (VEE = 0 V)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "vs_max_v": {
+      "value": 6,
+      "page": 4,
+      "condition": "Maximum operating supply voltage VCC = 6.0 V (VEE = 0 V; equal to 6.0 V abs max)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 1080,
+      "page": 4,
+      "condition": "High-to-low propagation delay tPHL = 1080 ns typ (low-to-high tPLH = 900 ns typ; 1.0 µs p.1 headline / 1.1 µs p.11 text) at 20 mV overdrive, CL = 15 pF, TA = 25°C (tFALL = 13 ns, tRISE = 8.0 ns at VCC = 6.0 V, CL = 50 pF; tPU = 35 µs)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 10,
+      "page": 4,
+      "condition": "±0.5 mV typ / ±10 mV max at VCC = 0.85 V, TA = 25°C (±12 mV max over -40°C to +105°C); tightens to ±6.0 mV max (±8.0 mV over temp) at VCC = 3.0 V and ±5.0 mV max (±7.0 mV over temp) at VCC = 6.0 V",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 1,
+      "page": 4,
+      "condition": "1.0 pA typ at TA = 25°C (no max specified; rises sharply above 60°C to ~500 pA at 80°C and >3500 pA near 105°C per Fig. 15 p.10)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 10,
+      "page": 4,
+      "condition": "10 µA typ / 15 µA max at TA = 25°C (17 µA max over -40°C to +105°C) across VCC = 0.85 V, 3.0 V, and 6.0 V (note: 7.5–9.0 µA typ applies only to UDFN-only NCS2200A p.6)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 65,
+      "page": 4,
+      "condition": "65 dB typ / 53 dB min at VCM = VCC, TA = 25°C (PSRR = 55 dB typ / 45 dB min at ΔVS = 2.575 V)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 70,
+      "page": 4,
+      "condition": "70 mA typ output short-circuit sourcing or sinking at Vout = GND (p.3 rates short-circuit duration Indefinite subject to Note 1 thermal limit PD <= (TJ(max) - TA) / RθJA)",
+      "table_ref": "NCS2200 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "SN2 (Style 2) vs SN1 (Style 1) Swaps VCC & VEE on Pins 2/5 — Instant Reverse-Polarity Destruction",
+      "severity": "CRITICAL",
+      "detail": "Figure 1 (p.2) defines two incompatible TSOP-5 pinouts differing by one digit in the OPN: NCS2200SN2T1G (Style 2, marking 'CAJ', p.14) puts Pin 2 = VEE and Pin 5 = VCC (matching TLV3201AIDBVR/TLV7011DBVR, incompatible with U-pinout LMV331/TLV1701), whereas NCS2200SN1T1G (Style 1, marking 'CAI') swaps Pin 2 = VCC and Pin 5 = VEE. Mixing SN1 and SN2 reels reverse-biases the power rails and destroys the IC immediately.",
+      "page": 2
+    },
+    {
+      "title": "Zero Overvoltage Headroom: 6.0 V Operating Max Equals 6.0 V Absolute Maximum Rating",
+      "severity": "CRITICAL",
+      "detail": "Maximum Ratings (p.3) cap Supply Voltage (VCC to VEE) at strictly 6.0 V—identical to the 6.0 V operating ceiling (p.1, p.4)—leaving zero transient headroom above 6.0 V (unlike 7.0 V abs max on TLV3201). Input terminals are likewise capped at -0.2 V to VCC + 0.2 V (p.3; linear common-mode extends 0.1 V beyond rails without phase inversion, p.11). Protect 5 V rails against hot-plug spikes and inductive overshoot.",
+      "page": 3
+    },
+    {
+      "title": "Complementary Push-Pull Output (NCS2200) vs Open-Drain Sister (NCS2202) — No Wired-AND",
+      "severity": "CRITICAL",
+      "detail": "NCS2200SN2T1G uses an active complementary push-pull CMOS output (Figure 16, p.11; ±5 mA rated swing at 6 V, 70 mA typ short-circuit current, p.4). Do NOT wire-AND outputs or pull up to another logic rail; use open-drain sister NCS2202SN2T1G (marking 'CAN', Figure 17 p.11) for level translation or shared fault buses. Also, a sustained 70 mA short at 6 V dissipates 420 mW (~100°C rise at RθJA = 238 °C/W), violating TJ(max) = 150°C above TA = 50°C despite 'Indefinite' Note 1 (p.3).",
+      "page": 11
+    },
+    {
+      "title": "Wide Internal Hysteresis Spread (2–20 mV), Sub-1 V ±10 mV Offset & 1.08 µs Propagation Delay",
+      "severity": "WARNING",
+      "detail": "Built-in hysteresis spans a 10:1 range from 2.0 mV min to 20 mV max (8.0 mV typ, p.4), and input offset doubles from ±5.0 mV max at 6 V (±6.0 mV at 3 V) to ±10 mV max at 0.85 V (±12 mV over temp, p.4), limiting raw trip precision without external calibration. Propagation delay is ~1 µs (1080 ns tPHL / 900 ns tPLH at 20 mV overdrive, CL = 15 pF, p.4)—25× slower than TLV3201—and power-up settling requires 35 µs (tPU).",
+      "page": 4
+    },
+    {
+      "title": "+105°C Max Ambient Rating (Not +125°C) & Exponential High-Temp Input Bias Leakage",
+      "severity": "WARNING",
+      "detail": "Non-automotive NCS2200SN2T1G is rated only from -40°C to +105°C TA (p.3, p.4 Note 5; extended-temp limits guaranteed by design only per Note 4); +125°C operation requires AEC-Q100 sister NCV2200SN2T1G. Additionally, while IIB is 1.0 pA typ at 25°C (p.4), Figure 15 (p.10) shows bias current climbing sharply above 60°C to ~500 pA at 80°C and >3.5 nA near 105°C—inducing millivolt shifts across megaohm dividers.",
+      "page": 10
+    },
+    {
+      "title": "Thin-Profile TSOP-5 / TSOT-23-5 (Case 483, <=1.10 mm) Mechanical Profile & Discontinued DFN Sister",
+      "severity": "INFO",
+      "detail": "Case 483 (TSOP-5, 3.00 × 1.50 × 0.95 mm nominal, A max = 1.10 mm, 0.95 mm pitch, p.17) shares standard 5-pin SOT-23-5 land patterns while sitting 0.35 mm lower than 1.45 mm SOT-23-5 (DBV) parts. Per Ordering Information (p.13, Rev. 22 Nov 2026), NCS2200SN2T1G remains Active (3000 T&R), whereas the 6-pin DFN option NCS2200SQLT1G is Discontinued (Note 13).",
+      "page": 17
+    }
+  ],
+  "typical_use_cases": [
+    "Single-cell NiCd, NiMH, alkaline, or energy-harvesting sub-1 V (0.85 V–1.5 V) battery monitors and wake-up detectors",
+    "Ultra-low-power (10 µA typ) 1.8 V–5 V rail-to-rail threshold detectors and Schmitt trigger oscillators",
+    "Glitchless low-voltage power-fail / brownout supervisors requiring 8 mV typical internal hysteresis without pull-ups",
+    "Low-profile (<=1.10 mm TSOT-23-5) Pin-1-OUT comparator drop-in candidate for Style 2 boards operating up to +105°C"
+  ],
+  "engineering_summary": "The onsemi NCS2200SN2T1G is a sub-1 V (0.85 V to 6.0 V), micropower (10 µA typ), rail-to-rail I/O single complementary push-pull CMOS comparator in a thin-profile 5-pin TSOP-5 / TSOT-23-5 (Case 483, RθJA = 238 °C/W) package rated -40°C to +105°C. Delivering 1080 ns tPHL / 900 ns tPLH delay, 8 mV typ (2–20 mV) internal hysteresis, and phase-inversion-free inputs on Style 2 pinout (1=OUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC), it enables single-cell battery sensing—but demands strict vigilance against SN1/SN2 VCC-VEE pin-reversal, zero-headroom 6.0 V abs max, push-pull vs NCS2202 open-drain confusion, and ±10 mV sub-1 V offset.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 10, 11, 13, 14, 15, 17],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.13, p.14, p.15, and p.17 confirmed Active status for NCS2200SN2T1G (NCS2200/D Rev. 22, November 2026, 20 pages; only DFN NCS2200SQLT1G is Discontinued per p.13 & p.15 Rev. 21), Style 2 pinout, Complementary Push-Pull output, marking 'CAJ AYW▪' (distinct from 'CAI' SN1 / 'CAM' & 'CAN' open-drain NCS2202), 3000 T&R, in TSOP-5 Case 483 Issue P (3.00x1.50x0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch -> TSOT-23-5).",
+      "300 DPI PNG Vision on p.2 confirmed Table 1 Selector Guide and Figure 1 Style 2 Pinout (SN2T1, SQ2T2) Top View: 1=Output, 2=VEE, 3=Non-Inverting Input (+), 4=Inverting Input (-), 5=VCC — explicitly contrasting Style 1 (SN1T1) where Pins 2 (VCC) and 5 (VEE) are reversed.",
+      "300 DPI PNG Vision on p.3 confirmed Maximum Ratings: VS = 6.0 V (zero headroom above 6.0 V operating max), VCM = -0.2 to VCC+0.2 V, TJ = 150°C, TA = -40°C to +105°C for NCS2200 (vs +125°C for AEC-Q100 NCV2200), tS = Indefinite (subject to Note 1 PD = (TJ(max)-TA)/RθJA), ESD = 2000 V HBM / 1000 V CDM, and TSOP-5 RθJA = 238 °C/W.",
+      "300 DPI PNG Vision on p.4 (NCS2200 table; cross-checked against p.5 open-drain NCS2202 to prevent spec mixing), p.10, and p.11 confirmed VHYS = 2.0/8.0/20 mV, VIO = ±0.5 mV typ / ±10 mV max @ 0.85 V (±6 mV @ 3 V, ±5 mV @ 6 V; ±12/8/7 mV over -40..+105°C), VCM = VEE to VCC (+0.1 V beyond rails without phase inversion p.11), ISC = 70 mA typ, CMRR = 65 dB typ / 53 min, PSRR = 55 dB typ / 45 min, IIB = 1.0 pA typ @ 25°C (rising >3.5 nA near 105°C on Fig. 15 p.10), ICC = 10 µA typ / 15 max (17 over temp), VOH/VOL within 0.10–0.20 V of rails, tPHL = 1080 ns / tPLH = 900 ns @ 20 mV OD, CL = 15 pF, tFALL = 13 ns / tRISE = 8.0 ns, tPU = 35 µs, and Figure 16 complementary push-pull output stage."
+    ]
+  }
+}

@@ -4,8 +4,22 @@
   "target_slug": "tps79333dbvr",
   "target_opn": "TPS79333DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 47 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 50 same-category OPNs and shortlisted the top 10 ranked replacements (2 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "tps73233dbvr",
+      "alt_opn": "TPS73233DBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Candidate Drop-In",
+      "score": 97,
+      "key_advantage": "Higher Iout (250 mA vs 200 mA); Lower dropout (40 mV vs 112 mV)",
+      "key_tradeoff": "Higher Iq (400 µA vs 250 µA)",
+      "vs_slug": "tps73233dbvr-vs-tps79333dbvr"
+    },
     {
       "alt_slug": "tps73633dbvr",
       "alt_opn": "TPS73633DBVR",
@@ -14,7 +28,7 @@
       "lifecycle_status": "Active",
       "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
       "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
-      "tier_tag": "Candidate Drop-In",
+      "tier_tag": "Higher Current / Margin",
       "score": 97,
       "key_advantage": "Higher Iout (400 mA vs 200 mA); Lower dropout (75 mV vs 112 mV)",
       "key_tradeoff": "Higher Iq (400 µA vs 250 µA)",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv70033ddcr",
-      "alt_opn": "TLV70033DDCR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 70,
-      "key_advantage": "Lower Iq (31 µA vs 250 µA)",
-      "key_tradeoff": "Higher dropout (175 mV vs 112 mV)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ap2210k-3-3trg1",
       "alt_opn": "AP2210K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-04"
+  "generated_at": "2026-12-05"
 }

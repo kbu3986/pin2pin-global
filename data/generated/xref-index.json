@@ -1,19 +1,19 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-05",
   "counts": {
-    "parts_verified": 120,
-    "vs_comparisons": 299,
-    "alt_hubs": 120,
+    "parts_verified": 128,
+    "vs_comparisons": 323,
+    "alt_hubs": 128,
     "by_category": {
-      "ldo": 48,
-      "dcdc": 37,
-      "opamp": 35
+      "ldo": 51,
+      "dcdc": 40,
+      "opamp": 37
     },
     "vs_by_compatibility_level": {
       "LEVEL_1_CANDIDATE_DROP_IN": 4,
-      "LEVEL_2_TUNING_REQUIRED": 181,
-      "LEVEL_3_LAYOUT_CHANGE": 114
+      "LEVEL_2_TUNING_REQUIRED": 194,
+      "LEVEL_3_LAYOUT_CHANGE": 125
     }
   },
   "vs_index": [
@@ -3604,6 +3604,294 @@
       "package_match": true,
       "pinout_exact_match": true,
       "exposed_pad_match": true
+    },
+    {
+      "slug": "ap64200sp-13-vs-ap64500sp-13",
+      "category": "dcdc",
+      "part_a_slug": "ap64200sp-13",
+      "part_b_slug": "ap64500sp-13",
+      "part_a_opn": "AP64200SP-13",
+      "part_b_opn": "AP64500SP-13",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap64350sp-13-vs-ap64500sp-13",
+      "category": "dcdc",
+      "part_a_slug": "ap64350sp-13",
+      "part_b_slug": "ap64500sp-13",
+      "part_a_opn": "AP64350SP-13",
+      "part_b_opn": "AP64500SP-13",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap64500sp-13-vs-lmr33630addar",
+      "category": "dcdc",
+      "part_a_slug": "ap64500sp-13",
+      "part_b_slug": "lmr33630addar",
+      "part_a_opn": "AP64500SP-13",
+      "part_b_opn": "LMR33630ADDAR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap7387-33w5-7-vs-lp2985-33dbvr",
+      "category": "ldo",
+      "part_a_slug": "ap7387-33w5-7",
+      "part_b_slug": "lp2985-33dbvr",
+      "part_a_opn": "AP7387-33W5-7",
+      "part_b_opn": "LP2985-33DBVR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap7387-33w5-7-vs-tlv70433dbvr",
+      "category": "ldo",
+      "part_a_slug": "ap7387-33w5-7",
+      "part_b_slug": "tlv70433dbvr",
+      "part_a_opn": "AP7387-33W5-7",
+      "part_b_opn": "TLV70433DBVR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap7387-33w5-7-vs-tps70933dbvr",
+      "category": "ldo",
+      "part_a_slug": "ap7387-33w5-7",
+      "part_b_slug": "tps70933dbvr",
+      "part_a_opn": "AP7387-33W5-7",
+      "part_b_opn": "TPS70933DBVR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm2576sx-5-0-nopb-vs-lm2596dsadjr4g",
+      "category": "dcdc",
+      "part_a_slug": "lm2576sx-5-0-nopb",
+      "part_b_slug": "lm2596dsadjr4g",
+      "part_a_opn": "LM2576SX-5.0/NOPB",
+      "part_b_opn": "LM2596DSADJR4G",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm2596dsadjr4g-vs-lm2596sx-5-0-nopb",
+      "category": "dcdc",
+      "part_a_slug": "lm2596dsadjr4g",
+      "part_b_slug": "lm2596sx-5-0-nopb",
+      "part_a_opn": "LM2596DSADJR4G",
+      "part_b_opn": "LM2596SX-5.0/NOPB",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm2596dsadjr4g-vs-lmr14030sddar",
+      "category": "dcdc",
+      "part_a_slug": "lm2596dsadjr4g",
+      "part_b_slug": "lmr14030sddar",
+      "part_a_opn": "LM2596DSADJR4G",
+      "part_b_opn": "LMR14030SDDAR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": false,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ncs2200sn2t1g-vs-tlv3201aidbvr",
+      "category": "opamp",
+      "part_a_slug": "ncs2200sn2t1g",
+      "part_b_slug": "tlv3201aidbvr",
+      "part_a_opn": "NCS2200SN2T1G",
+      "part_b_opn": "TLV3201AIDBVR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": false,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ncs2200sn2t1g-vs-tlv7011dbvr",
+      "category": "opamp",
+      "part_a_slug": "ncs2200sn2t1g",
+      "part_b_slug": "tlv7011dbvr",
+      "part_a_opn": "NCS2200SN2T1G",
+      "part_b_opn": "TLV7011DBVR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": false,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lmv331idbvr-vs-ncs2200sn2t1g",
+      "category": "opamp",
+      "part_a_slug": "lmv331idbvr",
+      "part_b_slug": "ncs2200sn2t1g",
+      "part_a_opn": "LMV331IDBVR",
+      "part_b_opn": "NCS2200SN2T1G",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": false,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap2114h-3-3trg1-vs-tlv1117lv33dcyr",
+      "category": "ldo",
+      "part_a_slug": "ap2114h-3-3trg1",
+      "part_b_slug": "tlv1117lv33dcyr",
+      "part_a_opn": "AP2114H-3.3TRG1",
+      "part_b_opn": "TLV1117LV33DCYR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ams1117-3-3-vs-tlv1117lv33dcyr",
+      "category": "ldo",
+      "part_a_slug": "ams1117-3-3",
+      "part_b_slug": "tlv1117lv33dcyr",
+      "part_a_opn": "AMS1117-3.3",
+      "part_b_opn": "TLV1117LV33DCYR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ncp1117lpst33t3g-vs-tlv1117lv33dcyr",
+      "category": "ldo",
+      "part_a_slug": "ncp1117lpst33t3g",
+      "part_b_slug": "tlv1117lv33dcyr",
+      "part_a_opn": "NCP1117LPST33T3G",
+      "part_b_opn": "TLV1117LV33DCYR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm393dr2g-vs-tlv3202aidr",
+      "category": "opamp",
+      "part_a_slug": "lm393dr2g",
+      "part_b_slug": "tlv3202aidr",
+      "part_a_opn": "LM393DR2G",
+      "part_b_opn": "TLV3202AIDR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm2903dr-vs-tlv3202aidr",
+      "category": "opamp",
+      "part_a_slug": "lm2903dr",
+      "part_b_slug": "tlv3202aidr",
+      "part_a_opn": "LM2903DR",
+      "part_b_opn": "TLV3202AIDR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "lm393dr-vs-tlv3202aidr",
+      "category": "opamp",
+      "part_a_slug": "lm393dr",
+      "part_b_slug": "tlv3202aidr",
+      "part_a_opn": "LM393DR",
+      "part_b_opn": "TLV3202AIDR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "tps54231dr-vs-tps54332ddar",
+      "category": "dcdc",
+      "part_a_slug": "tps54231dr",
+      "part_b_slug": "tps54332ddar",
+      "part_a_opn": "TPS54231DR",
+      "part_b_opn": "TPS54332DDAR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": false,
+      "pinout_exact_match": true,
+      "exposed_pad_match": false
+    },
+    {
+      "slug": "tps54331dr-vs-tps54332ddar",
+      "category": "dcdc",
+      "part_a_slug": "tps54331dr",
+      "part_b_slug": "tps54332ddar",
+      "part_a_opn": "TPS54331DR",
+      "part_b_opn": "TPS54332DDAR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": false,
+      "pinout_exact_match": true,
+      "exposed_pad_match": false
+    },
+    {
+      "slug": "lmr14030sddar-vs-tps54332ddar",
+      "category": "dcdc",
+      "part_a_slug": "lmr14030sddar",
+      "part_b_slug": "tps54332ddar",
+      "part_a_opn": "LMR14030SDDAR",
+      "part_b_opn": "TPS54332DDAR",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "package_match": true,
+      "pinout_exact_match": false,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "tps73233dbvr-vs-tps79333dbvr",
+      "category": "ldo",
+      "part_a_slug": "tps73233dbvr",
+      "part_b_slug": "tps79333dbvr",
+      "part_a_opn": "TPS73233DBVR",
+      "part_b_opn": "TPS79333DBVR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "tps73133dbvr-vs-tps73233dbvr",
+      "category": "ldo",
+      "part_a_slug": "tps73133dbvr",
+      "part_b_slug": "tps73233dbvr",
+      "part_a_opn": "TPS73133DBVR",
+      "part_b_opn": "TPS73233DBVR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
+    },
+    {
+      "slug": "ap2210k-3-3trg1-vs-tps73233dbvr",
+      "category": "ldo",
+      "part_a_slug": "ap2210k-3-3trg1",
+      "part_b_slug": "tps73233dbvr",
+      "part_a_opn": "AP2210K-3.3TRG1",
+      "part_b_opn": "TPS73233DBVR",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "package_match": true,
+      "pinout_exact_match": true,
+      "exposed_pad_match": true
     }
   ],
   "alt_index": [
@@ -3612,7 +3900,7 @@
       "target_slug": "ams1117-3-3",
       "target_opn": "AMS1117-3.3",
       "category": "ldo",
-      "candidate_count": 10,
+      "candidate_count": 11,
       "top_candidate": "TLV1117-33IDCYR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -3631,8 +3919,8 @@
       "target_opn": "AP2114H-3.3TRG1",
       "category": "ldo",
       "candidate_count": 8,
-      "top_candidate": "AZ1117CH-3.3TRG1",
-      "top_level": "LEVEL_2_TUNING_REQUIRED"
+      "top_candidate": "TLV1117LV33DCYR",
+      "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
     {
       "slug": "ap2127k-3-3trg1-alternatives",
@@ -3657,7 +3945,7 @@
       "target_slug": "ap2210k-3-3trg1",
       "target_opn": "AP2210K-3.3TRG1",
       "category": "ldo",
-      "candidate_count": 15,
+      "candidate_count": 16,
       "top_candidate": "LP2985-33DBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -3730,6 +4018,15 @@
       "target_opn": "AP64350SP-13",
       "category": "dcdc",
       "candidate_count": 9,
+      "top_candidate": "AP64500SP-13",
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
+      "slug": "ap64500sp-13-alternatives",
+      "target_slug": "ap64500sp-13",
+      "target_opn": "AP64500SP-13",
+      "category": "dcdc",
+      "candidate_count": 8,
       "top_candidate": "AP64200SP-13",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -3797,6 +4094,15 @@
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
+      "slug": "ap7387-33w5-7-alternatives",
+      "target_slug": "ap7387-33w5-7",
+      "target_opn": "AP7387-33W5-7",
+      "category": "ldo",
+      "candidate_count": 9,
+      "top_candidate": "TPS7A0233PDBVR",
+      "top_level": "LEVEL_3_LAYOUT_CHANGE"
+    },
+    {
       "slug": "as321ktr-g1-alternatives",
       "target_slug": "as321ktr-g1",
       "target_opn": "AS321KTR-G1",
@@ -3810,7 +4116,7 @@
       "target_slug": "az1117ch-3-3trg1",
       "target_opn": "AZ1117CH-3.3TRG1",
       "category": "ldo",
-      "candidate_count": 9,
+      "candidate_count": 10,
       "top_candidate": "TLV1117-33IDCYR",
       "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
@@ -3828,7 +4134,7 @@
       "target_slug": "lm1117impx-3-3-nopb",
       "target_opn": "LM1117IMPX-3.3/NOPB",
       "category": "ldo",
-      "candidate_count": 10,
+      "candidate_count": 11,
       "top_candidate": "TLV1117-33IDCYR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -3858,6 +4164,15 @@
       "candidate_count": 8,
       "top_candidate": "LM2596SX-5.0/NOPB",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
+      "slug": "lm2596dsadjr4g-alternatives",
+      "target_slug": "lm2596dsadjr4g",
+      "target_opn": "LM2596DSADJR4G",
+      "category": "dcdc",
+      "candidate_count": 8,
+      "top_candidate": "LM2576SX-5.0/NOPB",
+      "top_level": "LEVEL_3_LAYOUT_CHANGE"
     },
     {
       "slug": "lm2596sx-5-0-nopb-alternatives",
@@ -3891,7 +4206,7 @@
       "target_slug": "lm2903dr",
       "target_opn": "LM2903DR",
       "category": "opamp",
-      "candidate_count": 8,
+      "candidate_count": 9,
       "top_candidate": "LM393DR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -3945,7 +4260,7 @@
       "target_slug": "lm393dr",
       "target_opn": "LM393DR",
       "category": "opamp",
-      "candidate_count": 9,
+      "candidate_count": 10,
       "top_candidate": "LM2903DR",
       "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
@@ -3954,7 +4269,7 @@
       "target_slug": "lm393dr2g",
       "target_opn": "LM393DR2G",
       "category": "opamp",
-      "candidate_count": 9,
+      "candidate_count": 10,
       "top_candidate": "LM393DR",
       "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
@@ -4026,7 +4341,7 @@
       "target_slug": "lp2985-33dbvr",
       "target_opn": "LP2985-33DBVR",
       "category": "ldo",
-      "candidate_count": 11,
+      "candidate_count": 12,
       "top_candidate": "TPS70933DBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -4118,6 +4433,15 @@
       "category": "opamp",
       "candidate_count": 9,
       "top_candidate": "OPA2197IDR",
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
+      "slug": "ncs2200sn2t1g-alternatives",
+      "target_slug": "ncs2200sn2t1g",
+      "target_opn": "NCS2200SN2T1G",
+      "category": "opamp",
+      "candidate_count": 8,
+      "top_candidate": "TLV3201AIDBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
@@ -4238,6 +4562,15 @@
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
+      "slug": "tlv1117lv33dcyr-alternatives",
+      "target_slug": "tlv1117lv33dcyr",
+      "target_opn": "TLV1117LV33DCYR",
+      "category": "ldo",
+      "candidate_count": 8,
+      "top_candidate": "AP2114H-3.3TRG1",
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
       "slug": "tlv1701aidbvr-alternatives",
       "target_slug": "tlv1701aidbvr",
       "target_opn": "TLV1701AIDBVR",
@@ -4269,8 +4602,17 @@
       "target_slug": "tlv3201aidbvr",
       "target_opn": "TLV3201AIDBVR",
       "category": "opamp",
-      "candidate_count": 10,
+      "candidate_count": 11,
       "top_candidate": "TLV7011DBVR",
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
+      "slug": "tlv3202aidr-alternatives",
+      "target_slug": "tlv3202aidr",
+      "target_opn": "TLV3202AIDR",
+      "category": "opamp",
+      "candidate_count": 8,
+      "top_candidate": "LM2903DR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
@@ -4296,7 +4638,7 @@
       "target_slug": "tlv7011dbvr",
       "target_opn": "TLV7011DBVR",
       "category": "opamp",
-      "candidate_count": 9,
+      "candidate_count": 10,
       "top_candidate": "TLV3201AIDBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -4315,7 +4657,7 @@
       "target_opn": "TLV70433DBVR",
       "category": "ldo",
       "candidate_count": 10,
-      "top_candidate": "NCP718ASN330T1G",
+      "top_candidate": "AP7387-33W5-7",
       "top_level": "LEVEL_3_LAYOUT_CHANGE"
     },
     {
@@ -4452,6 +4794,15 @@
       "candidate_count": 8,
       "top_candidate": "TPS54231DR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
+    },
+    {
+      "slug": "tps54332ddar-alternatives",
+      "target_slug": "tps54332ddar",
+      "target_opn": "TPS54332DDAR",
+      "category": "dcdc",
+      "candidate_count": 8,
+      "top_candidate": "LMR14030SDDAR",
+      "top_level": "LEVEL_3_LAYOUT_CHANGE"
     },
     {
       "slug": "tps5450ddar-alternatives",
@@ -4602,7 +4953,7 @@
       "target_slug": "tps70933dbvr",
       "target_opn": "TPS70933DBVR",
       "category": "ldo",
-      "candidate_count": 9,
+      "candidate_count": 10,
       "top_candidate": "TPS7A0233PDBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
@@ -4612,7 +4963,7 @@
       "target_opn": "TPS71533DCKR",
       "category": "ldo",
       "candidate_count": 11,
-      "top_candidate": "LM3480IM3-3.3/NOPB",
+      "top_candidate": "AP7387-33W5-7",
       "top_level": "LEVEL_3_LAYOUT_CHANGE"
     },
     {
@@ -4621,7 +4972,16 @@
       "target_opn": "TPS73133DBVR",
       "category": "ldo",
       "candidate_count": 9,
-      "top_candidate": "LP2985-33DBVR",
+      "top_candidate": "TPS73233DBVR",
+      "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
+    },
+    {
+      "slug": "tps73233dbvr-alternatives",
+      "target_slug": "tps73233dbvr",
+      "target_opn": "TPS73233DBVR",
+      "category": "ldo",
+      "candidate_count": 11,
+      "top_candidate": "TPS73633DBVR",
       "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
@@ -4648,7 +5008,7 @@
       "target_opn": "TPS79333DBVR",
       "category": "ldo",
       "candidate_count": 10,
-      "top_candidate": "TPS73633DBVR",
+      "top_candidate": "TPS73233DBVR",
       "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
     {

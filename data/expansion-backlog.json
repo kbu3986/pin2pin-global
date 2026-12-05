@@ -1,6 +1,6 @@
 {
   "backlog_version": "2.1.0",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "drip_feed_policy": {
     "daily_batch_min": 6,
     "daily_batch_max": 10,
@@ -800,7 +800,7 @@
     },
     {
       "wave": "4A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4a-ldo",
       "category": "ldo",
       "opn": "TPS73233DBVR",
@@ -809,11 +809,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps732.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS732"
+      "hint_product_url": "https://www.ti.com/product/TPS732",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "4A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4a-ldo",
       "category": "ldo",
       "opn": "TLV1117LV33DCYR",
@@ -822,7 +823,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-223-3",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV1117LV"
+      "hint_product_url": "https://www.ti.com/product/TLV1117LV",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "4A",
@@ -882,7 +884,7 @@
     },
     {
       "wave": "4B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4b-dcdc",
       "category": "dcdc",
       "opn": "TPS54332DDAR",
@@ -891,7 +893,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8E",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54332.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS54332"
+      "hint_product_url": "https://www.ti.com/product/TPS54332",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "4B",
@@ -909,7 +912,7 @@
     },
     {
       "wave": "4B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4b-dcdc",
       "category": "dcdc",
       "opn": "LM2596DSADJR4G",
@@ -918,7 +921,8 @@
       "manufacturer": "onsemi",
       "expected_package": "TO-263-5",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/lm2596-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/lm2596"
+      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/lm2596",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "4C",
@@ -950,7 +954,7 @@
     },
     {
       "wave": "4C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4c-opamp",
       "category": "opamp",
       "opn": "TLV3202AIDR",
@@ -959,7 +963,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV3202"
+      "hint_product_url": "https://www.ti.com/product/TLV3202",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "4C",
@@ -977,7 +982,7 @@
     },
     {
       "wave": "4C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave4c-opamp",
       "category": "opamp",
       "opn": "NCS2200SN2T1G",
@@ -986,7 +991,8 @@
       "manufacturer": "onsemi",
       "expected_package": "TSOT-23-5",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2200-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/comparators/ncs2200"
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/comparators/ncs2200",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "5A",
@@ -1029,7 +1035,7 @@
     },
     {
       "wave": "5A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5a-ldo",
       "category": "ldo",
       "opn": "AP7387-33W5-7",
@@ -1038,7 +1044,8 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP7387.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP7387"
+      "hint_product_url": "https://www.diodes.com/part/view/AP7387",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "5A",
@@ -1094,7 +1101,7 @@
     },
     {
       "wave": "5B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5b-dcdc",
       "category": "dcdc",
       "opn": "AP64500SP-13",
@@ -1103,7 +1110,8 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "SOIC-8E",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP64500.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP64500"
+      "hint_product_url": "https://www.diodes.com/part/view/AP64500",
+      "completed_at": "2026-12-05"
     },
     {
       "wave": "5B",

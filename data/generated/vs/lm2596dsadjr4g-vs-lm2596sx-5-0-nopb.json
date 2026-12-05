@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lm2596dsadjr4g-vs-lm2596sx-5-0-nopb",
+  "category": "dcdc",
+  "part_a_slug": "lm2596dsadjr4g",
+  "part_b_slug": "lm2596sx-5-0-nopb",
+  "part_a_opn": "LM2596DSADJR4G",
+  "part_b_opn": "LM2596SX-5.0/NOPB",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "Vin",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Functionally identical VIN pin (Vin vs VIN)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "Output",
+      "part_a_role": "SW",
+      "part_b_name": "Output",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (Output / SW)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "Ground",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Functionally identical GND pin (GND vs Ground)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "Feedback",
+      "part_a_role": "FB",
+      "part_b_name": "Feedback",
+      "part_b_role": "FB",
+      "status": "CAUTION",
+      "note": "Feedback network difference: one device has fixed internal divider while the other requires external R1/R2 feedback resistors (PCB divider footprint change)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "ON/OFF",
+      "part_a_role": "EN",
+      "part_b_name": "ON/OFF",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (ON/OFF / EN)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Non-Sync Diode)",
+      "part_b_value": "buck (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TO-263-5 (D2PAK 5-Lead (Case 936A-02), EP: GND, p.1)",
+      "part_b_value": "TO-263-5 (KTT, EP: GND, p.4)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.5 to 40 V (p.3)",
+      "part_b_value": "7 to 40 V (p.6)",
+      "winner": "A",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "45 V (p.2)",
+      "part_b_value": "45 V (p.5)",
+      "winner": "TIE",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "1.23 to 37 V (p.1) (Adj)",
+      "part_b_value": "4.75 to 5.25 V (p.6) (Fixed)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3000 mA (p.1) [Iout max]",
+      "part_b_value": "3000 mA (p.1) [Iout max]",
+      "winner": "TIE",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "5000 µA (p.4)",
+      "part_b_value": "5000 µA (p.7)",
+      "winner": "TIE",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "150 kHz (p.4)",
+      "part_b_value": "150 kHz (p.7)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "73 % (p.4)",
+      "part_b_value": "80 % (p.6)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "33 µH (p.10)",
+      "part_b_value": "33 µH (p.25)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1.23 V (p.4)",
+      "part_b_value": "N/A (Fixed)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "70 °C/W (p.2) · 150 °C",
+      "part_b_value": "50 °C/W (p.5) · 125 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL FEEDBACK LAYOUT DIFFERENCE: One converter is fixed-output while the other is adjustable; adding or removing the external R1/R2 feedback divider and feedforward capacitor requires a PCB layout change.",
+    "HIGH THERMAL MARGIN: Package θJA is 40% higher on LM2596DSADJR4G (LM2596DSADJR4G: 70 °C/W p.2 vs LM2596SX-5.0/NOPB: 50 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: LM2596SX-5.0/NOPB requires Vin,min >= 7 V (p.6) vs 4.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor."
+  ],
+  "engineering_verdict": "LM2596DSADJR4G (onsemi, TO-263-5) and LM2596SX-5.0/NOPB (Texas Instruments, TO-263-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to fixed vs adjustable output feedback footprint mismatch (R1/R2 divider). Power-stage deltas: buck (non-sync) vs buck (non-sync), switching frequency 150 kHz (p.4) vs 150 kHz (p.7) (1x ratio), typical inductor 33 µH (p.10) vs 33 µH (p.25), output mode adjustable vs fixed, and package θJA 70 vs 50 °C/W. Primary bench gotchas to watch: LM2596DSADJR4G \"Higher 1.5–2.0 V Bipolar VSAT Caps 5 V/3 A Efficiency at 73% (vs 80% on TI LM2596) & Demands >= 8.5 V VIN & Heatsinking\" (p.4) and LM2596SX-5.0/NOPB \"INVERTED LOGIC: Pin 5 (ON/OFF) Is ACTIVE-LOW Enable (Opposite of Modern Bucks!)\" (p.4). BOM decision: Choose LM2596DSADJR4G when matching your existing onsemi TO-263-5 (D2PAK 5-Lead (Case 936A-02)) qualification and -40..125 °C grade; choose LM2596SX-5.0/NOPB when matching your existing Texas Instruments TO-263-5 (KTT) qualification and -40..125 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-05"
+}

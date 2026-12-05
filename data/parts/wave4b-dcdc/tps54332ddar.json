@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS54332DDAR",
+  "slug": "tps54332ddar",
+  "family": "TPS54332",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 150,
+    "grade_label": "Extended Industrial (-40°C to +150°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps54332.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS54332",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS875D (January 2009 – Revised September 2023)",
+    "verified_at": "2026-12-05",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 35
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "DDA (8-Pin SO PowerPAD)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed PowerPAD (Pin 9) MUST be soldered to the PCB ground plane and tied directly to Pin 7 (GND) for proper electrical and thermal operation (p.3, p.24; JEDEC MS-012 var. BA, 1.70 mm max height p.32)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 48.7,
+      "page": 5,
+      "condition": "8-pin HSOP (DDA SO PowerPAD) JEDEC thermal resistance (RθJB = 25.3 °C/W, ψJT = 8.4 °C/W, ψJB = 25.2 °C/W; 2.4x lower than padless SOIC-8 TPS54331DR's 116.3 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 2.3,
+      "page": 5,
+      "condition": "RθJC(bot) through exposed PowerPAD = 2.3 °C/W (RθJC(top) = 52.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum and recommended operating junction temperature -40°C to +150°C (Sec. 6.1 & Sec. 6.3 p.4; thermal shutdown 165°C typ, p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "BOOT",
+        "role": "BOOT",
+        "description": "High-side MOSFET gate-drive bootstrap pin; connect 0.1 uF X7R/X5R ceramic cap to PH (BOOT abs max 38 V, BOOT-PH abs max 8 V, p.3–4)."
+      },
+      {
+        "pin": 2,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply voltage (3.5 V to 28 V recommended, 30 V abs max); bypass closely to GND with >= 10 uF X5R/X7R ceramic cap (p.3–4, p.15)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable/UVLO (1.25 V typ / 1.35 V max; -1/-4 uA pull-up; float to enable; STRICT 6.0 V ABS MAX — never tie to 12/24 V VIN!, p.3–4, p.6)."
+      },
+      {
+        "pin": 4,
+        "name": "SS",
+        "role": "SS",
+        "description": "External slow-start capacitor pin (2 uA typ charge current, 3 V abs max); NO internal soft-start — connect CSS <= 27 nF for 1–10 ms ramp (p.3–4, p.11)."
+      },
+      {
+        "pin": 5,
+        "name": "VSENSE",
+        "role": "FB",
+        "description": "Inverting input of gm error amplifier (VREF = 0.800 V typ, 0.772–0.828 V ±3.5% over temp; 3 V abs max; OVTP at 109%/107% VREF, p.3–4, p.6, p.12)."
+      },
+      {
+        "pin": 6,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "Error amplifier output (gm = 92 uA/V) and PWM comparator input; connect external Type-II RC frequency compensation network to GND (3 V abs max, p.3–4, p.6)."
+      },
+      {
+        "pin": 7,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power and analog ground return; fused leadframe must be tied directly to exposed PowerPAD (Pin 9) and PCB ground plane (p.3, p.23–24)."
+      },
+      {
+        "pin": 8,
+        "name": "PH",
+        "role": "SW",
+        "description": "Source of integrated 80 mOhm high-side power N-MOSFET (-0.6 V to 30 V DC, -5 V 10-ns transient abs max); connect to external Schottky diode and inductor (p.3–4)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 30.0,
+      "page": 4,
+      "condition": "VIN (-0.3 V to 30 V) and PH (-0.6 V to 30 V DC, -5 V 10-ns transient) abs max; BOOT = 38 V; BOOT-PH = 8 V; EN = 6 V; VSENSE/COMP/SS = 3 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.5,
+      "page": 4,
+      "condition": "Minimum recommended operating VIN 3.5 V (internal VIN UVLO rising/falling 3.5 V max, typ unspecified, p.6 & Sec. 7.4.1 p.12)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 28.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 28 V",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 1,
+      "condition": "Adjustable down to 0.8 V VREF at low VIN; constrained at high VIN by 110 ns typ / 135 ns max tON(min) at 1 MHz (Fig. 6-9 p.8 & Eq. 33 p.21: ~2.75 V min at 24 V VIN, ~3.3 V min at 28 V VIN)",
+      "table_ref": "Section 1 Features & Section 6.8 Fig. 6-9"
+    },
+    "vout_max_v": {
+      "value": 24.3,
+      "page": 8,
+      "condition": "Fig. 6-10 (IO = 3.5 A) reaches ~24.3 V at VIN = 28 V (constrained by 90% min / 93% typ max controllable duty ratio at BOOT-PH = 6 V p.6 and Eq. 32 0.91 factor p.20; ~25.4 V light load)",
+      "table_ref": "Section 6.8 Fig. 6-10 & Section 6.6"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 6,
+      "condition": "0.800 V typ (0.772 V to 0.828 V, ±3.5% over TJ = -40°C to +150°C and VIN = 3.5–28 V; ±2% initial accuracy per Sec. 7.3.2 p.10)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3500,
+      "page": 1,
+      "condition": "3.5 A continuous output current via 80 mOhm typ / 150 mOhm max HS NFET @ 12 V (115/200 mOhm @ 3.5 V); current limit 4.2 A min / 6.5 A typ @ 12 V (drops to ~3.3 A at 3.5 V / -40°C, Fig. 6-8 p.8)",
+      "table_ref": "Section 1 Features & Section 6.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 82,
+      "page": 6,
+      "condition": "82 uA typ / 120 uA max operating non-switching VIN quiescent current at VSENSE = 0.85 V (shutdown ISD = 1 uA typ / 4 uA max at EN = 0 V, VIN = 12 V, -40..85°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1000,
+      "page": 6,
+      "condition": "Fixed 1000 kHz (1 MHz) typ (800–1200 kHz at VIN = 12 V, 25°C); folds down by /2, /4, /8 during start-up or short circuit as VSENSE drops below 0.6/0.4/0.2 V (Table 7-2, p.12)",
+      "table_ref": "Section 6.6 Switching Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 89.5,
+      "page": 22,
+      "condition": "Peak ~89.5% at VI = 5 V, VO = 2.5 V, IO = 0.25–0.5 A in Fig. 8-2 & p.1 (~90.5% at 75 mA in Fig. 8-3 Eco-mode; ~83% peak at VI = 12 V and ~80.5% at VI = 15 V -> 2.5 V)",
+      "table_ref": "Figure 8-2 & Figure 8-3 Efficiency (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 2.5,
+      "page": 16,
+      "condition": "2.5 uH chosen in 5–15 V -> 2.5 V / 3.5 A ref design (LMIN = 2.48 uH, Coilcraft MSS1038-252NX_, 7.62 A Isat / 6.55 A Irms, p.14 & p.16–17); Table 7-1 (p.12) uses 2.7 uH for 3.3 V and 3.3 uH for 5 V (range 1–47 uH)",
+      "table_ref": "Section 8.2.2.6 Inductor Selection & Table 7-1"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 22.0,
+      "page": 12,
+      "condition": "Table 7-1 (p.12) uses 22 uF ceramic for 12 V->5 V and 2 x 22 uF for 3.3 V (Fig. 8-1 p.14 & Sec. 8.2.2.7 p.17 use 2 x 47 uF / 10 V ceramic -> >= 54 uF effective for 2.5 V / 3.5 A; Eq. 12 crossover floor = 3.2 uF)",
+      "table_ref": "Table 7-1 Typical Designs & Section 8.2.2.7"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "EN to GND abs max is STRICTLY -0.3 V to 6.0 V (NEVER connect EN directly to 12 V/24 V VIN! Size UVLO resistor divider to keep VEN < 6 V at 30 V surge)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 6.0 V Abs Max on EN Pin (Float-to-Enable) — Tying EN to 12 V/24 V VIN Destroys IC",
+      "severity": "CRITICAL",
+      "detail": "Despite 28 V operating / 30 V abs max VIN, Pin 3 (EN) is strictly capped at -0.3 V to 6.0 V abs max (p.4), and VSENSE/COMP/SS are capped at 3.0 V. Because EN includes an internal -1 uA / -4 uA pull-up current source (p.6, p.10–11), floating EN enables the IC by default; when programming VIN UVLO with Ren1/Ren2 (Eq. 1–2, p.11), verify VEN stays safely below 6 V even during 30 V input transients (Fig. 8-1's 150 k/48.7 k divider is sized only for 15 V max).",
+      "page": 4
+    },
+    {
+      "title": "Fixed 1 MHz fSW + 135 ns Max tON(min) Blocks High-VIN Low-VOUT Step-Down (e.g., 24 V -> 1.8/2.5 V)",
+      "severity": "CRITICAL",
+      "detail": "With fixed 1 MHz switching (up to 1.2 MHz max) and tON(min) = 110 ns typ / 135 ns max (p.6), Figure 6-9 (p.8) shows typical minimum regulated VOUT already climbs to ~2.75 V at 24 V VIN and ~3.3 V at 28 V VIN (Eq. 33 p.21: VO_MIN ~ 0.118 * VIN_MAX). That is why Figure 8-1 restricts its 2.5 V example to 5–15 V VIN; stepping 24–28 V down to 1.8–3.3 V without pulse skipping requires a lower-frequency buck (e.g., 570 kHz TPS54331 or programmable LMR14030/TPS62933).",
+      "page": 8
+    },
+    {
+      "title": "No Internal Soft-Start (CSS <= 27 nF Mandatory) & Non-Synchronous Catch Diode Trap (Fig. 8-1 Prints 20 V B320A)",
+      "severity": "CRITICAL",
+      "detail": "Section 7.3.5 (p.11) explicitly warns that NO slow-start time is implemented internally — connect an external SS capacitor (1–10 ms target, strictly <= 27 nF; Fig. 8-1 uses 15 nF + 1 MOhm) to prevent inrush spikes. TPS54332 is also non-synchronous (external Schottky mandatory), and Figure 8-1 (p.14) prints a 20 V B320A catch diode (valid only for its 15 V max example) while Section 8.2.2.10 (p.20) cites a 40 V B340A — never reuse B320A on 24–28 V rails (and use >= 4–5 A Schottky at 3.5 A full load).",
+      "page": 14
+    },
+    {
+      "title": "External Type-II COMP Required & DDA Pinout Conflicts With TPS5430/TPS5450, LMR14030, AP64350 & LMR33630",
+      "severity": "CRITICAL",
+      "detail": "TPS54332DDAR's 8-pin DDA PowerPAD pinout (1=BOOT, 2=VIN, 3=EN, 4=SS, 5=VSENSE, 6=COMP, 7=GND, 8=PH, Pin 9 PowerPAD=GND, p.3) matches padless SOIC-8 TPS54331DR (570 kHz, 116.3 °C/W vs 48.7 °C/W here, p.5 & p.14), but requires re-tuned 1 MHz Type-II COMP on Pin 6 and conflicts with LMR14030SDDAR (4=RT/SYNC, 6=SS), AP64350SP-13 (4=RT/CLK, synchronous), TPS5430/TPS5450DDAR (6=GND, 7=VIN), and LMR33630ADDAR (1=PGND, 7=BOOT).",
+      "page": 3
+    },
+    {
+      "title": "Low-VIN / Cold-Temp Current Limit Drop (~3.3 A at 3.5 V / -40°C), Eco-Mode Ripple & MSL-2 Rating",
+      "severity": "WARNING",
+      "detail": "Although rated 3.5 A continuous (4.2 A min / 6.5 A typ current limit at 12 V, p.6), Figure 6-8 (p.8) shows peak current limit drops to ~3.3–3.5 A at VIN = 3.5 V and TJ = -40°C, leaving negligible inductor-ripple headroom at full load. Light loads (<160 mA peak) trigger pulse-skipping Eco-mode (elevating ripple, Fig. 8-4/8-11 p.22–23), VREF spans ±3.5% over temp (p.6), Package Addendum (p.26) lists MSL-2 (260°C, 1 yr), and p.1 notes TPS62933 for new 30 V designs.",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Compact 5 V and 12 V distributed rails stepping down to 2.5–5 V at up to 3.5 A where 1 MHz switching shrinks the inductor to 2.5–3.3 uH",
+    "Thermally enhanced SOIC-8E PowerPAD (48.7 °C/W) 3.5 A upgrade from padless SOIC-8 TPS54331DR (116.3 °C/W) after re-tuning L and COMP for 1 MHz",
+    "Consumer set-top boxes, LCD displays, car audio, and battery-backed systems needing 1 uA shutdown, programmable UVLO, and ceramic COUT support"
+  ],
+  "engineering_summary": "The Texas Instruments TPS54332DDAR is an Active, 3.5–28 V (30 V abs max), 3.5 A non-synchronous current-mode buck converter in 8-pin DDA SO PowerPAD (SOIC-8E; RθJA = 48.7 °C/W, RθJC(bot) = 2.3 °C/W, MSL-2, marking '54332') integrating an 80 mOhm HS NFET, fixed 1 MHz oscillator, 0.800 V (±3.5%) VREF, 82 uA IQ, 1 uA shutdown, and Eco-mode (~89.5% peak at 5 V->2.5 V). Pin-identical to 570 kHz TPS54331DR (with GND PowerPAD), it requires an external Schottky diode (never reuse Fig. 8-1's 20 V B320A above 15 V), external Type-II COMP, external SS cap (<= 27 nF), strict <= 6 V EN protection, and 135 ns tON(min) checks at 24–28 V VIN.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 8, 12, 14, 22, 26, 31, 32],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed Active PRODUCTION DATA (SLVS875D, Jan 2009 – Rev Sep 2023, 35 pp), 3.5–28 V VIN, 3.5 A continuous, 80 mOhm HS NFET, fixed 1 MHz, 1 uA shutdown, Eco-mode, non-synchronous Simplified Schematic, VO = 2.5 V efficiency plot, and TI's TPS62933 cross-note.",
+      "300 DPI PNG Vision on p.3, p.31, and p.32 confirmed DDA (R-PDSO-G8) 8-pin SO PowerPAD Top View pinout (1=BOOT, 2=VIN, 3=EN, 4=SS, 5=VSENSE, 6=COMP, 7=GND, 8=PH, PowerPAD Pin 9 = GND) and mechanical outline (4.80–5.00 x 3.80–4.00 mm body, 1.70 mm max height, 1.27 mm pitch, JEDEC MS-012 var. BA).",
+      "300 DPI PNG Vision on p.4–6 and p.8 confirmed Abs Max (VIN/PH = 30 V, PH 10-ns = -5 V, BOOT = 38 V, BOOT-PH = 8 V, EN = 6 V, VSENSE/COMP/SS = 3 V, TJ = -40..150°C), Rec Op (VIN 3.5–28 V, TJ -40..150°C), Thermal Info (RθJA 48.7 °C/W, RθJC(bot) 2.3 °C/W, RθJC(top) 52.4 °C/W, RθJB 25.3 °C/W), Electrical & Switching specs (UVLO 3.5 V max, ISD 1/4 uA, IQ 82/120 uA, VEN 1.25/1.35 V, IEN -1/-4 uA, VREF 0.772–0.828 V, RDS(on) 80/150 mOhm @ 12 V and 115/200 mOhm @ 3.5 V, Eco-mode 160 mA, ILIM 4.2/6.5 A, TSD 165°C, ISS 2 uA, fSW 800–1200 kHz / 1000 kHz typ, tON(min) 110/135 ns, DMAX 90/93%), Fig. 6-8 current-limit drop to ~3.3 A at 3.5 V / -40°C, Fig. 6-9 min VOUT (~2.75 V @ 24 V, ~3.3 V @ 28 V), and Fig. 6-10 max VOUT (~24.3 V @ 28 V / 3.5 A).",
+      "300 DPI PNG Vision on p.12, p.14, p.22, and p.26 confirmed Table 7-1 (2.7–3.3 uH, 22 uF ceramic for 5 V / 2x22 uF for 3.3 V) & Table 7-2 frequency foldback (/2, /4, /8), Fig. 8-1 5–15 V -> 2.5 V / 3.5 A ref circuit (2.5 uH L1, 2x47 uF COUT, 0.1 uF CBOOT, 15 nF CSS + 1 MOhm, and 20 V B320A catch diode vs p.20 40 V B340A), Fig. 8-2/8-3 efficiency (~89.5% peak @ 5 V->2.5 V in Fig. 8-2; ~90.5% @ 75 mA in Fig. 8-3; ~83% @ 12 V; ~80.5% @ 15 V), and 13-Feb-2026 Package Option Addendum confirming Active Production OPN TPS54332DDAR (SO PowerPAD DDA 8-pin, 2500 LARGE T&R, RoHS Yes, MSL-2-260C-1 YEAR, -40..150°C, marking '54332')."
+    ]
+  }
+}
