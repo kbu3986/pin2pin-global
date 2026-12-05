@@ -2,85 +2,85 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/catalog/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/compare/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/packages/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/vs/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/guides/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/ldo-thermal-calculator/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/dcdc-efficiency-ripple-calculator/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/opamp-gbwp-slewrate-checker/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/bom-checker/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/compare/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/pinout-finder/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/tools/feedback-divider/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -901,6 +901,54 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/ap64500sp-13/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/ap7387-33w5-7/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/lm2596dsadjr4g/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/ncs2200sn2t1g/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/tlv1117lv33dcyr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/tlv3202aidr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/tps54332ddar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/part/tps73233dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/alt/lm3480im3-3-3-nopb-alternatives/</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -1617,6 +1665,54 @@
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/alt/tps562208ddcr-alternatives/</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/ap64500sp-13-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/ap7387-33w5-7-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/lm2596dsadjr4g-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/ncs2200sn2t1g-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/tlv1117lv33dcyr-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/tlv3202aidr-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/tps54332ddar-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/alt/tps73233dbvr-alternatives/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3411,6 +3507,150 @@
   <url>
     <loc>https://kbu3986.github.io/pin2pin-global/en/vs/tps54202ddcr-vs-tps562208ddcr/</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap64200sp-13-vs-ap64500sp-13/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap64350sp-13-vs-ap64500sp-13/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap64500sp-13-vs-lmr33630addar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap7387-33w5-7-vs-lp2985-33dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap7387-33w5-7-vs-tlv70433dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap7387-33w5-7-vs-tps70933dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm2576sx-5-0-nopb-vs-lm2596dsadjr4g/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm2596dsadjr4g-vs-lm2596sx-5-0-nopb/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm2596dsadjr4g-vs-lmr14030sddar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ncs2200sn2t1g-vs-tlv3201aidbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ncs2200sn2t1g-vs-tlv7011dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lmv331idbvr-vs-ncs2200sn2t1g/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap2114h-3-3trg1-vs-tlv1117lv33dcyr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ams1117-3-3-vs-tlv1117lv33dcyr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ncp1117lpst33t3g-vs-tlv1117lv33dcyr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm393dr2g-vs-tlv3202aidr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm2903dr-vs-tlv3202aidr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lm393dr-vs-tlv3202aidr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/tps54231dr-vs-tps54332ddar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/tps54331dr-vs-tps54332ddar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/lmr14030sddar-vs-tps54332ddar/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/tps73233dbvr-vs-tps79333dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/tps73133dbvr-vs-tps73233dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kbu3986.github.io/pin2pin-global/en/vs/ap2210k-3-3trg1-vs-tps73233dbvr/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
