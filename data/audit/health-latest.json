@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T12:16:21.522Z",
+  "checked_at": "2026-12-06T12:20:26.776Z",
   "summary": {
     "total_parts": 128,
     "total_vs_pairs": 323,
@@ -432,9 +432,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3290142",
-        "etag": "\"32341e-66178c2668175\"",
-        "lastModified": "Mon, 30 Nov 2026 06:45:45 GMT"
+        "contentLength": "3290111",
+        "etag": "\"3233ff-661f1703d8bca\"",
+        "lastModified": "Sun, 06 Dec 2026 06:44:18 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lm2904.pdf",
@@ -442,9 +442,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "4150801",
-        "etag": "\"3f5611-65dda72b77324\"",
-        "lastModified": "Thu, 15 Oct 2026 05:37:49 GMT"
+        "contentLength": "4150759",
+        "etag": "\"3f55e7-661dd36df109d\"",
+        "lastModified": "Sat, 05 Dec 2026 06:36:36 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lm2937.pdf",
@@ -472,9 +472,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "4150801",
-        "etag": "\"3f5611-65dda72b77324\"",
-        "lastModified": "Thu, 15 Oct 2026 05:37:49 GMT"
+        "contentLength": "4150759",
+        "etag": "\"3f55e7-661dd36df109d\"",
+        "lastModified": "Sat, 05 Dec 2026 06:36:36 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
@@ -482,9 +482,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3290142",
-        "etag": "\"32341e-66178c2668175\"",
-        "lastModified": "Mon, 30 Nov 2026 06:45:45 GMT"
+        "contentLength": "3290111",
+        "etag": "\"3233ff-661f1703d8bca\"",
+        "lastModified": "Sun, 06 Dec 2026 06:44:18 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lmr14030.pdf",
@@ -532,9 +532,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2605711",
-        "etag": "\"27c28f-660d79cfe6c1b\"",
-        "lastModified": "Sun, 22 Nov 2026 06:30:28 GMT"
+        "contentLength": "2605695",
+        "etag": "\"27c27f-661f13e470709\"",
+        "lastModified": "Sun, 06 Dec 2026 06:30:20 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lmv331.pdf",
@@ -542,9 +542,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2690098",
-        "etag": "\"290c32-661282498b691\"",
-        "lastModified": "Thu, 26 Nov 2026 06:35:00 GMT"
+        "contentLength": "2690087",
+        "etag": "\"290c27-661f1712942fe\"",
+        "lastModified": "Sun, 06 Dec 2026 06:44:33 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lmv358.pdf",
@@ -552,9 +552,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2605711",
-        "etag": "\"27c28f-660d79cfe6c1b\"",
-        "lastModified": "Sun, 22 Nov 2026 06:30:28 GMT"
+        "contentLength": "2605695",
+        "etag": "\"27c27f-661f13e470709\"",
+        "lastModified": "Sun, 06 Dec 2026 06:30:20 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
@@ -672,9 +672,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "6081648",
-        "etag": "\"5ccc70-65ffa580e8a9e\"",
-        "lastModified": "Wed, 11 Nov 2026 06:31:24 GMT"
+        "contentLength": "6081350",
+        "etag": "\"5ccb46-661f19c32a613\"",
+        "lastModified": "Sun, 06 Dec 2026 06:56:35 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tl082.pdf",
@@ -682,9 +682,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "5553976",
-        "etag": "\"54bf38-66113fe1ec975\"",
-        "lastModified": "Wed, 25 Nov 2026 06:32:35 GMT"
+        "contentLength": "5553946",
+        "etag": "\"54bf1a-661f1a1ba319d\"",
+        "lastModified": "Sun, 06 Dec 2026 06:58:08 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv1117.pdf",
@@ -722,9 +722,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2577353",
-        "etag": "\"2753c9-65ea39740d7eb\"",
-        "lastModified": "Sun, 25 Oct 2026 05:36:10 GMT"
+        "contentLength": "2577352",
+        "etag": "\"2753c8-661f205241952\"",
+        "lastModified": "Sun, 06 Dec 2026 07:25:56 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv2462.pdf",
@@ -732,9 +732,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3752410",
-        "etag": "\"3941da-65dda96201877\"",
-        "lastModified": "Thu, 15 Oct 2026 05:47:43 GMT"
+        "contentLength": "3752375",
+        "etag": "\"3941b7-661f17c5c9754\"",
+        "lastModified": "Sun, 06 Dec 2026 06:47:41 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
@@ -742,9 +742,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1756021",
-        "etag": "\"1acb75-66178d1f9ce4e\"",
-        "lastModified": "Mon, 30 Nov 2026 06:50:07 GMT"
+        "contentLength": "1756010",
+        "etag": "\"1acb6a-661f1f6337cb8\"",
+        "lastModified": "Sun, 06 Dec 2026 07:21:45 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf",
@@ -752,9 +752,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1756021",
-        "etag": "\"1acb75-66178d1f9ce4e\"",
-        "lastModified": "Mon, 30 Nov 2026 06:50:07 GMT"
+        "contentLength": "1756010",
+        "etag": "\"1acb6a-661f1f6337cb8\"",
+        "lastModified": "Sun, 06 Dec 2026 07:21:45 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
@@ -973,8 +973,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1691692",
-        "etag": "\"19d02c-661c905426759\"",
-        "lastModified": "Fri, 04 Dec 2026 06:31:04 GMT"
+        "etag": "\"19d02c-661dd4a4e29d7\"",
+        "lastModified": "Sat, 05 Dec 2026 06:42:02 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps562208.pdf",
@@ -983,8 +983,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1691692",
-        "etag": "\"19d02c-661c905426759\"",
-        "lastModified": "Fri, 04 Dec 2026 06:31:04 GMT"
+        "etag": "\"19d02c-661dd4a4e29d7\"",
+        "lastModified": "Sat, 05 Dec 2026 06:42:02 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps563200.pdf",
@@ -1003,8 +1003,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1527700",
-        "etag": "\"174f94-661c902cb9491\"",
-        "lastModified": "Fri, 04 Dec 2026 06:30:23 GMT"
+        "etag": "\"174f94-661dd47cdb262\"",
+        "lastModified": "Sat, 05 Dec 2026 06:41:20 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps563208.pdf",
@@ -1013,8 +1013,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1527700",
-        "etag": "\"174f94-661c902cb9491\"",
-        "lastModified": "Fri, 04 Dec 2026 06:30:23 GMT"
+        "etag": "\"174f94-661dd47cdb262\"",
+        "lastModified": "Sat, 05 Dec 2026 06:41:20 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
@@ -1023,8 +1023,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "2392725",
-        "etag": "\"248295-661c90b4f998b\"",
-        "lastModified": "Fri, 04 Dec 2026 06:32:46 GMT"
+        "etag": "\"248295-661dd28b30fab\"",
+        "lastModified": "Sat, 05 Dec 2026 06:32:38 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
