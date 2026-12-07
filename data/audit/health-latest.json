@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-07T00:18:55.105Z",
+  "checked_at": "2026-12-07T03:22:48.326Z",
   "summary": {
-    "total_parts": 128,
-    "total_vs_pairs": 323,
-    "total_en_pages": 609,
-    "unique_official_pdfs": 119,
+    "total_parts": 136,
+    "total_vs_pairs": 350,
+    "total_en_pages": 652,
+    "unique_official_pdfs": 127,
     "broken_pdfs": 0,
     "revision_drift_detected": 0,
     "live_site_ok": true,
@@ -227,6 +227,16 @@
         "lastModified": "Fri, 16 Mar 2018 18:13:22 GMT"
       },
       {
+        "url": "https://www.diodes.com/assets/Datasheets/AS331.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "773438",
+        "etag": "\"67f7eff0-bcd3e\"",
+        "lastModified": "Thu, 10 Apr 2025 16:21:04 GMT"
+      },
+      {
         "url": "https://www.diodes.com/assets/Datasheets/AZ1117C.pdf",
         "ok": true,
         "status": 200,
@@ -357,6 +367,16 @@
         "lastModified": null
       },
       {
+        "url": "https://www.onsemi.com/pdf/datasheet/ncp730-d.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "6931562",
+        "etag": null,
+        "lastModified": null
+      },
+      {
         "url": "https://www.onsemi.com/pdf/datasheet/ncs20071-d.pdf",
         "ok": true,
         "status": 200,
@@ -373,6 +393,16 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "606434",
+        "etag": null,
+        "lastModified": "Mon, 07 Dec 2026 03:14:55 GMT"
+      },
+      {
+        "url": "https://www.onsemi.com/pdf/datasheet/ncs333-d.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1286215",
         "etag": null,
         "lastModified": null
       },
@@ -443,8 +473,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "4150759",
-        "etag": "\"3f55e7-661dd36df109d\"",
-        "lastModified": "Sat, 05 Dec 2026 06:36:36 GMT"
+        "etag": "\"3f55e7-661f20c14f80f\"",
+        "lastModified": "Sun, 06 Dec 2026 07:27:52 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lm2937.pdf",
@@ -487,6 +517,16 @@
         "lastModified": "Sun, 06 Dec 2026 06:44:18 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "2153326",
+        "etag": "\"20db6e-65ac9d30c5f72\"",
+        "lastModified": "Sun, 06 Sep 2026 05:32:15 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/lmr14030.pdf",
         "ok": true,
         "status": 200,
@@ -525,6 +565,16 @@
         "contentLength": "1983166",
         "etag": "\"1e42be-656b5cf102357\"",
         "lastModified": "Thu, 16 Jul 2026 07:58:43 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/lmr51430.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1512584",
+        "etag": "\"171488-64295ee4e6317\"",
+        "lastModified": "Sun, 02 Nov 2025 05:32:55 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/lmv321.pdf",
@@ -605,6 +655,16 @@
         "contentLength": "1097814",
         "etag": "\"10c056-658c132144068\"",
         "lastModified": "Tue, 11 Aug 2026 08:24:12 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/opa2192.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "3340107",
+        "etag": "\"32f74b-658c02c03c81b\"",
+        "lastModified": "Tue, 11 Aug 2026 07:10:55 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/opa2197.pdf",
@@ -845,6 +905,16 @@
         "contentLength": "2854902",
         "etag": "\"2b8ff6-660af9755d4a1\"",
         "lastModified": "Fri, 20 Nov 2026 06:45:34 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/tlv760.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1037456",
+        "etag": "\"fd490-65a8d9057b194\"",
+        "lastModified": "Thu, 03 Sep 2026 05:38:38 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv9001.pdf",
@@ -1177,6 +1247,16 @@
         "lastModified": "Wed, 16 Sep 2026 05:33:48 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/tps7a03.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "3052000",
+        "etag": "\"2e91e0-66022a52203ae\"",
+        "lastModified": "Fri, 13 Nov 2026 06:36:15 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/tps7a05.pdf",
         "ok": true,
         "status": 200,
@@ -1215,8 +1295,8 @@
     "checked_static_assets": 4,
     "failed_static_assets": [],
     "static_assets_ok": true,
-    "sitemap_live_urls": 609,
-    "manifest_expected_urls": 609,
+    "sitemap_live_urls": 652,
+    "manifest_expected_urls": 652,
     "sitemap_synced": true,
     "ok": true
   },
