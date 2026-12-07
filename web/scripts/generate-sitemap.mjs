@@ -95,30 +95,10 @@ function pushRoute(routePath, priority, changefreq, lastmod) {
   });
 }
 
-// New hub routes added in Track 4 (not yet part of data/pilot-manifest.json)
-const EXTRA_HUBS = [
-  { route: '/en/compare', priority: '0.9', date: globalVerified },
-  { route: '/en/packages', priority: '0.9', date: globalVerified },
-  { route: '/en/tools', priority: '0.9', date: globalVerified },
-  { route: '/en/guides', priority: '0.9', date: guidesHubDate },
-  { route: '/en/vs', priority: '0.85', date: globalVerified },
-];
-const manifestStatic = new Set(
-  [
-    ...manifest.static_routes.hubs,
-    ...manifest.static_routes.tools,
-    ...manifest.static_routes.guides,
-    ...manifest.static_routes.trust_pages,
-  ].map((r) => r.replace(/\/+$/g, '')),
-);
-const extraHubsToAdd = EXTRA_HUBS.filter((h) => !manifestStatic.has(h.route));
-
-// 1. Static hubs
+// 1. Static hubs (single source of truth: data/pilot-manifest.json)
 for (const route of manifest.static_routes.hubs) {
-  pushRoute(route, route === '/en' ? '1.0' : '0.9', 'weekly', globalVerified);
-}
-for (const hub of extraHubsToAdd) {
-  pushRoute(hub.route, hub.priority, 'weekly', hub.date);
+  const hubDate = route === '/en/guides' ? guidesHubDate : globalVerified;
+  pushRoute(route, route === '/en' ? '1.0' : '0.9', 'weekly', hubDate);
 }
 
 // 2. Interactive calculators / tools

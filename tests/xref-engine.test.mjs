@@ -15,6 +15,7 @@ import {
   normalizeVsPair,
   runXrefEngine,
 } from '../pipeline/stage3_xref_engine.mjs';
+import { collectJsonFiles } from '../pipeline/lib/fs-utils.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -302,27 +303,18 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     const { comparePartsClient } = await loadWebXrefClient();
 
     // Load all 136 parts by slug
-    const partsRoot = path.join(ROOT_DIR, 'data', 'parts');
     const partBySlug = new Map();
-    const walkParts = (dir) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) walkParts(full);
-        else if (entry.isFile() && entry.name.endsWith('.json')) {
-          const part = JSON.parse(fs.readFileSync(full, 'utf8'));
-          partBySlug.set(part.slug, part);
-        }
-      }
-    };
-    walkParts(partsRoot);
+    for (const full of collectJsonFiles(path.join(ROOT_DIR, 'data', 'parts'))) {
+      const part = JSON.parse(fs.readFileSync(full, 'utf8'));
+      partBySlug.set(part.slug, part);
+    }
 
-    const vsDir = path.join(ROOT_DIR, 'data', 'generated', 'vs');
-    const vsFiles = fs.readdirSync(vsDir).filter((f) => f.endsWith('.json')).sort();
+    const vsFiles = collectJsonFiles(path.join(ROOT_DIR, 'data', 'generated', 'vs'));
     assert.equal(vsFiles.length, 350, `Expected 350 generated VS pairs, found ${vsFiles.length}`);
 
     const mismatches = [];
     for (const file of vsFiles) {
-      const vsDoc = JSON.parse(fs.readFileSync(path.join(vsDir, file), 'utf8'));
+      const vsDoc = JSON.parse(fs.readFileSync(file, 'utf8'));
       const partA = partBySlug.get(vsDoc.part_a_slug);
       const partB = partBySlug.get(vsDoc.part_b_slug);
       assert.ok(partA && partB, `Missing part JSON for ${vsDoc.slug}`);

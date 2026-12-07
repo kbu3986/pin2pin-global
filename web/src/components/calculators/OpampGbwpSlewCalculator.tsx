@@ -1,32 +1,33 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Activity,
-  AlertTriangle,
-  Check,
-  CheckCircle2,
-  Flame,
-  Gauge,
-  Link2,
-  RotateCcw,
-  Search,
-} from 'lucide-react';
+import { Activity, Check, Gauge, Link2, RotateCcw } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { copyToClipboard } from '@/lib/clipboard';
+import {
+  formatDecadeHz,
+  formatFreqKhz,
+  formatTimeNs,
+  parseFinite,
+} from '@/lib/calculators/calc-utils';
+import {
+  CUSTOM_OPAMP,
+  computeComparatorMetrics,
+  computeOpampMetrics,
+  defaultCompFreqKhz,
+  defaultVpeakFor,
+  defaultVsFor,
+  type OpampPreset,
+  type OpampTopology,
+  type OutputStageType,
+} from '@/lib/calculators/opamp-gbwp';
+import {
+  CalcNumberField,
+  CalculatorViolationsBanner,
+  PresetSearchBar,
+} from '@/components/calculators/CalculatorSharedUi';
 
-export interface OpampPreset {
-  opn: string;
-  deviceKind: 'opamp' | 'comparator';
-  gbwpMhz: number | null;
-  slewRateVus: number | null;
-  propDelayNs: number | null;
-  vsMax: number;
-  vsMin?: number;
-  outputType?: 'push-pull' | 'open-collector' | 'open-drain';
-  railToRailOut?: boolean;
-  railToRailIn?: boolean;
-  ioutShortMa?: number | null;
-}
+export type { OpampPreset } from '@/lib/calculators/opamp-gbwp';
 
 export interface OpampGbwpSlewCalculatorProps {
   initialPreset: OpampPreset | null;
@@ -38,202 +39,7 @@ export interface OpampGbwpSlewCalculatorProps {
   compact?: boolean;
 }
 
-type OpampTopology = 'non-inverting' | 'inverting';
-type OutputStageType = 'push-pull' | 'open-collector' | 'open-drain';
-
-interface CalcViolation {
-  severity: 'DANGER' | 'CAUTION';
-  code: string;
-  title: string;
-  detail: string;
-}
-
 const CALC_ID = 'opamp_gbwp';
-
-const CUSTOM_OPAMP: OpampPreset = {
-  opn: 'Custom Op-Amp',
-  deviceKind: 'opamp',
-  gbwpMhz: 1.0,
-  slewRateVus: 0.5,
-  propDelayNs: null,
-  vsMax: 16,
-  vsMin: 3.0,
-  outputType: 'push-pull',
-  railToRailOut: false,
-  railToRailIn: false,
-};
-
-function parseFinite(raw: string, fallback: number): number {
-  const n = Number(raw);
-  return raw.trim() !== '' && Number.isFinite(n) ? n : fallback;
-}
-
-function defaultVsFor(p: OpampPreset): number {
-  const minV = p.vsMin ?? 2.7;
-  if (p.vsMax >= 12) return 12;
-  if (p.vsMax >= 5) return 5;
-  return Number(Math.max(minV, Math.min(3.3, p.vsMax)).toFixed(1));
-}
-
-function defaultVpeakFor(p: OpampPreset, vs: number): number {
-  const headroom = p.railToRailOut ? 0.5 : 1.7;
-  const safeMax = Math.max(0.2, vs / 2 - headroom);
-  return Number(Math.min(1.0, safeMax).toFixed(2));
-}
-
-function defaultCompFreqKhz(propDelayNs: number | null): number {
-  const tpd = Math.max(5, propDelayNs ?? 300);
-  const fMax = 1e6 / (4 * tpd);
-  return Math.max(1, Math.min(5000, Math.round(fMax * 0.25)));
-}
-
-function formatFreqKhz(khz: number): string {
-  if (khz >= 1000) return `${(khz / 1000).toFixed(2)} MHz`;
-  if (khz >= 10) return `${khz.toFixed(1)} kHz`;
-  return `${khz.toFixed(2)} kHz`;
-}
-
-function formatTimeNs(ns: number): string {
-  if (ns >= 1_000_000) return `${(ns / 1_000_000).toFixed(2)} ms`;
-  if (ns >= 1000) return `${(ns / 1000).toFixed(2)} µs`;
-  return `${ns.toFixed(1)} ns`;
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // fall through
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Full-DB searchable OPN selector                                     */
-/* ------------------------------------------------------------------ */
-
-interface PresetSearchBarProps<T extends { opn: string }> {
-  presets: T[];
-  selectedOpn: string;
-  describe: (p: T) => string;
-  onSelect: (p: T) => void;
-}
-
-function PresetSearchBar<T extends { opn: string }>({
-  presets,
-  selectedOpn,
-  describe,
-  onSelect,
-}: PresetSearchBarProps<T>) {
-  const [query, setQuery] = useState('');
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return presets;
-    return presets.filter(
-      (p) => p.opn.toLowerCase().includes(q) || describe(p).toLowerCase().includes(q),
-    );
-  }, [presets, query, describe]);
-
-  const pills = useMemo(() => {
-    const top = filtered.slice(0, 6);
-    const sel = presets.find((p) => p.opn === selectedOpn);
-    if (sel && !top.some((p) => p.opn === sel.opn)) return [sel, ...top.slice(0, 5)];
-    return top;
-  }, [filtered, presets, selectedOpn]);
-
-  const selectValue = filtered.some((p) => p.opn === selectedOpn) ? selectedOpn : '';
-
-  return (
-    <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 space-y-2 print:hidden">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-700">
-          Datasheet Preset ({presets.length} OPNs):
-        </span>
-        <label className="relative flex-1 min-w-[160px] max-w-xs">
-          <span className="sr-only">Search OPN</span>
-          <Search
-            className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-600"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && filtered[0]) {
-                e.preventDefault();
-                onSelect(filtered[0]);
-              }
-            }}
-            placeholder={`Search ${presets.length} OPNs…`}
-            className="w-full rounded-md border border-slate-300 bg-white py-1 pl-7 pr-2 font-mono text-xs text-slate-900 placeholder:text-slate-500 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600"
-          />
-        </label>
-        <label className="flex-1 min-w-[180px] max-w-sm">
-          <span className="sr-only">Select OPN preset</span>
-          <select
-            value={selectValue}
-            onChange={(e) => {
-              const p = presets.find((x) => x.opn === e.target.value);
-              if (p) onSelect(p);
-            }}
-            className="w-full rounded-md border border-slate-300 bg-white px-2 py-1 font-mono text-xs text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600 cursor-pointer"
-          >
-            <option value="">
-              {filtered.length === 0
-                ? '— No OPN matches —'
-                : `— Select OPN (${filtered.length} of ${presets.length}) —`}
-            </option>
-            {filtered.map((p) => (
-              <option key={p.opn} value={p.opn}>
-                {p.opn} · {describe(p)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {pills.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">Quick:</span>
-          {pills.map((p) => (
-            <button
-              key={p.opn}
-              type="button"
-              onClick={() => onSelect(p)}
-              className={`rounded border px-2 py-0.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
-                selectedOpn === p.opn
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-300 bg-white text-slate-800 hover:border-slate-500'
-              }`}
-            >
-              {p.opn}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Closed-Loop Bode Magnitude Plot (Gain dB vs Log Frequency)          */
-/* ------------------------------------------------------------------ */
 
 interface BodePlotProps {
   av: number;
@@ -244,14 +50,6 @@ interface BodePlotProps {
   fSigKhz: number;
   vPeak: number;
   status: 'PASS' | 'CAUTION' | 'DISTORTION';
-}
-
-function formatDecadeHz(hz: number): string {
-  if (hz >= 1e9) return `${(hz / 1e9).toFixed(0)}G`;
-  if (hz >= 1e6) return `${(hz / 1e6).toFixed(0)}M`;
-  if (hz >= 1e3) return `${(hz / 1e3).toFixed(0)}k`;
-  if (hz >= 1) return `${hz.toFixed(0)}`;
-  return `${hz.toFixed(1)}`;
 }
 
 function OpampBodeMagnitudePlot({
@@ -282,7 +80,6 @@ function OpampBodeMagnitudePlot({
   const clGainDb = (fHz: number) => aclDb - 10 * Math.log10(1 + Math.pow(fHz / f3dbHz, 2));
   const olGainDb = (fHz: number) => 20 * Math.log10(gbwpHz / Math.max(1e-3, fHz));
 
-  // Choose clean power-of-10 frequency decades
   const rawMinExp = Math.floor(Math.log10(Math.min(fSigHz, f3dbHz, fpbwHz)) - 1);
   const rawMaxExp = Math.ceil(Math.log10(Math.max(gbwpHz * 2, fSigHz * 4, f3dbHz * 10)));
   const maxExp = Math.max(rawMaxExp, rawMinExp + 3);
@@ -306,7 +103,6 @@ function OpampBodeMagnitudePlot({
   const sy = (db: number) => PT + (1 - (Math.min(Math.max(db, yMin), yMax) - yMin) / (yMax - yMin)) * ph;
   const syRaw = (db: number) => PT + (1 - (db - yMin) / (yMax - yMin)) * ph;
 
-  // Sample closed-loop curve smoothly across log frequency axis
   const samples = 120;
   const clPts: Array<[number, number]> = [];
   for (let i = 0; i <= samples; i++) {
@@ -316,18 +112,15 @@ function OpampBodeMagnitudePlot({
   }
   const clPath = clPts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
-  // Passband fill polygon from minExp up to f3dbHz
   const passbandPts = clPts.filter(([x]) => x <= sx(f3dbHz) + 0.5);
   const passbandFill =
     passbandPts.length > 1
       ? `${passbandPts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} L${sx(f3dbHz).toFixed(1)},${sy(yMin).toFixed(1)} L${PL.toFixed(1)},${sy(yMin).toFixed(1)} Z`
       : '';
 
-  // Open-loop GBWP asymptote line (-20 dB/dec)
   const olStartF = Math.pow(10, minExp);
   const olEndF = Math.pow(10, maxExp);
 
-  // Signal operating point
   const sigGainDb = clGainDb(fSigHz);
   const sigX = sx(fSigHz);
   const sigY = sy(sigGainDb);
@@ -368,10 +161,8 @@ function OpampBodeMagnitudePlot({
             </clipPath>
           </defs>
 
-          {/* Plot canvas */}
           <rect x={PL} y={PT} width={pw} height={ph} fill="#ffffff" stroke="#0f0f0f" strokeOpacity={0.14} strokeWidth={1} />
 
-          {/* Horizontal dB grid */}
           {yTicks.map((db) => (
             <g key={`db${db}`}>
               <line
@@ -389,7 +180,6 @@ function OpampBodeMagnitudePlot({
             </g>
           ))}
 
-          {/* Vertical log-decade grid */}
           {decades.map((e) => {
             const x = PL + ((e - minExp) / (maxExp - minExp)) * pw;
             const hz = Math.pow(10, e);
@@ -404,7 +194,6 @@ function OpampBodeMagnitudePlot({
           })}
 
           <g clipPath="url(#opamp-bode-clip)">
-            {/* Slew-rate distortion zone (f > FPBW) */}
             {fpbwX < PL + pw && (
               <rect
                 x={Math.max(PL, fpbwX)}
@@ -416,10 +205,8 @@ function OpampBodeMagnitudePlot({
               />
             )}
 
-            {/* Safe passband fill (soot-pale-lime accent) */}
             {passbandFill && <path d={passbandFill} fill="#dafa9c" opacity={0.35} />}
 
-            {/* Open-loop GBWP roll-off (-20 dB/dec) */}
             <line
               x1={sxRaw(olStartF)}
               y1={syRaw(olGainDb(olStartF))}
@@ -430,25 +217,20 @@ function OpampBodeMagnitudePlot({
               strokeDasharray="6 4"
             />
 
-            {/* Closed-loop magnitude response curve */}
             <path d={clPath} fill="none" stroke="#0f0f0f" strokeWidth={2.5} />
 
-            {/* Full-Power Bandwidth (FPBW) red vertical safety limit */}
             {fpbwInBounds && (
               <line x1={fpbwX} x2={fpbwX} y1={PT} y2={PT + ph} stroke="#dc2626" strokeWidth={1.75} strokeDasharray="4 3" />
             )}
 
-            {/* Closed-loop f_-3dB vertical marker */}
             <line x1={f3dbX} x2={f3dbX} y1={f3dbY} y2={PT + ph} stroke="#0284c7" strokeWidth={1.25} strokeDasharray="3 3" />
             <circle cx={f3dbX} cy={f3dbY} r={4} fill="#0284c7" stroke="#ffffff" strokeWidth={1.5} />
 
-            {/* GBWP 0 dB crossover dot */}
             {gbwpInBounds && (
               <circle cx={gbwpX} cy={sy(0)} r={3.5} fill="#475569" stroke="#ffffff" strokeWidth={1} />
             )}
           </g>
 
-          {/* Reference labels */}
           {fpbwInBounds && (
             <text
               x={fpbwX > PL + pw * 0.78 ? fpbwX - 5 : fpbwX + 5}
@@ -489,7 +271,6 @@ function OpampBodeMagnitudePlot({
             </text>
           )}
 
-          {/* Signal frequency marker */}
           <g>
             <line x1={sigX} x2={sigX} y1={sigY} y2={PT + ph} stroke={opTextFill} strokeWidth={1.25} strokeDasharray="2 2" />
             <circle cx={sigX} cy={sigY} r={6} fill={opDotFill} stroke="#0f0f0f" strokeWidth={2} />
@@ -506,7 +287,6 @@ function OpampBodeMagnitudePlot({
             </text>
           </g>
 
-          {/* Axes */}
           <line x1={PL} x2={PL} y1={PT} y2={PT + ph} stroke="#0f0f0f" strokeWidth={1.25} />
           <line x1={PL} x2={PL + pw} y1={PT + ph} y2={PT + ph} stroke="#0f0f0f" strokeWidth={1.25} />
           <text x={PL + pw / 2} y={H - 5} textAnchor="middle" fontSize={10.5} fill="#0f0f0f" fontWeight={700} fontFamily="monospace">
@@ -534,10 +314,6 @@ function OpampBodeMagnitudePlot({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Main calculator                                                     */
-/* ------------------------------------------------------------------ */
-
 export function OpampGbwpSlewCalculator({
   initialPreset,
   presets,
@@ -551,7 +327,6 @@ export function OpampGbwpSlewCalculator({
   const [isCustom, setIsCustom] = useState<boolean>(initialPreset === null);
   const [deviceKind, setDeviceKind] = useState<'opamp' | 'comparator'>(base.deviceKind);
 
-  // Op-amp mode states
   const [opampTopology, setOpampTopology] = useState<OpampTopology>('non-inverting');
   const [aclStr, setAclStr] = useState<string>('10');
   const [fSigStr, setFSigStr] = useState<string>('20');
@@ -561,7 +336,6 @@ export function OpampGbwpSlewCalculator({
   const [srStr, setSrStr] = useState<string>(String(base.slewRateVus ?? 0.5));
   const [railToRailOut, setRailToRailOut] = useState<boolean>(Boolean(base.railToRailOut));
 
-  // Comparator mode states
   const [tpdStr, setTpdStr] = useState<string>(String(base.propDelayNs ?? 300));
   const [compFreqStr, setCompFreqStr] = useState<string>(String(defaultCompFreqKhz(base.propDelayNs)));
   const [outputStage, setOutputStage] = useState<OutputStageType>(
@@ -616,10 +390,8 @@ export function OpampGbwpSlewCalculator({
   useEffect(() => {
     const nextBase = initialPreset ?? CUSTOM_OPAMP;
     applyPreset(nextBase, 'url', initialPreset === null);
-    // Sync when embedded page navigates between part slugs.
   }, [initialPreset?.opn]);
 
-  // Shareable URL state (standalone only)
   useEffect(() => {
     if (isCompact || typeof window === 'undefined') return;
     const qs = new URLSearchParams(window.location.search);
@@ -661,354 +433,53 @@ export function OpampGbwpSlewCalculator({
 
   const selectedOpn = activePreset.opn;
 
-  /* ---------------------------------------------------------------- */
-  /* Op-Amp Linear Bandwidth, Slew Rate & Headroom Calculations        */
-  /* ---------------------------------------------------------------- */
-  const opampResults = useMemo(() => {
-    const minGain = opampTopology === 'inverting' ? 0.1 : 1;
-    const av = Math.max(minGain, parseFinite(aclStr, 10));
-    const noiseGain = opampTopology === 'inverting' ? 1 + av : av;
-    const fSigKhz = Math.max(0.01, parseFinite(fSigStr, 20));
-    const vs = Math.max(0.5, parseFinite(vsStr, 5.0));
-    const vPeak = Math.max(0.01, parseFinite(vPeakStr, 1.0));
-    const gbwpMhz = Math.max(0.01, parseFinite(gbwpStr, 1.0));
-    const srVus = Math.max(0.005, parseFinite(srStr, 0.5));
+  const opampResults = useMemo(
+    () =>
+      computeOpampMetrics(
+        activePreset,
+        {
+          topology: opampTopology,
+          acl: parseFinite(aclStr, 10),
+          fSigKhz: parseFinite(fSigStr, 20),
+          vs: parseFinite(vsStr, 5.0),
+          vPeak: parseFinite(vPeakStr, 1.0),
+          gbwpMhz: parseFinite(gbwpStr, 1.0),
+          srVus: parseFinite(srStr, 0.5),
+          railToRailOut,
+        },
+        !isCustom,
+      ),
+    [opampTopology, aclStr, fSigStr, vsStr, vPeakStr, gbwpStr, srStr, railToRailOut, isCustom, activePreset],
+  );
 
-    // Closed-loop -3 dB bandwidth governed by Noise Gain (NG = 1 + |Av| for inverting, Av for non-inverting)
-    const f3dbKhz = (gbwpMhz * 1000) / noiseGain;
-    // Required slew rate (V/µs) = 2π · f_sig · Vpeak
-    const requiredSrVus = (2 * Math.PI * fSigKhz * vPeak) / 1000;
-    // Full-power bandwidth (kHz) = SR / (2π · Vpeak)
-    const fpbwKhz = (srVus * 1000) / (2 * Math.PI * vPeak);
-
-    const bwRatio = f3dbKhz / fSigKhz;
-    const srRatio = srVus / requiredSrVus;
-
-    const halfVs = vs / 2;
-    const headroomToRailV = halfVs - vPeak;
-    const rroRequiredHeadroomV = railToRailOut ? 0.15 : 1.5;
-
-    const overVsMax = !isCustom && vs > activePreset.vsMax;
-    const underVsMin = !isCustom && activePreset.vsMin !== undefined && vs < activePreset.vsMin;
-    const clipsSupply = vPeak > halfVs || (!isCustom && vPeak > activePreset.vsMax / 2);
-    const tightRailHeadroom = !clipsSupply && headroomToRailV < rroRequiredHeadroomV;
-
-    const violations: CalcViolation[] = [];
-
-    if (overVsMax) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'VS_OVER_MAX',
-        title: 'Supply Span Vs Exceeds Rated Vs,max',
-        detail: `Supply Vs (${vs.toFixed(1)} V) exceeds rated operating maximum (${activePreset.vsMax} V) for ${selectedOpn}.`,
-      });
-    }
-    if (clipsSupply) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'RAIL_CLIP',
-        title: 'Output Amplitude Exceeds Supply Rails (Hard Clipping)',
-        detail: `Symmetric sine swing 2·Vpeak (${(2 * vPeak).toFixed(2)} Vpp) exceeds total supply span Vs (${vs.toFixed(1)} V, ±${halfVs.toFixed(2)} V from mid-rail). Reduce Vpeak or increase Vs.`,
-      });
-    }
-    if (srVus < requiredSrVus) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'SLEW_LIMIT',
-        title: 'Slew-Rate Limiting (Triangle-Wave Distortion)',
-        detail: `Required slew rate (${requiredSrVus.toFixed(3)} V/µs) exceeds amplifier SR (${srVus.toFixed(3)} V/µs). Output sine wave distorts above FPBW = ${formatFreqKhz(fpbwKhz)}.`,
-      });
-    }
-    if (fSigKhz > f3dbKhz) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'BW_EXCEEDED',
-        title: 'Signal Exceeds Closed-Loop −3 dB Bandwidth',
-        detail: `At ${opampTopology} |Av| = ${av} (Noise Gain NG = ${noiseGain.toFixed(1)}), −3 dB cutoff is ${formatFreqKhz(f3dbKhz)}, below f_sig = ${formatFreqKhz(fSigKhz)}.`,
-      });
-    }
-    if (underVsMin && activePreset.vsMin !== undefined) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'VS_UNDER_MIN',
-        title: 'Supply Span Vs Below Rated Vs,min',
-        detail: `Supply Vs (${vs.toFixed(1)} V) is below rated minimum (${activePreset.vsMin} V) for ${selectedOpn}.`,
-      });
-    }
-    if (tightRailHeadroom) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'OUTPUT_HEADROOM',
-        title: railToRailOut
-          ? 'Tight Rail-to-Rail Output Swing Margin'
-          : 'Non-RRO Output Headroom Warning (< 1.5 V to Rail)',
-        detail: railToRailOut
-          ? `Vpeak (${vPeak.toFixed(2)} V) leaves only ${headroomToRailV.toFixed(2)} V to each rail (±${halfVs.toFixed(2)} V from mid-rail). Verify datasheet VOH/VOL under your load resistance.`
-          : `${selectedOpn} is not rail-to-rail output (RRO). At Vs = ${vs.toFixed(1)} V (±${halfVs.toFixed(2)} V from mid-rail), Vpeak = ${vPeak.toFixed(2)} V leaves only ${headroomToRailV.toFixed(2)} V to each rail (< 1.5 V typical VOH/VOL drop) and is likely to clip.`,
-      });
-    }
-    if (fSigKhz <= f3dbKhz && bwRatio < 5) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'NARROW_BW',
-        title: 'Narrow Closed-Loop Bandwidth Margin (< 5× f_sig)',
-        detail: `f_-3dB is only ${bwRatio.toFixed(1)}× above f_sig (Noise Gain NG = ${noiseGain.toFixed(1)}), introducing noticeable gain roll-off and phase lag.`,
-      });
-    }
-    if (srVus >= requiredSrVus && srRatio < 1.5) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'NARROW_SR',
-        title: 'Tight Slew-Rate Headroom (< 1.5×)',
-        detail: `Slew-rate margin is ${srRatio.toFixed(2)}× above required minimum (${requiredSrVus.toFixed(3)} V/µs); process/temperature variation may cause distortion.`,
-      });
-    }
-
-    const dangerCount = violations.filter((v) => v.severity === 'DANGER').length;
-    const cautionCount = violations.filter((v) => v.severity === 'CAUTION').length;
-
-    let status: 'PASS' | 'CAUTION' | 'DISTORTION' = 'PASS';
-    let statusTitle = 'Candidate Operating Point — Within Estimated Bandwidth, Slew & Headroom Limits';
-    let statusDetail = `Closed-loop −3 dB bandwidth (${formatFreqKhz(f3dbKhz)} at NG = ${noiseGain.toFixed(1)}) and Full-Power Bandwidth (${formatFreqKhz(fpbwKhz)}) cleanly exceed ${formatFreqKhz(fSigKhz)}, with ${headroomToRailV.toFixed(2)} V per-rail output headroom.`;
-
-    if (dangerCount > 0) {
-      status = 'DISTORTION';
-      statusTitle =
-        violations.length === 1
-          ? violations[0].title
-          : `Distortion / Clipping Risks (${dangerCount} Critical${cautionCount > 0 ? `, ${cautionCount} Caution` : ''})`;
-      statusDetail = violations[0].detail;
-    } else if (cautionCount > 0) {
-      status = 'CAUTION';
-      statusTitle =
-        violations.length === 1
-          ? violations[0].title
-          : `Caution — ${cautionCount} Headroom / Margin Warnings`;
-      statusDetail = violations[0].detail;
-    }
-
-    return {
-      av,
-      noiseGain,
-      fSigKhz,
-      vs,
-      vPeak,
-      gbwpMhz,
-      srVus,
-      f3dbKhz,
-      requiredSrVus,
-      fpbwKhz,
-      bwRatio,
-      srRatio,
-      headroomToRailV,
-      violations,
-      status,
-      statusTitle,
-      statusDetail,
-    };
-  }, [
-    opampTopology,
-    aclStr,
-    fSigStr,
-    vsStr,
-    vPeakStr,
-    gbwpStr,
-    srStr,
-    railToRailOut,
-    isCustom,
-    activePreset,
-    selectedOpn,
-  ]);
-
-  /* ---------------------------------------------------------------- */
-  /* Dedicated Comparator Mode Calculations                            */
-  /* ---------------------------------------------------------------- */
-  const compResults = useMemo(() => {
-    const tpdNs = Math.max(1, parseFinite(tpdStr, activePreset.propDelayNs ?? 300));
-    const fInKhz = Math.max(0.01, parseFinite(compFreqStr, 100));
-    const vs = Math.max(0.5, parseFinite(vsStr, 5.0));
-    const cloadPf = Math.max(1, parseFinite(cloadStr, 20));
-    const isOpenCollector = outputStage === 'open-collector' || outputStage === 'open-drain';
-    const vpu = Math.max(0.5, parseFinite(vpuStr, 3.3));
-    const rpuKohm = Math.max(0.1, parseFinite(rpuStr, 4.7));
-    const vol = Math.max(0, parseFinite(volStr, 0.2));
-
-    // Propagation-delay toggle ceiling: f_max ≈ 1 / (4 · t_pd)
-    const fMaxKhz = 1e6 / (4 * tpdNs);
-    const periodNs = 1e6 / fInKhz;
-
-    // Open-collector / open-drain pull-up RC rise time & sink current
-    // t_r (10%-90%) ≈ 2.2 · R_pu · C_load  (kΩ * pF = ns!)
-    const trNs = isOpenCollector ? 2.2 * rpuKohm * cloadPf : 0;
-    const iSinkMa = isOpenCollector ? Math.max(0, vpu - vol) / rpuKohm : 0;
-    const fEffKhz = isOpenCollector ? 1e6 / (4 * tpdNs + 2 * trNs) : fMaxKhz;
-    const timingMargin = fMaxKhz / fInKhz;
-
-    // Recommended R_pu range:
-    // Lower bound: keep I_sink <= 4 mA (typical guaranteed sink current for LM393/LM339/TLV3701)
-    const maxRecommendedSinkMa = activePreset.ioutShortMa
-      ? Math.min(6, Math.max(2, activePreset.ioutShortMa * 0.35))
-      : 4;
-    const rpuMinKohm = Math.max(0.47, Math.max(0.2, vpu - vol) / maxRecommendedSinkMa);
-    // Upper bound: keep t_r <= 25% of input period (and <= 100 kΩ for noise immunity)
-    const rpuMaxForFreqKohm = (0.25 * periodNs) / (2.2 * cloadPf);
-    const rpuMaxKohm = Math.min(100, rpuMaxForFreqKohm);
-    const rpuWindowValid = rpuMaxKohm >= rpuMinKohm;
-
-    const overVsMax = !isCustom && vs > activePreset.vsMax;
-    const underVsMin = !isCustom && activePreset.vsMin !== undefined && vs < activePreset.vsMin;
-    const overVpuMax = !isCustom && isOpenCollector && vpu > activePreset.vsMax;
-
-    const violations: CalcViolation[] = [];
-
-    if (fInKhz > fMaxKhz) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'COMP_FREQ_OVER_FMAX',
-        title: 'Input Frequency Exceeds Propagation-Delay Ceiling f_max',
-        detail: `f_in (${formatFreqKhz(fInKhz)}) exceeds estimated f_max ≈ 1/(4·t_pd) = ${formatFreqKhz(fMaxKhz)} for t_pd = ${tpdNs.toFixed(0)} ns. Output pulses will be severely delayed or missed.`,
-      });
-    }
-    if (overVsMax) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'COMP_VS_OVER_MAX',
-        title: 'Supply Vs Exceeds Rated Vs,max',
-        detail: `Supply Vs (${vs.toFixed(1)} V) exceeds rated operating maximum (${activePreset.vsMax} V) for ${selectedOpn}.`,
-      });
-    }
-    if (overVpuMax) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'COMP_VPU_OVER_MAX',
-        title: 'Pull-Up Voltage Vpu Exceeds Rated Vs,max',
-        detail: `Pull-up Vpu (${vpu.toFixed(1)} V) exceeds ${selectedOpn} maximum rating (${activePreset.vsMax} V). Verify datasheet open-collector/drain standoff limit.`,
-      });
-    }
-    if (isOpenCollector && iSinkMa > 10) {
-      violations.push({
-        severity: 'DANGER',
-        code: 'COMP_SINK_HIGH',
-        title: 'Excessive Output Sink Current (> 10 mA)',
-        detail: `Pull-up sink current I_sink = (Vpu − Vol)/R_pu = ${iSinkMa.toFixed(2)} mA exceeds typical comparator output sink capability (4–6 mA guaranteed). Output VOL will rise sharply; increase R_pu ≥ ${rpuMinKohm.toFixed(1)} kΩ.`,
-      });
-    }
-    if (underVsMin && activePreset.vsMin !== undefined) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'COMP_VS_UNDER_MIN',
-        title: 'Supply Vs Below Rated Vs,min',
-        detail: `Supply Vs (${vs.toFixed(1)} V) is below rated minimum (${activePreset.vsMin} V) for ${selectedOpn}.`,
-      });
-    }
-    if (fInKhz <= fMaxKhz && fInKhz > fMaxKhz * 0.5) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'COMP_TIGHT_TIMING',
-        title: 'Tight Comparator Switching Margin (< 2× f_max)',
-        detail: `f_in (${formatFreqKhz(fInKhz)}) is above 50% of f_max (${formatFreqKhz(fMaxKhz)}). Propagation delay skew at low overdrive may distort duty cycle.`,
-      });
-    }
-    if (isOpenCollector && trNs > 0.25 * periodNs) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'COMP_SLOW_RISE',
-        title: 'Pull-Up RC Rise Time Exceeds 25% of Signal Period',
-        detail: `t_r ≈ 2.2·R_pu·C_load = ${formatTimeNs(trNs)} exceeds 25% of the ${formatTimeNs(periodNs)} period (combined f_eff ≈ ${formatFreqKhz(fEffKhz)}). Lower R_pu, reduce C_load, or select a push-pull comparator.`,
-      });
-    }
-    if (isOpenCollector && iSinkMa > 4 && iSinkMa <= 10) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'COMP_SINK_WARN',
-        title: 'Moderate Output Sink Current (> 4 mA)',
-        detail: `I_sink = ${iSinkMa.toFixed(2)} mA. Check the datasheet VOL vs I_sink curve to confirm valid logic-LOW voltage.`,
-      });
-    }
-    if (isOpenCollector && rpuKohm > 100) {
-      violations.push({
-        severity: 'CAUTION',
-        code: 'COMP_WEAK_RPU',
-        title: 'Weak Pull-Up Resistor (> 100 kΩ)',
-        detail: `R_pu = ${rpuKohm.toFixed(1)} kΩ increases sensitivity to board leakage and capacitive coupling.`,
-      });
-    }
-
-    const dangerCount = violations.filter((v) => v.severity === 'DANGER').length;
-    const cautionCount = violations.filter((v) => v.severity === 'CAUTION').length;
-
-    let status: 'PASS' | 'CAUTION' | 'DISTORTION' = 'PASS';
-    let statusTitle = 'Candidate Comparator Operating Point — Within Timing & Pull-Up Targets';
-    let statusDetail = isOpenCollector
-      ? `Target f_in (${formatFreqKhz(fInKhz)}) stays within propagation ceiling f_max (${formatFreqKhz(fMaxKhz)}), RC rise time t_r = ${formatTimeNs(trNs)}, and sink current I_sink = ${iSinkMa.toFixed(2)} mA.`
-      : `Target f_in (${formatFreqKhz(fInKhz)}) stays cleanly below propagation ceiling f_max = ${formatFreqKhz(fMaxKhz)} with active push-pull drive (no external pull-up required).`;
-
-    if (dangerCount > 0) {
-      status = 'DISTORTION';
-      statusTitle =
-        violations.length === 1
-          ? violations[0].title
-          : `Comparator Timing / Rating Violations (${dangerCount} Critical${cautionCount > 0 ? `, ${cautionCount} Caution` : ''})`;
-      statusDetail = violations[0].detail;
-    } else if (cautionCount > 0) {
-      status = 'CAUTION';
-      statusTitle =
-        violations.length === 1
-          ? violations[0].title
-          : `Caution — ${cautionCount} Comparator Margin Warnings`;
-      statusDetail = violations[0].detail;
-    }
-
-    return {
-      tpdNs,
-      fInKhz,
-      vs,
-      cloadPf,
-      isOpenCollector,
-      vpu,
-      rpuKohm,
-      vol,
-      fMaxKhz,
-      fEffKhz,
-      trNs,
-      iSinkMa,
-      timingMargin,
-      rpuMinKohm,
-      rpuMaxKohm,
-      rpuWindowValid,
-      violations,
-      status,
-      statusTitle,
-      statusDetail,
-    };
-  }, [
-    tpdStr,
-    compFreqStr,
-    vsStr,
-    cloadStr,
-    outputStage,
-    vpuStr,
-    rpuStr,
-    volStr,
-    isCustom,
-    activePreset,
-    selectedOpn,
-  ]);
+  const compResults = useMemo(
+    () =>
+      computeComparatorMetrics(
+        activePreset,
+        {
+          tpdNs: parseFinite(tpdStr, activePreset.propDelayNs ?? 300),
+          fInKhz: parseFinite(compFreqStr, 100),
+          vs: parseFinite(vsStr, 5.0),
+          cloadPf: parseFinite(cloadStr, 20),
+          outputStage,
+          vpu: parseFinite(vpuStr, 3.3),
+          rpuKohm: parseFinite(rpuStr, 4.7),
+          vol: parseFinite(volStr, 0.2),
+        },
+        !isCustom,
+      ),
+    [tpdStr, compFreqStr, vsStr, cloadStr, outputStage, vpuStr, rpuStr, volStr, isCustom, activePreset],
+  );
 
   const activeStatus = deviceKind === 'comparator' ? compResults.status : opampResults.status;
+  const activeBannerTone =
+    activeStatus === 'DISTORTION' ? 'DANGER' : activeStatus === 'CAUTION' ? 'CAUTION' : 'SAFE';
   const activeStatusTitle =
     deviceKind === 'comparator' ? compResults.statusTitle : opampResults.statusTitle;
   const activeStatusDetail =
     deviceKind === 'comparator' ? compResults.statusDetail : opampResults.statusDetail;
   const activeViolations =
     deviceKind === 'comparator' ? compResults.violations : opampResults.violations;
-
-  const statusClasses =
-    activeStatus === 'DISTORTION'
-      ? 'border-rose-400 bg-rose-50 text-rose-950'
-      : activeStatus === 'CAUTION'
-        ? 'border-amber-400 bg-amber-50 text-amber-950'
-        : 'border-emerald-400 bg-emerald-50 text-emerald-950';
 
   const copySimulationLink = async () => {
     if (typeof window === 'undefined') return;
@@ -1039,7 +510,7 @@ export function OpampGbwpSlewCalculator({
     } catch {
       // ignore
     }
-    const ok = await copyText(url);
+    const ok = await copyToClipboard(url);
     setCopyState(ok ? 'copied' : 'error');
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = setTimeout(() => setCopyState('idle'), 2200);
@@ -1051,31 +522,6 @@ export function OpampGbwpSlewCalculator({
       copied: ok,
     });
   };
-
-  const inputCls =
-    'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-sm tabular-nums text-slate-900 focus:border-sky-600 focus:outline-none focus:ring-1 focus:ring-sky-600';
-
-  const field = (
-    label: string,
-    value: string,
-    set: (v: string) => void,
-    step: string,
-    min?: string,
-    hint?: string,
-  ) => (
-    <label className="block">
-      <span className="block text-xs font-semibold text-slate-700 mb-1">{label}</span>
-      <input
-        type="number"
-        step={step}
-        min={min}
-        value={value}
-        onChange={(e) => set(e.target.value)}
-        className={inputCls}
-      />
-      {hint && <span className="mt-0.5 block text-xs font-mono text-slate-600">{hint}</span>}
-    </label>
-  );
 
   return (
     <div className="rounded-lg border border-slate-300 bg-white overflow-hidden">
@@ -1144,9 +590,6 @@ export function OpampGbwpSlewCalculator({
 
       <div className="p-4 sm:p-5 space-y-5">
         {deviceKind === 'comparator' ? (
-          /* ============================================================== */
-          /* DEDICATED COMPARATOR MODE (no fabricated GBWP / SR math)       */
-          /* ============================================================== */
           <>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-700 mr-1">Output Stage:</span>
@@ -1190,73 +633,41 @@ export function OpampGbwpSlewCalculator({
                 }
               }}
             >
-              {field('Prop. Delay t_pd (ns)', tpdStr, setTpdStr, '10', '1', 'datasheet typ')}
-              {field('Input Signal f_in (kHz)', compFreqStr, setCompFreqStr, '10', '0.01')}
-              {field(
-                'Supply Span Vs (V)',
-                vsStr,
-                setVsStr,
-                '0.5',
-                '0.5',
-                isCustom
-                  ? undefined
-                  : `rated ${activePreset.vsMin ?? 2}–${activePreset.vsMax} V`,
-              )}
-              {field('Load Cap C_load (pF)', cloadStr, setCloadStr, '5', '1', 'pin + trace + probe')}
+              <CalcNumberField label="Prop. Delay t_pd (ns)" value={tpdStr} onChange={setTpdStr} step="10" min="1" hint="datasheet typ" />
+              <CalcNumberField label="Input Signal f_in (kHz)" value={compFreqStr} onChange={setCompFreqStr} step="10" min="0.01" />
+              <CalcNumberField
+                label="Supply Span Vs (V)"
+                value={vsStr}
+                onChange={setVsStr}
+                step="0.5"
+                min="0.5"
+                hint={isCustom ? undefined : `rated ${activePreset.vsMin ?? 2}–${activePreset.vsMax} V`}
+              />
+              <CalcNumberField label="Load Cap C_load (pF)" value={cloadStr} onChange={setCloadStr} step="5" min="1" hint="pin + trace + probe" />
 
               {compResults.isOpenCollector && (
                 <>
-                  {field(
-                    'Pull-Up Voltage Vpu (V)',
-                    vpuStr,
-                    setVpuStr,
-                    '0.1',
-                    '0.5',
-                    isCustom ? undefined : `≤ ${activePreset.vsMax} V`,
-                  )}
-                  {field('Pull-Up Resistor R_pu (kΩ)', rpuStr, setRpuStr, '0.5', '0.1')}
-                  {field('Output Low Vol (V)', volStr, setVolStr, '0.05', '0', 'typ 0.15–0.4 V')}
+                  <CalcNumberField
+                    label="Pull-Up Voltage Vpu (V)"
+                    value={vpuStr}
+                    onChange={setVpuStr}
+                    step="0.1"
+                    min="0.5"
+                    hint={isCustom ? undefined : `≤ ${activePreset.vsMax} V`}
+                  />
+                  <CalcNumberField label="Pull-Up Resistor R_pu (kΩ)" value={rpuStr} onChange={setRpuStr} step="0.5" min="0.1" />
+                  <CalcNumberField label="Output Low Vol (V)" value={volStr} onChange={setVolStr} step="0.05" min="0" hint="typ 0.15–0.4 V" />
                 </>
               )}
             </div>
 
-            {/* Comparator Status Banner */}
-            <div className={`rounded-md border p-3.5 flex items-start gap-3 ${statusClasses}`}>
-              {activeStatus === 'DISTORTION' ? (
-                <Flame className="h-5 w-5 shrink-0 text-rose-700 mt-0.5" aria-hidden="true" />
-              ) : activeStatus === 'CAUTION' ? (
-                <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" aria-hidden="true" />
-              ) : (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-              )}
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <p className="text-sm font-bold">{activeStatusTitle}</p>
-                {activeViolations.length === 0 ? (
-                  <p className="text-xs leading-relaxed">{activeStatusDetail}</p>
-                ) : (
-                  <ul className="space-y-1.5 text-xs leading-relaxed">
-                    {activeViolations.map((v) => (
-                      <li key={v.code} className="flex items-start gap-2">
-                        <span
-                          className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase ${
-                            v.severity === 'DANGER'
-                              ? 'bg-rose-700 text-white'
-                              : 'bg-amber-700 text-white'
-                          }`}
-                        >
-                          {v.severity === 'DANGER' ? 'Critical' : 'Caution'}
-                        </span>
-                        <span>
-                          <strong className="font-semibold">{v.title}:</strong> {v.detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
+            <CalculatorViolationsBanner
+              tone={activeBannerTone}
+              title={activeStatusTitle}
+              detail={activeStatusDetail}
+              violations={activeViolations}
+            />
 
-            {/* Comparator KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
                 <div className="text-xs font-semibold text-slate-600">Propagation Delay t_pd</div>
@@ -1346,9 +757,6 @@ export function OpampGbwpSlewCalculator({
             </p>
           </>
         ) : (
-          /* ============================================================== */
-          /* LINEAR OP-AMP MODE (Topology + Noise Gain + Rail Headroom)     */
-          /* ============================================================== */
           <>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-700 mr-1">Topology:</span>
@@ -1390,7 +798,6 @@ export function OpampGbwpSlewCalculator({
               </label>
             </div>
 
-            {/* Op-Amp Inputs */}
             <div
               className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
               onBlur={(e) => {
@@ -1405,74 +812,42 @@ export function OpampGbwpSlewCalculator({
                 }
               }}
             >
-              {field(
-                opampTopology === 'inverting' ? 'Signal Gain |Av|' : 'Closed-Loop Av',
-                aclStr,
-                setAclStr,
-                '1',
-                opampTopology === 'inverting' ? '0.1' : '1',
-                `NG = ${opampResults.noiseGain.toFixed(1)} V/V`,
-              )}
-              {field('Signal f_sig (kHz)', fSigStr, setFSigStr, '1', '0.01')}
-              {field(
-                'Supply Span Vs (V)',
-                vsStr,
-                setVsStr,
-                '0.5',
-                '0.5',
-                isCustom
-                  ? undefined
-                  : `rated ${activePreset.vsMin ?? 2.7}–${activePreset.vsMax} V`,
-              )}
-              {field(
-                'Output Vpeak (V)',
-                vPeakStr,
-                setVPeakStr,
-                '0.1',
-                '0.01',
-                `±${(opampResults.vs / 2).toFixed(1)} V rail`,
-              )}
-              {field('Op-Amp GBWP (MHz)', gbwpStr, setGbwpStr, '0.1', '0.01')}
-              {field('Slew Rate SR (V/µs)', srStr, setSrStr, '0.1', '0.005')}
+              <CalcNumberField
+                label={opampTopology === 'inverting' ? 'Signal Gain |Av|' : 'Closed-Loop Av'}
+                value={aclStr}
+                onChange={setAclStr}
+                step="1"
+                min={opampTopology === 'inverting' ? '0.1' : '1'}
+                hint={`NG = ${opampResults.noiseGain.toFixed(1)} V/V`}
+              />
+              <CalcNumberField label="Signal f_sig (kHz)" value={fSigStr} onChange={setFSigStr} step="1" min="0.01" />
+              <CalcNumberField
+                label="Supply Span Vs (V)"
+                value={vsStr}
+                onChange={setVsStr}
+                step="0.5"
+                min="0.5"
+                hint={isCustom ? undefined : `rated ${activePreset.vsMin ?? 2.7}–${activePreset.vsMax} V`}
+              />
+              <CalcNumberField
+                label="Output Vpeak (V)"
+                value={vPeakStr}
+                onChange={setVPeakStr}
+                step="0.1"
+                min="0.01"
+                hint={`±${(opampResults.vs / 2).toFixed(1)} V rail`}
+              />
+              <CalcNumberField label="Op-Amp GBWP (MHz)" value={gbwpStr} onChange={setGbwpStr} step="0.1" min="0.01" />
+              <CalcNumberField label="Slew Rate SR (V/µs)" value={srStr} onChange={setSrStr} step="0.1" min="0.005" />
             </div>
 
-            {/* Status Banner (ALL simultaneous violations) */}
-            <div className={`rounded-md border p-3.5 flex items-start gap-3 ${statusClasses}`}>
-              {activeStatus === 'DISTORTION' ? (
-                <Flame className="h-5 w-5 shrink-0 text-rose-700 mt-0.5" aria-hidden="true" />
-              ) : activeStatus === 'CAUTION' ? (
-                <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 mt-0.5" aria-hidden="true" />
-              ) : (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700 mt-0.5" aria-hidden="true" />
-              )}
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <p className="text-sm font-bold">{activeStatusTitle}</p>
-                {activeViolations.length === 0 ? (
-                  <p className="text-xs leading-relaxed">{activeStatusDetail}</p>
-                ) : (
-                  <ul className="space-y-1.5 text-xs leading-relaxed">
-                    {activeViolations.map((v) => (
-                      <li key={v.code} className="flex items-start gap-2">
-                        <span
-                          className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase ${
-                            v.severity === 'DANGER'
-                              ? 'bg-rose-700 text-white'
-                              : 'bg-amber-700 text-white'
-                          }`}
-                        >
-                          {v.severity === 'DANGER' ? 'Critical' : 'Caution'}
-                        </span>
-                        <span>
-                          <strong className="font-semibold">{v.title}:</strong> {v.detail}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
+            <CalculatorViolationsBanner
+              tone={activeBannerTone}
+              title={activeStatusTitle}
+              detail={activeStatusDetail}
+              violations={activeViolations}
+            />
 
-            {/* Op-Amp KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
                 <div className="text-xs font-semibold text-slate-600">Closed-Loop −3 dB BW</div>
@@ -1534,7 +909,6 @@ export function OpampGbwpSlewCalculator({
               </div>
             </div>
 
-            {/* Closed-Loop Bode Magnitude Plot */}
             <OpampBodeMagnitudePlot
               av={opampResults.av}
               noiseGain={opampResults.noiseGain}

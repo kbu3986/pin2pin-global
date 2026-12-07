@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hasUndefinedRenderDefect, runQaGate } from '../pipeline/stage5_qa_gate.mjs';
+import { collectJsonFiles } from '../pipeline/lib/fs-utils.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -121,10 +122,7 @@ describe('Pipeline Data & Repository Integrity', () => {
       fs.readFileSync(path.join(ROOT_DIR, 'data', 'generated', 'xref-index.json'), 'utf8'),
     );
 
-    const partFiles = collectFiles(
-      path.join(ROOT_DIR, 'data', 'parts'),
-      (f) => f.endsWith('.json'),
-    );
+    const partFiles = collectJsonFiles(path.join(ROOT_DIR, 'data', 'parts'));
     const diskSlugs = new Set(
       partFiles.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')).slug),
     );
@@ -180,10 +178,7 @@ describe('Pipeline Data & Repository Integrity', () => {
   });
 
   it('contains zero duplicate slugs across parts, manifest, guides, and trust docs', () => {
-    const partFiles = collectFiles(
-      path.join(ROOT_DIR, 'data', 'parts'),
-      (f) => f.endsWith('.json'),
-    );
+    const partFiles = collectJsonFiles(path.join(ROOT_DIR, 'data', 'parts'));
     const seenPartSlugs = new Set();
     for (const file of partFiles) {
       const part = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -213,10 +208,7 @@ describe('Pipeline Data & Repository Integrity', () => {
     );
 
     for (const folder of ['guides', 'trust']) {
-      const files = collectFiles(
-        path.join(ROOT_DIR, 'data', folder),
-        (f) => f.endsWith('.json'),
-      );
+      const files = collectJsonFiles(path.join(ROOT_DIR, 'data', folder));
       const seen = new Set();
       for (const file of files) {
         const doc = JSON.parse(fs.readFileSync(file, 'utf8'));

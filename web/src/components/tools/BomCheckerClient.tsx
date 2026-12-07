@@ -28,6 +28,7 @@ import {
   getCompatibilityStyle,
   subTopologyLabel,
 } from '@/lib/format';
+import { copyToClipboard } from '@/lib/clipboard';
 import { trackCompareLaunch, trackEvent } from '@/lib/analytics';
 import {
   FREE_LINE_LIMIT,
@@ -349,18 +350,7 @@ export function BomCheckerClient({
   const handleCopyMarkdown = async () => {
     const md = buildMarkdownReport();
     if (!md || !auditState) return;
-    try {
-      await navigator.clipboard.writeText(md);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = md;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
+    await copyToClipboard(md);
 
     setCopiedMarkdown(true);
     window.setTimeout(() => setCopiedMarkdown(false), 2500);

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { stripTypeScriptTypes } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { collectJsonFiles } from '../pipeline/lib/fs-utils.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -22,32 +23,21 @@ function buildRealBomIndexParts() {
   const allowedSlugs = new Set(manifest.parts.map((p) => p.slug));
 
   const parts = [];
-  const walkParts = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walkParts(full);
-      else if (entry.isFile() && entry.name.endsWith('.json')) {
-        const part = JSON.parse(fs.readFileSync(full, 'utf8'));
-        if (allowedSlugs.has(part.slug)) parts.push(part);
-      }
-    }
-  };
-  walkParts(path.join(ROOT_DIR, 'data', 'parts'));
+  for (const full of collectJsonFiles(path.join(ROOT_DIR, 'data', 'parts'))) {
+    const part = JSON.parse(fs.readFileSync(full, 'utf8'));
+    if (allowedSlugs.has(part.slug)) parts.push(part);
+  }
 
   const altByTarget = new Map();
-  const altDir = path.join(ROOT_DIR, 'data', 'generated', 'alt');
-  for (const file of fs.readdirSync(altDir)) {
-    if (!file.endsWith('.json')) continue;
-    const alt = JSON.parse(fs.readFileSync(path.join(altDir, file), 'utf8'));
+  for (const full of collectJsonFiles(path.join(ROOT_DIR, 'data', 'generated', 'alt'))) {
+    const alt = JSON.parse(fs.readFileSync(full, 'utf8'));
     altByTarget.set(alt.target_slug, alt);
   }
 
-  const vsDir = path.join(ROOT_DIR, 'data', 'generated', 'vs');
   const existingVsSet = new Set(
-    fs
-      .readdirSync(vsDir)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => f.replace(/\.json$/, '')),
+    collectJsonFiles(path.join(ROOT_DIR, 'data', 'generated', 'vs')).map((f) =>
+      path.basename(f, '.json'),
+    ),
   );
 
   return parts.map((p) => {

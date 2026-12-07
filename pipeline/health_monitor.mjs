@@ -18,6 +18,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { collectJsonFiles } from './lib/fs-utils.mjs';
 
 const REPO_SLUG = 'kbu3986/pin2pin-global';
 const PARTS_DIR = path.resolve('data/parts');
@@ -45,17 +46,6 @@ function resolveLiveBase() {
 }
 
 const LIVE_BASE = resolveLiveBase();
-
-function collectJsonFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...collectJsonFiles(full));
-    else if (entry.isFile() && entry.name.endsWith('.json')) out.push(full);
-  }
-  return out.sort();
-}
 
 async function runPool(items, concurrency, fn) {
   const results = new Array(items.length);

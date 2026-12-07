@@ -26,6 +26,7 @@ import {
 } from '@/lib/format';
 import { PackagePinoutSvg } from '@/components/PackagePinoutSvg';
 import { trackEvent } from '@/lib/analytics';
+import { copyToClipboard } from '@/lib/clipboard';
 
 export interface CompareToolClientProps {
   parts: GoldenPartV2[];
@@ -88,31 +89,6 @@ function lifecycleBadgeClass(status: GoldenPartV2['lifecycle_status']): string {
       return 'border-rose-300 bg-rose-50 text-rose-950';
     default:
       return 'border-slate-300 bg-slate-100 text-slate-700';
-  }
-}
-
-async function copyToClipboard(text: string): Promise<boolean> {
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // fallback below
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
   }
 }
 

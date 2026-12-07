@@ -8,25 +8,12 @@ import {
   PACKAGE_PIN_COUNTS,
 } from '../schemas/part-schema.v2.mjs';
 import { verifyGoldenPart } from '../pipeline/stage2_physics_verifier.mjs';
+import { collectJsonFiles } from '../pipeline/lib/fs-utils.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function loadJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(ROOT_DIR, relPath), 'utf8'));
-}
-
-function collectJsonFiles(dirPath) {
-  const results = [];
-  if (!fs.existsSync(dirPath)) return results;
-  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-    const full = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...collectJsonFiles(full));
-    } else if (entry.isFile() && entry.name.endsWith('.json')) {
-      results.push(full);
-    }
-  }
-  return results.sort();
 }
 
 function clone(obj) {

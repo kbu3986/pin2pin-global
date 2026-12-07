@@ -27,6 +27,7 @@ import {
   VsComparisonSchema,
 } from '../schemas/part-schema.v2.mjs';
 import { verifyGoldenPart } from './stage2_physics_verifier.mjs';
+import { collectJsonFiles } from './lib/fs-utils.mjs';
 import {
   COMPATIBILITY_BADGES,
   LEVEL_PRIORITY,
@@ -50,20 +51,6 @@ export {
   evaluateReplacement,
   normalizeVsPair,
 };
-
-function collectJsonFiles(dirPath) {
-  const results = [];
-  if (!fs.existsSync(dirPath)) return results;
-  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-    const fullPath = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...collectJsonFiles(fullPath));
-    } else if (entry.isFile() && entry.name.endsWith('.json')) {
-      results.push(fullPath);
-    }
-  }
-  return results.sort();
-}
 
 export function buildVsComparison(partA, partB, generatedAt) {
   const norm = normalizeVsPair(partA.slug, partB.slug);

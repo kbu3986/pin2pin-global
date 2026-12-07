@@ -4,11 +4,28 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
+
+function resolveDefaultExpectedSitemapUrls() {
+  try {
+    const manifestPath = path.join(REPO_ROOT, 'data', 'pilot-manifest.json');
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      const total = Number.parseInt(String(manifest?.page_budget?.total_en_pages ?? ''), 10);
+      if (Number.isFinite(total) && total > 0) return total;
+    }
+  } catch {
+    // fallback below
+  }
+  return 652;
+}
+
 export const DEFAULT_GSC_SITE_URL = 'https://kbu3986.github.io/pin2pin-global/';
 export const DEFAULT_GA4_MEASUREMENT_ID = 'G-Q51M6YDXDR';
 export const DEFAULT_TELEMETRY_DAYS = 7;
 export const DEFAULT_GSC_DAYS = 28;
-export const DEFAULT_SITEMAP_EXPECTED_URLS = 489;
+export const DEFAULT_SITEMAP_EXPECTED_URLS = resolveDefaultExpectedSitemapUrls();
 export const PILOT_LAUNCH_DATE = '2026-11-22';
 export const DEFAULT_PILOT_DAYS_ELAPSED = 10;
 

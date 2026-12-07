@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import type { PartRecord } from '@/types/schema';
 import { trackEvent } from '@/lib/analytics';
+import { copyToClipboard } from '@/lib/clipboard';
 import { categoryShortLabel, getCompatibilityStyle } from '@/lib/format';
 import { comparePartsClient, normalizeEpNet, pinoutSignature } from '@/lib/xref-client';
 import { VsPinoutComparisonView, type DiffStatus } from '@/components/PackagePinoutSvg';
@@ -302,12 +303,10 @@ export function CompareWorkbenchClient({ parts, existingVsSlugs }: CompareWorkbe
   };
 
   const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
+    const ok = await copyToClipboard(window.location.href);
+    setCopied(ok);
+    if (ok) {
       window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
     }
     trackEvent('compare_copy_link', { a: slugA, b: slugB });
   };

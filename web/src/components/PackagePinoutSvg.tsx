@@ -4,6 +4,7 @@ import React, { useCallback, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { PackageCode, PackageInfo, PinEntry, PinRole } from '@/types/schema';
 import { trackEvent } from '@/lib/analytics';
+import { copyToClipboard } from '@/lib/clipboard';
 
 export type DiffStatus = 'MATCH' | 'MISMATCH' | 'CAUTION';
 export type EpDiffStatus = 'MATCH' | 'CAUTION' | 'MISMATCH';
@@ -280,30 +281,6 @@ export function buildPinoutMarkdown(opn: string, pkg: PackageInfo): string {
   lines.push('');
   lines.push('> Pin2Pin engineering reference only. Verify against the official manufacturer datasheet before PCB release; not for safety-critical use without independent review.');
   return lines.join('\n');
-}
-
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // fall through to legacy path
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    return ok;
-  } catch {
-    return false;
-  }
 }
 
 interface CalloutOpts {
@@ -983,14 +960,14 @@ export function PackagePinoutSvg({
   const activeEntry = activePin !== null ? pkg.pinout.find((p) => p.pin === activePin) ?? null : null;
 
   const handleCopyMarkdown = async () => {
-    const ok = await copyText(buildPinoutMarkdown(opn, pkg));
+    const ok = await copyToClipboard(buildPinoutMarkdown(opn, pkg));
     setCopyState(ok ? 'copied' : 'failed');
     trackEvent('pinout_copy_markdown', { opn, package_code: pkg.code, success: ok });
     window.setTimeout(() => setCopyState('idle'), 1800);
   };
 
   const handleCopyKicadCsv = async () => {
-    const ok = await copyText(buildPinoutKicadCsv(opn, pkg));
+    const ok = await copyToClipboard(buildPinoutKicadCsv(opn, pkg));
     setCsvCopyState(ok ? 'copied' : 'failed');
     trackEvent('pinout_copy_kicad_csv', { opn, package_code: pkg.code, success: ok });
     window.setTimeout(() => setCsvCopyState('idle'), 1800);

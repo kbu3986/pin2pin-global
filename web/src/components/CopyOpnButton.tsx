@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { copyToClipboard } from '@/lib/clipboard';
 
 export interface CopyOpnButtonProps {
   opn: string;
@@ -14,29 +15,7 @@ export function CopyOpnButton({ opn, size = 'md', label }: CopyOpnButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    let ok = false;
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(opn);
-        ok = true;
-      }
-    } catch {
-      ok = false;
-    }
-    if (!ok) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = opn;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch {
-        ok = false;
-      }
-    }
+    const ok = await copyToClipboard(opn);
     if (ok) {
       setCopied(true);
       trackEvent('copy_opn', { opn });

@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { verifyGoldenPart } from './stage2_physics_verifier.mjs';
 import { evaluateCompatibility, evaluateReplacement } from './stage3_xref_engine.mjs';
+import { collectJsonFiles } from './lib/fs-utils.mjs';
 
 const MANIFEST_PATH = path.resolve('data/pilot-manifest.json');
 const BACKLOG_PATH = path.resolve('data/expansion-backlog.json');
@@ -48,17 +49,6 @@ const REQUIRED_TOOL_ROUTES = [
   '/en/tools/dcdc-efficiency-ripple-calculator',
   '/en/tools/opamp-gbwp-slewrate-checker',
 ];
-
-function collectJsonFiles(dir) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...collectJsonFiles(full));
-    else if (entry.isFile() && entry.name.endsWith('.json')) out.push(full);
-  }
-  return out.sort();
-}
 
 export function pairSimilarityScore(a, b) {
   const evalSym = evaluateCompatibility(a, b);

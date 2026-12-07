@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectJsonFiles } from './lib/fs-utils.mjs';
 import {
   EngineeringGuideSchema,
   GoldenPartSchemaV2,
@@ -45,26 +46,6 @@ const MULTI_PIN_ALLOWED_ROLES = new Set([
   'VEE',
   'OTHER',
 ]);
-
-function collectJsonFiles(targetPath) {
-  const results = [];
-  if (!fs.existsSync(targetPath)) return results;
-  const stat = fs.statSync(targetPath);
-  if (stat.isFile() && targetPath.endsWith('.json')) {
-    return [targetPath];
-  }
-  if (stat.isDirectory()) {
-    for (const entry of fs.readdirSync(targetPath, { withFileTypes: true })) {
-      const full = path.join(targetPath, entry.name);
-      if (entry.isDirectory()) {
-        results.push(...collectJsonFiles(full));
-      } else if (entry.isFile() && entry.name.endsWith('.json')) {
-        results.push(full);
-      }
-    }
-  }
-  return results.sort();
-}
 
 function collectCitedPages(obj, acc = []) {
   if (!obj || typeof obj !== 'object') return acc;
