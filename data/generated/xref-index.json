@@ -11,8 +11,8 @@
       "opamp": 40
     },
     "vs_by_compatibility_level": {
-      "LEVEL_1_CANDIDATE_DROP_IN": 7,
-      "LEVEL_2_TUNING_REQUIRED": 209,
+      "LEVEL_1_CANDIDATE_DROP_IN": 6,
+      "LEVEL_2_TUNING_REQUIRED": 210,
       "LEVEL_3_LAYOUT_CHANGE": 134
     }
   },
@@ -2160,7 +2160,7 @@
       "part_b_slug": "tps7a2033pdbvr",
       "part_a_opn": "TLV74333PDBVR",
       "part_b_opn": "TPS7A2033PDBVR",
-      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
       "package_match": true,
       "pinout_exact_match": true,
       "exposed_pad_match": true
@@ -5152,8 +5152,8 @@
       "target_opn": "TPS54302DDCR",
       "category": "dcdc",
       "candidate_count": 14,
-      "top_candidate": "TPS54308DDCR",
-      "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
+      "top_candidate": "LMR51430XFDDCR",
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
       "slug": "tps54308ddcr-alternatives",
@@ -5171,7 +5171,7 @@
       "category": "dcdc",
       "candidate_count": 9,
       "top_candidate": "TPS5450DDAR",
-      "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
+      "top_level": "LEVEL_2_TUNING_REQUIRED"
     },
     {
       "slug": "tps54331dr-alternatives",
@@ -5431,7 +5431,7 @@
       "target_opn": "TPS7A2033PDBVR",
       "category": "ldo",
       "candidate_count": 11,
-      "top_candidate": "TLV74333PDBVR",
+      "top_candidate": "TLV73333PDBVR",
       "top_level": "LEVEL_1_CANDIDATE_DROP_IN"
     },
     {

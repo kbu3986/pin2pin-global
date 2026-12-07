@@ -207,4 +207,19 @@ describe('Stage 2: Zod v2 Schema & Deterministic Physics Verifier', () => {
     assert.equal(epRes.ok, false);
     assert.ok(epRes.errors.some((e) => e.includes('exposed_pad.present=true')));
   });
+
+  it('caps datasheet.page_count at 999 to block 1,000+ page MCU datasheet contamination', () => {
+    const validMax = clone(VALID_LDO);
+    validMax.datasheet.page_count = 999;
+    assert.equal(GoldenPartSchemaV2.safeParse(validMax).success, true);
+
+    const mcuManual = clone(VALID_LDO);
+    mcuManual.datasheet.page_count = 1000;
+    const parsed = GoldenPartSchemaV2.safeParse(mcuManual);
+    assert.equal(parsed.success, false);
+    assert.ok(
+      parsed.error.issues.some((i) => i.path.join('.') === 'datasheet.page_count'),
+      `Expected datasheet.page_count error, got: ${JSON.stringify(parsed.error.issues)}`,
+    );
+  });
 });

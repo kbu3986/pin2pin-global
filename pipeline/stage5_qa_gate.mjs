@@ -6,15 +6,20 @@
  *   1. Exact 200 canonical EN URLs in `sitemap.xml` matching `data/pilot-manifest.json`
  *      (50 part + 50 alt + 85 vs + 15 static).
  *   2. Every URL in sitemap resolves to an existing non-empty HTML file in `outDir`.
- *   3. Zero `NaN`, `undefined`, `[object Object]`, or empty `<td>` table cells across all 200 pages
- *      (inspecting visible rendered HTML after stripping `<script>`/`<style>`/comments so Next.js
- *      RSC flight payloads do not trigger false positives).
+ *   3. Zero `NaN`, `[object Object]`, rendered `undefined` defects, or empty `<td>` table cells
+ *      across all pages (inspecting visible rendered HTML after stripping `<script>`/`<style>`/
+ *      comments so Next.js RSC flight payloads and normal English prose do not false-positive).
  *   4. Every page contains mandatory AUD-04 engineering disclaimer phrases (`Verify pinout` and
  *      `Not approved for medical`), exact `<link rel="canonical">`, and valid JSON-LD
  *      (`<script type="application/ld+json">`) with ZERO `FAQPage` types per AUD-06.
- *   5. Zero broken internal `/en/...` href links across all 200 pages.
+ *   5. Zero broken internal `/en/...` href links (and strict `basePath` prefix enforcement when
+ *      built under a subpath).
  *   6. Every `/en/vs/` URL enforces alphabetical `slugA < slugB` order with zero reversed duplicates.
  *   7. Every `/en/part/` page contains an embedded pinout `<svg>` diagram and >= 12 spec rows.
+ *   8. Full `web/out/` file tree hygiene: zero unauthorized `.html` pages outside sitemap +
+ *      allowlisted framework pages (`index.html`, `404.html`, `_not-found.html`), zero `.mjs`
+ *      scripts, zero test HTML files (`*check.html`, `*_hover-test.html`), and zero leaked local
+ *      filesystem paths (`C:\Users\`, `C:/Program Files`, `/Users/...`, `/home/...`).
  *
  * Usage:
  *   node pipeline/stage5_qa_gate.mjs
@@ -79,8 +84,15 @@ function stripBasePath(pathname, basePath) {
 
 function resolveInternalHref(outDir, rawHref, basePath = '') {
   const stripped = rawHref.split('#')[0].split('?')[0];
+  if (basePath && /^\/en(?:\/|$)/.test(stripped)) {
+    return {
+      checked: true,
+      ok: false,
+      reason: `Missing basePath prefix "${basePath}"`,
+    };
+  }
   const localPath = stripBasePath(stripped, basePath);
-  if (!localPath || !localPath.startsWith('/en')) return { checked: false, ok: true };
+  if (!localPath || !/^\/en(?:\/|$)/.test(localPath)) return { checked: false, ok: true };
 
   // Direct file match (e.g. static asset under /en/...)
   const cleanRel = localPath.replace(/^\/+/, '');
@@ -91,6 +103,117 @@ function resolveInternalHref(outDir, rawHref, basePath = '') {
 
   const htmlFile = resolveRouteToHtmlFile(outDir, localPath);
   return { checked: true, ok: Boolean(htmlFile), target: htmlFile };
+}
+
+/**
+ * Detects JS/React `undefined` rendering leaks without false-positiving on legitimate English
+ * engineering prose such as "leaving EN floating produces an undefined startup state".
+ */
+export function hasUndefinedRenderDefect(visibleHtml, visibleText) {
+  if (/>\s*undefined\s*</i.test(visibleHtml)) {
+    return true;
+  }
+  if (
+    /(?:[:=→·•|]|vs\.?)\s*undefined\b/i.test(visibleText) ||
+    /\bp\.undefined\b|\bundefined\s+undefined\b|\bundefined\/|\/undefined\b|\bundefined\s*[·|→–—]/i.test(
+      visibleText,
+    ) ||
+    /\bundefined\s*(?:V|mV|µV|uV|A|mA|µA|uA|nA|pA|Ω|ohm|kΩ|MΩ|Hz|kHz|MHz|GHz|µF|uF|nF|pF|µH|uH|nH|ns|µs|us|ms|°C|C\/W|dB|%|mW|W|V\/µs|V\/us|nV\/√Hz|±|\(p\.)(?:\b|[^A-Za-z])/.test(
+      visibleText,
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+const ALLOWED_NON_SITEMAP_HTML = new Set([
+  'index.html',
+  '404.html',
+  '404/index.html',
+  '_not-found.html',
+  '_not-found/index.html',
+]);
+
+const TEXT_AUDIT_EXTENSIONS = new Set([
+  '.html',
+  '.htm',
+  '.js',
+  '.mjs',
+  '.css',
+  '.json',
+  '.txt',
+  '.xml',
+  '.svg',
+  '.webmanifest',
+]);
+
+const LOCAL_PATH_LEAK_PATTERNS = [
+  { label: 'Windows Users path', re: /[A-Za-z]:[\\/]+Users[\\/]/ },
+  { label: 'Windows Program Files path', re: /[A-Za-z]:[\\/]+Program Files/i },
+  { label: 'macOS /Users path', re: /(?:file:\/\/|^|[\s"'`(=,:;[{])\/Users\/[A-Za-z0-9._-]+\// },
+  { label: 'Linux /home path', re: /(?:file:\/\/|^|[\s"'`(=,:;[{])\/home\/[A-Za-z0-9._-]+\// },
+];
+
+function walkAllFiles(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkAllFiles(full, acc);
+    } else if (entry.isFile()) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+function auditOutputTreeHygiene(outDir, authorizedHtmlFiles) {
+  const files = walkAllFiles(outDir);
+  const errors = [];
+  let htmlFilesChecked = 0;
+  let textFilesScanned = 0;
+
+  for (const fullPath of files) {
+    const relPosix = path.relative(outDir, fullPath).split(path.sep).join('/');
+    const lowerRel = relPosix.toLowerCase();
+    const ext = path.extname(lowerRel);
+
+    if (ext === '.mjs') {
+      errors.push(`Disallowed .mjs script in static output: ${relPosix}`);
+    }
+
+    if (ext === '.html' || ext === '.htm') {
+      htmlFilesChecked++;
+      const baseName = path.basename(lowerRel);
+      if (baseName.endsWith('check.html') || baseName.endsWith('_hover-test.html')) {
+        errors.push(`Disallowed test HTML file in static output: ${relPosix}`);
+      } else if (
+        !authorizedHtmlFiles.has(path.resolve(fullPath)) &&
+        !ALLOWED_NON_SITEMAP_HTML.has(relPosix)
+      ) {
+        errors.push(`Unauthorized HTML file not in sitemap/allowlist: ${relPosix}`);
+      }
+    }
+
+    if (TEXT_AUDIT_EXTENSIONS.has(ext)) {
+      textFilesScanned++;
+      const content = fs.readFileSync(fullPath, 'utf8');
+      for (const { label, re } of LOCAL_PATH_LEAK_PATTERNS) {
+        if (re.test(content)) {
+          errors.push(`Local filesystem path leak (${label}) in ${relPosix}`);
+        }
+      }
+    }
+  }
+
+  return {
+    pass: errors.length === 0,
+    files_scanned: files.length,
+    html_files_checked: htmlFilesChecked,
+    text_files_scanned: textFilesScanned,
+    errors,
+  };
 }
 
 function parseSitemapUrls(sitemapXml) {
@@ -379,7 +502,11 @@ function extractInternalHrefs(visibleHtml, basePath = '') {
   let m;
   while ((m = hrefRegex.exec(visibleHtml)) !== null) {
     const href = decodeBasicEntities(m[1].trim());
-    if (href.startsWith(enPrefix) || href.startsWith('/en')) {
+    const stripped = href.split('#')[0].split('?')[0];
+    if (
+      (basePath && (stripped === enPrefix || stripped.startsWith(`${enPrefix}/`))) ||
+      /^\/en(?:\/|$)/.test(stripped)
+    ) {
       hrefs.push(href);
     }
   }
@@ -484,6 +611,13 @@ export function runQaGate({
     gate5_internal_links: { pass: true, links_checked: 0, broken: [], errors: [] },
     gate6_vs_alphabetical_order: { pass: true, vs_checked: 0, errors: [] },
     gate7_part_svg_and_spec_rows: { pass: true, part_pages_checked: 0, errors: [] },
+    gate8_output_tree_hygiene: {
+      pass: true,
+      files_scanned: 0,
+      html_files_checked: 0,
+      text_files_scanned: 0,
+      errors: [],
+    },
   };
 
   // Gate 1: sitemap.xml exact canonical URL audit + robots.txt compliance
@@ -539,6 +673,7 @@ export function runQaGate({
   const partSlugSet = new Set((manifest.parts || []).map((p) => p.slug));
   const seenVsUnorderedPairs = new Map();
   const vsSlugsToCheck = new Set(collectDiskVsSlugs(outDir));
+  const authorizedHtmlFiles = new Set();
 
   for (const fullUrl of urlsToAudit) {
     let parsedUrl;
@@ -565,6 +700,9 @@ export function runQaGate({
       gates.gate2_html_resolution.errors.push(`Missing HTML file for ${routePath}`);
       continue;
     }
+    if (expectedSet.has(fullUrl)) {
+      authorizedHtmlFiles.add(path.resolve(htmlFile));
+    }
 
     const html = fs.readFileSync(htmlFile, 'utf8');
     if (html.trim().length < 200) {
@@ -579,8 +717,10 @@ export function runQaGate({
     if (/\bNaN\b/.test(visibleText)) {
       gates.gate3_clean_render_and_tables.errors.push(`${routePath}: Visible "NaN" detected`);
     }
-    if (/\bundefined\b/.test(visibleText)) {
-      gates.gate3_clean_render_and_tables.errors.push(`${routePath}: Visible "undefined" detected`);
+    if (hasUndefinedRenderDefect(visibleHtml, visibleText)) {
+      gates.gate3_clean_render_and_tables.errors.push(
+        `${routePath}: Rendered "undefined" defect detected`,
+      );
     }
     if (/\[object Object\]/.test(visibleText)) {
       gates.gate3_clean_render_and_tables.errors.push(`${routePath}: Visible "[object Object]" detected`);
@@ -633,7 +773,9 @@ export function runQaGate({
       gates.gate5_internal_links.links_checked++;
       const resolved = resolveInternalHref(outDir, href, basePath);
       if (resolved.checked && !resolved.ok) {
-        const entry = `${routePath} -> ${href}`;
+        const entry = resolved.reason
+          ? `${routePath} -> ${href} (${resolved.reason})`
+          : `${routePath} -> ${href}`;
         gates.gate5_internal_links.broken.push(entry);
         gates.gate5_internal_links.errors.push(`Broken internal link: ${entry}`);
       }
@@ -695,6 +837,9 @@ export function runQaGate({
     );
   }
 
+  // Gate 8: Full output directory tree hygiene (no stray/test HTML, no .mjs, no local path leaks)
+  gates.gate8_output_tree_hygiene = auditOutputTreeHygiene(outDir, authorizedHtmlFiles);
+
   // Finalize per-gate pass flags
   gates.gate2_html_resolution.pass = gates.gate2_html_resolution.errors.length === 0;
   gates.gate3_clean_render_and_tables.pass = gates.gate3_clean_render_and_tables.errors.length === 0;
@@ -703,6 +848,7 @@ export function runQaGate({
   gates.gate5_internal_links.pass = gates.gate5_internal_links.errors.length === 0;
   gates.gate6_vs_alphabetical_order.pass = gates.gate6_vs_alphabetical_order.errors.length === 0;
   gates.gate7_part_svg_and_spec_rows.pass = gates.gate7_part_svg_and_spec_rows.errors.length === 0;
+  gates.gate8_output_tree_hygiene.pass = gates.gate8_output_tree_hygiene.errors.length === 0;
 
   const allPassed = Object.values(gates).every((g) => g.pass);
   const totalErrors = Object.values(gates).reduce((sum, g) => sum + g.errors.length, 0);
@@ -781,13 +927,15 @@ if (
             internal_links_checked: report.gates.gate5_internal_links.links_checked,
             vs_checked: report.gates.gate6_vs_alphabetical_order.vs_checked,
             part_pages_checked: report.gates.gate7_part_svg_and_spec_rows.part_pages_checked,
+            tree_files_scanned: report.gates.gate8_output_tree_hygiene.files_scanned,
           },
           null,
           2,
         ),
       );
+      const gateCount = Object.keys(report.gates).length;
       console.log(
-        `\nOVERALL RESULT: ${report.passed ? 'ALL 7 QA GATES PASSED' : `FAILED (${report.total_errors} total error(s))`}`,
+        `\nOVERALL RESULT: ${report.passed ? `ALL ${gateCount} QA GATES PASSED` : `FAILED (${report.total_errors} total error(s))`}`,
       );
     }
 

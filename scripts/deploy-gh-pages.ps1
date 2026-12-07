@@ -28,7 +28,7 @@ $AltCount = if ($Manifest.page_budget.alt_pages) { [int]$Manifest.page_budget.al
 $VsCount = if ($Manifest.page_budget.vs_pages) { [int]$Manifest.page_budget.vs_pages } else { @($Manifest.vs_pairs).Count }
 $TotalPages = if ($Manifest.page_budget.total_en_pages) { [int]$Manifest.page_budget.total_en_pages } else { $PartCount + $AltCount + $VsCount }
 
-$TotalSteps = if ($PingIndexNow) { 6 } else { 5 }
+$TotalSteps = if ($PingIndexNow) { 7 } else { 6 }
 
 Write-Host "==> [1/$TotalSteps] Stage 2: Verify all $PartCount Golden Parts" -ForegroundColor Cyan
 npm run verify:schema
@@ -38,18 +38,22 @@ Write-Host "==> [2/$TotalSteps] Stage 3: Build $VsCount vs + $AltCount alt xrefs
 npm run build:xref
 if ($LASTEXITCODE -ne 0) { throw "Stage 3 xref build failed" }
 
-Write-Host "==> [3/$TotalSteps] Typecheck & Next.js ${TotalPages}p static export ($SiteUrl)" -ForegroundColor Cyan
+Write-Host "==> [3/$TotalSteps] Run full automated regression test suite" -ForegroundColor Cyan
+npm test
+if ($LASTEXITCODE -ne 0) { throw "Automated test suite failed" }
+
+Write-Host "==> [4/$TotalSteps] Typecheck & Next.js ${TotalPages}p static export ($SiteUrl)" -ForegroundColor Cyan
 Remove-Item -Recurse -Force "web/.next", "web/out" -ErrorAction SilentlyContinue
 npm --prefix web run typecheck
 if ($LASTEXITCODE -ne 0) { throw "TypeScript check failed" }
 npm run web:build
 if ($LASTEXITCODE -ne 0) { throw "Next.js build failed" }
 
-Write-Host "==> [4/$TotalSteps] Stage 5: Run all 7 automated QA gates (${TotalPages}p)" -ForegroundColor Cyan
+Write-Host "==> [5/$TotalSteps] Stage 5: Run all 8 automated QA gates (${TotalPages}p)" -ForegroundColor Cyan
 npm run qa:gate
 if ($LASTEXITCODE -ne 0) { throw "Stage 5 QA gate failed" }
 
-Write-Host "==> [5/$TotalSteps] Publish web/out to gh-pages branch" -ForegroundColor Cyan
+Write-Host "==> [6/$TotalSteps] Publish web/out to gh-pages branch" -ForegroundColor Cyan
 $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("pin2pin-ghpages-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
 New-Item -ItemType Directory -Path $TempDir | Out-Null
 try {
@@ -76,30 +80,13 @@ try {
 }
 
 if ($PingIndexNow) {
-  Write-Host "==> [6/$TotalSteps] Submitting sitemap URLs to IndexNow" -ForegroundColor Cyan
-  $SitemapFile = Join-Path $RepoRoot "web/out/sitemap.xml"
-  if ([string]::IsNullOrWhiteSpace($IndexNowKey)) {
-    Write-Warning "IndexNow skipped: pass -IndexNowKey or set `$env:INDEXNOW_KEY."
-  } elseif (-not (Test-Path $SitemapFile)) {
-    Write-Warning "IndexNow skipped: $SitemapFile not found."
-  } else {
-    $SiteUri = [System.Uri]$SiteUrl
-    $SitemapXml = Get-Content $SitemapFile -Raw -Encoding UTF8
-    $UrlList = @([regex]::Matches($SitemapXml, '<loc>\s*([^<\s]+)\s*</loc>') | ForEach-Object { $_.Groups[1].Value })
-    $KeyLocation = "$($SiteUrl.TrimEnd('/'))/$IndexNowKey.txt"
-    $Payload = @{
-      host = $SiteUri.Host
-      key = $IndexNowKey
-      keyLocation = $KeyLocation
-      urlList = $UrlList
-    } | ConvertTo-Json -Depth 4
-    try {
-      $Resp = Invoke-WebRequest -Uri "https://api.indexnow.org/indexnow" -Method Post -ContentType "application/json; charset=utf-8" -Body $Payload -UseBasicParsing
-      Write-Host "IndexNow accepted $($UrlList.Count) URLs (HTTP $($Resp.StatusCode))." -ForegroundColor Green
-    } catch {
-      Write-Warning "IndexNow ping returned an error: $($_.Exception.Message)"
-    }
+  Write-Host "==> [7/$TotalSteps] Submitting sitemap URLs to IndexNow" -ForegroundColor Cyan
+  $env:INDEXNOW_SITE_URL = $SiteUrl
+  if (-not [string]::IsNullOrWhiteSpace($IndexNowKey)) {
+    $env:INDEXNOW_KEY = $IndexNowKey
   }
+  npm run submit:indexnow
+  if ($LASTEXITCODE -ne 0) { Write-Warning "IndexNow submission exited with code $LASTEXITCODE" }
 }
 
 Write-Host "DONE: Deployed ${TotalPages}p ($PartCount parts, $VsCount vs) to $SiteUrl/en/ via gh-pages!" -ForegroundColor Green

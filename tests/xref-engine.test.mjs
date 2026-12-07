@@ -1,8 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { stripTypeScriptTypes } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VsComparisonSchema } from '../schemas/part-schema.v2.mjs';
 import {
   COMPATIBILITY_BADGES,
@@ -11,6 +13,7 @@ import {
   evaluateCompatibility,
   evaluateReplacement,
   normalizeVsPair,
+  runXrefEngine,
 } from '../pipeline/stage3_xref_engine.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,17 +26,32 @@ function clone(obj) {
   return structuredClone(obj);
 }
 
+async function loadWebXrefClient() {
+  const tsPath = path.join(ROOT_DIR, 'web', 'src', 'lib', 'xref-client.ts');
+  const coreUrl = pathToFileURL(path.join(ROOT_DIR, 'web', 'src', 'lib', 'xref-core.mjs')).href;
+  const tsSource = fs.readFileSync(tsPath, 'utf8');
+  const jsSource = stripTypeScriptTypes(tsSource, { mode: 'strip' }).replace(
+    /['"]\.\/xref-core\.mjs['"]/g,
+    JSON.stringify(coreUrl),
+  );
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(jsSource, 'utf8').toString('base64')}`;
+  return import(dataUrl);
+}
+
 // Verified Golden Parts from data/parts/
 const AP7313_SAG = loadPart('data/parts/ldo-a/ap7313-33sag-7.json');
 const AP7313_SRG = loadPart('data/parts/ldo-a/ap7313-33srg-7.json');
 const AMS1117 = loadPart('data/parts/ldo-b/ams1117-3-3.json');
 const LM2937 = loadPart('data/parts/ldo-b/lm2937imp-3-3-nopb.json');
+const LM1117_ADJ = loadPart('data/parts/wave2b-expand/lm1117impx-adj-nopb.json');
 const TPS54302 = loadPart('data/parts/dcdc/tps54302ddcr.json');
 const TPS563201 = loadPart('data/parts/dcdc/tps563201ddcr.json');
 const LM358 = loadPart('data/parts/opamp/lm358dr.json');
 const LM393 = loadPart('data/parts/opamp/lm393dr.json');
 const TLV74333P = loadPart('data/parts/wave2b-ldo/tlv74333pdbvr.json');
 const TPS7A2033P = loadPart('data/parts/ldo-a/tps7a2033pdbvr.json');
+const TPS7A0233P = loadPart('data/parts/ldo-a/tps7a0233pdbvr.json');
+const TPS7A0333P = loadPart('data/parts/wave5a-ldo/tps7a0333pdbvr.json');
 
 describe('Stage 3: Cross-Reference Compatibility Engine', () => {
   it('catches SOT-23-3 pin reversal (AP7313-33SAG-7 vs AP7313-33SRG-7) as Level 3', () => {
@@ -108,6 +126,81 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     assert.deepEqual(checkVsInvariants(TPS54302, TPS563201, vsDoc), []);
   });
 
+  it('demotes adjustable LDO pairs when Vref differs >2% and flags ADJ pin CAUTION', () => {
+    const adjA = clone(LM1117_ADJ);
+    const adjB = clone(LM1117_ADJ);
+    adjB.slug = 'lm1117impx-adj-lowref';
+    adjB.opn = 'LM1117IMPX-ADJ-LOWREF';
+    // 1.25 V vs 0.80 V (>2% Vref difference)
+    adjB.specs.vout_v.value = 0.8;
+
+    const mismatchRes = evaluateCompatibility(adjA, adjB);
+    assert.equal(mismatchRes.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.ok(
+      mismatchRes.level2Reasons.some((r) => /Vref/i.test(r)),
+      `Expected Vref level2Reason, got: ${mismatchRes.level2Reasons.join('; ')}`,
+    );
+    assert.ok(
+      mismatchRes.swap_risks.some((r) => /VREF MISMATCH \(ADJUSTABLE LDO\)/i.test(r)),
+      `Expected VREF MISMATCH warning, got: ${mismatchRes.swap_risks.join(' | ')}`,
+    );
+    const adjPin = mismatchRes.pin_diff.find((p) => p.part_a_role === 'ADJ');
+    assert.ok(adjPin, 'Expected ADJ pin in pin_diff');
+    assert.equal(adjPin.status, 'CAUTION');
+
+    // Symmetric check (B vs A)
+    const revRes = evaluateCompatibility(adjB, adjA);
+    assert.equal(revRes.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.equal(revRes.pin_diff.find((p) => p.part_a_role === 'ADJ')?.status, 'CAUTION');
+
+    // Within <=2% tolerance (1.25 V vs 1.26 V = 0.8% diff) stays Level 1 and ADJ pin stays MATCH
+    const adjClose = clone(LM1117_ADJ);
+    adjClose.slug = 'lm1117impx-adj-close';
+    adjClose.opn = 'LM1117IMPX-ADJ-CLOSE';
+    adjClose.specs.vout_v.value = 1.26;
+
+    const closeRes = evaluateCompatibility(adjA, adjClose);
+    assert.equal(closeRes.compatibility_level, 'LEVEL_1_CANDIDATE_DROP_IN');
+    assert.equal(closeRes.pin_diff.find((p) => p.part_a_role === 'ADJ')?.status, 'MATCH');
+  });
+
+  it('demotes pairs with EN abs-max cliff (< counterpart Vin,max or >=15% drop) while keeping single-sided safe case as warning', () => {
+    // 1. Real pair: TLV74333P (en_abs_max_v=5.8V) vs TPS7A2033P (vin_max_v=6.0V, en_abs_max_v=null)
+    // 5.8V < 6.0V => must demote to Level 2 in BOTH directions
+    const realAB = evaluateCompatibility(TLV74333P, TPS7A2033P);
+    const realBA = evaluateCompatibility(TPS7A2033P, TLV74333P);
+    assert.equal(realAB.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.equal(realBA.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.ok(realAB.level2Reasons.some((r) => /EN abs max/i.test(r)));
+    assert.ok(realAB.swap_risks.some((r) => /CRITICAL EN ABS MAX CLIFF/i.test(r)));
+
+    // 2. Both sides specify en_abs_max_v >= Vin,max, but one drops >=15% (10V vs 6.5V = 35% drop)
+    const highEn = clone(TPS7A0333P);
+    const lowEn = clone(TPS7A0333P);
+    lowEn.slug = 'tps7a0333-low-en';
+    lowEn.opn = 'TPS7A0333-LOW-EN';
+    highEn.specs.en_abs_max_v = { value: 10.0, page: 4 };
+    lowEn.specs.en_abs_max_v = { value: 6.5, page: 4 };
+
+    const dropRes = evaluateCompatibility(highEn, lowEn);
+    assert.equal(dropRes.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.ok(dropRes.level2Reasons.some((r) => /EN abs max/i.test(r)));
+    assert.ok(dropRes.swap_risks.some((r) => /CRITICAL EN ABS MAX CLIFF/i.test(r)));
+
+    // Directional replacement: downgrading EN ceiling demotes to L2; upgrading EN ceiling stays L1
+    assert.equal(evaluateReplacement(highEn, lowEn).compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
+    assert.equal(evaluateReplacement(lowEn, highEn).compatibility_level, 'LEVEL_1_CANDIDATE_DROP_IN');
+
+    // 3. Single-sided safe case (TPS7A0233P vin_max=6.0, en=null vs TPS7A0333P en_abs_max=6.5 >= 6.0)
+    // stays Level 1 while preserving CAUTION EN ABS MAX warning
+    const singleSafe = evaluateCompatibility(TPS7A0233P, TPS7A0333P);
+    assert.equal(singleSafe.compatibility_level, 'LEVEL_1_CANDIDATE_DROP_IN');
+    assert.ok(
+      singleSafe.swap_risks.some((r) => /CAUTION EN ABS MAX/i.test(r)),
+      `Expected CAUTION EN ABS MAX warning, got: ${singleSafe.swap_risks.join(' | ')}`,
+    );
+  });
+
   it('blocks Op-Amp vs Comparator swap (LM358DR vs LM393DR) as Level 3 with pinout_exact_match=false', () => {
     const res = evaluateCompatibility(LM358, LM393);
     assert.equal(res.package_match, true);
@@ -155,7 +248,7 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
 
   it('enforces strict Level 1 Candidate Drop-In gating (AUD-02 / AUD-04)', () => {
     // 1. Real verified Level 1 Candidate Drop-In pair
-    const l1Res = evaluateCompatibility(TLV74333P, TPS7A2033P);
+    const l1Res = evaluateCompatibility(TPS7A0233P, TPS7A0333P);
     assert.equal(l1Res.compatibility_level, 'LEVEL_1_CANDIDATE_DROP_IN');
     assert.equal(l1Res.package_match, true);
     assert.equal(l1Res.pinout_exact_match, true);
@@ -163,10 +256,10 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     assert.match(l1Res.compatibility_badge, /Candidate Drop-In.*Verify Datasheet Before Production/);
 
     // 2. Footprint-compatible but different package code (SOT-23-5 vs TSOT-23-5) MUST NOT be Level 1
-    const sotPart = clone(TLV74333P);
-    const tsotPart = clone(TLV74333P);
-    tsotPart.slug = 'tlv74333p-tsot';
-    tsotPart.opn = 'TLV74333P-TSOT';
+    const sotPart = clone(TPS7A0233P);
+    const tsotPart = clone(TPS7A0233P);
+    tsotPart.slug = 'tps7a0233p-tsot';
+    tsotPart.opn = 'TPS7A0233P-TSOT';
     tsotPart.package.code = 'TSOT-23-5';
     const pkgGateRes = evaluateCompatibility(sotPart, tsotPart);
     assert.equal(pkgGateRes.package_match, false);
@@ -174,10 +267,10 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     assert.equal(pkgGateRes.compatibility_level, 'LEVEL_2_TUNING_REQUIRED');
 
     // 3. LDO Pin 4 NC vs BYPASS MUST NOT be Level 1
-    const ncPart = clone(TLV74333P);
-    const bypassPart = clone(TLV74333P);
-    bypassPart.slug = 'tlv74333p-bypass';
-    bypassPart.opn = 'TLV74333P-BYPASS';
+    const ncPart = clone(TPS7A0233P);
+    const bypassPart = clone(TPS7A0233P);
+    bypassPart.slug = 'tps7a0233p-bypass';
+    bypassPart.opn = 'TPS7A0233P-BYPASS';
     const p4 = bypassPart.package.pinout.find((p) => p.pin === 4);
     assert.ok(p4, 'Expected Pin 4 on SOT-23-5 LDO');
     p4.role = p4.role === 'NC' ? 'BYPASS' : 'NC';
@@ -187,10 +280,10 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     assert.equal(pin4Res.pinout_exact_match, false);
 
     // 4. Directional replacement: upgrade stays L1, >=20% Iout downgrade drops to L2
-    const target = clone(TLV74333P);
-    const upgrade = clone(TLV74333P);
-    upgrade.slug = 'tlv74333p-upgrade';
-    upgrade.opn = 'TLV74333P-UPGRADE';
+    const target = clone(TPS7A0233P);
+    const upgrade = clone(TPS7A0233P);
+    upgrade.slug = 'tps7a0233p-upgrade';
+    upgrade.opn = 'TPS7A0233P-UPGRADE';
     upgrade.specs.iout_max_ma.value = target.specs.iout_max_ma.value * 2;
     assert.equal(
       evaluateReplacement(target, upgrade).compatibility_level,
@@ -201,7 +294,157 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
       'LEVEL_2_TUNING_REQUIRED',
     );
 
-    // 5. Cross-category comparison throws
+    // 5. Cross-category comparison throws in Stage 3
     assert.throws(() => evaluateCompatibility(AP7313_SAG, TPS54302), /Cross-category/i);
+  });
+
+  it('maintains 100% Stage 3 vs Web Client parity and A<->B symmetry across all 350 generated VS pairs', async () => {
+    const { comparePartsClient } = await loadWebXrefClient();
+
+    // Load all 136 parts by slug
+    const partsRoot = path.join(ROOT_DIR, 'data', 'parts');
+    const partBySlug = new Map();
+    const walkParts = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walkParts(full);
+        else if (entry.isFile() && entry.name.endsWith('.json')) {
+          const part = JSON.parse(fs.readFileSync(full, 'utf8'));
+          partBySlug.set(part.slug, part);
+        }
+      }
+    };
+    walkParts(partsRoot);
+
+    const vsDir = path.join(ROOT_DIR, 'data', 'generated', 'vs');
+    const vsFiles = fs.readdirSync(vsDir).filter((f) => f.endsWith('.json')).sort();
+    assert.equal(vsFiles.length, 350, `Expected 350 generated VS pairs, found ${vsFiles.length}`);
+
+    const mismatches = [];
+    for (const file of vsFiles) {
+      const vsDoc = JSON.parse(fs.readFileSync(path.join(vsDir, file), 'utf8'));
+      const partA = partBySlug.get(vsDoc.part_a_slug);
+      const partB = partBySlug.get(vsDoc.part_b_slug);
+      assert.ok(partA && partB, `Missing part JSON for ${vsDoc.slug}`);
+
+      const webAB = comparePartsClient(partA, partB);
+      const webBA = comparePartsClient(partB, partA);
+
+      if (webAB.compatibilityLevel !== vsDoc.compatibility_level) {
+        mismatches.push(
+          `${vsDoc.slug}: level drift Stage3=${vsDoc.compatibility_level} vs Web=${webAB.compatibilityLevel}`,
+        );
+      }
+      if (webAB.packageMatch !== vsDoc.package_match) {
+        mismatches.push(`${vsDoc.slug}: packageMatch drift`);
+      }
+      if (webAB.pinoutExactMatch !== vsDoc.pinout_exact_match) {
+        mismatches.push(`${vsDoc.slug}: pinoutExactMatch drift`);
+      }
+      if (webAB.exposedPadMatch !== vsDoc.exposed_pad_match) {
+        mismatches.push(`${vsDoc.slug}: exposedPadMatch drift`);
+      }
+      if (webAB.pinDiff.length !== vsDoc.pin_diff.length) {
+        mismatches.push(`${vsDoc.slug}: pinDiff length drift`);
+      } else {
+        for (let i = 0; i < vsDoc.pin_diff.length; i++) {
+          if (webAB.pinDiff[i].status !== vsDoc.pin_diff[i].status) {
+            mismatches.push(
+              `${vsDoc.slug} pin ${vsDoc.pin_diff[i].pin}: status Stage3=${vsDoc.pin_diff[i].status} vs Web=${webAB.pinDiff[i].status}`,
+            );
+          }
+        }
+      }
+
+      // Strict A<->B symmetry on web client
+      if (
+        webAB.compatibilityLevel !== webBA.compatibilityLevel ||
+        webAB.packageMatch !== webBA.packageMatch ||
+        webAB.pinoutExactMatch !== webBA.pinoutExactMatch ||
+        webAB.exposedPadMatch !== webBA.exposedPadMatch ||
+        webAB.pinDiff.length !== webBA.pinDiff.length
+      ) {
+        mismatches.push(
+          `${vsDoc.slug}: A<->B asymmetry AB=${webAB.compatibilityLevel} vs BA=${webBA.compatibilityLevel}`,
+        );
+      } else {
+        for (let i = 0; i < webAB.pinDiff.length; i++) {
+          if (webAB.pinDiff[i].status !== webBA.pinDiff[i].status) {
+            mismatches.push(
+              `${vsDoc.slug} pin ${webAB.pinDiff[i].pin}: A<->B pin status asymmetry`,
+            );
+          }
+        }
+      }
+    }
+
+    assert.deepEqual(
+      mismatches,
+      [],
+      `Found ${mismatches.length} Stage3/Web parity or symmetry violation(s):\n  - ${mismatches.slice(0, 15).join('\n  - ')}`,
+    );
+  });
+
+  it('enforces bidirectional disk<->manifest parity and leaves prior outDir intact on Stage 3 failure', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pin2pin-stage3-test-'));
+    try {
+      const partsDir = path.join(tmp, 'parts');
+      const outDir = path.join(tmp, 'generated');
+      fs.mkdirSync(partsDir, { recursive: true });
+      fs.mkdirSync(outDir, { recursive: true });
+
+      const sentinelPath = path.join(outDir, 'sentinel.txt');
+      fs.writeFileSync(sentinelPath, 'prior-good-output', 'utf8');
+
+      const fixtureParts = [TPS7A0233P, TPS7A0333P, TLV74333P, TPS7A2033P];
+      for (const p of fixtureParts) {
+        fs.writeFileSync(path.join(partsDir, `${p.slug}.json`), JSON.stringify(p));
+      }
+
+      // Put 4 parts on disk, but manifest only lists 3 -> unlisted disk part MUST fail Stage 3
+      const manifestPath = path.join(tmp, 'manifest.json');
+      fs.writeFileSync(
+        manifestPath,
+        JSON.stringify({
+          parts: fixtureParts.slice(0, 3).map((p) => ({ slug: p.slug, opn: p.opn, category: 'ldo' })),
+          vs_pairs: [],
+        }),
+      );
+
+      assert.throws(
+        () => runXrefEngine({ partsDir, manifestPath, outDir }),
+        /not listed in manifest|unlisted/i,
+      );
+      // Existing outDir must remain untouched (no partial overwrite)
+      assert.equal(fs.readFileSync(sentinelPath, 'utf8'), 'prior-good-output');
+
+      // Now align manifest with all 4 parts -> atomic swap succeeds and replaces sentinel
+      fs.writeFileSync(
+        manifestPath,
+        JSON.stringify({
+          parts: fixtureParts.map((p) => ({ slug: p.slug, opn: p.opn, category: 'ldo' })),
+          vs_pairs: [
+            {
+              slug: `${TPS7A0233P.slug}-vs-${TPS7A0333P.slug}`,
+              part_a: TPS7A0233P.slug,
+              part_b: TPS7A0333P.slug,
+              category: 'ldo',
+            },
+          ],
+        }),
+      );
+
+      const summary = runXrefEngine({ partsDir, manifestPath, outDir });
+      assert.equal(summary.counts.parts_verified, 4);
+      assert.equal(summary.counts.vs_comparisons, 1);
+      assert.equal(summary.counts.alt_hubs, 4);
+      assert.equal(fs.existsSync(sentinelPath), false);
+      assert.equal(
+        fs.existsSync(path.join(outDir, 'vs', `${TPS7A0233P.slug}-vs-${TPS7A0333P.slug}.json`)),
+        true,
+      );
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

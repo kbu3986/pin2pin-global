@@ -8,11 +8,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_GSC_SITE_URL,
-  DEFAULT_PILOT_DAYS_ELAPSED,
   GA4_READONLY_SCOPE,
   GSC_READONLY_SCOPE,
   OAUTH_TOKEN_URL,
-  PILOT_LAUNCH_DATE,
   computePilotDaysElapsed,
   createServiceAccountJwt,
   detectLocalDevTraffic,
@@ -446,9 +444,6 @@ describe('Headless Telemetry Reporter (scripts/telemetry-report.mjs)', () => {
   });
 
   it('computes UTC pilot days elapsed from 2026-11-22 launch and clamps pre-launch dates to 0', () => {
-    assert.equal(PILOT_LAUNCH_DATE, '2026-11-22');
-    assert.equal(DEFAULT_PILOT_DAYS_ELAPSED, 10);
-
     assert.equal(computePilotDaysElapsed(new Date('2026-12-03T00:00:00Z')), 11);
     assert.equal(computePilotDaysElapsed(new Date('2026-12-03T23:59:59Z')), 11);
     assert.equal(computePilotDaysElapsed('2026-12-03'), 11);

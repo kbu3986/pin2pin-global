@@ -4,7 +4,7 @@
   "target_slug": "tps5430ddar",
   "target_opn": "TPS5430DDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS5430DDAR (Texas Instruments, SOIC-8E, buck): evaluated 41 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS5430DDAR (Texas Instruments, SOIC-8E, buck): evaluated 41 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps5450ddar",
@@ -12,10 +12,10 @@
       "manufacturer": "Texas Instruments",
       "package_code": "SOIC-8E",
       "lifecycle_status": "NRND",
-      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
-      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
       "tier_tag": "Lifecycle Warning (EOL/NRND)",
-      "score": 77,
+      "score": 53,
       "key_advantage": "Higher Iout rating (5000 mA vs 3000 mA)",
       "key_tradeoff": "[NRND] Not recommended for new production designs; Higher Iq (3000 µA vs 2000 µA)",
       "vs_slug": "tps5430ddar-vs-tps5450ddar"

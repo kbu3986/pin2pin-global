@@ -179,7 +179,7 @@ export const DatasheetMetaSchema = z.object({
     'VISION_PRIMARY',
     'UNSUPPORTED_SCAN',
   ]),
-  page_count: z.number().int().min(1),
+  page_count: z.number().int().min(1).max(999),
 });
 
 export const TempGradeSchema = z.object({

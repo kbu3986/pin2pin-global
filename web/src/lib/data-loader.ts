@@ -8,7 +8,6 @@ import type {
   GoldenPartV2,
   PartCategory,
   PilotManifest,
-  SearchIndexItem,
   SiteConfig,
   ToolEntry,
   VsDirectoryItem,
@@ -16,13 +15,6 @@ import type {
   TrustSlug,
   VsComparisonV2,
 } from '@/types/schema';
-import {
-  MOCK_SMOKE_ALT,
-  MOCK_SMOKE_GUIDES,
-  MOCK_SMOKE_PARTS,
-  MOCK_SMOKE_TRUST,
-  MOCK_SMOKE_VS,
-} from '@/lib/mock-fallback';
 import {
   GUIDES_HUB_HREF,
   SITE_TOOLS,
@@ -73,11 +65,6 @@ let cachedAltHubs: AltHubV2[] | null = null;
 let cachedVsComparisons: VsComparisonV2[] | null = null;
 let cachedGuides: EngineeringGuide[] | null = null;
 let cachedTrustDocs: TrustPageDoc[] | null = null;
-let warnedMockParts = false;
-let warnedMockAlt = false;
-let warnedMockVs = false;
-let warnedMockGuides = false;
-let warnedMockTrust = false;
 
 export function getSiteConfig(): SiteConfig {
   if (!cachedSiteConfig) {
@@ -100,31 +87,57 @@ export function getSiteConfig(): SiteConfig {
 
 export function getPilotManifest(): PilotManifest {
   if (!cachedManifest) {
-    cachedManifest = readJsonFile<PilotManifest>(
-      path.join(REPO_ROOT, 'data', 'pilot-manifest.json'),
-    );
+    const manifestPath = path.join(REPO_ROOT, 'data', 'pilot-manifest.json');
+    if (!fs.existsSync(manifestPath)) {
+      throw new Error(`[Pin2Pin] Missing pilot manifest at ${manifestPath}.`);
+    }
+    cachedManifest = readJsonFile<PilotManifest>(manifestPath);
   }
   return cachedManifest;
 }
 
 export function getAllParts(): GoldenPartV2[] {
   if (cachedParts) return cachedParts;
+  const manifest = getPilotManifest();
+  const allowedSlugs = new Set(manifest.parts.map((p) => p.slug));
   const partsDir = path.join(REPO_ROOT, 'data', 'parts');
   const files = collectJsonFiles(partsDir);
-  if (files.length > 0) {
-    cachedParts = files
-      .map((f) => readJsonFile<GoldenPartV2>(f))
-      .filter((p) => p && typeof p.slug === 'string' && p.schema_version === '2.0.0')
-      .sort((a, b) => a.opn.localeCompare(b.opn));
-    return cachedParts;
-  }
-  if (!warnedMockParts) {
-    warnedMockParts = true;
-    console.warn(
-      `[Pin2Pin] DEV SMOKE FALLBACK: No real part JSON files found in ${partsDir}. Using ${MOCK_SMOKE_PARTS.length} built-in sample parts strictly for local smoke build.`,
+  if (files.length === 0) {
+    throw new Error(
+      `[Pin2Pin] No verified part JSON files found in ${partsDir}. Refusing to build with empty or mock data.`,
     );
   }
-  cachedParts = MOCK_SMOKE_PARTS;
+
+  const bySlug = new Map<string, GoldenPartV2>();
+  for (const file of files) {
+    const part = readJsonFile<GoldenPartV2>(file);
+    if (!part || typeof part.slug !== 'string' || part.schema_version !== '2.0.0') {
+      throw new Error(`[Pin2Pin] Invalid GoldenPartV2 JSON at ${file}.`);
+    }
+    if (!allowedSlugs.has(part.slug)) {
+      continue;
+    }
+    if (part.datasheet?.parse_source_mode === 'UNSUPPORTED_SCAN') {
+      throw new Error(
+        `[Pin2Pin] Refusing to publish UNSUPPORTED_SCAN datasheet part "${part.slug}" (${file}).`,
+      );
+    }
+    if (bySlug.has(part.slug)) {
+      throw new Error(`[Pin2Pin] Duplicate part slug "${part.slug}" detected in ${partsDir}.`);
+    }
+    bySlug.set(part.slug, part);
+  }
+
+  const missingSlugs = manifest.parts
+    .map((m) => m.slug)
+    .filter((slug) => !bySlug.has(slug));
+  if (missingSlugs.length > 0) {
+    throw new Error(
+      `[Pin2Pin] Manifest/disk mismatch: ${missingSlugs.length} part(s) listed in pilot-manifest.json are missing under ${partsDir}: ${missingSlugs.slice(0, 8).join(', ')}`,
+    );
+  }
+
+  cachedParts = Array.from(bySlug.values()).sort((a, b) => a.opn.localeCompare(b.opn));
   return cachedParts;
 }
 
@@ -134,22 +147,38 @@ export function getPartBySlug(slug: string): GoldenPartV2 | null {
 
 export function getAllAltHubs(): AltHubV2[] {
   if (cachedAltHubs) return cachedAltHubs;
+  const manifest = getPilotManifest();
+  const allowedTargets = new Set(manifest.parts.map((p) => p.slug));
   const altDir = path.join(REPO_ROOT, 'data', 'generated', 'alt');
   const files = collectJsonFiles(altDir);
-  if (files.length > 0) {
-    cachedAltHubs = files
-      .map((f) => readJsonFile<AltHubV2>(f))
-      .filter((a) => a && typeof a.slug === 'string' && a.schema_version === '2.0.0')
-      .sort((a, b) => a.slug.localeCompare(b.slug));
-    return cachedAltHubs;
-  }
-  if (!warnedMockAlt) {
-    warnedMockAlt = true;
-    console.warn(
-      `[Pin2Pin] DEV SMOKE FALLBACK: No real alt JSON files found in ${altDir}. Using ${MOCK_SMOKE_ALT.length} built-in sample alt hub strictly for local smoke build.`,
+  if (files.length === 0) {
+    throw new Error(
+      `[Pin2Pin] No generated alt hub JSON files found in ${altDir}. Run "npm run build:xref" first.`,
     );
   }
-  cachedAltHubs = MOCK_SMOKE_ALT;
+
+  const byTarget = new Map<string, AltHubV2>();
+  for (const file of files) {
+    const alt = readJsonFile<AltHubV2>(file);
+    if (!alt || typeof alt.slug !== 'string' || alt.schema_version !== '2.0.0') {
+      throw new Error(`[Pin2Pin] Invalid AltHubV2 JSON at ${file}.`);
+    }
+    if (!allowedTargets.has(alt.target_slug)) {
+      continue;
+    }
+    byTarget.set(alt.target_slug, alt);
+  }
+
+  const missingTargets = manifest.parts
+    .map((m) => m.slug)
+    .filter((slug) => !byTarget.has(slug));
+  if (missingTargets.length > 0) {
+    throw new Error(
+      `[Pin2Pin] Missing ${missingTargets.length} generated alt hub(s) under ${altDir}: ${missingTargets.slice(0, 8).join(', ')}. Run "npm run build:xref".`,
+    );
+  }
+
+  cachedAltHubs = Array.from(byTarget.values()).sort((a, b) => a.slug.localeCompare(b.slug));
   return cachedAltHubs;
 }
 
@@ -159,22 +188,38 @@ export function getAltHubBySlug(slug: string): AltHubV2 | null {
 
 export function getAllVsComparisons(): VsComparisonV2[] {
   if (cachedVsComparisons) return cachedVsComparisons;
+  const manifest = getPilotManifest();
+  const allowedVsSlugs = new Set(manifest.vs_pairs.map((v) => v.slug));
   const vsDir = path.join(REPO_ROOT, 'data', 'generated', 'vs');
   const files = collectJsonFiles(vsDir);
-  if (files.length > 0) {
-    cachedVsComparisons = files
-      .map((f) => readJsonFile<VsComparisonV2>(f))
-      .filter((v) => v && typeof v.slug === 'string' && v.schema_version === '2.0.0')
-      .sort((a, b) => a.slug.localeCompare(b.slug));
-    return cachedVsComparisons;
-  }
-  if (!warnedMockVs) {
-    warnedMockVs = true;
-    console.warn(
-      `[Pin2Pin] DEV SMOKE FALLBACK: No real vs JSON files found in ${vsDir}. Using ${MOCK_SMOKE_VS.length} built-in sample comparison strictly for local smoke build.`,
+  if (files.length === 0) {
+    throw new Error(
+      `[Pin2Pin] No generated VS comparison JSON files found in ${vsDir}. Run "npm run build:xref" first.`,
     );
   }
-  cachedVsComparisons = MOCK_SMOKE_VS;
+
+  const bySlug = new Map<string, VsComparisonV2>();
+  for (const file of files) {
+    const vs = readJsonFile<VsComparisonV2>(file);
+    if (!vs || typeof vs.slug !== 'string' || vs.schema_version !== '2.0.0') {
+      throw new Error(`[Pin2Pin] Invalid VsComparisonV2 JSON at ${file}.`);
+    }
+    if (!allowedVsSlugs.has(vs.slug)) {
+      continue;
+    }
+    bySlug.set(vs.slug, vs);
+  }
+
+  const missingVs = manifest.vs_pairs
+    .map((v) => v.slug)
+    .filter((slug) => !bySlug.has(slug));
+  if (missingVs.length > 0) {
+    throw new Error(
+      `[Pin2Pin] Missing ${missingVs.length} generated VS comparison(s) under ${vsDir}: ${missingVs.slice(0, 8).join(', ')}. Run "npm run build:xref".`,
+    );
+  }
+
+  cachedVsComparisons = Array.from(bySlug.values()).sort((a, b) => a.slug.localeCompare(b.slug));
   return cachedVsComparisons;
 }
 
@@ -190,29 +235,36 @@ export function getVsComparisonsForPart(partSlug: string): VsComparisonV2[] {
 
 export function getAllGuides(): EngineeringGuide[] {
   if (cachedGuides) return cachedGuides;
+  const manifestOrder = getPilotManifest().static_routes.guides.map((r) =>
+    r.replace(/^\/en\/guides\//, ''),
+  );
+  const allowedGuideSlugs = new Set(manifestOrder);
   const guidesDir = path.join(REPO_ROOT, 'data', 'guides');
   const files = collectJsonFiles(guidesDir);
-  if (files.length > 0) {
-    const manifestOrder = getPilotManifest().static_routes.guides.map((r) =>
-      r.replace(/^\/en\/guides\//, ''),
-    );
-    cachedGuides = files
-      .map((f) => readJsonFile<EngineeringGuide>(f))
-      .filter((g) => g && typeof g.slug === 'string')
-      .sort((a, b) => {
-        const ia = manifestOrder.indexOf(a.slug);
-        const ib = manifestOrder.indexOf(b.slug);
-        return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-      });
-    return cachedGuides;
+  if (files.length === 0) {
+    throw new Error(`[Pin2Pin] No engineering guide JSON files found in ${guidesDir}.`);
   }
-  if (!warnedMockGuides) {
-    warnedMockGuides = true;
-    console.warn(
-      `[Pin2Pin] DEV SMOKE FALLBACK: No real guide JSON files found in ${guidesDir}. Using ${MOCK_SMOKE_GUIDES.length} built-in sample guides strictly for local smoke build.`,
+
+  const bySlug = new Map<string, EngineeringGuide>();
+  for (const file of files) {
+    const guide = readJsonFile<EngineeringGuide>(file);
+    if (!guide || typeof guide.slug !== 'string') {
+      throw new Error(`[Pin2Pin] Invalid EngineeringGuide JSON at ${file}.`);
+    }
+    if (!allowedGuideSlugs.has(guide.slug)) {
+      continue;
+    }
+    bySlug.set(guide.slug, guide);
+  }
+
+  const missingGuides = manifestOrder.filter((slug) => !bySlug.has(slug));
+  if (missingGuides.length > 0) {
+    throw new Error(
+      `[Pin2Pin] Missing ${missingGuides.length} guide(s) listed in pilot-manifest.json: ${missingGuides.join(', ')}`,
     );
   }
-  cachedGuides = MOCK_SMOKE_GUIDES;
+
+  cachedGuides = manifestOrder.map((slug) => bySlug.get(slug) as EngineeringGuide);
   return cachedGuides;
 }
 
@@ -222,28 +274,45 @@ export function getGuideBySlug(slug: string): EngineeringGuide | null {
 
 export function getAllTrustDocs(): TrustPageDoc[] {
   if (cachedTrustDocs) return cachedTrustDocs;
+  const manifestTrustSlugs = getPilotManifest().static_routes.trust_pages.map((r) =>
+    r.replace(/^\/en\//, ''),
+  );
+  const allowedTrustSlugs = new Set(manifestTrustSlugs);
   const trustDir = path.join(REPO_ROOT, 'data', 'trust');
   const files = collectJsonFiles(trustDir);
-  if (files.length > 0) {
-    cachedTrustDocs = files
-      .map((f) => readJsonFile<TrustPageDoc>(f))
-      .filter((t) => t && typeof t.slug === 'string');
-    return cachedTrustDocs;
+  if (files.length === 0) {
+    throw new Error(`[Pin2Pin] No trust page JSON files found in ${trustDir}.`);
   }
-  if (!warnedMockTrust) {
-    warnedMockTrust = true;
-    console.warn(
-      `[Pin2Pin] DEV SMOKE FALLBACK: No real trust JSON files found in ${trustDir}. Using ${MOCK_SMOKE_TRUST.length} built-in sample trust pages strictly for local smoke build.`,
+
+  const bySlug = new Map<string, TrustPageDoc>();
+  for (const file of files) {
+    const doc = readJsonFile<TrustPageDoc>(file);
+    if (!doc || typeof doc.slug !== 'string') {
+      throw new Error(`[Pin2Pin] Invalid TrustPageDoc JSON at ${file}.`);
+    }
+    if (!allowedTrustSlugs.has(doc.slug)) {
+      continue;
+    }
+    bySlug.set(doc.slug, doc);
+  }
+
+  const missingTrust = manifestTrustSlugs.filter((slug) => !bySlug.has(slug));
+  if (missingTrust.length > 0) {
+    throw new Error(
+      `[Pin2Pin] Missing ${missingTrust.length} trust doc(s) listed in pilot-manifest.json: ${missingTrust.join(', ')}`,
     );
   }
-  cachedTrustDocs = MOCK_SMOKE_TRUST;
+
+  cachedTrustDocs = manifestTrustSlugs.map((slug) => bySlug.get(slug) as TrustPageDoc);
   return cachedTrustDocs;
 }
 
 export function getTrustDocBySlug(slug: TrustSlug): TrustPageDoc {
   const found = getAllTrustDocs().find((t) => t.slug === slug);
-  if (found) return found;
-  return MOCK_SMOKE_TRUST.find((t) => t.slug === slug) ?? MOCK_SMOKE_TRUST[0];
+  if (!found) {
+    throw new Error(`[Pin2Pin] Missing required trust document for slug "${slug}".`);
+  }
+  return found;
 }
 
 export function getCatalogRows(): CatalogPartRow[] {
@@ -271,8 +340,8 @@ export function getCatalogRows(): CatalogPartRow[] {
         ceramic_cap_stable: p.specs.ceramic_cap_stable,
         highlight_metric: `${fmtNum(p.specs.vout_v.value, 2)}V · Vdo ${fmtNum(p.specs.dropout_typ_mv.value, 0)}mV`,
         has_alt_page: altSlugSet.has(p.slug),
-      lifecycle: p.lifecycle_status,
-      exposed_pad_present: p.package.exposed_pad.present,
+        lifecycle: p.lifecycle_status,
+        exposed_pad_present: p.package.exposed_pad.present,
       };
     }
     if (p.category === 'dcdc') {
@@ -296,8 +365,8 @@ export function getCatalogRows(): CatalogPartRow[] {
         ceramic_cap_stable: null,
         highlight_metric: `${p.specs.topology.toUpperCase()} · ${fmtNum(p.specs.fsw_typ_khz.value, 0)} kHz`,
         has_alt_page: altSlugSet.has(p.slug),
-      lifecycle: p.lifecycle_status,
-      exposed_pad_present: p.package.exposed_pad.present,
+        lifecycle: p.lifecycle_status,
+        exposed_pad_present: p.package.exposed_pad.present,
       };
     }
     return {
@@ -370,6 +439,22 @@ export function getBomIndexParts(): BomIndexPart[] {
       .map((g) => g.title)
       .slice(0, 1);
 
+    const voutFixed =
+      p.category === 'ldo'
+        ? p.specs.vout_fixed
+        : p.category === 'dcdc'
+          ? p.specs.vout_fixed
+          : false;
+
+    const voutV =
+      p.category === 'ldo'
+        ? p.specs.vout_v.value
+        : p.category === 'dcdc'
+          ? p.specs.vout_fixed
+            ? (p.specs.vout_nom_v?.value ?? p.specs.vout_min_v.value)
+            : (p.specs.vref_v?.value ?? null)
+          : null;
+
     return {
       opn: p.opn,
       slug: p.slug,
@@ -380,6 +465,8 @@ export function getBomIndexParts(): BomIndexPart[] {
       pkg: p.package.code,
       life: p.lifecycle_status,
       ceramic: p.category === 'ldo' ? p.specs.ceramic_cap_stable : null,
+      voutV,
+      voutFixed,
       hasAlt: Boolean(altHub),
       pdf_url: p.datasheet.pdf_url,
       crit,
@@ -390,7 +477,7 @@ export function getBomIndexParts(): BomIndexPart[] {
 }
 
 // ---------------------------------------------------------------------------
-// Track 4 additions: hubs, related-content linking, global search index
+// Hubs, related-content linking, global command search
 // ---------------------------------------------------------------------------
 
 /** Latest datasheet `verified_at` across the whole golden dataset (YYYY-MM-DD). */
@@ -664,63 +751,6 @@ export function getPackageCounts(): Array<{ code: string; count: number }> {
   return Array.from(counts.entries())
     .map(([code, count]) => ({ code, count }))
     .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
-}
-
-/** Lightweight Cmd+K index: parts, top 1:1 pairs, guides, tools, packages and hubs. */
-export function getSearchIndex(): SearchIndexItem[] {
-  const items: SearchIndexItem[] = [];
-  for (const p of getAllParts()) {
-    items.push({
-      t: 'part',
-      l: p.opn,
-      s: `${p.manufacturer} · ${p.family} · ${p.package.code}`,
-      h: `/en/part/${p.slug}`,
-      k: `${p.category} ${p.sub_topology} ${p.package.mfg_package_code} ${p.lifecycle_status}`.toLowerCase(),
-    });
-  }
-  // Level 1 pairs first (most useful), then the rest
-  const rank = (lvl: string) => (lvl === 'LEVEL_1_CANDIDATE_DROP_IN' ? 0 : lvl === 'LEVEL_2_TUNING_REQUIRED' ? 1 : 2);
-  const vsSorted = [...getAllVsComparisons()].sort(
-    (a, b) => rank(a.compatibility_level) - rank(b.compatibility_level) || a.slug.localeCompare(b.slug),
-  );
-  for (const v of vsSorted) {
-    items.push({
-      t: 'vs',
-      l: `${v.part_a_opn} vs ${v.part_b_opn}`,
-      s: `1:1 pin-diff · ${v.compatibility_level.replace('LEVEL_', 'L').split('_')[0]}`,
-      h: `/en/vs/${v.slug}`,
-      k: `${v.category} compare alternative replacement`,
-    });
-  }
-  for (const g of getAllGuides()) {
-    items.push({
-      t: 'guide',
-      l: g.title,
-      s: `Field guide · ${g.reading_time_min} min`,
-      h: `/en/guides/${g.slug}`,
-      k: `${g.category} ${g.subtitle}`.toLowerCase(),
-    });
-  }
-  for (const t of TOOL_ENTRIES) {
-    items.push({ t: 'tool', l: t.title, s: t.badge, h: t.href, k: `${t.short} ${t.category} calculator`.toLowerCase() });
-  }
-  for (const { code, count } of getPackageCounts()) {
-    items.push({
-      t: 'package',
-      l: `${code} package`,
-      s: `${count} verified OPN${count === 1 ? '' : 's'} — filter catalog`,
-      h: `/en/catalog?package=${encodeURIComponent(code)}`,
-      k: 'package footprint pinout trap',
-    });
-  }
-  items.push(
-    { t: 'page', l: 'Parametric Catalog', s: 'Filter all verified OPNs', h: '/en/catalog/', k: 'catalog search filter' },
-    { t: 'page', l: 'Engineering Field Guides', s: 'Failure-mode playbooks', h: GUIDES_HUB_HREF, k: 'guides hub' },
-    { t: 'page', l: 'Engineering Tools & Calculators', s: 'All 7 zero-upload tools', h: TOOLS_HUB_HREF, k: 'tools hub' },
-    { t: 'page', l: 'Audit Methodology', s: 'Dual-path PDF + 300 DPI vision', h: '/en/methodology/', k: 'methodology trust' },
-    { t: 'page', l: 'Report a Pinout / Spec Error', s: 'Contact & error reporting', h: '/en/contact/', k: 'error report contact' },
-  );
-  return items;
 }
 
 /**

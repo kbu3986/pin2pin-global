@@ -6,7 +6,7 @@ import type { PackageCode, PartCategory, PartRecord } from '@/types/schema';
 import { trackEvent } from '@/lib/analytics';
 import { categoryShortLabel } from '@/lib/format';
 import { PackagePinoutSvg, type DiffStatus, type EpDiffStatus } from '@/components/PackagePinoutSvg';
-import { computeEpStatus, computePinDiff, normalizeEpNet, pinoutSignature } from '@/components/CompareWorkbenchClient';
+import { comparePartsClient, normalizeEpNet, pinoutSignature } from '@/lib/xref-client';
 
 export interface PackageTrapMatrixProps {
   parts: PartRecord[];
@@ -348,14 +348,13 @@ export function PackageTrapMatrixClient({ parts }: PackageTrapMatrixProps) {
               let mismatchCount = 0;
 
               if (activeGroup.clusters.length > 1 && !isBaseline) {
-                const pinRows = computePinDiff(baselineCluster.representative.package, cluster.representative.package);
+                const cmp = comparePartsClient(baselineCluster.representative, cluster.representative);
                 diffHighlights = {};
-                for (const row of pinRows) {
+                for (const row of cmp.pinDiff) {
                   diffHighlights[row.pin] = row.status;
                   if (row.status === 'MISMATCH') mismatchCount++;
                 }
-                const ep = computeEpStatus(baselineCluster.representative.package, cluster.representative.package);
-                epDiffStatus = ep.status;
+                epDiffStatus = cmp.epDiffStatus;
               }
 
               const comparePeer = isBaseline

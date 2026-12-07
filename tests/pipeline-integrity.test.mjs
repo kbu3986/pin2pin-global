@@ -1,8 +1,10 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasUndefinedRenderDefect, runQaGate } from '../pipeline/stage5_qa_gate.mjs';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -30,6 +32,8 @@ const TEXT_EXTENSIONS = new Set([
   '.mjs',
   '.cjs',
   '.css',
+  '.html',
+  '.htm',
   '.md',
   '.txt',
   '.xml',
@@ -37,6 +41,76 @@ const TEXT_EXTENSIONS = new Set([
   '.yml',
   '.yaml',
 ]);
+
+function makeMinimalQaFixture({ basePath = '', bodyExtra = '', linkHref = null } = {}) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pin2pin-qa-gate-test-'));
+  const outDir = path.join(tmp, 'out');
+  const siteUrl = `https://example.test${basePath}`;
+  const manifestPath = path.join(tmp, 'manifest.json');
+  const siteConfigPath = path.join(tmp, 'site-config.json');
+
+  const manifest = {
+    page_budget: { part_pages: 1, alt_pages: 1, vs_pages: 0, total_en_pages: 3 },
+    parts: [{ slug: 'demo-ldo' }],
+    vs_pairs: [],
+    static_routes: { hubs: ['/en'], tools: [], guides: [], trust_pages: [] },
+  };
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest), 'utf8');
+  fs.writeFileSync(siteConfigPath, JSON.stringify({ site_url: siteUrl }), 'utf8');
+
+  const routes = [
+    { rel: 'en/index.html', route: '/en/' },
+    { rel: 'en/part/demo-ldo/index.html', route: '/en/part/demo-ldo/' },
+    { rel: 'en/alt/demo-ldo-alternatives/index.html', route: '/en/alt/demo-ldo-alternatives/' },
+  ];
+
+  const makePageHtml = (route, isPart) => {
+    const canonical = `${siteUrl}${route}`;
+    const href = linkHref ?? `${basePath}/en/`;
+    const partMarkup = isPart
+      ? `<svg><rect x="0" y="0" width="20" height="20"/><text x="2" y="10">VIN</text></svg><table><tbody>${Array.from(
+          { length: 12 },
+          (_, i) => `<tr data-spec-row="1"><td>Spec ${i + 1}</td><td>3.3 V</td></tr>`,
+        ).join('')}</tbody></table>`
+      : '';
+    return [
+      '<!doctype html><html lang="en"><head>',
+      '<title>Demo Pin2Pin Page</title>',
+      '<meta name="description" content="Verified engineering reference for testing Stage 5 QA gate." />',
+      `<link rel="canonical" href="${canonical}" />`,
+      '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Demo"}</script>',
+      '</head><body>',
+      `<nav><a href="${href}">Home</a></nav>`,
+      '<main><p>Leaving EN floating yields an undefined startup state. Verify pinout against official datasheet. Not approved for medical or life-support use.</p>',
+      partMarkup,
+      bodyExtra,
+      '</main></body></html>',
+    ].join('');
+  };
+
+  for (const r of routes) {
+    const target = path.join(outDir, r.rel);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, makePageHtml(r.route, r.route.startsWith('/en/part/')), 'utf8');
+  }
+
+  fs.writeFileSync(
+    path.join(outDir, 'robots.txt'),
+    `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    'utf8',
+  );
+  fs.writeFileSync(
+    path.join(outDir, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?><urlset>${routes
+      .map((r) => `<url><loc>${siteUrl}${r.route}</loc></url>`)
+      .join('')}</urlset>`,
+    'utf8',
+  );
+  fs.writeFileSync(path.join(outDir, 'index.html'), '<!doctype html><html><body>Redirect</body></html>', 'utf8');
+  fs.writeFileSync(path.join(outDir, '404.html'), '<!doctype html><html><body>Not found</body></html>', 'utf8');
+
+  return { tmp, outDir, manifestPath, siteConfigPath };
+}
 
 describe('Pipeline Data & Repository Integrity', () => {
   it('maintains 1:1 manifest parity across data/parts/, data/pilot-manifest.json, and data/generated/', () => {
@@ -156,9 +230,10 @@ describe('Pipeline Data & Repository Integrity', () => {
     }
   });
 
-  it('contains zero PII, local absolute paths, or secret tokens across data/ and web/src/', () => {
+  it('contains zero PII, local absolute paths, secret tokens, or stray public test/CLI files across data/, web/src/, and web/public/', () => {
     const forbiddenPatterns = [
       { label: 'Windows user path', re: /[A-Za-z]:[\\/]+Users[\\/]/i },
+      { label: 'Windows Program Files path', re: /[A-Za-z]:[\\/]+Program Files/i },
       { label: 'macOS user path', re: /\/Users\/[A-Za-z0-9._-]+\// },
       { label: 'Linux home path', re: /\/home\/[A-Za-z0-9._-]+\// },
       { label: 'Local agent scratch path', re: /\.gemini[\\/]/i },
@@ -170,6 +245,7 @@ describe('Pipeline Data & Repository Integrity', () => {
     const scanRoots = [
       path.join(ROOT_DIR, 'data'),
       path.join(ROOT_DIR, 'web', 'src'),
+      path.join(ROOT_DIR, 'web', 'public'),
     ];
     // Exclude gitignored local ingestion caches (never committed to public repo)
     const ignoredCacheDirs = new Set([
@@ -195,10 +271,118 @@ describe('Pipeline Data & Repository Integrity', () => {
       }
     }
 
+    // Verify web/public/assets/ contains zero .html or .mjs files
+    const strayPublicAssets = collectFiles(
+      path.join(ROOT_DIR, 'web', 'public', 'assets'),
+      (f) => /\.(html|htm|mjs)$/i.test(f),
+    );
+    assert.deepEqual(
+      strayPublicAssets.map((f) => path.relative(ROOT_DIR, f)),
+      [],
+      'web/public/assets/ must not contain .html or .mjs files',
+    );
+
+    // Verify removed dead/silent-fallback files stay deleted
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, 'web', 'src', 'lib', 'mock-fallback.ts')), false);
+    assert.equal(fs.existsSync(path.join(ROOT_DIR, 'schemas', 'part-schema.v2.ts')), false);
+
     assert.deepEqual(
       violations,
       [],
       `Found forbidden PII/path/secret pattern(s):\n  - ${violations.join('\n  - ')}`,
     );
+  });
+
+  it('enforces Stage 5 QA Gate negative checks (unauthorized HTML, .mjs, local paths, missing basePath, and refined undefined defect check)', () => {
+    // 1. Valid baseline fixture passes all 8 gates (including English prose containing "undefined")
+    {
+      const fx = makeMinimalQaFixture();
+      try {
+        const report = runQaGate({
+          outDir: fx.outDir,
+          manifestPath: fx.manifestPath,
+          siteConfigPath: fx.siteConfigPath,
+        });
+        assert.equal(report.passed, true, `Baseline fixture failed: ${JSON.stringify(report.gates)}`);
+        assert.equal(report.gates.gate8_output_tree_hygiene.pass, true);
+      } finally {
+        fs.rmSync(fx.tmp, { recursive: true, force: true });
+      }
+    }
+
+    // 2. Unauthorized test HTML & stray .mjs & local path leak fail Gate 8
+    {
+      const fx = makeMinimalQaFixture();
+      try {
+        const assetsBg = path.join(fx.outDir, 'assets', 'backgrounds');
+        fs.mkdirSync(assetsBg, { recursive: true });
+        fs.writeFileSync(path.join(assetsBg, 'check.html'), '<html><body>test</body></html>', 'utf8');
+        fs.writeFileSync(path.join(assetsBg, 'check.mjs'), 'console.log("cli");', 'utf8');
+        fs.writeFileSync(
+          path.join(assetsBg, 'leak.js'),
+          'const p = "C:\\\\Users\\\\dev\\\\secret";',
+          'utf8',
+        );
+
+        const report = runQaGate({
+          outDir: fx.outDir,
+          manifestPath: fx.manifestPath,
+          siteConfigPath: fx.siteConfigPath,
+        });
+        assert.equal(report.passed, false);
+        assert.equal(report.gates.gate8_output_tree_hygiene.pass, false);
+        const errs = report.gates.gate8_output_tree_hygiene.errors.join('\n');
+        assert.match(errs, /check\.html/);
+        assert.match(errs, /check\.mjs/);
+        assert.match(errs, /Local filesystem path leak/);
+      } finally {
+        fs.rmSync(fx.tmp, { recursive: true, force: true });
+      }
+    }
+
+    // 3. Missing basePath prefix on /en/... href fails Gate 5 instead of being masked by stripBasePath
+    {
+      const fx = makeMinimalQaFixture({ basePath: '/pin2pin-global', linkHref: '/en/' });
+      try {
+        const report = runQaGate({
+          outDir: fx.outDir,
+          manifestPath: fx.manifestPath,
+          siteConfigPath: fx.siteConfigPath,
+        });
+        assert.equal(report.passed, false);
+        assert.equal(report.gates.gate5_internal_links.pass, false);
+        assert.ok(
+          report.gates.gate5_internal_links.errors.some((e) => /Missing basePath prefix/i.test(e)),
+          `Expected missing basePath error, got: ${report.gates.gate5_internal_links.errors.join('; ')}`,
+        );
+      } finally {
+        fs.rmSync(fx.tmp, { recursive: true, force: true });
+      }
+    }
+
+    // 4. Gate 3 refined undefined detection catches rendered defects while ignoring English prose
+    assert.equal(
+      hasUndefinedRenderDefect(
+        '<p>Leaving EN floating yields an undefined startup state.</p>',
+        'Leaving EN floating yields an undefined startup state.',
+      ),
+      false,
+    );
+    assert.equal(hasUndefinedRenderDefect('<td>undefined</td>', 'undefined'), true);
+    assert.equal(hasUndefinedRenderDefect('<p>Vout: undefined V</p>', 'Vout: undefined V'), true);
+    {
+      const fx = makeMinimalQaFixture({ bodyExtra: '<table><tbody><tr><td>undefined</td></tr></tbody></table>' });
+      try {
+        const report = runQaGate({
+          outDir: fx.outDir,
+          manifestPath: fx.manifestPath,
+          siteConfigPath: fx.siteConfigPath,
+        });
+        assert.equal(report.passed, false);
+        assert.equal(report.gates.gate3_clean_render_and_tables.pass, false);
+      } finally {
+        fs.rmSync(fx.tmp, { recursive: true, force: true });
+      }
+    }
   });
 });

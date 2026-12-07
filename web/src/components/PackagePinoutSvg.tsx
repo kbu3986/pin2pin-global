@@ -43,29 +43,55 @@ interface RoleTheme {
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 const HIGHLIGHT = '#0284c7';
 
+const ROLE_THEMES = {
+  powerIn: { fill: '#fef2f2', stroke: '#dc2626', text: '#991b1b', tagBg: '#dc2626', tagText: '#ffffff' },
+  output: { fill: '#eff6ff', stroke: '#2563eb', text: '#1e40af', tagBg: '#2563eb', tagText: '#ffffff' },
+  ground: { fill: '#f1f5f9', stroke: '#334155', text: '#0f172a', tagBg: '#1e293b', tagText: '#ffffff' },
+  switchNode: { fill: '#fffbeb', stroke: '#d97706', text: '#92400e', tagBg: '#d97706', tagText: '#ffffff' },
+  neutral: { fill: '#f8fafc', stroke: '#94a3b8', text: '#64748b', tagBg: '#94a3b8', tagText: '#ffffff' },
+  control: { fill: '#f5f3ff', stroke: '#7c3aed', text: '#5b21b6', tagBg: '#7c3aed', tagText: '#ffffff' },
+} as const satisfies Record<string, RoleTheme>;
+
+const PIN_ROLE_THEME_MAP: Record<PinRole, RoleTheme> = {
+  VIN: ROLE_THEMES.powerIn,
+  VCC: ROLE_THEMES.powerIn,
+  VOUT: ROLE_THEMES.output,
+  OUT: ROLE_THEMES.output,
+  OUT_A: ROLE_THEMES.output,
+  OUT_B: ROLE_THEMES.output,
+  OUT_C: ROLE_THEMES.output,
+  OUT_D: ROLE_THEMES.output,
+  GND: ROLE_THEMES.ground,
+  VEE: ROLE_THEMES.ground,
+  SW: ROLE_THEMES.switchNode,
+  BOOT: ROLE_THEMES.switchNode,
+  NC: ROLE_THEMES.neutral,
+  OTHER: ROLE_THEMES.neutral,
+  EN: ROLE_THEMES.control,
+  FB: ROLE_THEMES.control,
+  BYPASS: ROLE_THEMES.control,
+  ADJ: ROLE_THEMES.control,
+  COMP: ROLE_THEMES.control,
+  SS: ROLE_THEMES.control,
+  PG: ROLE_THEMES.control,
+  IN_POS: ROLE_THEMES.control,
+  IN_NEG: ROLE_THEMES.control,
+  IN_POS_A: ROLE_THEMES.control,
+  IN_NEG_A: ROLE_THEMES.control,
+  IN_POS_B: ROLE_THEMES.control,
+  IN_NEG_B: ROLE_THEMES.control,
+  IN_POS_C: ROLE_THEMES.control,
+  IN_NEG_C: ROLE_THEMES.control,
+  IN_POS_D: ROLE_THEMES.control,
+  IN_NEG_D: ROLE_THEMES.control,
+  VREF: ROLE_THEMES.control,
+  SYNC: ROLE_THEMES.control,
+  MODE: ROLE_THEMES.control,
+  PS: ROLE_THEMES.control,
+};
+
 function getRoleTheme(role: PinRole): RoleTheme {
-  switch (role) {
-    case 'VIN':
-    case 'VCC':
-      return { fill: '#fef2f2', stroke: '#dc2626', text: '#991b1b', tagBg: '#dc2626', tagText: '#ffffff' };
-    case 'VOUT':
-    case 'OUT':
-    case 'OUT_A':
-    case 'OUT_B':
-      return { fill: '#eff6ff', stroke: '#2563eb', text: '#1e40af', tagBg: '#2563eb', tagText: '#ffffff' };
-    case 'GND':
-    case 'VEE':
-      return { fill: '#f1f5f9', stroke: '#334155', text: '#0f172a', tagBg: '#1e293b', tagText: '#ffffff' };
-    case 'SW':
-    case 'BOOT':
-      return { fill: '#fffbeb', stroke: '#d97706', text: '#92400e', tagBg: '#d97706', tagText: '#ffffff' };
-    case 'NC':
-    case 'OTHER':
-      return { fill: '#f8fafc', stroke: '#94a3b8', text: '#64748b', tagBg: '#94a3b8', tagText: '#ffffff' };
-    default:
-      // EN, FB, ADJ, BYPASS, COMP, SS, PG, IN_POS*, IN_NEG*, VREF, SYNC, MODE, PS
-      return { fill: '#f5f3ff', stroke: '#7c3aed', text: '#5b21b6', tagBg: '#7c3aed', tagText: '#ffffff' };
-  }
+  return PIN_ROLE_THEME_MAP[role];
 }
 
 function getDiffTheme(status: DiffStatus): {
@@ -96,29 +122,46 @@ function getEpStatusTheme(status: EpDiffStatus): { stroke: string; tint: string;
   }
 }
 
+const PIN_ROLE_SHORT_LABEL_MAP: Record<PinRole, string> = {
+  GND: 'GND',
+  VIN: 'VIN',
+  VOUT: 'VOUT',
+  EN: 'EN',
+  FB: 'FB',
+  NC: 'NC',
+  BYPASS: 'BYP',
+  ADJ: 'ADJ',
+  SW: 'SW',
+  BOOT: 'BOOT',
+  COMP: 'COMP',
+  SS: 'SS',
+  PG: 'PG',
+  OUT: 'OUT',
+  IN_POS: 'IN+',
+  IN_NEG: 'IN-',
+  OUT_A: 'OUTA',
+  IN_POS_A: 'IN+A',
+  IN_NEG_A: 'IN-A',
+  OUT_B: 'OUTB',
+  IN_POS_B: 'IN+B',
+  IN_NEG_B: 'IN-B',
+  OUT_C: 'OUTC',
+  IN_POS_C: 'IN+C',
+  IN_NEG_C: 'IN-C',
+  OUT_D: 'OUTD',
+  IN_POS_D: 'IN+D',
+  IN_NEG_D: 'IN-D',
+  VCC: 'VCC',
+  VEE: 'VEE',
+  VREF: 'VREF',
+  SYNC: 'SYNC',
+  MODE: 'MODE',
+  PS: 'PS',
+  OTHER: 'OTHER',
+};
+
 function shortRoleLabel(role: PinRole): string {
-  switch (role) {
-    case 'IN_POS':
-      return 'IN+';
-    case 'IN_NEG':
-      return 'IN-';
-    case 'IN_POS_A':
-      return 'IN+A';
-    case 'IN_NEG_A':
-      return 'IN-A';
-    case 'IN_POS_B':
-      return 'IN+B';
-    case 'IN_NEG_B':
-      return 'IN-B';
-    case 'OUT_A':
-      return 'OUTA';
-    case 'OUT_B':
-      return 'OUTB';
-    case 'BYPASS':
-      return 'BYP';
-    default:
-      return role;
-  }
+  return PIN_ROLE_SHORT_LABEL_MAP[role];
 }
 
 function truncateName(name: string, maxLen = 10): string {
@@ -155,46 +198,51 @@ function getPinEntry(pkg: PackageInfo, num: number): PinEntry {
   );
 }
 
+const PIN_ROLE_KICAD_TYPE_MAP: Record<PinRole, string> = {
+  VIN: 'power_in',
+  VCC: 'power_in',
+  GND: 'power_in',
+  VEE: 'power_in',
+  VOUT: 'power_out',
+  SW: 'power_out',
+  OUT: 'output',
+  OUT_A: 'output',
+  OUT_B: 'output',
+  OUT_C: 'output',
+  OUT_D: 'output',
+  PG: 'output',
+  NC: 'no_connect',
+  EN: 'input',
+  FB: 'input',
+  ADJ: 'input',
+  IN_POS: 'input',
+  IN_NEG: 'input',
+  IN_POS_A: 'input',
+  IN_NEG_A: 'input',
+  IN_POS_B: 'input',
+  IN_NEG_B: 'input',
+  IN_POS_C: 'input',
+  IN_NEG_C: 'input',
+  IN_POS_D: 'input',
+  IN_NEG_D: 'input',
+  SYNC: 'input',
+  MODE: 'input',
+  PS: 'input',
+  BYPASS: 'passive',
+  BOOT: 'passive',
+  COMP: 'passive',
+  SS: 'passive',
+  VREF: 'passive',
+  OTHER: 'passive',
+};
+
 export function buildPinoutKicadCsv(opn: string, pkg: PackageInfo): string {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
   const lines: string[] = [
     `# Pin2Pin Global KiCad Pin Table — ${opn} (${pkg.code} / ${pkg.mfg_package_code}, ${pkg.pinout_view}, datasheet p.${pkg.pinout_source_page})`,
     'Pin,Name,Role,ElectricalType,Description',
   ];
-  const roleToKicadType = (role: PinRole): string => {
-    switch (role) {
-      case 'VIN':
-      case 'VCC':
-      case 'GND':
-      case 'VEE':
-        return 'power_in';
-      case 'VOUT':
-      case 'SW':
-        return 'power_out';
-      case 'OUT':
-      case 'OUT_A':
-      case 'OUT_B':
-      case 'PG':
-        return 'output';
-      case 'NC':
-        return 'no_connect';
-      case 'EN':
-      case 'FB':
-      case 'ADJ':
-      case 'IN_POS':
-      case 'IN_NEG':
-      case 'IN_POS_A':
-      case 'IN_NEG_A':
-      case 'IN_POS_B':
-      case 'IN_NEG_B':
-      case 'SYNC':
-      case 'MODE':
-      case 'PS':
-        return 'input';
-      default:
-        return 'passive';
-    }
-  };
+  const roleToKicadType = (role: PinRole): string => PIN_ROLE_KICAD_TYPE_MAP[role];
   const sorted = [...pkg.pinout].sort((a, b) => a.pin - b.pin);
   for (const p of sorted) {
     lines.push([String(p.pin), esc(p.name), esc(p.role), roleToKicadType(p.role), esc(p.description)].join(','));

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type {
   CitedNumber,
   CompatibilityLevel,
+  GoldenPartV2,
   PartCategory,
   SiteConfig,
 } from '@/types/schema';
@@ -94,34 +95,30 @@ export function categoryShortLabel(category: PartCategory): string {
   }
 }
 
+const SUB_TOPOLOGY_LABELS: Record<GoldenPartV2['sub_topology'], string> = {
+  'fixed-ldo': 'Fixed LDO',
+  'adj-ldo': 'Adjustable LDO',
+  buck: 'Step-Down (Buck)',
+  boost: 'Step-Up (Boost)',
+  'buck-boost': 'Buck-Boost',
+  'opamp-single': 'Single Op-Amp',
+  'opamp-dual': 'Dual Op-Amp',
+  'opamp-quad': 'Quad Op-Amp',
+  'comparator-single': 'Single Comparator',
+  'comparator-dual': 'Dual Comparator',
+  'comparator-quad': 'Quad Comparator',
+};
+
 export function subTopologyLabel(subTopology: string | null | undefined): string {
-  switch (subTopology) {
-    case 'fixed-ldo':
-      return 'Fixed LDO';
-    case 'adj-ldo':
-      return 'Adjustable LDO';
-    case 'buck':
-      return 'Step-Down (Buck)';
-    case 'boost':
-      return 'Step-Up (Boost)';
-    case 'buck-boost':
-      return 'Buck-Boost';
-    case 'opamp-single':
-      return 'Single Op-Amp';
-    case 'opamp-dual':
-      return 'Dual Op-Amp';
-    case 'comparator-single':
-      return 'Single Comparator';
-    case 'comparator-dual':
-      return 'Dual Comparator';
-    default:
-      if (!subTopology) return 'Analog / Power IC';
-      return subTopology
-        .split('-')
-        .filter(Boolean)
-        .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1))
-        .join(' ');
+  if (!subTopology) return 'Analog / Power IC';
+  if (subTopology in SUB_TOPOLOGY_LABELS) {
+    return SUB_TOPOLOGY_LABELS[subTopology as GoldenPartV2['sub_topology']];
   }
+  return subTopology
+    .split('-')
+    .filter(Boolean)
+    .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1))
+    .join(' ');
 }
 
 export function getCompatibilityStyle(level: CompatibilityLevel): {

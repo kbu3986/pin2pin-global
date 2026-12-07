@@ -514,23 +514,14 @@ export interface BomIndexPart {
   pkg: PackageCode;
   life: 'Active' | 'NRND' | 'EOL' | 'Unknown';
   ceramic: boolean | null;
+  voutV: number | null;
+  voutFixed: boolean;
   hasAlt: boolean;
   crit: string[];
   warn: string[];
   alts: BomIndexAlt[];
   /** Official manufacturer datasheet PDF (for per-row Datasheet PDF actions in the BOM checker). */
   pdf_url?: string;
-}
-
-export type SearchItemType = 'part' | 'vs' | 'guide' | 'tool' | 'package' | 'page';
-
-/** Compact Cmd+K search index entry (served from /en/search-index.json). */
-export interface SearchIndexItem {
-  t: SearchItemType;
-  l: string;
-  s: string;
-  h: string;
-  k?: string;
 }
 
 export interface ToolEntry {
