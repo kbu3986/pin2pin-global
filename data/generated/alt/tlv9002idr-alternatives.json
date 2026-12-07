@@ -4,8 +4,22 @@
   "target_slug": "tlv9002idr",
   "target_opn": "TLV9002IDR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV9002IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 36 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 11 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV9002IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 39 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 11 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "opa2192idr",
+      "alt_opn": "OPA2192IDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 78,
+      "key_advantage": "Tighter Vos (0.025 mV vs 1.6 mV); Higher GBWP (10 MHz vs 1 MHz)",
+      "key_tradeoff": "Verify θJA (107.9 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
+    },
     {
       "alt_slug": "opa2197idr",
       "alt_opn": "OPA2197IDR",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv2462idr",
-      "alt_opn": "TLV2462IDR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOIC-8",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 76,
-      "key_advantage": "Higher GBWP (6.4 MHz vs 1 MHz)",
-      "key_tradeoff": "Verify θJA (176 °C/W) and latest Texas Instruments datasheet revision",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "lm358dr",
       "alt_opn": "LM358DR",
       "manufacturer": "Texas Instruments",
@@ -167,5 +167,5 @@
     "Verify input common-mode headroom (RR-In), output swing (RR-Out), and Vos (1.6 mV max) against signal chain budget.",
     "Check closed-loop bandwidth (GBWP / Acl), full-power slew rate (SR / 2π·Vpeak), and capacitive-load phase margin on the bench."
   ],
-  "generated_at": "2026-12-05"
+  "generated_at": "2026-12-07"
 }

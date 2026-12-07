@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS7A0333PDBVR",
+  "slug": "tps7a0333pdbvr",
+  "family": "TPS7A03",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps7a03.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS7A03",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS375D (July 2019 – Revised July 2026)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 52
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 package (2.9 mm x 2.8 mm nom incl. pins, DBV0005A, JEDEC MO-178, 1.45 mm max height, p.1 & p.42) has no exposed pad (RθJC(bot) = N/A, p.5; only DQN X2SON-4 has a GND thermal pad, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 181.9,
+      "page": 5,
+      "condition": "DBV (SOT-23-5, 5-pin) JEDEC high-K junction-to-ambient thermal resistance RθJA = 181.9 °C/W (vs 179.1 °C/W DQN X2SON-4 and 201.1 °C/W YCH DSBGA-4)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 53.0,
+      "page": 5,
+      "condition": "DBV (SOT-23-5, 5-pin) junction-to-case(top) thermal resistance RθJC(top) = 53.0 °C/W (RθJB = 88.1 °C/W, ψJT = 27.1 °C/W, ψJB = 52.7 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature TJ = -40°C to +150°C (recommended operating TJ = -40°C to +125°C, p.5; thermal shutdown TSD = 170°C typ / 145°C reset, p.7)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply pin (1.5 V to 6.0 V operating, 6.5 V abs max); bypass closely to GND with >= 1 uF ceramic capacitor (X5R/X7R) to minimize source impedance and improve transient response (p.3–5, p.23)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; connect directly to PCB ground plane and CIN/COUT returns with low-impedance copper (p.3, p.27–28)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high Smart Enable (VEN(HI) >= 1.1 V, VEN(LOW) <= 0.3 V, 6.5 V abs max); floating disables via 500 kΩ pulldown that disconnects once enabled (drive EN = VIN to avoid 1–2.9 uA shoot-through IQ, p.3, p.7, p.9)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection; connect to ground plane or leave floating (p.3)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (200 mA max, 60 Ω active discharge on 'P' suffix, abs max min[VIN+0.3 V, 5.5 V]); ceramic COUT must stay between 0.5 uF effective min (1 uF nom) and 22 uF derated max (p.3–5, p.7, p.19)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 4,
+      "condition": "Absolute maximum input voltage VIN = -0.3 V to 6.5 V (CAUTION: VOUT abs max is tighter at min[VIN + 0.3 V, 5.5 V], Footnote 2)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 1.5,
+      "page": 5,
+      "condition": "Family recommended operating VIN minimum = 1.5 V (VUVLO rising 1.3 V typ / 1.47 V max, p.6); for 3.3 V regulation maintain VIN >= 3.3 V + VDO (Sec. 7.3 p.27 recommends >= 3.8 V for optimal dynamic performance)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage = 6.0 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 34,
+      "condition": "Fixed 3.3 V active-discharge ('33P') ordering option (Active Production OPN TPS7A0333PDBVR, SOT-23 DBV 5-pin, top marking '21PF', 3000/LARGE T&R, MSL1-260C, -40..125°C; non-P TPS7A0333DBVR is '29ST', Addendum-Page 4)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.5,
+      "page": 6,
+      "condition": "±1.5% max over TJ = -40°C to +125°C for VOUT >= 1.5 V (±1.0% max nominal at TJ = 25°C, 1 uA <= IOUT <= 1 mA; add up to 5 mV line reg and 38 mV [-40..85°C] / 50 mV [-40..125°C] load reg over 1–200 mA)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 200,
+      "page": 5,
+      "condition": "200 mA continuous rated output current (brickwall ICL = 240 mA min / 450 mA typ / 750 mA max at 0.9*VOUT; folds back below VFOLDBACK = 0.5 V to ISC = 65 mA typ at VOUT = 0 V, p.6 & p.20)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 0.2,
+      "page": 6,
+      "condition": "200 nA (0.2 uA) typ / 250 nA max at TJ = 25°C (300 nA max -40..+85°C; no 125°C EC max, Fig. 5-2 p.8 shows ~300–360 nA @ 125°C) at IOUT = 0 mA, VEN = VIN; stays 220 nA typ in dropout (adaptive biasing raises IGND to ~4 uA @ 1 mA and ~260–315 uA @ 200 mA, p.6 & p.8)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.003,
+      "page": 6,
+      "condition": "3 nA (0.003 uA) typ / 10 nA max at VEN = 0 V, 1.5 V <= VIN <= 5.0 V, TJ = 25°C (Fig. 5-10/5-11 p.9 show ISHDN rising to ~5 nA @ 6 V / 25°C and ~90–170 nA @ 125°C)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 270,
+      "page": 6,
+      "condition": "270 mV max (-40°C to +85°C; 310 mV max to +125°C) at IOUT = 200 mA, 3.3 V <= VOUT <= 5.0 V (Table 5.5 specifies MAX only, Note 4: VOUT = 95% VOUT(nom); Fig. 5-35 p.13 shows ~160 mV typ @ 25°C, ~215 mV @ 85°C, ~255 mV @ 125°C)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 55,
+      "page": 6,
+      "condition": "55 dB typ at f = 1 kHz, IOUT = 30 mA (Figs. 5-44..5-47 p.15 show PSRR rolling off to ~40–45 dB @ 10–100 kHz and dipping to ~15–25 dB at 400–600 kHz)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 130,
+      "page": 6,
+      "condition": "130 uVRMS typ at BW = 10 Hz to 100 kHz, VOUT = 0.8 V, IOUT = 30 mA (CAUTION: noise scales linearly with VOUT — Fig. 5-48 p.15 shows 269.5 uVRMS @ 1.8 V and 710 uVRMS @ 5.0 V at 1 mA, implying ~470–490 uVRMS at 3.3 V)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "1 uF nominal minimum (>= 0.5 uF effective capacitance after DC bias & temp derating, Footnote 1) and STRICT 22 uF maximum derated capacitance for stability (Footnote 2), X7R/X5R/C0G ceramic (avoid Y5V, p.23)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.5,
+      "page": 4,
+      "condition": "Enable pin VEN abs max = -0.3 V to 6.5 V (independent of VIN; Rec Op 0–6.0 V, FEN <= 10 kHz p.5; VEN(HI) >= 1.1 V, VEN(LOW) <= 0.3 V, IEN = 10 nA typ @ 6 V, Smart Enable pulldown 500 kΩ @ 0.3 V, p.7)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": {
+      "value": 22,
+      "page": 5,
+      "condition": "Strict 22 uF maximum derated output capacitance for loop stability (Footnote 2, Sec. 5.3 p.5; larger bulk caps risk instability and extend startup inrush, Fig. 5-57 p.17)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "Driving EN Below VIN (e.g., 1.1–1.8 V Logic on 3.7–6 V VIN) Causes >10x IQ Shoot-Through Spike",
+      "severity": "CRITICAL",
+      "detail": "The 200 nA typ IQ spec on Page 6 holds only when VEN = VIN. Figure 5-9 (p.9, IOUT = 0 mA, VEN = 1.1 V) reveals quiescent current climbs sharply with VIN to ~1,200 nA (1.2 uA) at VIN = 4.0 V and ~2,600–2,900 nA (2.6–2.9 uA) at VIN = 6.0 V across all temperatures due to EN input-buffer shoot-through. In Li-ion or 5 V systems controlled by a 1.2–1.8 V host GPIO, level-shift EN to VIN or accept >6–14x sleep current penalty.",
+      "page": 9
+    },
+    {
+      "title": "Strict 22 uF Maximum Derated COUT Limit & Slow ~100 ms Recovery on Full Load Dump",
+      "severity": "CRITICAL",
+      "detail": "Section 5.3 Footnotes 1–2 (p.5) bound output capacitance tightly to 0.5 uF effective minimum (1 uF nominal) and 22 uF maximum derated capacitance for loop stability — dropping TPS7A0333PDBVR onto a rail with 47–100 uF bulk MLCCs (tolerated by TLV755P/AP2112K) risks oscillation. Moreover, while 0-to-200 mA load steps recover in ~15 us (Fig. 5-20 p.11), 200-to-0 mA load dumps overshoot ~+85 mV and decay slowly over ~100 ms (Fig. 5-21 p.11) because no active sink operates while enabled.",
+      "page": 5
+    },
+    {
+      "title": "No Reverse-Current Blocking (<= 10 mA Limit), 5.5 V VOUT Abs Max & 'P' vs Non-P Discharge Trap",
+      "severity": "CRITICAL",
+      "detail": "Section 5.1 (p.4) caps VOUT at min(VIN + 0.3 V, 5.5 V), and Section 6.3.2 (p.19) explicitly warns not to rely on the 60 Ω active discharge FET when VIN collapses: reverse current from OUT to IN can damage the IC and must be limited to <= 5% of rated current (10 mA) briefly. Verify OPN suffix on multi-source rails: Active TPS7A0333PDBVR (marking '21PF', p.34) enables 60 Ω output discharge in shutdown/UVLO, whereas sibling TPS7A0333DBVR (marking '29ST', p.34) omits active discharge.",
+      "page": 19
+    },
+    {
+      "title": "Adaptive Biasing Raises Ground Current to 4–315 uA Under Load & High-Temp Leakage Rises Above 85°C",
+      "severity": "WARNING",
+      "detail": "To deliver <10 us transient settling, TPS7A03 uses adaptive biasing (Sec. 6.3.1 p.19): IGND stays 200 nA only near 0 mA load, then jumps sharply above 0.2 mA to ~4 uA at 1 mA, ~20 uA at 10 mA, and ~260–315 uA at 200 mA (p.6 & Figs. 5-3..5-6 p.8). Also note EC max limits for IGND (300 nA) stop at 85°C and ISHDN (10 nA) is 25°C-only up to 5 V: Figs. 5-2 & 5-11 (p.8–9) show no-load IQ reaching ~300–360 nA and ISHDN jumping to ~90–170 nA at 125°C.",
+      "page": 8
+    },
+    {
+      "title": "Output Noise Scales With VOUT (~470–490 uVRMS @ 3.3 V vs 130 uVRMS Table) & 400–600 kHz PSRR Dip",
+      "severity": "WARNING",
+      "detail": "The 130 uVRMS output noise figure in Section 5.5 (p.6) is measured only at VOUT = 0.8 V. Figure 5-48 (p.15, IOUT = 1 mA, COUT = 1 uF) shows noise scales roughly proportionally with output voltage — 269.5 uVRMS at 1.8 V and 710 uVRMS at 5.0 V — yielding ~470–490 uVRMS on a 3.3 V rail (~3.7x the headline table value). Figures 5-44..5-47 (p.15) also show PSRR dipping to ~15–25 dB at 400–600 kHz, making TPS7A03 unsuitable for low-noise RF/ADC post-regulation.",
+      "page": 15
+    },
+    {
+      "title": "Slow 1.2–1.6 ms Startup Time, 65 mA Foldback Below 0.5 V & ±1 kV HBM ESD Rating",
+      "severity": "WARNING",
+      "detail": "Start-up time for 3.0 V < VOUT <= 5.0 V is 1,200 us typ / 1,600 us max (Sec. 5.6 p.7) and EN toggle rate is capped at 10 kHz max (p.5). Hybrid foldback reduces current limit from 450 mA typ down to 65 mA typ below VFOLDBACK = 0.5 V (Sec. 6.3.6 p.20), which can stall startup into heavy constant-current loads or near-22 uF caps (~100 mA inrush plateau in Fig. 5-57 p.17). Note also HBM ESD is ±1000 V (p.4) vs ±2000 V on many standard LDOs.",
+      "page": 7
+    }
+  ],
+  "typical_use_cases": [
+    "Coin-cell and primary-lithium IoT sensors, smart meters, and smoke detectors needing 200 nA standby IQ with <10 us burst-wake transient response",
+    "Wearable MCU and BLE radio 3.3 V rails waking abruptly from uA sleep to 50–200 mA TX bursts where 25 nA TPS7A02 is too slow",
+    "Battery-powered medical monitors (glucose meters, pulse oximeters) leveraging 3 nA typ shelf-life shutdown and 220 nA dropout IQ",
+    "Pin-compatible nanopower fast-transient upgrade on standard SOT-23-5 (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT) boards with COUT <= 22 uF"
+  ],
+  "engineering_summary": "The Texas Instruments TPS7A0333PDBVR is an Active, nanopower 200 mA fixed 3.3 V (±1.5% over -40°C to +125°C) LDO in a standard 5-pin DBV SOT-23-5 package (1=IN, 2=GND, 3=EN Smart Pulldown, 4=NC, 5=OUT with 60 Ω active discharge; RθJA = 181.9 °C/W). Combining 200 nA typ no-load/dropout IQ and 3 nA shutdown with dynamic/adaptive biasing (<10 us transient settling), it trades off key traps: >10x IQ shoot-through (1.2–2.9 uA) when VEN = 1.1 V < VIN, a strict 0.5–22 uF COUT stability cap, ~100 ms load-dump decay, no reverse-current blocking (<= 10 mA), ~470–490 uVRMS 3.3 V noise with 15–25 dB mid-band PSRR, and 1.2–1.6 ms startup. Verify COUT, EN drive, and 'P' discharge suffix before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 17, 18, 19, 20, 29, 30, 34, 42],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.29–30 & p.34 confirmed Active PRODUCTION DATA (SBVS375D, July 2019 – Revised July 2026, 52 pages), exact Active Production OPN TPS7A0333PDBVR (SOT-23 DBV 5-pin, marking '21PF', 3000 LARGE T&R, NIPDAU|SN, MSL1-260C, -40..125°C, 'P' = active output discharge) vs sibling Active non-discharge TPS7A0333DBVR (marking '29ST'), and Rev D nomenclature/plot fixes.",
+      "300 DPI PNG Vision on p.3 & p.42 confirmed Figure 4-2 & Table 4-1 DBV 5-pin SOT-23 Top View pinout (1=IN, 2=GND, 3=EN Smart Enable, 4=NC, 5=OUT; no exposed pad on DBV) and DBV0005A JEDEC MO-178 outline (1.45 mm max height, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span).",
+      "300 DPI PNG Vision on p.4–7 confirmed Abs Max (VIN/VEN = 6.5 V, VOUT = min[VIN+0.3 V, 5.5 V], TJ = -40..150 °C, HBM ±1000 V / CDM ±500 V), Rec Op (VIN 1.5–6.0 V, IOUT 200 mA, COUT 1 uF min / 0.5 uF eff min / 22 uF derated max, FEN <= 10 kHz, TJ -40..125 °C), DBV thermal metrics (RθJA = 181.9 °C/W, RθJC(top) = 53.0 °C/W, RθJB = 88.1 °C/W, ψJT = 27.1 °C/W, ψJB = 52.7 °C/W, RθJC(bot) = N/A), and EC/Switching specs (±1% @ 25°C, ±1.5% over temp, load reg 20/38 mV to 85°C & 50 mV max to 125°C, IGND 200/250 nA @ 25°C & 300 nA max to 85°C, IGND(DO) 220 nA, ISHDN 3/10 nA @ 25°C/<=5 V, ICL 240/450/750 mA, ISC 65 mA, VDO 270 mV max [-40..85°C] & 310 mV max [-40..125°C] @ 200 mA/3.3–5.0 V [no EC typ], PSRR 55 dB @ 1 kHz, VN 130 uVRMS @ 0.8 V, VEN >= 1.1 V / <= 0.3 V, REN(PULLDOWN) 500 kΩ, RPULLDOWN 60 Ω, TSD 170/145 °C, tSTR 1200/1600 us).",
+      "300 DPI PNG Vision on p.8–9, p.11, p.13–15, p.17–20 uncovered critical curve/architecture traps: Fig. 5-9 (p.9) VEN = 1.1 V shoot-through IQ rising to ~1.2 uA @ 4 V and ~2.6–2.9 uA @ 6 V; Figs. 5-2..5-6 & 5-11 (p.8–9) adaptive-bias IGND (~4 uA @ 1 mA, ~20 uA @ 10 mA, ~260–315 uA @ 200 mA) and 125°C IQ (~300–360 nA) / ISHDN (~90–170 nA); Fig. 5-21 (p.11) ~+85 mV / ~100 ms load-dump decay; Fig. 5-35 (p.13) ~160 mV typ @ 25°C / ~215 mV @ 85°C / ~255 mV @ 125°C dropout at VIN = 3.3 V; Fig. 5-44..5-48 (p.15) ~15–25 dB PSRR trough at 400–600 kHz and VOUT-proportional noise (269.5 uVRMS @ 1.8 V, 710 uVRMS @ 5.0 V -> ~470–490 uVRMS @ 3.3 V); Fig. 5-57 (p.17) ~100 mA startup inrush with 22 uF COUT; Fig. 6.2 & Sec. 6.3.2/6.3.6 (p.18–20) P-version active discharge, <= 5% (10 mA) reverse-current damage limit, and VFOLDBACK = 0.5 V."
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap7313-33sag-7-vs-tlv76033dbzr",
+  "category": "ldo",
+  "part_a_slug": "ap7313-33sag-7",
+  "part_b_slug": "tlv76033dbzr",
+  "part_a_opn": "AP7313-33SAG-7",
+  "part_b_opn": "TLV76033DBZR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "IN",
+      "part_a_role": "VIN",
+      "part_b_name": "OUT",
+      "part_b_role": "VOUT",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: AP7313-33SAG-7 assigns IN (VIN) whereas TLV76033DBZR assigns OUT (VOUT) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "OUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: AP7313-33SAG-7 assigns OUT (VOUT) whereas TLV76033DBZR assigns IN (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-3 (SA (SOT23), EP: None, p.2)",
+      "part_b_value": "SOT-23-3 (DBZ (SOT-23, 3-Pin), EP: None, p.3)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2 to 6 V (p.4)",
+      "part_b_value": "4.8 to 30 V (p.5/p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "7 V (p.4)",
+      "part_b_value": "35 V (p.4)",
+      "winner": "B",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±2% (p.5)",
+      "part_b_value": "3.3 V ±5% (p.5)",
+      "winner": "A",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "150 mA (p.4)",
+      "part_b_value": "100 mA (p.4)",
+      "winner": "A",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "55 µA (p.5)",
+      "part_b_value": "2000 µA (p.5)",
+      "winner": "A",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "150 mV (p.5)",
+      "part_b_value": "900 mV (p.5)",
+      "winner": "A",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=1 µF · 0.01–0.2 Ω (p.10)",
+      "part_b_value": "Ceramic OK · >=0.1 µF · Low-ESR MLCC compatible",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "65 dB (p.5)",
+      "part_b_value": "Not specified",
+      "winner": "A",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "Not specified",
+      "winner": "CONTEXT",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "207 °C/W (p.5)",
+      "part_b_value": "275.2 °C/W (p.4)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.4)",
+      "part_b_value": "150 °C (p.4)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (VIN vs VOUT), Pin 2 (VOUT vs VIN). Soldering TLV76033DBZR onto a AP7313-33SAG-7 footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 10x (AP7313-33SAG-7: 1 µF p.10 vs TLV76033DBZR: 0.1 µF p.4); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: AP7313-33SAG-7 is rated to only 6 V rec. (7 V abs max, p.4) vs TLV76033DBZR at 30 V rec. (35 V abs max, p.4). Verify worst-case input transient spikes.",
+    "HIGH LOAD CURRENT DERATING: TLV76033DBZR supplies up to 100 mA (p.4) compared to AP7313-33SAG-7 at 150 mA (p.4); confirm peak inrush and thermal dissipation margin.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (AP7313-33SAG-7: 150 mV p.5 vs TLV76033DBZR: 900 mV p.5); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: AP7313-33SAG-7 has a lower Vin,abs,max rating (7 V, p.4) than TLV76033DBZR (35 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 7 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 33% higher on TLV76033DBZR (AP7313-33SAG-7: 207 °C/W p.5 vs TLV76033DBZR: 275.2 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: TLV76033DBZR requires Vin,min >= 4.8 V (p.5) vs 2 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP7313-33SAG-7: -40..85 °C Industrial (-40°C to +85°C) vs TLV76033DBZR: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); AP7313-33SAG-7 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "AP7313-33SAG-7 (Diodes Incorporated, SOT-23-3) and TLV76033DBZR (Texas Instruments, SOT-23-3) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 1 (VIN vs VOUT), Pin 2 (VOUT vs VIN). Specific pin conflicts: Pin 1 (VIN vs VOUT), Pin 2 (VOUT vs VIN). Under a representative 5 V → 3.3 V rail at 100 mA (170 mW), estimated self-heating is ΔTj ≈ 35.2 °C on AP7313-33SAG-7 (θJA 207 °C/W) vs 46.8 °C on TLV76033DBZR (θJA 275.2 °C/W), while quiescent draw spans a 36.4x ratio (55 µA (p.5) vs 2000 µA (p.5)). Primary bench gotchas to watch: AP7313-33SAG-7 \"Single-Letter Ordering Trap: SA vs SR/AP2210N Reverses Pins 1 & 3 (and LM3480 Differs Too)\" (p.2) and TLV76033DBZR \"Non-Standard SOT-23-3 Pinout (1=OUT, 2=IN, 3=GND) + Original Rev 0 Datasheet Pin-Swap Erratum\" (p.3). BOM decision: Choose AP7313-33SAG-7 when load current exceeds 100 mA (up to 150 mA) or battery sleep budget demands 55 µA Iq; choose TLV76033DBZR when input rails climb above 6 V (rated to 30 V). Always verify Pin 1 orientation (TOP_VIEW p.2 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-07"
+}

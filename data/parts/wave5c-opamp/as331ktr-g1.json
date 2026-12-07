@@ -1,0 +1,201 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AS331KTR-G1",
+  "slug": "as331ktr-g1",
+  "family": "AS331",
+  "manufacturer": "Diodes Incorporated",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AS331.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AS331",
+    "source_domain": "www.diodes.com",
+    "revision": "DS43523 Rev. 3 - 2 (April 2025)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 10
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "SOT25 (K)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin SOT25 / SOT-23-5 (2.90–3.10 x 1.50–1.70 mm body, 0.95 mm pitch, body height K = 1.00–1.30 mm + standoff J = 0.013–0.10 mm, p.9) has no exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 201.6,
+      "page": 3,
+      "condition": "Derived from Absolute Maximum Ratings (TJ_max - TA) / PD = (150°C - 25°C) / 0.620 W = 201.6 °C/W (DS43523 tabulates PD = 620 mW at TA = 25°C and TJ = 150°C without a separate RθJA row)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Operating Junction Temperature TJ max = +150°C (recommended TA = -40°C to +85°C; note unusual storage ceiling TSTG = -65°C to +120°C)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": {
+      "value": 620,
+      "page": 3,
+      "condition": "Power Dissipation PD = 620 mW at TA = 25°C for SOT25 (SOT-23-5) package",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "INPUT-",
+        "role": "IN_NEG",
+        "description": "Inverting comparator input (CAUTION: SWAPPED vs LMV331/TLV1701/AS321 where Pin 1 is IN+; VCM = 0 V to VCC - 1.5 V, tolerates up to +36 V independent of VCC per Note 7; do not drive < -0.3 V)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "VEE",
+        "description": "Ground or negative power supply (-1 V to -18 V in split-supply operation, p.1)."
+      },
+      {
+        "pin": 3,
+        "name": "INPUT+",
+        "role": "IN_POS",
+        "description": "Non-inverting comparator input (CAUTION: SWAPPED vs LMV331/TLV1701/AS321 where Pin 3 is IN-; VCM = 0 V to VCC - 1.5 V, tolerates up to +36 V independent of VCC per Note 7; do not drive < -0.3 V)."
+      },
+      {
+        "pin": 4,
+        "name": "OUTPUT",
+        "role": "OUT",
+        "description": "Open-collector NPN comparator output (sinks 6 mA min / 16 mA typ at VOUT = 1.5 V; requires external pull-up resistor; VSAT = 200 mV typ / 400 mV max at ISINK <= 4 mA, 25°C)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (2 V to 36 V single supply or ±1 V to ±18 V dual; 40 V abs max)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 3,
+      "condition": "Supply Voltage VCC absolute maximum = 40 V (VID = 40 V, VIN = -0.3 to 40 V, IIN = 50 mA for VIN < -0.3 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2,
+      "page": 3,
+      "condition": "Minimum recommended operating supply voltage VCC = 2 V single supply (±1 V dual, p.1)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 3,
+      "condition": "Maximum recommended operating supply voltage VCC = 36 V single supply (±18 V dual, p.1)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 1300,
+      "page": 4,
+      "condition": "Small-signal Response Time = 1.3 µs (1300 ns) typ at RL = 5.1 kΩ (NOTE: p.4 table contains unit typo 'μA' instead of 'μs'; corroborated by Fig. 8–9 p.6 showing ~1.1 µs L-to-H / ~750 ns H-to-L at 5 mV overdrive; Large Signal Response Time = 200 ns typ for TTL swing, RL = 5.1 kΩ; ~400 ns L-to-H / ~300 ns H-to-L at 100 mV overdrive on Fig. 6/8/10)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 5,
+      "page": 4,
+      "condition": "1 mV typ / 5 mV max at TA = 25°C (7 mV max over -40°C to +85°C, guaranteed by design per Note 6), VOUT = 1.4 V, VCC = 5 V to 30 V",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 25000,
+      "page": 4,
+      "condition": "25 nA (25,000 pA) typ / 250 nA max at TA = 25°C (400 nA max over -40°C to +85°C), IIN+ or IIN- with output in linear range, VCM = 0 V (IIO = 5 nA typ / 50 nA max at 25°C, 200 nA max over temp)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 400,
+      "page": 4,
+      "condition": "0.4 mA (400 µA) typ / 1 mA max at TA = 25°C, VCC = 5 V, RL = ∞ (2 mA max over -40°C to +85°C; at VCC = 30 V: 0.5 mA typ / 1.7 mA max at 25°C, 3 mA max over temp; Fig. 2 p.5 shows negative TC)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": false,
+    "output_type": "open-collector",
+    "cmrr_typ_db": null,
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 16,
+      "page": 4,
+      "condition": "Open-collector Output Sink Current ISINK = 16 mA typ / 6 mA min at VIN- = 1 V, VIN+ = 0 V, VOUT = 1.5 V (Fig. 5 p.5 saturates near ~20 mA; p.3 rates Output Short-circuit Current to Ground Continuous, but shorting to high VCC can overheat Q8)",
+      "table_ref": "Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Swapped Input Pinout (1=INPUT-, 3=INPUT+) Silently Inverts LMV331/TLV1701 & Conflicts With TLV3201/TLV7011",
+      "severity": "CRITICAL",
+      "detail": "AS331KTR-G1 assigns Pin 1 = INPUT- and Pin 3 = INPUT+ (1=INPUT-, 2=GND, 3=INPUT+, 4=OUTPUT, 5=VCC; verified on BOTH p.1 Pin Assignments Top View and p.3 Functional Block Diagram). Dropping AS331KTR-G1 onto an LMV331IDBVR or TLV1701AIDBVR SOT-23-5 footprint (1=IN+, 3=IN-, 4=OUT) leaves power and output intact while silently inverting comparator polarity and turning positive-feedback hysteresis into negative-feedback oscillation; dropping it onto Pin-1-OUT footprints (TLV3201/TLV7011/NCS2200) shorts OUTPUT onto an input net.",
+      "page": 1
+    },
+    {
+      "title": "Open-Collector Output Requires External Pull-Up, Sinks 6 mA Min (16 mA Typ) & Lacks Internal Hysteresis",
+      "severity": "CRITICAL",
+      "detail": "Pin 4 drives an open-collector NPN transistor (Q8, p.3) that only sinks current (6 mA min / 16 mA typ at VOUT = 1.5 V, leakage 0.1 nA typ @ 5 V / 1 µA max @ 30 V, p.4) and requires an external pull-up resistor (p.2 shows 3–100 kΩ). VSAT is 200 mV typ / 400 mV max at ISINK <= 4 mA (500 mV max over temp, p.4), rising sharply past 1 V above ~13 mA and collapsing near 20 mA (Fig. 5 p.5). AS331 has no built-in hysteresis; add external positive feedback for slow or noisy inputs.",
+      "page": 4
+    },
+    {
+      "title": "Non-Rail-to-Rail Upper Input (VCM <= VCC - 1.5 V) & Parasitic Output Inversion Below -0.3 V",
+      "severity": "CRITICAL",
+      "detail": "PNP Darlington inputs include ground (0 V) but cap common-mode range at VCC - 1.5 V (p.4), leaving limited headroom on 2–3.3 V rails (though either or both inputs survive up to +36 V independent of VCC per Note 7, p.4). Per Note 5 (p.3), driving any input below -0.3 V forward-biases collector-base clamps (limit IIN <= 50 mA) and activates a parasitic lateral NPN transistor that forces erroneous output states (to V+ or GND) until the input returns above -0.3 V.",
+      "page": 3
+    },
+    {
+      "title": "Narrow -40°C to +85°C Rating (Design-Guaranteed Over Temp), 120°C Storage Ceiling & MSL 3",
+      "severity": "WARNING",
+      "detail": "AS331KTR-G1 is rated only to +85°C ambient (p.3 & p.8)—40°C below +125°C LMV331IDBVR and TLV1701AIDBVR—and Note 6 (p.4) warns that over-temperature limits (-40°C to +85°C) are guaranteed by design, not production-tested. Also note its unusually low +120°C storage maximum (p.3 vs typical 150°C), MSL Level 3 reflow handling (p.9), and omitted RθJA table (only PD = 620 mW at 25°C / TJ = 150°C is listed on p.3, implying RθJA ≈ 201.6 °C/W).",
+      "page": 3
+    },
+    {
+      "title": "High 25 nA Typ (400 nA Max) Input Bias Current, Overdrive Delay Spread & p.4 Unit Typo ('1.3 μA')",
+      "severity": "WARNING",
+      "detail": "Bipolar input bias current reaches 25 nA typ / 250 nA max at 25°C (400 nA max over temp, p.4; IIO up to 200 nA), inducing millivolt threshold shifts on >10 kΩ dividers. Note also that p.4 prints a unit typo '1.3 μA' for small-signal Response Time (actual unit is 1.3 µs = 1300 ns at RL = 5.1 kΩ, matching Fig. 8–9 p.6 ~1.1 µs L-to-H / ~750 ns H-to-L at 5 mV overdrive, speeding to ~400/300 ns at 100 mV OD and 200 ns TTL swing; Fig. 7 shows L-to-H scaling linearly to ~860 ns at CL = 150 pF).",
+      "page": 4
+    }
+  ],
+  "typical_use_cases": [
+    "Wide-supply (2 V–36 V single / ±1 V–±18 V dual) battery charger and switching PSU threshold supervision in SOT-23-5",
+    "Compact single-channel LM393 equivalent for 12 V/24 V industrial DC-DC module fault monitors and wired-OR buses",
+    "Open-collector level translation from 12 V–36 V analog sensors into 3.3 V or 5 V CMOS/TTL logic (p.2)",
+    "Low-cost square-wave relaxation oscillators and one-shot multivibrators operating over -40°C to +85°C"
+  ],
+  "engineering_summary": "The Diodes Incorporated AS331KTR-G1 is a wide-supply (2 V–36 V single / ±1 V–±18 V dual, 40 V abs max) single bipolar open-collector comparator in SOT-23-5 (SOT25, PD = 620 mW -> derived RθJA = 201.6 °C/W, -40°C to +85°C, Active Green marking 'GEA'). Offering 1 mV typ / 5 mV max offset, 400 µA typ Iq at 5 V, 200 ns TTL / 1.3 µs small-signal response (misprinted 'μA' on p.4), and ground-sensing inputs, it acts as a single LM393—but has a swapped-input pinout (1=INPUT-, 3=INPUT+, 4=OUTPUT) that silently inverts LMV331/TLV1701 footprints, requires pull-up and hysteresis, caps VCM at VCC - 1.5 V, and risks parasitic inversion below -0.3 V.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.8, and p.9 (DS43523 Rev. 3 - 2, April 2025, 10 pages) confirmed Active Lead-free Green status for AS331KTR-G1 (sole orderable OPN on p.8, SOT25, -40 to 85°C, Tape & Reel, marking 'GEA'; Packing Quantity cell left blank in datasheet) in standard JEDEC SOT-23-5 (SOT25: H = 2.90–3.10 mm, B = 1.50–1.70 mm, D = 0.95 mm pitch, K = 1.00–1.30 mm + J = 0.013–0.10 mm -> <= 1.40 mm seated height, MSL 3, no exposed pad).",
+      "300 DPI PNG Vision on p.1 (Pin Assignments Top View) and p.3 (Functional Block Diagram transistor-level schematic Q1–Q8) independently verified the swapped-input SOT25 pinout: 1=INPUT-, 2=GND, 3=INPUT+, 4=OUTPUT (open-collector NPN Q8), 5=VCC — confirming Pins 1 and 3 are reversed relative to LMV331IDBVR, TLV1701AIDBVR, and Diodes AS321KTR-G1, and permuted relative to Pin-1-OUT TLV3201/TLV7011/NCS2200.",
+      "300 DPI PNG Vision on p.3 and p.4 confirmed Abs Max (VCC = 40 V, VID = 40 V, VIN = -0.3 to 40 V, IIN = 50 mA with Note 5 parasitic lateral NPN output-inversion warning, Continuous short-circuit to GND, PD = 620 mW at TA = 25°C, TJ = 150°C -> derived RθJA = (150 - 25) / 0.620 = 201.6 °C/W since no RθJA row is tabulated, TSTG = -65 to 120°C), Rec Op (VCC = 2 to 36 V, TA = -40 to 85°C), and Electrical Characteristics (VOS = 1/5 mV @ 25°C, 7 mV over temp; IB = 25/250 nA -> 25000 pA typ, 400 nA over temp; IIO = 5/50/200 nA; VCM = 0 to VCC - 1.5 V with +36 V independent survival per Note 7; ICC = 0.4/1/2 mA @ 5 V, 0.5/1.7/3 mA @ 30 V; GV = 50/200 V/mV; ISINK = 6/16 mA @ VOUT = 1.5 V; ILEAK = 0.1 nA @ 5 V / 1 µA max @ 30 V; VSAT = 200/400/500 mV @ 4 mA; Note 6 over-temp design-guaranteed only).",
+      "300 DPI PNG Vision on p.2, p.4, p.5, p.6, and p.7 caught the p.4 datasheet unit typo ('Response Time = 1.3 μA' instead of 1.3 µs = 1300 ns at RL = 5.1 kΩ, alongside Large Signal Response Time = 200 ns TTL) and corroborated actual switching curves on Fig. 6–17 (~1.1 µs L-to-H / ~750 ns H-to-L at 5 mV OD, ~400/300 ns at 100 mV OD, L-to-H rising to ~860 ns at CL = 150 pF), negative supply-current TC (Fig. 2), and steep saturation knee above ~13–20 mA (Fig. 5)."
+    ]
+  }
+}

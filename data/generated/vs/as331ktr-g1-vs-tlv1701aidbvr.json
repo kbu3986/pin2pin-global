@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "as331ktr-g1-vs-tlv1701aidbvr",
+  "category": "opamp",
+  "part_a_slug": "as331ktr-g1",
+  "part_b_slug": "tlv1701aidbvr",
+  "part_a_opn": "AS331KTR-G1",
+  "part_b_opn": "TLV1701AIDBVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "INPUT-",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "IN+",
+      "part_b_role": "IN_POS",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: AS331KTR-G1 assigns INPUT- (IN_NEG) whereas TLV1701AIDBVR assigns IN+ (IN_POS) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (GND vs V-)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "INPUT+",
+      "part_a_role": "IN_POS",
+      "part_b_name": "IN-",
+      "part_b_role": "IN_NEG",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: AS331KTR-G1 assigns INPUT+ (IN_POS) whereas TLV1701AIDBVR assigns IN- (IN_NEG) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "OUTPUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Functionally identical OUT pin (OUTPUT vs OUT)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VCC",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (VCC vs V+)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "comparator (open-collector)",
+      "part_b_value": "comparator (open-collector)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 · 1 ch (SOT25 (K), p.1)",
+      "part_b_value": "SOT-23-5 · 1 ch (DBV (5-Pin SOT-23), p.5)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2 to 36 V (p.3)",
+      "part_b_value": "2.2 to 36 V (p.6)",
+      "winner": "A",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "40 V (p.3)",
+      "part_b_value": "40 V (p.6)",
+      "winner": "TIE",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "N/A (Comparator)",
+      "part_b_value": "N/A (Comparator)",
+      "winner": "CONTEXT",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "tpd: 1300 ns (p.4)",
+      "part_b_value": "tpd: 560 ns (p.7)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "5 mV (p.4)",
+      "part_b_value": "3.5 mV (p.7)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "25000 pA (p.4)",
+      "part_b_value": "5000 pA (p.7)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "400 µA/ch (p.4)",
+      "part_b_value": "55 µA/ch (p.7)",
+      "winner": "B",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: No · OUT: No",
+      "part_b_value": "IN: Yes · OUT: No",
+      "winner": "B",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "Not specified · Not specified",
+      "part_b_value": "Not specified · Not specified",
+      "winner": "CONTEXT",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "201.6 °C/W (p.3) · 150 °C",
+      "part_b_value": "233.1 °C/W (p.6) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (IN_NEG vs IN_POS), Pin 3 (IN_POS vs IN_NEG). Soldering TLV1701AIDBVR onto a AS331KTR-G1 footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (AS331KTR-G1: IN=Non-RR, OUT=Non-RR vs TLV1701AIDBVR: IN=RR, OUT=Non-RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "HIGH SWITCHING TIMING SHIFT: Propagation delay differs by 2.3x (AS331KTR-G1: 1300 ns p.4 vs TLV1701AIDBVR: 560 ns p.7); verify overcurrent/zero-crossing trip latency and hysteresis timing.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 7.3x (AS331KTR-G1: 400 µA/ch p.4 vs TLV1701AIDBVR: 55 µA/ch p.7); verify battery budget and total power dissipation across all channels.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AS331KTR-G1: -40..85 °C Industrial (-40°C to +85°C) vs TLV1701AIDBVR: -40..125 °C Extended Industrial (-40°C to +125°C Specified; -55°C to +150°C Operating)); AS331KTR-G1 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "AS331KTR-G1 (Diodes Incorporated, SOT-23-5) and TLV1701AIDBVR (Texas Instruments, SOT-23-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 1 (IN_NEG vs IN_POS), Pin 3 (IN_POS vs IN_NEG). Specific pin conflicts: Pin 1 (IN_NEG vs IN_POS), Pin 3 (IN_POS vs IN_NEG). Signal-chain deltas: propagation delay 1300 ns (p.4) vs 560 ns (p.7), supply ceiling 36 V (p.3) vs 36 V (p.6), Vos 5 mV (p.4) vs 3.5 mV (p.7), Ib 5x gap (25000 vs 5000 pA). Primary bench gotchas to watch: AS331KTR-G1 \"Swapped Input Pinout (1=INPUT-, 3=INPUT+) Silently Inverts LMV331/TLV1701 & Conflicts With TLV3201/TLV7011\" (p.1) and TLV1701AIDBVR \"U-Pinout SOT-23-5 (Pin 1 = IN+, Pin 4 = OUT) Matches LMV331 — Incompatible With TLV3201 & TLV7011\" (p.5). BOM decision: Choose AS331KTR-G1 when matching your existing Diodes Incorporated SOT-23-5 (SOT25 (K)) qualification and -40..85 °C grade; choose TLV1701AIDBVR when ultra-low supply current (55 µA/ch) is prioritized or fast trip response requires 560 ns propagation delay. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.5) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-07"
+}

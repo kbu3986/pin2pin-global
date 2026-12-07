@@ -1,0 +1,218 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS333ASN2T1G",
+  "slug": "ncs333asn2t1g",
+  "family": "NCS333",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TA; non-A NCS333 is +105°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs333-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/standard-products/amplifiers-comparators/operational-amplifiers-op-amps/ncs333",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS333/D Rev. 22 (January 2026)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 23
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin TSOP-5 / TSOT-23-5 (Case 483 Issue P, 3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, p.15) has no exposed thermal pad (only dual UDFN8 has an exposed pad, p.3 & p.12)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 290,
+      "page": 4,
+      "condition": "SOT23-5 / TSOP5 (Case 483) junction-to-ambient thermal resistance θJA = 290 °C/W (Note 5: 80 x 80 x 1.5 mm FR4 PCB, 650 mm² 2 oz Cu heat spreader per JESD/EIA 51.1–51.3; distinct from SC70-5 = 425 °C/W)",
+      "table_ref": "THERMAL INFORMATION"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Maximum junction temperature TJ = +150°C (specified TA = -40°C to +125°C for NCS333A; non-A NCS333 is capped at +105°C)",
+      "table_ref": "ABSOLUTE MAXIMUM RATINGS"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Rail-to-rail push-pull CMOS output (10 mV typ / 50 mV max from rail at RL = 10 kΩ, 25°C; asymmetric 5.0 mA typ sourcing / 11 mA typ sinking on NCS333A; matches OPA333 DBV, permuted vs SC70-5 NCS333ASQ3T2G)."
+      },
+      {
+        "pin": 2,
+        "name": "VSS",
+        "role": "VEE",
+        "description": "Negative power supply (ground in single-supply operation)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Non-inverting input (rail-to-rail VCM = VSS - 0.1 V to VDD + 0.1 V; diode-clamped ±0.3 V beyond rails, limit overdrive current <= ±10 mA; CIN = 4.1 pF diff / 7.9 pF CM on NCS333A)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting input (rail-to-rail VCM = VSS - 0.1 V to VDD + 0.1 V; 125 kHz chopper-stabilized front end with ±60 pA typ pulsed bias current; limit overdrive current <= ±10 mA)."
+      },
+      {
+        "pin": 5,
+        "name": "VDD",
+        "role": "VCC",
+        "description": "Positive power supply (1.8 V to 5.5 V operating; 7 V abs max; bypass closely with 0.1 µF ceramic capacitor per p.11)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 7,
+      "page": 4,
+      "condition": "Supply Voltage absolute maximum = 7 V (Input Voltage = VSS - 0.3 V to VDD + 0.3 V, Input Current = ±10 mA per Note 1, ESD ±4000 V HBM / ±2000 V CDM, Latch-up 100 mA, MSL Level 1)",
+      "table_ref": "ABSOLUTE MAXIMUM RATINGS"
+    },
+    "vs_min_v": {
+      "value": 1.8,
+      "page": 4,
+      "condition": "Minimum recommended operating supply voltage VS = (VDD - VSS) = 1.8 V single supply (±0.9 V dual)",
+      "table_ref": "RECOMMENDED OPERATING CONDITIONS"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating supply voltage VS = (VDD - VSS) = 5.5 V single supply (±2.75 V dual)",
+      "table_ref": "RECOMMENDED OPERATING CONDITIONS"
+    },
+    "gbwp_mhz": {
+      "value": 0.35,
+      "page": 6,
+      "condition": "350 kHz (0.35 MHz) typ at CL = 100 pF for NCS333, NCx333A, NCx4333 (distinct from dual NCx2333 = 270 kHz; Gain Margin AM = 18 dB typ, Phase Margin ΦM = 55° typ at CL = 100 pF)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: DYNAMIC PERFORMANCE"
+    },
+    "slew_rate_v_per_us": {
+      "value": 0.15,
+      "page": 6,
+      "condition": "0.15 V/µs typ at G = +1, RL = 10 kΩ, TA = +25°C (turn-on time tON = 100 µs typ at VS = 5 V; Fig. 12 p.9 shows 0.1% settling ~90 µs at G = 1 rising to ~430 µs at G = 100)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: DYNAMIC PERFORMANCE"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.01,
+      "page": 5,
+      "condition": "3.5 µV typ / 10 µV (0.01 mV) max at VS = +5 V, TA = +25°C for NCS333, NCS333A (zero-drift ΔVOS/ΔT = 0.03 µV/°C typ / 0.07 µV/°C max over -40°C to +125°C; distinct from NCV333A/NCx2333/NCx4333 at 30 µV max)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: INPUT CHARACTERISTICS"
+    },
+    "ib_typ_pa": {
+      "value": 60,
+      "page": 5,
+      "condition": "±60 pA typ / ±200 pA max at TA = +25°C for NCS333, NCx333A (±400 pA typ over -40°C to +125°C; IOS = ±50 pA typ / ±400 pA max at 25°C; guaranteed by characterization/design per Note 6)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: INPUT CHARACTERISTICS"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 17,
+      "page": 6,
+      "condition": "17 µA typ / 25 µA max at TA = +25°C (27 µA max over -40°C to +125°C) for 1.8 V <= VS <= 3.3 V, no load; rises to 21 µA typ / 33 µA max at 25°C (35 µA max over temp) for 3.3 V < VS <= 5.5 V (distinct from NCV333A at 20–28 µA typ / 45 µA max)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: POWER SUPPLY"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 123,
+      "page": 5,
+      "condition": "123 dB typ / 106 dB min at VS = 5.0 V over full VCM = VSS - 0.1 V to VDD + 0.1 V (Note 7; 111 dB typ @ 1.8 V, 118 dB @ 3.3 V, 127 dB @ 5.5 V; PSRR = 130 dB typ / 106 dB min over temp, p.6; rolls off to ~45 dB at 1 kHz per Fig. 2 p.7)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: INPUT CHARACTERISTICS"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 62,
+      "page": 6,
+      "condition": "62 nV/√Hz typ voltage noise density at fIN = 1 kHz (0.1–10 Hz = 1.1 µVPP, 0.01–1 Hz = 0.5 µVPP; current noise density iN = 350 fA/√Hz at 10 Hz; Fig. 15 p.9 shows slight noise rise near 10 kHz)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: NOISE PERFORMANCE"
+    },
+    "iout_short_ma": {
+      "value": 5,
+      "page": 6,
+      "condition": "Asymmetric Output Current Capability on NCx333A: 5.0 mA typ sourcing / 11 mA typ sinking (distinct from non-A NCS333 at 25 mA typ sinking; Fig. 4 p.7 shows VOH collapsing at ~5 mA @ 1.8 V and ~7 mA @ 5.5 V; continuous short-circuit to ground per p.4 Note 2)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: OUTPUT CHARACTERISTICS"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Weak Asymmetric Output Drive (5 mA Source / 11 mA Sink on A-Grade), 350 kHz GBWP & 0.15 V/µs Slew Rate",
+      "severity": "CRITICAL",
+      "detail": "While pin-compatible on 5-pin footprints with OPA333AIDBVR, OPA376AIDBVR, and TLV9001IDBVR (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD, p.3), NCS333ASN2T1G sources only 5.0 mA typ (Fig. 4 p.7 shows VOH collapsing abruptly to 0 V above ~5 mA at 1.8 V and ~7 mA at 5.5 V) and sinks only 11 mA typ (less than half of non-A NCS333's 25 mA sink, p.6). Combined with 350 kHz GBWP, 0.15 V/µs slew rate, 300 Ω Zout-OL, and ~90–430 µs 0.1% settling (Fig. 12 p.9), it is strictly for low-frequency DC precision.",
+      "page": 6
+    },
+    {
+      "title": "125 kHz Chopper Aliasing Above 62.5 kHz Nyquist, ±60 pA Pulsed Bias & 350 fA/√Hz Current Noise",
+      "severity": "CRITICAL",
+      "detail": "Page 10 details that offset correction chops at 125 kHz (Nyquist = 62.5 kHz), causing output aliasing on high-frequency content above 62.5 kHz despite dual cascaded RC notch filters (p.10). Chopping also introduces ±60 pA typ / ±200 pA max pulsed bias current (±400 pA typ over temp, p.5), 350 fA/√Hz current noise density (p.6, Fig. 16 p.9), and 62 nV/√Hz flat noise (peaking near ~10 kHz, Fig. 15). Balance and limit source impedance (<10 kΩ) or add differential RC filtering to prevent chopper current errors.",
+      "page": 10
+    },
+    {
+      "title": "TSOP-5 (SN2) vs SC70-5 (SQ3) Pinout Permutation Inside Same Datasheet & vs LMV321/AS321",
+      "severity": "CRITICAL",
+      "detail": "NCS333ASN2T1G (TSOP-5 Case 483, marking '33GAYW▪', p.2) uses the standard Pin-1-OUT layout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD, p.3), matching OPA333AIDBVR and OPA376AIDBVR—whereas its own SC70-5 sibling NCS333ASQ3T2G (Case 419A, marking '33KM▪') AND LMV321IDBVR/AS321KTR-G1 permute to 1=IN+, 2=VSS, 3=IN-, 4=OUT, 5=VDD (p.3). Never copy pin assignments when shrinking to SC70-5 or drop onto an LMV321 footprint.",
+      "page": 3
+    },
+    {
+      "title": "Subtle NCS333A vs Non-A NCS333 & Automotive NCV333A Spec Splits (+125°C, 2x Higher CIN, 11 mA Sink)",
+      "severity": "WARNING",
+      "detail": "Verify the exact marking code on p.2 ('33G' = NCS333A, '33E' = NCS333, '33M' = NCV333A): NCS333A extends specified TA to -40°C..+125°C (vs +105°C cap on non-A NCS333, p.4) while keeping 10 µV max VOS and 0.07 µV/°C drift (whereas NCV333A relaxes to 30 µV max, 0.14 µV/°C, 103 dB min CMRR, and up to 45 µA max Iq, p.5–6). However, NCS333A increases CIN nearly 2x (4.1 pF diff / 7.9 pF CM vs 2.3/4.6 pF on NCS333, p.5) and cuts sink current from 25 mA down to 11 mA (p.6).",
+      "page": 5
+    },
+    {
+      "title": "High 290 °C/W θJA, >25% Capacitive-Load Overshoot Above 100 pF & ~50–100 µs Overvoltage Recovery",
+      "severity": "WARNING",
+      "detail": "Case 483 TSOP-5 θJA is 290 °C/W (p.4—31% higher than OPA333AIDBVR's 220.8 °C/W), leaving ~86 mW thermal headroom at TA = +125°C (TJ max = 150°C). Figure 13 (p.9) shows small-signal overshoot climbing from ~25% at 100 pF to ~60% at 1000 pF (add series isolation for heavy CL), while Figs. 10–11 (p.8–9) show ~50–100 µs saturation recovery after rail overvoltage (AV = -10). Clamp input overdrive to <= ±10 mA (p.4 Note 1) and prevent PCB thermal gradients (Seebeck EMF, p.11).",
+      "page": 9
+    },
+    {
+      "title": "Thin-Profile TSOP-5 / TSOT-23-5 Outline (Case 483, <= 1.10 mm Max) Despite 'SOT23-5' Page 1 Label",
+      "severity": "INFO",
+      "detail": "Although pages 1–4 label the SN suffix 'SOT23-5 / TSOP-5', Page 15 (Case 483 Issue P, 01 Apr 2024) confirms thin-profile TSOT-23-5 mechanics (3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, MSL Level 1)—sharing standard 5-pin SOT-23-5 land patterns with 1.45 mm DBV parts (OPA333AIDBVR) while sitting 0.35 mm lower. Note Case 483 Note 5 permits an optional <= 0.2 mm trimmed center-lead stub on the top edge.",
+      "page": 15
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-low-offset (10 µV max, 0.07 µV/°C max) thermocouple, RTD, strain-gauge, and Wheatstone bridge front ends on 1.8 V–5.5 V rails",
+    "Pin-compatible low-profile (TSOT-23-5) second source to TI OPA333AIDBVR for micropower (17 µA typ @ <= 3.3 V) precision sensing",
+    "Low-side millivolt shunt current sensing (<100 mΩ RSENSE, p.11) leveraging 100 mV beyond-the-rails VCM and zero 1/f flicker noise",
+    "Battery-powered medical, industrial, and 16–24-bit sigma-delta ADC conditioning across -40°C to +125°C with integrated EMI filtering"
+  ],
+  "engineering_summary": "The onsemi NCS333ASN2T1G is an Active micropower (17 µA typ <= 3.3 V, 21 µA typ > 3.3 V) zero-drift chopper-stabilized RRIO CMOS single op-amp in thin-profile TSOP-5 / TSOT-23-5 (Case 483, A max = 1.10 mm, θJA = 290 °C/W) over 1.8 V–5.5 V and -40°C to +125°C. Delivering 10 µV max offset (0.07 µV/°C max), 123 dB typ / 106 dB min CMRR, 1.1 µVPP 0.1–10 Hz noise (62 nV/√Hz @ 1 kHz), 350 kHz GBWP, and 0.15 V/µs SR on standard Pin-1-OUT layout (matching OPA333 DBV, permuted vs SC70-5), it excels in DC sensing—subject to 5 mA source / 11 mA sink limits, 125 kHz chopper aliasing (>62.5 kHz), 350 fA/√Hz current noise, and >25% overshoot above 100 pF.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2, p.3, p.13, and p.15 (NCS333/D Rev. 22, January 2026, 23 pages; Rev. 22 dated 1/29/2026 added 10k reel sibling NCS333ASN2T3G) confirmed Active status for NCS333ASN2T1G (3000/T&R, marking '33GAYW▪' distinct from '33E' non-A NCS333 and '33M' NCV333A) in thin-profile TSOP-5 / TSOT-23-5 Case 483 Issue P (01 Apr 2024: 3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, no exposed pad; Note 5 optional <= 0.2 mm trimmed stub).",
+      "300 DPI PNG Vision on p.3 confirmed TSOP-5/SOT23-5 Top View pinout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD — exact pin-for-pin match to OPA333AIDBVR DBV) and explicitly contrasted permuted SC70-5 Case 419A sibling NCS333ASQ3T2G (1=IN+, 2=VSS, 3=IN-, 4=OUT, 5=VDD).",
+      "300 DPI PNG Vision on p.4 confirmed Abs Max (VS = 7 V, VIN = VSS - 0.3 to VDD + 0.3 V, IIN = ±10 mA, Continuous short-circuit to GND, TJ = +150°C, ESD ±4000 V HBM / ±200 V MM / ±2000 V CDM, Latch-up 100 mA, MSL Level 1), Thermal Info (SOT23-5 / TSOP5 θJA = 290 °C/W vs SC70-5 425 °C/W), and Recommended Operating Conditions (VS = 1.8 to 5.5 V, VCM = VSS - 0.1 to VDD + 0.1 V, and critical TA split: -40 to +125°C for NCx333A vs -40 to +105°C for non-A NCS333).",
+      "300 DPI PNG Vision on p.5 and p.6 verified NCS333A-specific Electrical Characteristics (separating from non-A NCS333, NCV333A, and dual/quad NCx2333/4333): VOS = 3.5 µV typ / 10 µV (0.01 mV) max @ 5 V, ΔVOS/ΔT = 0.03 / 0.07 µV/°C, ΔVOS/ΔVS = 0.32 / 5 µV/V, IIB = ±60 / ±200 pA (±400 pA over temp), IOS = ±50 / ±400 pA, CMRR = 106 dB min / 123 dB typ @ 5 V (111/118/127 dB @ 1.8/3.3/5.5 V), CIN = 4.1 pF diff / 7.9 pF CM (vs 2.3/4.6 pF non-A NCS333), AVOL = 106/145 dB, Zout-OL = 300 Ω, VOH/VOL = 10/50 mV (70 mV over temp), IO = 5.0 mA typ source / 11 mA typ sink (vs 25 mA non-A NCS333), eN = 62 nV/√Hz @ 1 kHz, 1.1 µVPP (0.1–10 Hz), iN = 350 fA/√Hz @ 10 Hz, GBWP = 350 kHz (0.35 MHz, vs 270 kHz NCx2333), AM = 18 dB, ΦM = 55°, SR = 0.15 V/µs, PSRR = 106/130 dB, tON = 100 µs, IQ = 17/25/27 µA (<=3.3 V) and 21/33/35 µA (>3.3 V).",
+      "300 DPI PNG Vision on p.7–10 confirmed AC CMRR/PSRR rolloff (Figs. 2–3), abrupt VOH collapse above ~5 mA @ 1.8 V and ~7 mA @ 5.5 V (Fig. 4), ~50–100 µs overvoltage recovery (Figs. 10–11), ~90–430 µs 0.1% settling (Fig. 12), ~25% overshoot at 100 pF rising to ~60% at 1000 pF (Fig. 13), ~10 kHz noise bump & flat 350 fA/√Hz current noise (Figs. 15–16), and 125 kHz chopper / 62.5 kHz Nyquist aliasing architecture with dual RC notch filters (p.10 Fig. 17); Path A p.11 confirmed EMI input filtering, 0.1 µF decoupling, and Seebeck thermal-gradient layout guidance."
+    ]
+  }
+}

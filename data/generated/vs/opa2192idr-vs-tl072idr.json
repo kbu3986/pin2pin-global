@@ -1,0 +1,195 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "opa2192idr-vs-tl072idr",
+  "category": "opamp",
+  "part_a_slug": "opa2192idr",
+  "part_b_slug": "tl072idr",
+  "part_a_opn": "OPA2192IDR",
+  "part_b_opn": "TL072IDR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT A",
+      "part_a_role": "OUT_A",
+      "part_b_name": "1OUT",
+      "part_b_role": "OUT_A",
+      "status": "MATCH",
+      "note": "Functionally identical OUT_A pin (OUT A vs 1OUT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "-IN A",
+      "part_a_role": "IN_NEG_A",
+      "part_b_name": "1IN-",
+      "part_b_role": "IN_NEG_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_A pin (-IN A vs 1IN-)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "+IN A",
+      "part_a_role": "IN_POS_A",
+      "part_b_name": "1IN+",
+      "part_b_role": "IN_POS_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_A pin (+IN A vs 1IN+)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "V-",
+      "part_a_role": "VEE",
+      "part_b_name": "VCC-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (V- vs VCC-)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "+IN B",
+      "part_a_role": "IN_POS_B",
+      "part_b_name": "2IN+",
+      "part_b_role": "IN_POS_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_B pin (+IN B vs 2IN+)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "-IN B",
+      "part_a_role": "IN_NEG_B",
+      "part_b_name": "2IN-",
+      "part_b_role": "IN_NEG_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_B pin (-IN B vs 2IN-)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "OUT B",
+      "part_a_role": "OUT_B",
+      "part_b_name": "2OUT",
+      "part_b_role": "OUT_B",
+      "status": "MATCH",
+      "note": "Functionally identical OUT_B pin (OUT B vs 2OUT)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "V+",
+      "part_a_role": "VCC",
+      "part_b_name": "VCC+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (V+ vs VCC+)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOIC-8 · 2 ch (D (8-Pin SOIC), p.4)",
+      "part_b_value": "SOIC-8 · 2 ch (D, p.5)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.5 to 36 V (p.6)",
+      "part_b_value": "4.5 to 40 V (p.11)",
+      "winner": "B",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "40 V (p.6)",
+      "part_b_value": "42 V (p.10)",
+      "winner": "B",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "10 MHz (p.9)",
+      "part_b_value": "5.25 MHz (p.15)",
+      "winner": "A",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 20 V/µs (p.9)",
+      "part_b_value": "SR: 20 V/µs (p.16)",
+      "winner": "TIE",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "0.025 mV (p.8)",
+      "part_b_value": "6 mV (p.15)",
+      "winner": "A",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "5 pA (p.8)",
+      "part_b_value": "65 pA (p.15)",
+      "winner": "A",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "1000 µA/ch (p.9)",
+      "part_b_value": "1400 µA/ch (p.16)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: No · OUT: No",
+      "winner": "A",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "140 dB (p.8) · 5.5 nV/√Hz (p.8)",
+      "part_b_value": "100 dB (p.15) · 37 nV/√Hz (p.16)",
+      "winner": "A",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "107.9 °C/W (p.7) · 150 °C",
+      "part_b_value": "147.8 °C/W (p.11) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (OPA2192IDR: IN=RR, OUT=RR vs TL072IDR: IN=Non-RR, OUT=Non-RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "CAUTION PRECISION OFFSET SHIFT: Maximum Vos differs by 240x (OPA2192IDR: 0.025 mV p.8 vs TL072IDR: 6 mV p.15); high-gain DC sensor stages may lose accuracy or require zero-drift chopper filtering.",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 13x (OPA2192IDR: 5 pA p.8 vs TL072IDR: 65 pA p.15); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "HIGH THERMAL MARGIN: Package θJA is 37% higher on TL072IDR (OPA2192IDR: 107.9 °C/W p.7 vs TL072IDR: 147.8 °C/W p.11); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (OPA2192IDR: -40..125 °C Extended Industrial (-40°C to +125°C TA) vs TL072IDR: -40..85 °C Industrial (-40°C to 85°C)); TL072IDR hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "OPA2192IDR (Texas Instruments, SOIC-8) and TL072IDR (Texas Instruments, SOIC-8) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because rail-to-rail input/output swing differs; input offset voltage Vos differs 240x; input bias current Ib differs 13x (significant input bias current delta — check high-impedance source error). Signal-chain deltas: GBWP 10 MHz (p.9) vs 5.25 MHz (p.15), supply ceiling 36 V (p.6) vs 40 V (p.11), Vos 0.025 mV (p.8) vs 6 mV (p.15), Ib 13x gap (5 vs 65 pA), voltage noise 5.5 vs 37 nV/√Hz. Primary bench gotchas to watch: OPA2192IDR \"4.5 V Min Supply Excludes 3.3 V Rails & 4.5–5 V Mid-Supply Sits Dead Center in Input Crossover Band\" (p.15) and TL072IDR \"Negative-Rail Input Headroom Limit and Legacy Phase Reversal Trap\" (p.11). BOM decision: Choose OPA2192IDR when closed-loop signal bandwidth requires 10 MHz GBWP or DC precision demands <= 0.025 mV max Vos; choose TL072IDR when matching your existing Texas Instruments SOIC-8 (D) qualification and -40..85 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.4 vs TOP_VIEW p.5) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-07"
+}

@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LM5164DDAR",
+  "slug": "lm5164ddar",
+  "family": "LM5164",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 150,
+    "grade_label": "Extended Industrial (-40°C to +150°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+    "product_page_url": "https://www.ti.com/product/LM5164",
+    "source_domain": "www.ti.com",
+    "revision": "SNVSAU4D (September 2018 – Revised February 2026)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 38
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "DDA (8-Pin SO PowerPAD)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "THERMAL_GND_RECOMMENDED",
+      "note": "Exposed PowerPAD (Pin 9) has no internal electrical connection, but must be soldered to Pin 1 (GND) and a large copper plane with thermal vias to reach 43.4 °C/W RθJA (p.3, p.23–24; DDA0008B/MS-012 1.70 mm max height, p.28/31)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 43.4,
+      "page": 5,
+      "condition": "8-pin DDA SO PowerPAD JEDEC thermal resistance updated in Rev. C/D (RθJB = 16.1 °C/W, ψJT = 4.0 °C/W, ψJB = 16.3 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 3.9,
+      "page": 5,
+      "condition": "RθJC(bot) through exposed PowerPAD = 3.9 °C/W (RθJC(top) = 59.5 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum and recommended operating junction temperature -40°C to +150°C (Sec. 5.1 & Sec. 5.3 p.4; non-latching thermal shutdown TSD = 175°C typ, 10°C hysteresis, p.6 & p.14)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground return for internal circuits and power stage; connect directly to exposed PowerPAD (EP) and localized CIN/COUT ground plane (p.3, p.23)."
+      },
+      {
+        "pin": 2,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply (6 V to 100 V operating, 100 V abs max — zero surge headroom above 100 V); bypass closely to GND with >= 2.2 uF 100 V X7R ceramic (p.3–4, p.19)."
+      },
+      {
+        "pin": 3,
+        "name": "EN/UVLO",
+        "role": "EN",
+        "description": "Dual-level precision enable/UVLO (100 V abs max; <1.1 V shutdown 3 uA, 1.1–1.5 V standby, 1.50 V rising / 1.40 V falling enable); tie to VIN or RUV1/RUV2 divider, do not float (p.3–5, p.13–14)."
+      },
+      {
+        "pin": 4,
+        "name": "RON",
+        "role": "OTHER",
+        "description": "COT on-time programming pin (5.5 V abs max); tie RRON to GND (FSW = VOUT*2500/RRON; 100 kOhm = 300 kHz @ 12 V); noise-sensitive, keep parasitic cap <= 20 pF (p.3–4, p.12, p.24)."
+      },
+      {
+        "pin": 5,
+        "name": "FB",
+        "role": "FB",
+        "description": "COT regulation comparator input (VREF = 1.200 V typ, 1.181–1.218 V ±1.5% over temp; 5.5 V abs max); requires >= 20 mV in-phase ripple (12 mV min at VIN_min) via Type-1/2/3 network (p.3–5, p.10–11, p.19)."
+      },
+      {
+        "pin": 6,
+        "name": "PGOOD",
+        "role": "PG",
+        "description": "Open-drain power-good flag (14 V abs max — never pull up to >14 V VIN; 10–100 kOhm pull-up; 95%/90% VREF thresholds, 60 mV hyst, 30 Ohm typ pulldown, 5 us rising deglitch, p.3–5, p.14)."
+      },
+      {
+        "pin": 7,
+        "name": "BST",
+        "role": "BOOT",
+        "description": "High-side gate-drive bootstrap supply (105.5 V to GND, 5.5 V to SW abs max); STRICTLY requires 2.2 nF 50 V X7R cap to SW (1.5–2.5 nF ABS MAX — larger caps damage internal VCC LDO!, p.3–4, p.12)."
+      },
+      {
+        "pin": 8,
+        "name": "SW",
+        "role": "SW",
+        "description": "Synchronous switch node between internal 0.725 Ohm HS and 0.33 Ohm LS NFETs (-1.5 V to 100 V DC, -3 V 20-ns transient abs max); connect to inductor LO (p.3–5)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 100.0,
+      "page": 4,
+      "condition": "VIN, EN, and SW to GND abs max = 100 V (zero margin above 100 V rec op max); BST to GND = 105.5 V, BST-SW = 5.5 V, FB/RON = 5.5 V, PGOOD = 14 V, SW 20-ns transient = -3 V; CBST = 1.5–2.5 nF abs max",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 6 V (operates down to 6 V at nearly 100% duty cycle with 50 ns minimum forced off-time, p.1, p.4, p.9)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 100.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 100 V (matches 100 V abs max — add 10 uF electrolytic damping and surge suppression on inductive buses, Sec. 7.3 p.23)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 1.2,
+      "page": 5,
+      "condition": "Adjustable down to 1.200 V VREF; constrained at high VIN by 50 ns tON(min) (Eq. 17 p.17: VIN_max = VOUT / (50 ns * FSW), e.g., 100 V -> 3.3 V requires FSW <= 660 kHz)",
+      "table_ref": "Section 5.5 Electrical Characteristics & Section 7.2.2.2"
+    },
+    "vout_max_v": {
+      "value": 95.0,
+      "page": 9,
+      "condition": "Supports nearly 100% duty cycle tracking during dropout (10 us max tON on p.4 vs 50 ns min off-time on p.13 -> ~99.5% DMAX; ~95 V practical regulated ceiling at 100 V VIN accounting for HS RDSON drop; VOUT tracks VIN when VIN < VOUT, p.1 & p.9)",
+      "table_ref": "Section 6.1 Overview & Section 5.3 / 6.3.7"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.2,
+      "page": 5,
+      "condition": "1.200 V typ (1.181 V min to 1.218 V max, ±1.5% over TJ = -40°C to +150°C, VFB falling)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1000,
+      "page": 4,
+      "condition": "1 A nominal continuous load current (1.25 A max in Sec. 5.3 p.4; HS/LS peak current limit IPEAK1/2 = 1.25 A min / 1.5 A typ / 1.75 A max; foldback valley limit IVALLEY = 0.95 A min / 1.2 A typ / 1.4 A max, p.6)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions & Section 5.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 10.5,
+      "page": 5,
+      "condition": "10.5 uA typ / 25 uA max VIN sleep-mode IQ (VEN = 2.5 V, VFB = 1.5 V, VIN = 24 V; climbs to ~19.5 uA at 100 V in Fig. 5-4 p.7; active IQ = 600 uA typ / 880 uA max; shutdown IQ = 3 uA typ / 15 uA max at VEN = 0 V)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 300,
+      "page": 16,
+      "condition": "300 kHz nominal in Fig. 7-1 48 V->12 V/1 A reference design (RRON = 100 kOhm via Eq. 1/12/15: FSW = VOUT*2500/RRON); adjustable up to 1000 kHz (1 MHz) max (Sec. 5.3 p.4), bounded by 50 ns tON(min)",
+      "table_ref": "Section 7.2 Typical Application & Section 5.3"
+    },
+    "efficiency_peak_pct": {
+      "value": 96.5,
+      "page": 7,
+      "condition": "Peak ~96.5% at VIN = 14 V, VOUT = 12 V, IOUT ~ 0.25 A in Fig. 5-1/5-2 & Fig. 7-2/7-3 (~94.8% peak at VIN = 24 V; ~92.5% peak / ~92% @ 1 A at VIN = 48 V; ~89.5% peak at VIN = 72 V)",
+      "table_ref": "Figure 5-2 Conversion Efficiency (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 68.0,
+      "page": 17,
+      "condition": "68 uH chosen in 15–100 V -> 12 V / 1 A @ 300 kHz ref design (Coilcraft MSS1246T-683MLB, 170 mOhm, >1.8 A Isat; 447 mA / 45% ripple at 48 V nominal, Table 7-1 p.17 & Sec. 7.2.2.3 p.18)",
+      "table_ref": "Table 7-1 List of Components & Section 7.2.2.3"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 22.0,
+      "page": 17,
+      "condition": "Sec. 7.2.2.4 Eq. 21 gives >3 uF ripple floor and selects a 22 uF 25 V X7R ceramic (Table 7-1 p.17 populates 2 x 22 uF Taiyo Yuden TMK325B7226KMHT; Fig. 7-1 labels 47 uF); low-ESR MLCCs require external Type-1/2/3 COT ripple injection",
+      "table_ref": "Table 7-1 & Section 7.2.2.4 Output Capacitor"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 100.0,
+      "page": 4,
+      "condition": "EN/UVLO to GND abs max = -0.3 V to 100 V (matches VIN abs max; may be tied directly to VIN up to 100 V per Sec. 6.3.9 p.14)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 1.5–2.5 nF Abs Max Bootstrap Capacitor (2.2 nF 50 V X7R) — Standard 100 nF Cap Destroys IC",
+      "severity": "CRITICAL",
+      "detail": "Unlike almost every other buck regulator that uses a 100 nF (0.1 uF) boot capacitor, Section 5.1 Absolute Maximum Ratings (p.4) strictly restricts external BST-to-SW capacitance to 1.5 nF min / 2.5 nF max (2.2 nF, 50 V X7R nominal). Section 6.3.2 (p.12) warns that the internal 5 V VCC bias regulator has no external bypass pin, so installing a larger CBST overstresses the internal VCC regulator and damages the IC, whereas <1.5 nF starves the high-side FET gate drive.",
+      "page": 4
+    },
+    {
+      "title": "External COT Ripple Injection Mandatory for Ceramic COUT (Type-1/2/3) & Type-3 DC Offset Uplift",
+      "severity": "CRITICAL",
+      "detail": "LM5164's COT comparator needs >= 20 mV in-phase FB ripple (12 mV min at VIN_min, p.10 & p.19) to avoid burst-mode instability with low-ESR MLCCs. Implement Table 6-1's Type-1 (RESR), Type-2 (RESR+CFF), or Type-3 (RA+CA+CB, using C0G/NP0 for CB to prevent DC-bias collapse, p.19). Note that injected ripple lifts DC VOUT by ~half its scaled amplitude (Fig. 7-4 p.20 shows ~150 mV / +1.25% line/load shift from 12.08 V to 12.23 V across 0–1 A). Also note Table 7-1's 2x22 uF COUT vs Fig. 7-1's 47 uF label and RFB1 453k vs 448k P/N typo (p.16–17).",
+      "page": 11
+    },
+    {
+      "title": "Zero Overvoltage Margin Above 100 V (VIN Abs Max = Op Max = 100 V) & 14 V PGOOD Pull-Up Limit",
+      "severity": "CRITICAL",
+      "detail": "Both Absolute Maximum Ratings and Recommended Operating Conditions cap VIN, SW, and EN at exactly 100 V (p.4), leaving zero headroom for hot-plug ringing on 48–72 V industrial/battery buses — Section 7.3 (p.23) recommends a parallel ~10 uF / 0.5 Ohm aluminum electrolytic damper for >5 cm leads plus TVS protection if transients exceed 100 V. Additionally, open-drain PGOOD is capped at 14 V abs max (use a resistor divider if pulling up from >14 V, p.14), and FB, RON, and BST-SW are capped at 5.5 V.",
+      "page": 4
+    },
+    {
+      "title": "SOIC-8E Pinout Conflicts With LMR33630/TPS54332/LMR16030 & Noise-Sensitive RON Pin (<= 20 pF)",
+      "severity": "CRITICAL",
+      "detail": "LM5164DDAR (1=GND, 2=VIN, 3=EN/UVLO, 4=RON, 5=FB, 6=PGOOD, 7=BST, 8=SW, EP=no internal connection -> tie to GND, p.3) conflicts with LMR33630ADDAR on Pins 4 & 6 (4=PG, 6=VCC cap) and is completely incompatible with TPS54332/LMR16030/LMR14030 (1=BOOT, 7=GND) and TPS5430 (6=GND, 7=VIN). Keep RRON immediately adjacent to Pin 4 with <= 20 pF parasitic capacitance to GND (Sec. 7.4.1 rule 9, p.24) and never float EN/UVLO (1.1–1.5 V puts IC into standby with VCC active, p.3 & p.13).",
+      "page": 3
+    },
+    {
+      "title": "1.25 A Min Peak / 0.95 A Min Valley Current Limit, 1.23 Ohm Hot HS RDS(on) & 250 ns Off-Time Rule",
+      "severity": "WARNING",
+      "detail": "With 1.25 A min HS/LS peak limit and 0.95 A min foldback valley limit (p.6; Fig. 5-9 p.8 drifts down ~5% at 150°C), keep inductor ripple <= 30–45% at 1 A load so IL_peak stays below 1.25 A. High-side RDSON climbs from 0.725 Ohm (25°C) to ~1.23 Ohm at TJ = 150°C (Fig. 5-8 p.8; LS 0.33 -> 0.55 Ohm), making PowerPAD thermal vias essential. Also note: tON < 300 ns forces tOFF(min) from 50 ns up to 250 ns for single-cycle BST charging (p.13), 50 ns tON(min) limits FSW <= VOUT/(50 ns * VIN_max) (Eq. 17 p.17), sleep IQ doubles to ~19.5 uA at 100 V (Fig. 5-4 p.7), and sleep wake-up takes 9 us (p.15).",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "High cell-count (>= 10S) e-bike, e-scooter, LEV, and industrial Li-ion battery packs needing 100 V input and 10.5 uA sleep / 3 uA shutdown IQ",
+    "48 V telecom, PoE, automotive 48 V, and 24–72 V industrial buck rails stepping directly to 3.3–12 V at up to 1 A with 50 ns tON(min) and CISPR 25 Class 5 EMI",
+    "Wide-VIN synchronous buck designs replacing external-Schottky 60–100 V rails with PGOOD, fixed 3 ms soft-start, and no-COMP COT transient response"
+  ],
+  "engineering_summary": "The Texas Instruments LM5164DDAR is an Active, 6–100 V (100 V abs max), 1 A synchronous COT buck converter in 8-pin DDA SO PowerPAD (SOIC-8E; RθJA = 43.4 °C/W, RθJC(bot) = 3.9 °C/W, MSL-2, marking 'LM5164') with 0.725/0.33 Ohm NFETs, 50 ns tON(min), 1.200 V (±1.5%) VREF, 10.5 uA sleep / 3 uA shutdown IQ, 3 ms soft-start, PGOOD (<= 14 V), and ~96.5% peak efficiency (14 V->12 V). Key traps: strictly use a 2.2 nF 50 V X7R BST cap (1.5–2.5 nF abs max — 100 nF damages internal VCC), add Type-1/2/3 COT ripple injection for MLCCs, protect VIN at 100 V (zero margin), keep RON cap <= 20 pF, and verify 1.25 A min peak current limit and DDA pinout.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 11, 16, 17, 20, 28, 31, 34],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 confirmed PRODUCTION DATA (SNVSAU4D, Sep 2018 – Rev Feb 2026, 38 pp), 6–100 V VIN, 1 A synchronous buck, 50 ns tON/tOFF(min), up to 1 MHz FSW, 10.5 uA sleep / 3 uA shutdown IQ, 0.725 Ohm HS NFET, 1.2 V VREF, 3 ms internal SS, CISPR 25 Class 5, DDA (SO PowerPAD, 8) 4.9 x 6 mm, and Typical Application/Efficiency curves.",
+      "300 DPI PNG Vision on p.3, p.28, and p.31 confirmed Fig. 4-1 & Table 4-1 DDA 8-pin SO PowerPAD Top View pinout (1=GND, 2=VIN, 3=EN/UVLO, 4=RON, 5=FB, 6=PGOOD, 7=BST, 8=SW, EP=no internal connection, tie externally to GND & copper plane) and mechanical outlines DDA0008B (Rev 09/2025, 4.8–5.0 x 3.8–4.0 mm body, 1.7 mm max height, 1.27 mm pitch, EP 2.11–2.71 x 2.8–3.4 mm) and legacy R-PDSO-G8 (JEDEC MS-012 var. BA).",
+      "300 DPI PNG Vision on p.4–8 confirmed Abs Max (VIN/EN/SW = 100 V, SW 20-ns = -3 V, BST = 105.5 V, BST-SW/FB/RON = 5.5 V, PGOOD = 14 V, CBST = 1.5–2.5 nF ABS MAX, TJ = -40..150°C), ESD (HBM ±2000 V, CDM ±500 V), Rec Op (VIN 6–100 V, ILOAD 1 A nom / 1.25 A max, FSW <= 1000 kHz, CBST = 2.2 nF, tON 50–10000 ns), Rev C/D Thermal Info (RθJA 43.4 °C/W, RθJC(bot) 3.9 °C/W, RθJC(top) 59.5 °C/W, RθJB 16.1 °C/W, ψJT 4.0 °C/W, ψJB 16.3 °C/W), Electrical Characteristics (IQ-SHDN 3/15 uA, IQ-SLEEP1 10.5/25 uA, IQ-ACTIVE 600/880 uA, VSD 1.1/0.45 V, VEN 1.45–1.55 V rising / 1.35–1.44 V falling, VREF 1.181–1.218 V, tON1..4, PGOOD 1.14/1.08 V / 60 mV hyst / 30 Ohm, VBST-UV 2.7/3.4 V, RDSON-HS 0.725 Ohm / LS 0.33 Ohm, tSS 1.75–4.75 ms, IPEAK1/2 1.25–1.75 A, IVALLEY 0.95–1.4 A, TSD 175°C / 10°C hyst), Fig. 5-1/5-2 efficiency (~96.5% peak @ 14 V->12 V, ~94.8% @ 24 V, ~92.5% @ 48 V, ~89.5% @ 72 V), Fig. 5-4 IQ rise to ~19.5 uA at 100 V, Fig. 5-8 RDSON rise to ~1.23/0.55 Ohm at 150°C, and Fig. 5-9 current-limit temp derating.",
+      "300 DPI PNG Vision on p.11, p.16–17, p.20, and p.34 confirmed Table 6-1 Type-1/2/3 COT ripple generation schematics & Eq. 2–9, Fig. 7-1 & Table 7-1 48 V->12 V / 1 A / 300 kHz reference design (RRON = 100 kOhm, LO = 68 uH MSS1246T-683MLB, 2x22 uF X7R COUT vs 47 uF schematic label, 2x2.2 uF 100 V CIN, 2.2 nF 50 V X7R CBST, RA = 453 kOhm, CA = 3.3 nF, CB = 56 pF C0G/NP0, RFB1 453k vs 448k P/N discrepancy), Fig. 7-4 ~150 mV Type-3 line/load regulation shift, and 11-Aug-2025 Package Option Addendum verifying Active Production OPN LM5164DDAR (SO PowerPAD DDA 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU|NIPDAUAG, MSL-2-260C-1 YEAR, -40 to 150°C, marking 'LM5164'); Path A verified p.12 CBST damage warning, p.13 250 ns forced tOFF(min) for tON < 300 ns, p.15 9 us sleep wake-up, p.19 C0G/NP0 CB & DC error rule, p.23 10 uF/0.5 Ohm input damper, and p.24 RON <= 20 pF layout constraint."
+    ]
+  }
+}

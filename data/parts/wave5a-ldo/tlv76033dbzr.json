@@ -1,0 +1,210 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV76033DBZR",
+  "slug": "tlv76033dbzr",
+  "family": "TLV760",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv760.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV760",
+    "source_domain": "www.ti.com",
+    "revision": "SNVSAV1A (June 2017 – Revised October 2017)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 24
+  },
+  "package": {
+    "code": "SOT-23-3",
+    "mfg_package_code": "DBZ (SOT-23, 3-Pin)",
+    "pin_count": 3,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "3-pin DBZ SOT-23 package (2.92 mm x 1.30 mm nom body, 2.10–2.64 mm span, 1.12 mm max height, DBZ0003A, JEDEC TO-236, p.1 & p.21) has no exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 275.2,
+      "page": 4,
+      "condition": "DBZ (SOT-23, 3-pin) JEDEC high-K junction-to-ambient thermal resistance RθJA = 275.2 °C/W",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 92.8,
+      "page": 4,
+      "condition": "DBZ (SOT-23, 3-pin) junction-to-case(top) thermal resistance RθJC(top) = 92.8 °C/W (RθJB = 56.8 °C/W, ψJT = 2.9 °C/W, ψJB = 55.6 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature TJ = -40°C to +150°C (recommended operating TJ = -40°C to +125°C, p.4; active thermal protection folds back IOUT to clamp TJ at 150°C typ, p.5 & p.9)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": {
+      "value": 363,
+      "page": 12,
+      "condition": "363 mW at TA = 50°C with RθJA = 275.2 °C/W and TJ = 150°C abs max (increase/derate 3.6 mW/°C below/above 50°C; CAUTION: keeping reliable TJ <= 125°C caps PD at 145 mW at TA = 85°C)",
+      "table_ref": "Section 8.1.3 Power Dissipation"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (100 mA max, abs max VIN + 0.3 V; Pin 1 = OUT matches LM3480 only — Rev A fixed Rev 0 Pin 1/2 swap error); bypass with >= 0.1 uF C0G/X7R/X5R ceramic cap (p.2–4, p.11)."
+      },
+      {
+        "pin": 2,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide input supply pin up to 30 V operating (35 V abs max; Pin 2 = IN); decouple closely to GND with >= 0.1 uF ceramic capacitor (p.3–4, p.11)."
+      },
+      {
+        "pin": 3,
+        "name": "GND",
+        "role": "GND",
+        "description": "Common ground reference pin; connect via wide top copper to CIN/COUT returns and an underlying ground plane for heat spreading (p.3, p.14)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 35,
+      "page": 4,
+      "condition": "Absolute maximum input voltage (IN to GND) = -0.3 V to 35 V (Output Voltage OUT max = VIN + 0.3 V)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.8,
+      "page": 5,
+      "condition": "Electrical Characteristics test floor VIN = VOUT(nom) + 1.5 V = 4.8 V for 3.3 V option (Sec. 7.4.1 p.10 requires VIN > VOUT(nom) + VDO, i.e. >= 4.5 V at 100 mA over temp given 1.2 V max dropout)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 30,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage (IN to GND) = 30 V (continuous load current severely derated above ~12–13 V by 275.2 °C/W SOT-23-3 thermal foldback, Fig. 16 p.8)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 17,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TLV76033DBZR, SOT-23 DBZ 3-pin, top marking '18H', 3000/LARGE T&R, SN finish, MSL1-260C, -40..125°C, Addendum-Page 1)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 5.0,
+      "page": 5,
+      "condition": "±5% over -40°C <= TJ <= 125°C (1 mA <= IOUT <= 100 mA, VIN = 4.8 V); ±4% at TA = TJ = 25°C (line reg 10/30 mV typ/max up to 30 V; load reg 20/45 mV typ/max over 10–100 mA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 100,
+      "page": 4,
+      "condition": "100 mA recommended continuous output current (subject to 275.2 °C/W SOT-23-3 thermal limits; short-circuit current peaks ~240–260 mA before thermally folding back, Figs. 11–12 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 2000,
+      "page": 5,
+      "condition": "2 mA (2000 uA) typ / 5 mA max ground pin current at no load, VOUT(nom) + 1.5 V <= VIN <= 30 V, -40°C <= TJ <= 125°C (Figs. 3–6 p.6 show ~1.7–2.15 mA @ 25°C rising to ~2.4 mA @ -40°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 900,
+      "page": 5,
+      "condition": "0.9 V (900 mV) typ / 1.1 V max at 25°C / 1.2 V max over -40°C to +125°C at IOUT = 100 mA (0.7 V typ / 0.9 V max @ 25°C / 1.0 V max over temp at 10 mA; bipolar negative tempco worsens at -40°C, Fig. 2 p.6)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "psrr_db": null,
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.1,
+      "page": 4,
+      "condition": "0.1 uF minimum C0G/X7R/X5R ceramic capacitor required on both IN and OUT for stability; no specific ESR limitation and no maximum capacitance cap (Sec. 8.1.2.1 p.11)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "Non-Standard SOT-23-3 Pinout (1=OUT, 2=IN, 3=GND) + Original Rev 0 Datasheet Pin-Swap Erratum",
+      "severity": "CRITICAL",
+      "detail": "TLV76033DBZR assigns Pin 1=OUT, Pin 2=IN, Pin 3=GND (p.3), matching TI LM3480IM3-3.3/NOPB only while conflicting directly with both SA (1=IN, 2=OUT, 3=GND) and SR/MCP1700/XC6206 (1=GND, 2=OUT, 3=IN) SOT-23-3 LDOs. Worse, Page 2 Revision History documents that TI's original June 2017 datasheet erroneously swapped Pin 1 and Pin 2 in the Pin Functions table (corrected in Rev A, Oct 2017) — always audit third-party ECAD library symbols against Rev A before layout.",
+      "page": 3
+    },
+    {
+      "title": "Severe SOT-23-3 Thermal Wall (275.2 °C/W) & Active Thermal Foldback Clamping TJ Continuously at 150°C",
+      "severity": "CRITICAL",
+      "detail": "With RθJA = 275.2 °C/W (p.4), Figure 16 (p.8) shows a 3.3 V / 100 mA load already hits active thermal foldback above VIN ≈ 12–13 V even at 25°C ambient, collapsing IOUT to ~42 mA and VOUT to ~1.4 V at 24 V. Keeping reliable TJ <= 125°C (p.9) at TA = 85°C caps PD at 145 mW (~16.7 mA @ 12 V, ~7.0 mA @ 24 V, ~5.4 mA @ 30 V). Unlike hiccup TSD LDOs, TLV760 folds back current to hold TJ continuously at +150°C abs max — Section 7.3.1 (p.9) warns continuous limiting degrades reliability.",
+      "page": 8
+    },
+    {
+      "title": "High 2 mA Typ (5 mA Max) Bipolar Ground Current & Always-On 3-Pin Operation (No EN Pin)",
+      "severity": "CRITICAL",
+      "detail": "Built on a bipolar quasi-LDO process (p.9–10), TLV76033DBZR draws 2 mA typ (5 mA max) no-load ground current across -40..+125°C (p.5; ~2.4 mA typ at -40°C, Fig. 6 p.6) with no enable/shutdown pin. Beyond disqualifying battery-powered designs (~10,000x higher IQ than TPS7A03), at VIN = 24–30 V the no-load IGND alone dissipates 48–60 mW typ (up to 150 mW max), heating the tiny DBZ package by +13°C to +41°C before delivering a single milliamp of load current.",
+      "page": 5
+    },
+    {
+      "title": "High Bipolar Dropout (0.9 V Typ / 1.2 V Max) Worsens at Cold (-40°C) — Cannot Regulate From Li-Ion",
+      "severity": "WARNING",
+      "detail": "TLV760's PNP-driven NPN pass stage drops 0.7 V typ (1.0 V max) even at 10 mA and 0.9 V typ (1.1 V max @ 25°C, 1.2 V max over temp) at 100 mA (p.5), requiring VIN >= 4.5 V (4.8 V EC test floor) and ruling out single-cell Li-ion (3.7–4.2 V) inputs. Unlike CMOS LDOs where dropout peaks at +125°C, Figure 2 (p.6) reveals a negative temperature coefficient where worst-case dropout occurs at -40°C (~1.0 V typ at 100 mA).",
+      "page": 6
+    },
+    {
+      "title": "Loose ±5% Output Accuracy Over Temp (±4% @ 25°C) & 1 mA Minimum Tested Load",
+      "severity": "WARNING",
+      "detail": "Guaranteed output voltage tolerance is only ±4% at 25°C and ±5% (3.135 V to 3.465 V) across -40°C to +125°C, characterized over 1 mA <= IOUT <= 100 mA (p.5), plus up to 30 mV line regulation (4.8–30 V) and 45 mV load regulation (10–100 mA). Do not use TLV76033DBZR for tight ±1–2% ADC references or 3.3 V ±3% precision digital rails.",
+      "page": 5
+    },
+    {
+      "title": "No Reverse-Current Blocking (OUT <= VIN + 0.3 V), 240 mA Short Peak & 100–500 kHz Ceramic PSRR Dip",
+      "severity": "WARNING",
+      "detail": "Section 6.1 (p.4) caps Output Voltage at VIN + 0.3 V max with no reverse-current blocking (add a blocking diode if VOUT can be back-powered). Figures 11–12 (p.7) show short-circuit current initially spikes to ~240–260 mA before thermal foldback settles over ~500 ms. Figures 13–14 (p.8, plotted for 5 V only) show PSRR dipping from ~56–64 dB @ 1 kHz down to ~15–20 dB near 100–500 kHz with 0.1–0.47 uF ceramic COUT at 100 mA; increase COUT or add RC filtering when post-regulating buck rails.",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Pin-compatible modern replacement for TI LM3480IM3-3.3/NOPB on 3-pin DBZ SOT-23 (1=OUT, 2=IN, 3=GND) footprints",
+    "Compact 5 V–12 V to 3.3 V bias supply (or 24 V/30 V surge-tolerant <7–16 mA keep-alive rail) replacing bulky LM78L33 in appliances and power tools",
+    "Space-constrained industrial and factory automation control bias rails needing 35 V surge withstand and minimal 0.1 uF ceramic passives",
+    "Low-cost post-regulator for switching DC-DC rails where 2 mA ground current and ±5% VOUT tolerance are acceptable"
+  ],
+  "engineering_summary": "The Texas Instruments TLV76033DBZR is an Active, always-on 30 V (35 V abs max), 100 mA fixed 3.3 V (±5% over -40°C to +125°C, ±4% @ 25°C) bipolar quasi-LDO in a 3-pin DBZ SOT-23-3 (1=OUT, 2=IN, 3=GND; pin-compatible with LM3480IM3-3.3/NOPB). Stable with >= 0.1 uF ceramic caps (no ESR/max-cap limits) and 0.9 V typ (1.2 V max) dropout at 100 mA, it offers a tiny LM78L33 alternative. Key traps: non-standard pinout (plus Rev 0 Pin 1/2 swap erratum), severe 275.2 °C/W thermal foldback above ~12 V clamping TJ at 150°C, 2 mA typ (5 mA max) ground current, cold-worsening dropout, and no reverse blocking. Verify symbol pinout and thermals before production.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 17, 21],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2, p.15 & p.17 confirmed Active PRODUCTION DATA (SNVSAV1A, June 2017 – Revised October 2017, 24 pages), Rev A erratum fixing original June 2017 Pin 1/Pin 2 swap on p.3, and exact Active Production OPN TLV76033DBZR (SOT-23 DBZ 3-pin, marking '18H', 3000 LARGE T&R, SN finish, MSL1-260C, -40..125°C).",
+      "300 DPI PNG Vision on p.3 & p.21 confirmed DBZ 3-Pin SOT-23 Top View pinout (1=OUT, 2=IN, 3=GND; matches LM3480IM3-3.3/NOPB only; no exposed pad) and DBZ0003A JEDEC TO-236 outline (1.12 mm max height, 2.80–3.04 x 1.20–1.40 mm body, 2.10–2.64 mm span).",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (VIN -0.3..35 V, VOUT max VIN + 0.3 V, TJ -40..150 °C, HBM ±2000 V / CDM ±500 V), Rec Op (VIN max 30 V, IOUT 100 mA, CIN/COUT >= 0.1 uF, TJ -40..125 °C), DBZ thermal metrics (RθJA = 275.2 °C/W, RθJC(top) = 92.8 °C/W, RθJB = 56.8 °C/W, ψJT = 2.9 °C/W, ψJB = 55.6 °C/W), and EC table (VOUT ±4% @ 25°C / ±5% over -40..125°C for 1–100 mA @ VIN = VOUT+1.5 V = 4.8 V; line reg 10/30 mV; load reg 20/45 mV; IGND 2/5 mA; VDO 0.7/0.9/1.0 V @ 10 mA & 0.9/1.1/1.2 V @ 100 mA; TSD 150 °C).",
+      "300 DPI PNG Vision on p.6–9 & p.11–12 verified bipolar quasi-LDO block diagram (p.9), active thermal foldback clamping TJ at 150 °C (p.9 & p.12 PD = 363 mW @ 50°C TA / derate 3.6 mW/°C), Fig. 2 (p.6) negative-tempco dropout worst at -40°C (~1.0 V @ 100 mA), Fig. 6 (p.6) IGND ~2.4 mA @ -40°C, Figs. 11–12 (p.7) ~240–260 mA initial short peak folding back over ~500 ms, Fig. 16 (p.8) 3.3 V / 100 mA thermal foldback engaging above ~12–13 V VIN (~42 mA / ~1.4 V @ 24 V), Figs. 13–14 (p.8) 5 V-only PSRR (~56–64 dB @ 1 kHz, dipping to ~15–20 dB @ 100–500 kHz with 0.1–0.47 uF ceramic — psrr_db left null per no-guessing rule), Fig. 17 (p.8) 3.3 V spectral noise density (~0.6–0.8 uV/rtHz flat to ~10–100 kHz — output_noise_uvrms left null), and Sec. 8.1.2.1 (p.11) >= 0.1 uF C0G/X7R/X5R with no ESR or max-capacitance limits."
+    ]
+  }
+}

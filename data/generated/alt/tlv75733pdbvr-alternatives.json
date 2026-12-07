@@ -4,7 +4,7 @@
   "target_slug": "tlv75733pdbvr",
   "target_opn": "TLV75733PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV75733PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 50 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 11 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV75733PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 12 ranked replacements (0 Level 1 Candidate Drop-In, 12 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "lp5907mfx-3-3-nopb",
@@ -105,6 +105,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "tps7a0333pdbvr",
+      "alt_opn": "TPS7A0333PDBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 66,
+      "key_advantage": "Lower Iq (0.2 µA vs 25 µA)",
+      "key_tradeoff": "Lower Iout (200 mA vs 1000 mA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap2127k-3-3trg1",
       "alt_opn": "AP2127K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -167,5 +181,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-05"
+  "generated_at": "2026-12-07"
 }

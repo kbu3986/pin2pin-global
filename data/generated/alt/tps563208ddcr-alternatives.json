@@ -4,7 +4,7 @@
   "target_slug": "tps563208ddcr",
   "target_opn": "TPS563208DDCR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS563208DDCR (Texas Instruments, SOT-23-6, buck): evaluated 39 same-category OPNs and shortlisted the top 8 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS563208DDCR (Texas Instruments, SOT-23-6, buck): evaluated 41 same-category OPNs and shortlisted the top 8 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps563201ddcr",
@@ -33,6 +33,20 @@
       "key_advantage": "Lower Iq (45 µA vs 350 µA); Wider Vin,max (28 V vs 17 V)",
       "key_tradeoff": "Verify θJA (118.9 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": "tps54302ddcr-vs-tps563208ddcr"
+    },
+    {
+      "alt_slug": "lmr51430xfddcr",
+      "alt_opn": "LMR51430XFDDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 75,
+      "key_advantage": "Lower Iq (40 µA vs 350 µA); Wider Vin,max (36 V vs 17 V)",
+      "key_tradeoff": "Verify θJA (107.8 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "tps54202ddcr",
@@ -103,20 +117,6 @@
       "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
       "key_tradeoff": "Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": "tps562208ddcr-vs-tps563208ddcr"
-    },
-    {
-      "alt_slug": "ap62300wu-7",
-      "alt_opn": "AP62300WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 70,
-      "key_advantage": "Lower Iq (155 µA vs 350 µA)",
-      "key_tradeoff": "Verify θJA (70 °C/W) and latest Diodes Incorporated datasheet revision",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (0.768 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-05"
+  "generated_at": "2026-12-07"
 }

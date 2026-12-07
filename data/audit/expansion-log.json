@@ -159,6 +159,24 @@
         "Uncovered severe pinout & voltage traps via 300 DPI Vision: NCS2200SN2T1G Style 2 (Pin 2=VEE, Pin 5=VCC, 'CAJ') vs Style 1 NCS2200SN1T1G ('CAI') supply-rail reversal plus zero-headroom 6.0 V abs max & push-pull vs NCS2202 open-drain; TLV3202AIDR 5.5 V max push-pull comparator on 36 V LM393/op-amp SOIC-8 pinout with looser 5/6 mV dual offset, ±1000 V CDM & MSL-2; TLV1117LV33DCYR strict 6.0 V abs max on classic 15–20 V 1117 SOT-223-3 footprint (VOUT tab, forbidden electrolytic COUT); AP7387-33W5-7 always-on SOT25 (Pins 3 & 4 NC, no EN), severe high-VIN thermal wall (< 13 mA @ 24 V / < 5 mA @ 60 V), 1.1–1.7 V dropout & 10 uF vs 1 uF COUT conflict",
         "Documented critical DC-DC & LDO traps and official datasheet errata: TPS73233DBVR EN-tied-to-VIN defeating reverse-current blocking, -0.2 V foldback lockout, 50 nF·Ω MLCC ringing & mixed Legacy/New silicon ('T40', 205.9 vs 185.2 C/W); TPS54332DDAR strict 6.0 V EN abs max on 28 V VIN, 1 MHz / 135 ns tON(min) blocking 24–28 V->1.8/2.5 V, no internal SS (<= 27 nF) & Fig. 8-1 20 V B320A diode hazard; LM2596DSADJR4G 1.5–2.0 V VSAT (73% eff vs TI 80%, >= 8.5 V VIN), inverted active-low float=ON pin, >= 0.05 Ohm ESR floor + mandatory CFF & Fig. 31/p.17/Case 936A typos; AP64500SP-13 SO-8EP thermal derating above ~44–58 C TA (~2.5–2.8 A @ 85 C), Pin 6 external Type-II COMP, no-float RT/CLK (>3.5 V sync disables ±6% FSS) & 100 ns tON_MIN"
       ]
+    },
+    {
+      "run_id": "2026-12-07-wave5-daily-expansion-wave6-refill",
+      "date": "2026-12-07",
+      "wave": "Wave 5A/5B/5C Daily Autonomous Expansion (8 OPNs) + Wave 6 Backlog Refill (15 OPNs)",
+      "parts_added": 8,
+      "total_parts": 136,
+      "total_vs": 350,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 652,
+      "qa_gates_passed": "7/7",
+      "highlights": [
+        "Expanded to 136 parts / 350 VS (+27, incl. 3 auto-L1 pairs: LM3480 vs TLV760, OPA2192 vs OPA2197, TPS7A02 vs TPS7A03) / 652 EN pages with 8 Dual-Path 300 DPI PNG Vision-verified & cross-audited Active OPNs (0 defects): TPS7A0333PDBVR, TLV76033DBZR, NCP730ASN330T1G (LDO), LMR51430XFDDCR, LM5164DDAR (DC-DC), OPA2192IDR, AS331KTR-G1, NCS333ASN2T1G (Op-Amp/Comparator)",
+        "Uncovered critical hardware failure traps via 300 DPI PNG Vision: LM5164DDAR strict 1.5–2.5 nF Abs Max CBST (standard 100 nF boot cap destroys internal VCC regulator), mandatory >=20 mV COT ripple injection & zero overvoltage headroom above 100 V; AS331KTR-G1 swapped SOT-23-5 inputs (1=IN-, 3=IN+) silently inverting LMV331/TLV1701 polarity + parasitic NPN inversion below -0.3 V & DS43523 p.4 '1.3 uA' unit typo; TLV76033DBZR non-standard 1=OUT/2=IN/3=GND pinout (+ Rev 0 pin-swap erratum) & 275.2 C/W thermal wall with continuous 150 C foldback; LMR51430XFDDCR FPWM light-load collapse (-1.6 A reverse sinking), float-forbidden EN breaking TPS54302 swaps & 5 TI SLUSEF4A errata (incl. p.1/Fig. 6-1 DBV misprint on DDC)",
+        "Documented precision & thermal gotchas: TPS7A0333PDBVR >10x EN-below-VIN IQ shoot-through spike, 0.5–22 uF COUT ceiling & ~470–490 uVRMS 3.3 V noise vs 130 uVRMS 0.8 V headline; NCP730ASN330T1G 178 C/W TSOP-5 thermal derating (~33 mA @ 24 V), float-to-enable EN <= VIN+0.3 V, 6.0 V VOUT abs max clamp, no active discharge & 1–200 mOhm ESR window; OPA2192IDR 4.5 V min supply, mid-supply crossover distortion on 4.5–5 V rails, upper N-ch 10x Vos/3x noise cliff, 140 C High-Z TSD & 1000x hot IB jump (±5 nA); NCS333ASN2T1G TSOP-5 Case 483 vs SC70-5 pin permutation, A-grade 5/11 mA weak output drive & 125 kHz chopper aliasing above 62.5 kHz Nyquist",
+        "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 6A/6B/6C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 20 OPNs"
+      ]
     }
   ]
 }

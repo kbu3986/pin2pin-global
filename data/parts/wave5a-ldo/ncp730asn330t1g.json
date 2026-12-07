@@ -1,0 +1,251 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCP730ASN330T1G",
+  "slug": "ncp730asn330t1g",
+  "family": "NCP730",
+  "manufacturer": "onsemi",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp730-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/standard-products/ldo-voltage-regulators/ncp730",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCP730/D Rev. 7 (December 2025)",
+    "verified_at": "2026-12-07",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 33
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin thin TSOP-5 (Case 483 Issue P, 3.00 x 1.50 mm body, 2.75 mm span, 0.95 mm pitch, 1.10 mm max height, p.31) has no exposed pad (only WDFN6 2x2 has EPAD, p.1 & p.3); Pin 4 (NC) can tie to GND plane (p.3, p.25)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 178,
+      "page": 4,
+      "condition": "TSOP-5 junction-to-air thermal resistance RthJA = 178 °C/W per JESD51-7 (1S2P board, 650 mm² 1 oz Cu, no airflow; vs 67 °C/W for WDFN6 2x2; Fig. 84 p.25 shows ~215 °C/W on 1S minimal Cu down to ~142 °C/W on 1S2P 750 mm²)",
+      "table_ref": "Thermal Characteristics"
+    },
+    "theta_jc_c_per_w": {
+      "value": 93,
+      "page": 4,
+      "condition": "TSOP-5 junction-to-case (top) RthJCt = 93 °C/W (RthJCb = N/A, RthJBt = 53 °C/W, PsiJCt = 18 °C/W, PsiJB = 53 °C/W)",
+      "table_ref": "Thermal Characteristics"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature TJ(MAX) = 150 °C (limit continuous operating TJ <= +125 °C per EC header p.4 & Eq. 27 p.25; thermal shutdown TSD = 165 °C typ / TSDH = 20 °C typ, p.5)",
+      "table_ref": "Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide input voltage supply pin (2.7 V to 38 V operating, 40 V abs max; internal UVLO 1.95 V typ); bypass directly to GND with >= 1 uF X7R/X5R ceramic cap (p.3–5, p.14)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin; route CIN and COUT returns on the same copper layer with wide, short traces to minimize impedance and aid TSOP-5 heat spreading (p.3, p.25–26)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (0.9 V typ rising, 0.1 V hyst) with internal 300 nA pull-up (floating EN = ON, VCCEN = 2.5–4.5 V); abs max = VIN + 0.3 V — never drive EN when VIN = 0 V (p.3–5, p.17)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not internally connected on Version A fixed 3.3 V NCP730ASN330T1G (slot is ADJ on ADJ parts, PG on Version B); tie directly to GND copper plane to improve heat dissipation (p.1, p.3, p.25)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (150 mA rated, 200 mA min IOLIM; abs max = min(VIN + 0.3 V, 6.0 V); no active discharge; requires 1–100 uF effective ceramic COUT with 1–200 mOhm ESR, p.2–5, p.14)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "VIN abs max = -0.3 V to 40 V (Note 1: refer to EC & App Info for SOA; VOUT abs max for FIX <= 5.0 V is -0.3 V to min(VIN + 0.3 V, 6.0 V); VEN abs max = -0.3 V to VIN + 0.3 V)",
+      "table_ref": "Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.7,
+      "page": 4,
+      "condition": "Family recommended minimum input voltage = 2.7 V (internal UVLO VIUL-TH = 1.6–2.6 V / 1.95 V typ, hyst 0.2 V p.5); for fixed 3.3 V maintain VIN >= 3.3 V + VDO (EC tested at VIN = 4.3 V)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 38.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage = 38 V (continuous 150 mA in TSOP-5 thermally derates above ~8 V VIN, Fig. 86 p.25)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 29,
+      "condition": "Fixed 3.3 V option (Active OPN NCP730ASN330T1G, TSOP-5 Case 483 Pb-Free, top marking 'HAE', Version A Without PG, 3000/T&R, p.29)",
+      "table_ref": "Ordering Information"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 4,
+      "condition": "Asymmetric -1% / +2% over full operating range TJ = -40°C to +125°C (-1% / +1% holds only for TJ = -40°C to +85°C, confirmed in Fig. 6 p.6; p.1 Features prints '±1%' headline)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 150,
+      "page": 5,
+      "condition": "150 mA continuous rated load (p.1 & p.4 Load Reg 0.1–150 mA; IOLIM = IOSC = 200 mA min / 280 mA typ / 450 mA max enabling 200 mA short peak per p.1 & p.20; unlimited short-circuit duration)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 1.3,
+      "page": 4,
+      "condition": "Version A no-load IQ = 1.3 uA typ / 2.5 uA max over VIN = (VOUT+1 V)..38 V, IOUT = 0 mA (vs p.1 '1 uA' headline and Version B 1.8/3.0 uA; IGND surges to 325 uA typ / 450 uA max at 150 mA, p.4 & Fig. 7 p.6)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.35,
+      "page": 4,
+      "condition": "ISHDN = 0.35 uA typ / 1.5 uA max at VEN = 0 V, IOUT = 0 mA, VIN = 38 V (Note 9 p.5: includes internal 300 nA EN pull-up current; Fig. 10 p.6 shows rise to ~0.8 uA at 125°C)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 290,
+      "page": 5,
+      "condition": "VDO = 290 mV typ / 480 mV max at IOUT = 150 mA (Note 6: VOUT drops 100 mV, valid for VOUT >= 2.5 V; Fig. 14 p.7 rises to ~385 mV typ at TJ = 125°C)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 70,
+      "page": 5,
+      "condition": "70 dB typ at f = 10 kHz, VIN = VOUT + 2 V, IOUT = 10 mA (80 dB @ 10 Hz, 42 dB @ 100 kHz, 48 dB @ 1 MHz; Fig. 41 p.12 ~78 dB @ 1 kHz / 10 mA; Fig. 42 p.12 drops to ~27–32 dB at 100–300 kHz under 100 mA load)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 195,
+      "page": 5,
+      "condition": "VN = 195 uVRMS typ for FIX-3.3 V over f = 10 Hz to 100 kHz (Fig. 52 p.13 measures 203.0 uVRMS on NCP730ASN330 at VIN = 12 V, IOUT = 10 mA, COUT = 1 uF — 214.2 uVRMS over 10 Hz–1 MHz)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 14,
+      "condition": "Minimum effective output capacitance = 1.0 uF over DC bias, tolerance, and temperature (Note 4 p.4–5 & p.14 warn 0402/smaller ceramics derate sharply under DC bias; stable up to 100 uF effective)",
+      "table_ref": "Applications Information - Output Capacitor Selection (COUT)"
+    },
+    "esr_min_ohm": {
+      "value": 0.001,
+      "page": 14,
+      "condition": "Minimum COUT ESR = 1 mOhm (0.001 Ohm) per stability window 1 mOhm to 200 mOhm",
+      "table_ref": "Applications Information - Output Capacitor Selection (COUT)"
+    },
+    "esr_max_ohm": {
+      "value": 0.2,
+      "page": 14,
+      "condition": "Maximum COUT ESR = 200 mOhm (0.2 Ohm) — much tighter than typical 1–2 Ohm LDOs; electrolytic/high-ESR tantalum caps > 200 mOhm violate stability",
+      "table_ref": "Applications Information - Output Capacitor Selection (COUT)"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "EN Voltage VEN abs max = -0.3 V to (VIN + 0.3 V), reaching 40 V only when VIN = 40 V — NEVER drive EN > VIN + 0.3 V or apply EN while VIN = 0 V (VEN-TH = 0.7–1.05 V / 0.9 V typ, p.4–5)",
+      "table_ref": "Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": {
+      "value": 100.0,
+      "page": 14,
+      "condition": "Maximum effective output capacitance = 100 uF (stable effective COUT window is strictly 1 uF to 100 uF with 1–200 mOhm ESR, p.14)",
+      "table_ref": "Applications Information - Output Capacitor Selection (COUT)"
+    },
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "Padless TSOP-5 Thermal Limit (178 °C/W) Derates 150 mA to ~80 mA @ 12 V, ~33 mA @ 24 V & ~20 mA @ 38 V",
+      "severity": "CRITICAL",
+      "detail": "TSOP-5 JEDEC RthJA is 178 °C/W (p.4 — 2.66x worse than WDFN6's 67 °C/W), and Fig. 84 (p.25) shows 1S PCB RthJA up to ~215 °C/W (PDmax ~0.46–0.70 W at TA = 25 °C for TJ <= 125 °C). Fig. 86 (p.25, 3.3 V on 1S2P 650 mm²) proves full 150 mA is sustainable ONLY up to ~8 V VIN, derating to ~80 mA at 12 V, ~33 mA at 24 V, and ~20 mA at 38 V; tie Pin 4 (NC) to GND copper or use WDFN6 for higher power.",
+      "page": 25
+    },
+    {
+      "title": "Floating EN Enables LDO (300 nA Internal Pull-Up) & VEN Abs Max Is VIN + 0.3 V (Not Independent 40 V)",
+      "severity": "CRITICAL",
+      "detail": "Unlike pulldown-to-disable LDOs (e.g., NCP163, LP5907), NCP730 integrates a 300 nA typ (1 uA max) pull-up current source IEN-PU (Fig. 5 p.2, p.5, Fig. 60 p.17) that pulls a floating EN pin to VCCEN = 2.5–4.5 V and turns the output ON. Pulling EN low sinks IEN-PU, which dominates ISHDN (0.35/1.5 uA, Note 9 p.5). Critically, VEN abs max is VIN + 0.3 V (p.4): driving EN from an external logic rail while VIN = 0 V violates abs max.",
+      "page": 4
+    },
+    {
+      "title": "6.0 V VOUT Abs Max Clamp (Not 40 V), No Reverse-Current Blocking & No Active Discharge (Version A = No PG)",
+      "severity": "CRITICAL",
+      "detail": "Although VIN handles 40 V abs max, Page 4 caps VOUT abs max on fixed <= 5.0 V variants to min(VIN + 0.3 V, 6.0 V) with no reverse-current protection — back-powering 3.3 V when VIN = 0 V or > 6 V risks damage. Also note onsemi's 'A' vs 'B' letter here means Without PG ('A', all TSOP-5 parts p.29) vs With PG ('B', all WDFN6 parts) — NOT active discharge; NCP730 has NO internal output discharge FET (Fig. 5 p.2).",
+      "page": 4
+    },
+    {
+      "title": "Tight 1–100 uF Effective COUT & 1–200 mOhm ESR Window — High-ESR Caps & 0402 DC-Bias Loss Cause Instability",
+      "severity": "WARNING",
+      "detail": "Page 14 restricts stability to 1 uF–100 uF EFFECTIVE COUT and 1 mOhm–200 mOhm ESR. The 200 mOhm upper ESR ceiling is 5–10x tighter than common 1–2 Ohm LDOs, ruling out many aluminum electrolytic or high-ESR tantalum caps, while 0402/0201 1 uF MLCCs can drop below 1 uF effective at 3.3 V DC bias (use >= 2.2 uF 0603/0402 X5R/X7R). Note COUT > 100 uF effective is outside the verified stability range.",
+      "page": 14
+    },
+    {
+      "title": "1.3 uA vs 1 uA Headline, 250x Load IGND Surge (325 uA @ 150 mA), Asymmetric -1%/+2% Accuracy & 195–203 uVRMS Noise",
+      "severity": "WARNING",
+      "detail": "Page 1 headlines '1 uA IQ' and '±1% accuracy', whereas Page 4 specifies Version A IQ = 1.3 uA typ / 2.5 uA max (rising to ~2.0 uA @ 125 °C, Fig. 8 p.6) and asymmetric -1%/+2% accuracy above +85 °C (Fig. 6 p.6). Under 150 mA load, IGND surges ~250x to 325 uA typ / 450 uA max (p.4, Fig. 7 p.6). Output noise is 195 uVRMS typ (203 uVRMS on ASN330 in Fig. 52 p.13) — ~30x noisier than RF LDOs like NCP163.",
+      "page": 4
+    },
+    {
+      "title": "Thin 1.10 mm TSOP-5 (Case 483) Shares Standard 5-Pin LDO Pinout, Completely Different From WDFN6",
+      "severity": "INFO",
+      "detail": "Case 483 Issue P (p.31) is thin 1.10 mm max TSOP-5/TSOT-23-5 (3.00 x 1.50 mm body, 0.95 mm pitch) with standard 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT pinout (marking 'HAE', p.29). Beware: EN floating behavior (pull-up ON) and 38 V input differ from low-voltage 5.5 V TSOT-23-5 LDOs, and the WDFN6 sibling has a totally different 6-pin layout with PG on Pin 5 and EPAD.",
+      "page": 31
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 12 V / 24 V / 36 V industrial, smart meter, home automation, and multi-cell battery-tool 3.3 V standby rails needing 1.3 uA IQ",
+    "High-voltage TSOT-23-5 (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT) 3.3 V light-load MCU/RTC keep-alive supplies up to 38 V VIN (40 V abs max)",
+    "Simple VIN-powered 3.3 V LDO rails leveraging built-in 300 nA EN pull-up (auto-ON when floating), soft-start, and 250 us startup time"
+  ],
+  "engineering_summary": "The onsemi NCP730ASN330T1G is an Active, 2.7–38 V (40 V abs max), 150 mA fixed 3.3 V ultra-low-IQ CMOS LDO in thin 1.10 mm TSOP-5/TSOT-23-5 (Case 483, marking 'HAE', Version A without PG; 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT). It achieves 1.3 uA typ no-load IQ (350 nA shutdown), 290 mV dropout @ 150 mA, 70 dB PSRR @ 10 kHz, and soft-start, with NO active discharge. Key traps: 178 °C/W TSOP-5 RthJA derates 3.3 V load to ~80 mA @ 12 V and ~33 mA @ 24 V; floating EN turns ON via 300 nA pull-up while VEN <= VIN+0.3 V; fixed VOUT abs max is 6.0 V; COUT requires 1–100 uF effective / 1–200 mOhm ESR; accuracy is -1%/+2% above 85 °C; and noise is 195–203 uVRMS.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 17, 25, 29, 30, 31],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–3 confirmed Active NCP730/D Rev. 7 (December 2025, 33 pages; Rev History p.30 dated 12/09/2025), TSOP-5 (SN Suffix, Case 483) Top View pinout & Table (1=IN, 2=GND, 3=EN, 4=NC on Version A fixed 3.3 V / ADJ or PG on other options, 5=OUT; no exposed pad), and Fig. 5 block diagram showing 300 nA EN pull-up current source and absence of active output discharge FET.",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (VIN = -0.3..40 V, VOUT for FIX <= 5.0 V = -0.3..min(VIN+0.3 V, 6.0 V), VEN = -0.3..VIN+0.3 V, TJ(MAX) = 150 °C), TSOP-5 Thermal Characteristics (RthJA = 178 °C/W, RthJCt = 93 °C/W, RthJBt = 53 °C/W, PsiJCt = 18 °C/W, PsiJB = 53 °C/W vs WDFN6 67 °C/W), and EC specs (VIN 2.7–38 V, VOUT accuracy -1%/+1% to 85 °C & -1%/+2% to 125 °C, Line Reg 0.2%, Load Reg 0.4%, IQ Version A 1.3/2.5 uA vs Version B 1.8/3.0 uA, IGND 325/450 uA @ 150 mA, ISHDN 0.35/1.5 uA incl. IEN-PU, IOLIM/IOSC 200/280/450 mA, VDO 290/480 mV @ 150 mA, PSRR 80/70/42/48 dB @ 10 Hz/10 kHz/100 kHz/1 MHz, VN 195 uVRMS FIX-3.3 V, VEN-TH 0.7/0.9/1.05 V, IEN-PU 0.3/1 uA, tSTART 250/500 us, UVLO 1.95 V, TSD 165 °C / 20 °C hyst).",
+      "300 DPI PNG Vision on p.6–7, p.12–14, p.17 & p.25 confirmed Fig. 6 asymmetric +2% upper accuracy step above 85 °C, Fig. 7 IGND surge to 322 uA @ 150 mA, Fig. 8 Version A IQ vs temp, Fig. 10 ISHDN ~0.8 uA @ 125 °C, Fig. 14 VDO ~385 mV @ 125 °C, Fig. 41–42 3.3 V PSRR (~78 dB @ 1 kHz / 10 mA, ~27–32 dB @ 100–300 kHz / 100 mA), Fig. 52 ASN330 noise 203.0 uVRMS (10 Hz–100 kHz), p.14 strict 1–100 uF effective COUT & 1–200 mOhm ESR stability window, p.17 floating-EN auto-enable behavior (VCCEN 2.5–4.5 V), and p.25 Fig. 84/86 TSOP-5 thermal derating (~80 mA @ 12 V, ~33 mA @ 24 V, ~20 mA @ 38 V).",
+      "300 DPI PNG Vision on p.29–31 confirmed exact Active OPN NCP730ASN330T1G (marking 'HAE', 3.3 V, Version A Without PG, TSOP-5 Pb-Free, 3000/T&R) and Mechanical Case Outline Case 483 Issue P (01 Apr 2024, TSOP-5 3.00x1.50x0.95, 0.95P, A = 0.900–1.100 mm max height — verified TSOT-23-5)."
+    ]
+  }
+}

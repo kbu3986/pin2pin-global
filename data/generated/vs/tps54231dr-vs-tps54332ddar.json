@@ -192,5 +192,5 @@
     "HIGH THERMAL MARGIN: Package θJA is 139% higher on TPS54231DR (TPS54231DR: 116.3 °C/W p.5 vs TPS54332DDAR: 48.7 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max."
   ],
   "engineering_verdict": "TPS54231DR (Texas Instruments, SOIC-8) and TPS54332DDAR (Texas Instruments, SOIC-8E) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; exposed pad / thermal tab net mismatch. Power-stage deltas: buck (non-sync) vs buck (non-sync), switching frequency 570 kHz (p.6) vs 1000 kHz (p.6) (1.8x ratio), typical inductor 10 µH (p.14) vs 2.5 µH (p.16), feedback Vref 0.8 V (p.6) vs 0.8 V (p.6), and package θJA 116.3 vs 48.7 °C/W. Primary bench gotchas to watch: TPS54231DR \"EN Pin Abs Max Is Strictly 6.0 V — NEVER Tie Directly to 12 V or 24 V VIN\" (p.5) and TPS54332DDAR \"Strict 6.0 V Abs Max on EN Pin (Float-to-Enable) — Tying EN to 12 V/24 V VIN Destroys IC\" (p.4). BOM decision: Choose TPS54231DR when matching your existing Texas Instruments SOIC-8 (D) qualification and -40..150 °C grade; choose TPS54332DDAR when higher load current capacity (3500 mA) is required. Always verify Pin 1 orientation (TOP_VIEW p.4 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
-  "generated_at": "2026-12-05"
+  "generated_at": "2026-12-07"
 }
