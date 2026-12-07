@@ -143,7 +143,7 @@ for (const pair of manifest.vs_pairs) {
   pushRoute(`/en/vs/${pair.slug}`, '0.8', 'monthly', vsDate);
 }
 
-const expectedTotal = (manifest.page_budget?.total_en_pages ?? 200) + extraHubsToAdd.length;
+const expectedTotal = manifest.page_budget?.total_en_pages ?? 200;
 if (urlEntries.length !== expectedTotal) {
   throw new Error(
     `Sitemap URL count mismatch: generated ${urlEntries.length}, expected ${expectedTotal}`,
