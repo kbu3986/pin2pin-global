@@ -41,7 +41,10 @@ describe('Extracted Engineering Calculator Core Modules (web/src/lib/calculators
     try {
       assert.equal(utils.parseFinite('3.3', 0), 3.3);
       assert.equal(utils.parseFinite('not-a-number', 5), 5);
-      assert.equal(utils.niceCeil(73), 80);
+      // 1 / 2 / 2.5 / 5 / 10 × 10^n axis ceiling
+      assert.equal(utils.niceCeil(21), 25);
+      assert.equal(utils.niceCeil(42), 50);
+      assert.equal(utils.niceCeil(73), 100);
 
       // Safe operating point: (5.0 - 3.3) * 100mA = 170mW -> dT = 0.170 * 220 = 37.4C -> Tj = 62.4C
       const safe = ldo.computeLdoMetrics(
@@ -151,8 +154,32 @@ describe('Extracted Engineering Calculator Core Modules (web/src/lib/calculators
   it('computes DC-DC Buck CCM/DCM ripple, flags rated-current overload, and applies buck-boost transition efficiency penalty', async () => {
     const { dcdc, cleanup } = await loadCalculatorModules();
     try {
-      // Buck 12V -> 3.3V @ 1A, 500kHz, 4.7uH -> D = 27.5%/eta, CCM
+      // Buck 12V -> 3.3V @ 1A, 500kHz, 22uH -> ripple ~22% (< 30% target), CCM, SAFE
       const ccm = dcdc.computeDcdcMetrics(
+        dcdc.CUSTOM_DCDC,
+        {
+          topology: 'buck',
+          vin: 12,
+          vout: 3.3,
+          ioutMa: 1000,
+          fswKhz: 500,
+          lUh: 22,
+          coutUf: 22,
+          esrMohm: 5,
+          effPct: 90,
+          ratedMa: 2000,
+          isSwitchLimit: false,
+        },
+        true,
+      );
+      assert.equal(ccm.topologyError, null);
+      assert.equal(ccm.isDcm, false);
+      assert.equal(ccm.overLimit, false);
+      assert.equal(ccm.status, 'SAFE');
+      assert.ok(ccm.iPeakMa > 1000 && ccm.iPeakMa < 1500);
+
+      // Undersized inductor (4.7uH -> > 100% ripple ratio) triggers LOW_L CAUTION
+      const lowL = dcdc.computeDcdcMetrics(
         dcdc.CUSTOM_DCDC,
         {
           topology: 'buck',
@@ -169,11 +196,8 @@ describe('Extracted Engineering Calculator Core Modules (web/src/lib/calculators
         },
         true,
       );
-      assert.equal(ccm.topologyError, null);
-      assert.equal(ccm.isDcm, false);
-      assert.equal(ccm.overLimit, false);
-      assert.equal(ccm.status, 'SAFE');
-      assert.ok(ccm.iPeakMa > 1000 && ccm.iPeakMa < 2000);
+      assert.equal(lowL.status, 'CAUTION');
+      assert.ok(lowL.violations.some((v) => v.code === 'LOW_L'));
 
       // Rated current exceeded (2500mA > 2000mA) -> DANGER
       const overload = dcdc.computeDcdcMetrics(
