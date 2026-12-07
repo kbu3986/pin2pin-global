@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T03:22:48.326Z",
+  "checked_at": "2026-12-07T12:18:31.333Z",
   "summary": {
     "total_parts": 136,
     "total_vs_pairs": 350,
@@ -394,7 +394,7 @@
         "pdfVerified": true,
         "contentLength": "606434",
         "etag": null,
-        "lastModified": "Mon, 07 Dec 2026 03:14:55 GMT"
+        "lastModified": null
       },
       {
         "url": "https://www.onsemi.com/pdf/datasheet/ncs333-d.pdf",
@@ -642,9 +642,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1482135",
-        "etag": "\"169d97-65973dbe79b1b\"",
-        "lastModified": "Thu, 20 Aug 2026 05:33:25 GMT"
+        "contentLength": "1482143",
+        "etag": "\"169d9f-662056dc04aeb\"",
+        "lastModified": "Mon, 07 Dec 2026 06:35:15 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/opa2188.pdf",
@@ -1043,8 +1043,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1691692",
-        "etag": "\"19d02c-661dd4a4e29d7\"",
-        "lastModified": "Sat, 05 Dec 2026 06:42:02 GMT"
+        "etag": "\"19d02c-661f19d1a3e9a\"",
+        "lastModified": "Sun, 06 Dec 2026 06:56:51 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps562208.pdf",
@@ -1073,8 +1073,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1527700",
-        "etag": "\"174f94-661dd47cdb262\"",
-        "lastModified": "Sat, 05 Dec 2026 06:41:20 GMT"
+        "etag": "\"174f94-661f19b32caaa\"",
+        "lastModified": "Sun, 06 Dec 2026 06:56:19 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps563208.pdf",
@@ -1083,8 +1083,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1527700",
-        "etag": "\"174f94-661dd47cdb262\"",
-        "lastModified": "Sat, 05 Dec 2026 06:41:20 GMT"
+        "etag": "\"174f94-662055d355ffb\"",
+        "lastModified": "Mon, 07 Dec 2026 06:30:38 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
@@ -1093,8 +1093,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "2392725",
-        "etag": "\"248295-661dd28b30fab\"",
-        "lastModified": "Sat, 05 Dec 2026 06:32:38 GMT"
+        "etag": "\"248295-661f146a0c79f\"",
+        "lastModified": "Sun, 06 Dec 2026 06:32:40 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
