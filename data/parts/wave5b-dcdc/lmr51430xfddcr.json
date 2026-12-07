@@ -190,7 +190,7 @@
     {
       "title": "EN Pin CANNOT Float (Breaks Float-to-Enable TPS54302/TPS54202 PCBs!) & Must NEVER Exceed VIN + 0.3 V",
       "severity": "CRITICAL",
-      "detail": "Although Page 1 touts pin-to-pin compatibility with TPS54202/TPS54302 (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=CB), TPS54302 floats EN to auto-enable, whereas LMR51430 FORBIDS floating EN (Table 6-1 p.3 & Sec. 8.3.3 p.12: disabled/undefined if left open). Conversely, LMR51430 tolerates EN tied directly to 36 V VIN (which destroys 7 V-capped TPS54302), EXCEPT EN abs max is VIN + 0.3 V (p.4, p.12) — applying logic EN while VIN = 0 V violates abs max.",
+      "detail": "Although Page 1 touts pin-to-pin compatibility with TPS54202/TPS54302 (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=CB), TPS54302 floats EN to auto-enable, whereas LMR51430 FORBIDS floating EN (Table 6-1 p.3 & Sec. 8.3.3 p.12: disabled/indeterminate if left open). Conversely, LMR51430 tolerates EN tied directly to 36 V VIN (which destroys 7 V-capped TPS54302), EXCEPT EN abs max is VIN + 0.3 V (p.4, p.12) — applying logic EN while VIN = 0 V violates abs max.",
       "page": 12
     },
     {
