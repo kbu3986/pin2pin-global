@@ -294,6 +294,15 @@ describe('Pipeline Data & Repository Integrity', () => {
   });
 
   it('enforces Stage 5 QA Gate negative checks (unauthorized HTML, .mjs, local paths, missing basePath, and refined undefined defect check)', () => {
+    const savedEnv = {
+      SITE_URL: process.env.SITE_URL,
+      NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+      NEXT_PUBLIC_BASE_PATH: process.env.NEXT_PUBLIC_BASE_PATH,
+    };
+    delete process.env.SITE_URL;
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    delete process.env.NEXT_PUBLIC_BASE_PATH;
+    try {
     // 1. Valid baseline fixture passes all 8 gates (including English prose containing "undefined")
     {
       const fx = makeMinimalQaFixture();
@@ -382,6 +391,12 @@ describe('Pipeline Data & Repository Integrity', () => {
         assert.equal(report.gates.gate3_clean_render_and_tables.pass, false);
       } finally {
         fs.rmSync(fx.tmp, { recursive: true, force: true });
+      }
+    }
+    } finally {
+      for (const [k, v] of Object.entries(savedEnv)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
       }
     }
   });
