@@ -4,7 +4,7 @@
   "target_slug": "tlv75533pdbvr",
   "target_opn": "TLV75533PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV75533PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV75533PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap2112k-3-3trg1",
@@ -77,6 +77,20 @@
       "vs_slug": "tlv75533pdbvr-vs-tps7a0233pdbvr"
     },
     {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 66,
+      "key_advantage": "Lower Iq (2.1 µA vs 25 µA); Higher Vin,max (45 V vs 5.5 V)",
+      "key_tradeoff": "Lower Iout (300 mA vs 500 mA); Higher dropout (350 mV vs 150 mV)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "lp5907mfx-3-3-nopb",
       "alt_opn": "LP5907MFX-3.3/NOPB",
       "manufacturer": "Texas Instruments",
@@ -102,20 +116,6 @@
       "score": 66,
       "key_advantage": "Lower Iq (1.3 µA vs 25 µA); Higher Vin,max (30 V vs 5.5 V)",
       "key_tradeoff": "Lower Iout (150 mA vs 500 mA); Higher dropout (960 mV vs 150 mV)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tps7a0333pdbvr",
-      "alt_opn": "TPS7A0333PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 66,
-      "key_advantage": "Lower Iq (0.2 µA vs 25 µA)",
-      "key_tradeoff": "Lower Iout (200 mA vs 500 mA); Higher dropout (270 mV vs 150 mV)",
       "vs_slug": null
     },
     {
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

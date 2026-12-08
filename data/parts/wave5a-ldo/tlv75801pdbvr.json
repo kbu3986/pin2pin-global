@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV75801PDBVR",
+  "slug": "tlv75801pdbvr",
+  "family": "TLV758P",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "adj-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV758P",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS351D (April 2018 – Revised October 2023)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 37
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 (2.9 x 2.8 mm nom, DBV0005A, JEDEC MO-178, 1.45 mm max height, p.1 & p.30) has NO exposed pad (RθJC(bot) = N/A, p.5; Rev C deleted erroneous pad from DBV drawing, p.25; only DRV WSON-6 has a GND pad, p.3)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 176.9,
+      "page": 5,
+      "condition": "DBV (SOT-23, 5-pin) JEDEC high-K junction-to-ambient thermal resistance RθJA = 176.9 °C/W (vs 80.3 °C/W for DRV WSON-6 exposed-pad package; CAUTION: Sec. 7.2.2.2 Eq. 10 p.22 uses DRV's 80.3 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 95.3,
+      "page": 5,
+      "condition": "DBV (SOT-23, 5-pin) junction-to-case(top) thermal resistance RθJC(top) = 95.3 °C/W (RθJB = 45.0 °C/W, ψJT = 21.0 °C/W, ψJB = 44.8 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature TJ = -40°C to +150°C (recommended operating TJ = -40°C to +125°C, p.5; thermal shutdown TSD = 170°C typ / 155°C reset, p.6)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply pin (1.5 V to 6.0 V operating, 6.5 V abs max); bypass closely to GND with >= 1 uF X5R/X7R ceramic cap. If VEN > VIN > VUVLO, IN must sink >= 1 mA to avoid floating-IN turn-on (p.3–5, p.16, p.20)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; connect directly to PCB ground plane and CIN/COUT/R2 returns with low-impedance copper (p.3, p.22–23)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (VEN(HI) >= 1.0 V, VEN(LO) <= 0.3 V, 6.5 V abs max, fEN <= 10 kHz); no internal pulldown—tie to IN if unused. Driving VEN > VIN draws up to ~200 uA IEN and risks floating-IN turn-on (p.3–6, p.9, p.13, p.20)."
+      },
+      {
+        "pin": 4,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback input to error amplifier (VFB = 0.55 V typ, IFB = 10 nA typ / 100 nA max, STRICT 2.0 V abs max); connect to external R1/R2 divider (VOUT = 0.55 V * [1 + R1/R2]) and optional CFF to OUT (p.3–4, p.6, p.16, p.20)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Adjustable regulated output (0.55 V to 5.5 V, 500 mA max, 95 Ω active discharge on 'P' family, abs max min[VIN+0.3 V, 6.5 V]); requires 1–220 uF nominal (>= 0.47 uF derated min) X5R/X7R ceramic COUT (p.3–6, p.13, p.16)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 4,
+      "condition": "Absolute maximum supply voltage VIN = -0.3 V to 6.5 V (VOUT abs max is min[VIN + 0.3 V, 6.5 V], Footnote 2; CAUTION: VFB abs max is only 2.0 V)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 1.5,
+      "page": 5,
+      "condition": "Recommended operating VIN minimum = 1.5 V (VUVLO rising 1.33 V typ / 1.47 V max, falling 1.29 V typ / 1.42 V max, 40 mV hyst, p.6); maintain VIN >= VOUT + VDO for regulation (and >= 2.0 V for EC load-regulation test)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage = 6.0 V",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 0.55,
+      "page": 6,
+      "condition": "Feedback reference VFB = 0.55 V typ at TJ = 25°C (adjustable VOUT = 0.55 V to 5.5 V via VOUT = VFB * [1 + R1/R2], p.5 & p.16; Active Production OPN TLV75801PDBVR, '01' = adj, 'P' = active discharge, DBV SOT-23-5, marking '1UDF', 3000/LARGE T&R, MSL1-260C, -40..125°C, p.24 & p.26)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "vout_fixed": false,
+    "vout_tolerance_pct": {
+      "value": 1.5,
+      "page": 6,
+      "condition": "±1.5% max over full TJ = -40°C to +125°C (±1.0% max over -40°C to +85°C; ±0.7% max at TJ = 25°C; Footnote 1 excludes external R1/R2 tolerances; add line reg 2 mV typ / 7.5 mV max and load reg 0.030 V/A typ = 15 mV @ 500 mA)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 500,
+      "page": 5,
+      "condition": "500 mA continuous rated output current (brick-wall ICL = 530 mA min / 720 mA typ / 865 mA max at VIN = VOUT + 1 V; hybrid foldback below VFOLDBACK = 0.4 * VOUT(NOM) down to ISC = 350 mA typ at VOUT = 0 V, p.6 & p.13–14)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 25,
+      "page": 6,
+      "condition": "25 uA typ (10 uA min / 31 uA max at TJ = 25°C; 35 uA max over -40..+125°C) at IOUT = 0 mA, VEN = VIN (CAUTION: Fig. 5-8 p.8 shows IGND rises with load to ~400 uA @ 50 mA and ~780 uA @ 500 mA; Fig. 5-10 p.8 shows no-load IQ surging 8–10x to ~180–250 uA in dropout)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.1,
+      "page": 6,
+      "condition": "0.1 uA typ / 1.0 uA max at VEN <= 0.3 V, 1.5 V <= VIN <= 6.0 V (Fig. 5-9 p.8 shows ISHDN rising to ~250–500 nA at 125°C and ~1.5 uA at 150°C / 6 V)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 95,
+      "page": 6,
+      "condition": "95 mV typ / 130 mV max at IOUT = 500 mA, 3.3 V <= VOUT <= 5.5 V over -40..+125°C (VOUT = 0.95*VOUT(NOM)); climbs sharply at lower VOUT: 102/140 mV (2.5–3.3 V), 140/185 mV (1.8–2.5 V), 180/235 mV (1.5–1.8 V), 285/400 mV (1.2–1.5 V), 420/570 mV (1.0–1.2 V), 585/750 mV (0.8–1.0 V), 720/880 mV (0.65–0.8 V); Fig. 5-5 p.7 shows ~750–850 mV at 0.55 V",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 50,
+      "page": 6,
+      "condition": "50 dB typ at f = 1 kHz, VIN = VOUT(NOM) + 1.0 V, IOUT = 50 mA (45 dB @ 100 kHz, 30 dB @ 1 MHz; Fig. 5-25 p.11 shows PSRR collapsing to ~12 dB @ 100 kHz at VIN = 3.5 V / 500 mA, while CFF = 10–100 nF boosts mid-band PSRR by ~10–15 dB, Fig. 5-31 p.12)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 53,
+      "page": 6,
+      "condition": "53 uVRMS typ at BW = 10 Hz to 100 kHz, VOUT = 0.9 V (CAUTION: noise scales proportionally with VOUT — Fig. 5-36 p.12 shows 96 uVRMS @ 1.8 V and 160 uVRMS @ 3.3 V with CFF = 0; Fig. 5-34 p.12 shows CFF cuts 3.3 V noise to 108 uVRMS [1 nF], 74 uVRMS [10 nF], or 44 uVRMS [100 nF])",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "1 uF nominal minimum (>= 0.47 uF effective derated capacitance required for stability after DC-bias & temp derating, Footnote 1 & Sec. 7.1.2 p.16) up to 220 uF max recommended, X5R/X7R ceramic",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.5,
+      "page": 4,
+      "condition": "Enable pin VEN abs max = -0.3 V to 6.5 V (Rec Op 0–6.0 V, fEN <= 10 kHz, p.5; VEN(HI) >= 1.0 V, VEN(LO) <= 0.3 V, IEN = 10 nA typ @ VIN = EN = 6.0 V, p.6; CAUTION: Fig. 5-16 p.9 shows IEN surges up to ~200–220 uA when VEN = 5.5 V > VIN)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 220,
+      "page": 5,
+      "condition": "Maximum recommended output capacitance = 220 uF (Sec. 5.3 p.5 & Sec. 7.1.2 p.16)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 2.0 V Abs Max on FB Pin & Pin 4 FB Cannot Drop Into Fixed SOT-23-5 Footprints",
+      "severity": "CRITICAL",
+      "detail": "Section 5.1 (p.4) limits VFB strictly to -0.3 V to 2.0 V (vs 6.5 V on VIN/VEN/VOUT); never short FB to OUT above 2 V or couple large CFF startup transients onto FB. Pin 4 is FB (not NC/BYP), so it cannot drop into fixed SOT-23-5 footprints without an external R1/R2 divider. Note Section 7.1.1 Eq. (3) (p.16) sizes R1+R2 using typical IFB = 10 nA, whereas Table 5.5 (p.6) specifies IFB = 100 nA max — size R1+R2 <= VOUT / (100 nA * 100) (e.g., <= 330 kΩ at 3.3 V) to bound worst-case FB bias error.",
+      "page": 4
+    },
+    {
+      "title": "Driving EN Above VIN Leaks ~200 uA Into EN and Can Back-Power a Floating Input Rail",
+      "severity": "CRITICAL",
+      "detail": "Although EN survives 6.5 V independent of VIN, Figure 5-16 (p.9, VEN = 5.5 V) shows IEN surging from 10 nA typ (at VIN = EN) to ~100 uA at VIN = 2 V and ~200–220 uA at VIN = 0 V. Section 5.3 Footnote 2 (p.5) and Section 7.1.8 (p.20) warn that when VEN > VIN and VEN > VUVLO rising min (1.21 V), the IN pin must sink >= 1 mA or the LDO can inadvertently turn on with a floating input supply. EN also has no internal pulldown (tie to IN if unused, p.13) and fEN is limited to 10 kHz max (p.5).",
+      "page": 20
+    },
+    {
+      "title": "DBV 176.9 °C/W Thermal Wall Blocks 500 mA From 5 V & Eq. (10) Uses DRV's 80.3 °C/W",
+      "severity": "CRITICAL",
+      "detail": "Unlike WSON-6 DRV (80.3 °C/W), SOT-23-5 DBV has no exposed pad (RθJA = 176.9 °C/W, p.5; Rev C deleted an erroneous thermal pad from Fig. 4-2, p.25). Section 7.2.2.2 Eq. (10) (p.22) computes TA(MAX) = 104.93°C using DRV's 80.3 °C/W; on DBV the same 3.8 V->3.3 V @ 500 mA load caps TA(MAX) at 80.8°C, while 5.0 V->3.3 V @ 500 mA (0.85 W) yields ΔT = 150.4°C and hits 170°C thermal shutdown even at 25°C ambient. Cap DBV continuous PD <= 565 mW at 25°C (311 mW at 70°C) or move to DRV.",
+      "page": 5
+    },
+    {
+      "title": "No Reverse-Current Protection — Body Diode Conducts Unblocked When VOUT > VIN + 0.3 V",
+      "severity": "CRITICAL",
+      "detail": "Section 5.1 (p.4) restricts VOUT to min(VIN + 0.3 V, 6.5 V), and Section 7.1.5 (p.19) confirms reverse current flows unblocked through the PMOS pass-FET body diode whenever VIN collapses with large COUT (up to 220 uF) or OUT is externally biased, risking electromigration, overheating, or latch-up. Add an external OUT-to-IN Schottky diode (Fig. 7-4, p.19) when reverse bias is possible; also note the 95 Ω active discharge FET engages whenever EN is low or VIN < VUVLO (p.13).",
+      "page": 19
+    },
+    {
+      "title": "Low-VOUT Dropout Jumps to 720–880 mV, Plus 8–10x Dropout IQ Surge & 780 uA Loaded IGND",
+      "severity": "WARNING",
+      "detail": "The 95 mV typ / 130 mV max dropout applies only for 3.3–5.5 V; Table 5.5 (p.6) and Figs. 5-5/5-7 (p.7–8) show 500 mA dropout soaring to 180/235 mV (1.5 V), 420/570 mV (1.0 V), and 720/880 mV (0.65–0.8 V; ~750–850 mV at 0.55 V). Likewise, 25 uA IQ holds only at IOUT = 0 mA in regulation: Fig. 5-8 (p.8) shows IGND climbing to ~400 uA @ 50 mA and ~780 uA @ 500 mA, while Fig. 5-10 (p.8) exposes an 8–10x no-load IQ spike (~180–250 uA) across dropout (VIN ~1.4–3.3 V).",
+      "page": 6
+    },
+    {
+      "title": "3.3 V Noise Scales 3x to 160 uVRMS (vs 53 uVRMS Table) & Low-Headroom PSRR Collapse",
+      "severity": "WARNING",
+      "detail": "Table 5.5 (p.6) specifies 53 uVRMS noise only at VOUT = 0.9 V; Fig. 5-36 (p.12) shows noise scales with output voltage to 96 uVRMS at 1.8 V and 160 uVRMS at 3.3 V (CFF = 0). Adding CFF across R1 slashes 3.3 V noise to 74 uVRMS (10 nF) or 44 uVRMS (100 nF) and boosts mid-band PSRR by ~10–15 dB (Figs. 5-31/5-34, p.12), though higher CFF lengthens startup (Sec. 7.1.7, p.20). Keep >= 0.5–1.0 V headroom: Fig. 5-25 (p.11) shows 500 mA PSRR collapsing to ~12 dB @ 100 kHz at VIN = 3.5 V.",
+      "page": 12
+    },
+    {
+      "title": "SBVS351D Errata (Table 4-1 Omits DBV Pins, p.1 Accuracy Scope) & 350 mA Foldback Limit",
+      "severity": "WARNING",
+      "detail": "Key datasheet errata verified visually: (1) Table 4-1 (p.3) lists ONLY DRV WSON-6 pin numbers and omits DBV SOT-23-5 (use Fig. 4-2 p.3 & Fig. 7-7 p.23: 1=IN, 2=GND, 3=EN, 4=FB, 5=OUT); (2) p.1 Features states '0.7% (typical) and 1% (max over temp)', whereas Table 5.5 (p.6) specifies ±0.7% max @ 25°C, ±1.0% max to 85°C, and ±1.5% max to 125°C; (3) Sec. 7.1.7 (p.20) cites missing Table 5.3 CFF values and Eq. (1) (p.13) omits COUT. Foldback below 0.4*VOUT cuts current limit to 350 mA typ (p.6, p.9, p.14).",
+      "page": 3
+    }
+  ],
+  "typical_use_cases": [
+    "Non-standard low-voltage MCU/SoC/FPGA core and I/O rails (0.55 V to 5.5 V) up to 500 mA requiring ±1.0% (-40..85°C) / ±1.5% (-40..125°C) accuracy",
+    "Single-SKU BOM consolidation replacing multiple fixed SOT-23-5 LDO rails via E96 feedback resistors and optional CFF noise/PSRR tuning",
+    "Low-headroom 3.8 V–4.2 V to 3.3 V or 2.5 V to 1.8 V post-regulators leveraging 95 mV typ (130 mV max) 500 mA dropout and monotonic 500 us soft-start",
+    "Portable consumer, peripheral, and server auxiliary rails needing 1–220 uF MLCC stability, 0.1 uA shutdown, and 95 Ω active output discharge"
+  ],
+  "engineering_summary": "The Texas Instruments TLV75801PDBVR is an Active, 500 mA adjustable PMOS LDO (0.55 V–5.5 V via 0.55 V VFB, ±0.7% @ 25°C / ±1.0% to 85°C / ±1.5% to 125°C) in a 5-pin DBV SOT-23-5 package (1=IN, 2=GND, 3=EN, 4=FB, 5=OUT; no exposed pad; RθJA = 176.9 °C/W) with 25 uA no-load IQ, 95 mV typ dropout at >= 3.3 V, 1–220 uF ceramic stability, and 95 Ω active discharge. Critical traps: strict 2.0 V VFB abs max, ~200 uA EN leakage / floating-IN turn-on if VEN > VIN, 176.9 °C/W DBV thermal limit (vs DRV's 80.3 °C/W used in Eq. 10), no reverse-current blocking, 720–880 mV low-VOUT dropout, 8–10x dropout IQ surge, 160 uVRMS 3.3 V noise (tunable via CFF), and Table 4-1 omitting DBV pin numbers.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19, 20, 23, 24, 25, 26, 30],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.24–26 confirmed Active PRODUCTION DATA (SBVS351D, April 2018 – Revised October 2023, 37 pages; Package Option Addendum dated 15-Jul-2026), exact Active Production OPN TLV75801PDBVR (SOT-23 DBV 5-pin, marking '1UDF', 3000 LARGE T&R, RoHS Yes, NIPDAU | SN, Level-1-260C-UNLIM, -40..125°C; '01' = adjustable, 'P' = active discharge; vs DRV WSON-6 marking '1MHH'), and Rev C/D history (Rev C deleted thermal pad from DBV drawing; Rev D moved DBV to Production Data and added Startup Sequencing).",
+      "300 DPI PNG Vision on p.3, p.23 & p.30 confirmed Figure 4-2 DBV 5-pin SOT-23 Top View pinout (1=IN, 2=GND, 3=EN, 4=FB, 5=OUT; no exposed pad), Figure 7-7 DBV PCB layout corroborating exact pad assignments, DBV0005A JEDEC MO-178 outline (1.45 mm max height, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch), AND datasheet erratum that Table 4-1 (p.3) only lists DRV WSON-6 pin numbers and omits DBV.",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VIN/VEN = 6.5 V, VFB = 2.0 V strict limit, VOUT = min[VIN+0.3 V, 6.5 V], TJ = -40..150°C, HBM ±2000 V / CDM ±500 V), Rec Op (VIN 1.5–6.0 V, VOUT 0.55–5.5 V, IOUT 500 mA, CIN >= 1 uF, COUT 1–220 uF nom / >= 0.47 uF derated min, VEN 0–6.0 V with Footnote 2 floating-IN warning, fEN <= 10 kHz, TJ -40..125°C), DBV Thermal Information (RθJA = 176.9 °C/W, RθJC(top) = 95.3 °C/W, RθJB = 45.0 °C/W, ψJT = 21.0 °C/W, ψJB = 44.8 °C/W, RθJC(bot) = N/A vs DRV 80.3 °C/W), and EC table (VFB 0.55 V, ±0.7% @ 25°C / ±1% to 85°C / ±1.5% to 125°C, line reg 2/7.5 mV, load reg 0.030 V/A, IGND 10/25/31 uA @ 25°C & 35 uA max to 125°C, ISHDN 0.1/1 uA, IFB 0.01/0.1 uA, ICL 530/720/865 mA, ISC 350 mA, VDO 95/130 mV at 3.3–5.5 V up to 720/880 mV at 0.65–0.8 V, PSRR 50/45/30 dB, Vn 53 uVRMS @ 0.9 V, VUVLO 1.33/1.29 V, tSTR 500 us, VEN 1.0/0.3 V, IEN 10 nA, RPULLDOWN 95 Ω, TSD 170/155°C).",
+      "300 DPI PNG Vision on p.7–14, p.16 & p.19–20 uncovered critical curve/architecture traps: Fig. 5-5/5-7 (p.7–8) ~750–850 mV dropout at 0.55 V; Fig. 5-8 (p.8) IGND rising to ~400 uA @ 50 mA and ~780 uA @ 500 mA; Fig. 5-9 (p.8) ISHDN reaching ~1.5 uA @ 150°C; Fig. 5-10 (p.8) 8–10x dropout IQ surge (~180–250 uA); Fig. 5-16 (p.9) IEN surging to ~200–220 uA when VEN = 5.5 V > VIN; Fig. 5-17 (p.9) & Sec. 6.3.3 (p.13–14) foldback below 0.4*VOUT; Fig. 5-25..5-31 (p.11–12) ~12 dB PSRR collapse at 200 mV headroom and +10–15 dB PSRR boost with CFF; Fig. 5-34/5-36 (p.12) 160 uVRMS 3.3 V noise reduced to 44 uVRMS with CFF = 100 nF; Sec. 6.2/6.3.2 (p.13) no internal EN pulldown & Eq. (1) missing COUT; Sec. 7.1.5 (p.19) no reverse-current protection; Sec. 7.1.7/7.1.8 (p.20) missing Table 5.3 CFF values and 1 mA IN-sink sequencing rule."
+    ]
+  }
+}

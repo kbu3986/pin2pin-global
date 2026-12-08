@@ -177,6 +177,24 @@
         "Documented precision & thermal gotchas: TPS7A0333PDBVR >10x EN-below-VIN IQ shoot-through spike, 0.5–22 uF COUT ceiling & ~470–490 uVRMS 3.3 V noise vs 130 uVRMS 0.8 V headline; NCP730ASN330T1G 178 C/W TSOP-5 thermal derating (~33 mA @ 24 V), float-to-enable EN <= VIN+0.3 V, 6.0 V VOUT abs max clamp, no active discharge & 1–200 mOhm ESR window; OPA2192IDR 4.5 V min supply, mid-supply crossover distortion on 4.5–5 V rails, upper N-ch 10x Vos/3x noise cliff, 140 C High-Z TSD & 1000x hot IB jump (±5 nA); NCS333ASN2T1G TSOP-5 Case 483 vs SC70-5 pin permutation, A-grade 5/11 mA weak output drive & 125 kHz chopper aliasing above 62.5 kHz Nyquist",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 6A/6B/6C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 20 OPNs"
       ]
+    },
+    {
+      "run_id": "2026-12-08-wave5-completion-wave6-start",
+      "date": "2026-12-08",
+      "wave": "Wave 5 Completion (5 OPNs) + Wave 6 Start (3 OPNs)",
+      "parts_added": 8,
+      "total_parts": 144,
+      "total_vs": 374,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 692,
+      "qa_gates_passed": "8/8",
+      "highlights": [
+        "Completed Wave 5 and started Wave 6A/6B/6C with 8 Dual-Path 300 DPI PNG Vision-verified & main-agent cross-audited Active OPNs (136 -> 144 parts, 350 -> 374 VS, 652 -> 692 EN pages, 0 defects; 12 balanced pending Wave 6 OPNs remain): TLV75801PDBVR, AP7375-33W5-7 (LDO), TPS61070DDCR, NCP3063BDR2G, AP62250WU-7 (DC-DC), OPA1612AIDR, TLV7031DBVR, NCS2003SN2T1G (Op-Amp/Comparator)",
+        "Caught package & datasheet errata traps via 300 DPI PNG Vision: corrected NCS2003SN2T1G backlog package from SOT-23-5 to TSOT-23-5 (onsemi Case 483 TSOP-5 A max = 1.10 mm) with identical 'AN3' marking across +85 C NCS2003 & +125 C NCV2003; caught TI TLV758P Table 4-1 omitting DBV SOT-23-5 pin numbers completely (only listing DRV WSON-6), strict 2.0 V VFB abs max, and ~200 uA VEN > VIN leakage; verified OPA1612AIDR Sec. 6.1 authentic 200 C TJ max (updating Stage 2 physics ceiling from 185 to 200 C without fabricating specs) alongside ±0.6 V back-to-back input clamps & 1.7 pA/rtHz RS < 1 kOhm limit",
+        "Uncovered severe pinout, EN & thermal traps: TLV7031DBVR three incompatible DBV pinouts in one datasheet (Standard vs 'S' vs reversed-supply 'L'), 1.6 V min (not headline 1.2 V) & 335 nA single IQ (not 315 nA); AP7375-33W5-7 same-package SOT25 'WR' reversed-pinout sibling, omitted 300 mA dropout (~1.08–1.72 V vs 350 mV @ 100 mA), 45 V thermal wall (<6.3 mA @ 85 C) & missing ISHDN/IEN specs; AP62250WU-7 strict +6.0 V EN abs max (tighter than AP62200/AP62300's 8 V), ~74% DMAX dropout at 1.3 MHz & 4.5x Eq. 3 EN-cap erratum; TPS61070DDCR VBAT-ratiometric EN (0.8*VBAT blocking 1.8/3.3 V MCUs on Li-Ion), 1.2 V cold-start & ~200 kOhm R2 internal compensation; NCP3063BDR2G non-drop-in MC34063A Pin 8 N.C. / 200 vs 300 mV VIPK / 7.5x CT & 1.63–2.25 V buck VSWCE",
+        "Hardened automated regression tests (tests/bom-checker.test.mjs, tests/xref-engine.test.mjs, tests/schema-and-physics.test.mjs) to enforce dynamic manifest parity + 200 C Tj boundary across all 144 parts / 374 VS pairs (41/41 PASS)"
+      ]
     }
   ]
 }

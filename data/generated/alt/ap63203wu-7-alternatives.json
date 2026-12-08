@@ -4,7 +4,7 @@
   "target_slug": "ap63203wu-7",
   "target_opn": "AP63203WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP63203WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 41 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP63203WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 44 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62200wu-7",
@@ -105,8 +105,8 @@
       "vs_slug": "ap63203wu-7-vs-tps563201ddcr"
     },
     {
-      "alt_slug": "ap62300wu-7",
-      "alt_opn": "AP62300WU-7",
+      "alt_slug": "ap62250wu-7",
+      "alt_opn": "AP62250WU-7",
       "manufacturer": "Diodes Incorporated",
       "package_code": "TSOT-23-6",
       "lifecycle_status": "Active",
@@ -114,7 +114,7 @@
       "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
       "tier_tag": "Functional Alternative (Layout Change)",
       "score": 45,
-      "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
+      "key_advantage": "Higher Iout rating (2500 mA vs 2000 mA)",
       "key_tradeoff": "Not drop-in: fixed vs adjustable output feedback footprint mismatch (R1/R2 divider); Higher Iq (155 µA vs 22 µA)",
       "vs_slug": null
     }
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (Fixed internal divider) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

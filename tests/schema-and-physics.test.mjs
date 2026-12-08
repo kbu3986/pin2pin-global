@@ -141,12 +141,22 @@ describe('Stage 2: Zod v2 Schema & Deterministic Physics Verifier', () => {
     assert.equal(tjRes.ok, false);
     assert.ok(tjRes.errors.some((e) => e.includes('package.tj_max_c')));
 
-    // Unreasonable thermal bounds caught by Stage 2 physics
+    // Unreasonable thermal bounds caught by Stage 2 physics (valid range 100..200 C)
     const badThermal = clone(VALID_LDO);
     badThermal.package.tj_max_c.value = 60;
     const badThermalRes = verifyGoldenPart(badThermal, `${badThermal.slug}.json`);
     assert.equal(badThermalRes.ok, false);
     assert.ok(badThermalRes.errors.some((e) => e.includes('Unreasonable tj_max_c')));
+
+    const highValidTj = clone(VALID_LDO);
+    highValidTj.package.tj_max_c.value = 200;
+    assert.equal(verifyGoldenPart(highValidTj, `${highValidTj.slug}.json`).ok, true);
+
+    const tooHighTj = clone(VALID_LDO);
+    tooHighTj.package.tj_max_c.value = 205;
+    const tooHighRes = verifyGoldenPart(tooHighTj, `${tooHighTj.slug}.json`);
+    assert.equal(tooHighRes.ok, false);
+    assert.ok(tooHighRes.errors.some((e) => e.includes('Unreasonable tj_max_c')));
   });
 
   it('quarantines UNSUPPORTED_SCAN parts and enforces Dual-Path Vision gate (AUD-01)', () => {

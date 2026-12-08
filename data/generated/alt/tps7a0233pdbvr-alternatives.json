@@ -4,7 +4,7 @@
   "target_slug": "tps7a0233pdbvr",
   "target_opn": "TPS7A0233PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0233PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 11 ranked replacements (3 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0233PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 12 ranked replacements (3 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2033pdbvr",
@@ -91,6 +91,20 @@
       "vs_slug": "ap2112k-3-3trg1-vs-tps7a0233pdbvr"
     },
     {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 71,
+      "key_advantage": "Higher Iout (300 mA vs 200 mA); Higher Vin,max (45 V vs 6 V)",
+      "key_tradeoff": "Higher Iq (2.1 µA vs 0.025 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "tlv70033ddcr",
       "alt_opn": "TLV70033DDCR",
       "manufacturer": "Texas Instruments",
@@ -167,5 +181,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

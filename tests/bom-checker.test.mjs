@@ -104,8 +104,12 @@ function buildRealBomIndexParts() {
 describe('Zero-Upload BOM Checker Parser & Voltage Risk Engine', () => {
   it('flags AP2112K-1.8TRG1 voltage mismatch as CRITICAL and blocks drop-in recommendation', async () => {
     const { auditBomText } = await loadBomParser();
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(ROOT_DIR, 'data', 'pilot-manifest.json'), 'utf8'),
+    );
     const bomParts = buildRealBomIndexParts();
-    assert.equal(bomParts.length, 136);
+    assert.equal(bomParts.length, manifest.parts.length);
+    assert.ok(bomParts.length >= 144, `Expected >= 144 BOM index parts, got ${bomParts.length}`);
 
     const res = auditBomText(
       'Designator,Qty,MPN,Footprint\nU6,1,AP2112K-1.8TRG1,SOT-23-5',

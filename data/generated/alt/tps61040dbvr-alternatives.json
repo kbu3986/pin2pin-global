@@ -4,7 +4,7 @@
   "target_slug": "tps61040dbvr",
   "target_opn": "TPS61040DBVR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS61040DBVR (Texas Instruments, SOT-23-5, boost): evaluated 41 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 3 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS61040DBVR (Texas Instruments, SOT-23-5, boost): evaluated 44 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 3 Level 2 Tuning Required, and 5 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "lm27313xmf-nopb",
@@ -77,6 +77,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "tps61070ddcr",
+      "alt_opn": "TPS61070DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (19 µA vs 28 µA); Higher Isw limit (600 mA vs 400 mA)",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "tps610994drvr",
       "alt_opn": "TPS610994DRVR",
       "manufacturer": "Texas Instruments",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (1 µA vs 28 µA); Higher Isw limit (1000 mA vs 400 mA)",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "tps61200drcr",
-      "alt_opn": "TPS61200DRCR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "VSON-10",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Higher Isw limit (1350 mA vs 400 mA); Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (55 µA vs 28 µA)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (1.233 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

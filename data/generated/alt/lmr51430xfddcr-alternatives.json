@@ -4,7 +4,7 @@
   "target_slug": "lmr51430xfddcr",
   "target_opn": "LMR51430XFDDCR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LMR51430XFDDCR (Texas Instruments, SOT-23-6, buck): evaluated 41 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMR51430XFDDCR (Texas Instruments, SOT-23-6, buck): evaluated 44 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps54302ddcr",
@@ -117,6 +117,20 @@
       "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
       "key_tradeoff": "Higher Iq (350 µA vs 40 µA); Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": null
+    },
+    {
+      "alt_slug": "ap62250wu-7",
+      "alt_opn": "AP62250WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "TSOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 64,
+      "key_advantage": "Diodes Incorporated multi-source option in TSOT-23-6",
+      "key_tradeoff": "Higher Iq (155 µA vs 40 µA); Lower Iout rating (2500 mA vs 3000 mA)",
+      "vs_slug": "ap62250wu-7-vs-lmr51430xfddcr"
     }
   ],
   "selection_checklist": [
@@ -125,5 +139,5 @@
     "Check feedback reference Vref (0.6 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

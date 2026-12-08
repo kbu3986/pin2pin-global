@@ -1,0 +1,223 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS2003SN2T1G",
+  "slug": "ncs2003sn2t1g",
+  "family": "NCS2003",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; NCV2003 & dual/quad are +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2003-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2003",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS2003/D Rev. 13 (October 2024)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 20
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin TSOP-5 / TSOT-23-5 (Case 483 Issue P, 3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, p.13) has no exposed thermal pad; Note 5 permits an optional <= 0.2 mm trimmed center stub."
+    },
+    "theta_ja_c_per_w": {
+      "value": 355,
+      "page": 3,
+      "condition": "SOT23-5/TSOP-5 (Case 483) on 1S2P multi-layer JEDEC51-7 PCB (1.0 oz Cu, 100 mm² area, Note 7); rises to 408 °C/W on 1S single-layer JEDEC51-3 PCB (1.0 oz Cu, 300 mm², Note 6)",
+      "table_ref": "THERMAL INFORMATION"
+    },
+    "theta_jc_c_per_w": {
+      "value": 194.59,
+      "page": 3,
+      "condition": "θJC(top) for SOT23-5/TSOP-5 on both 1S and 1S2P PCBs (ΨJT = 39.58 / 39.06 °C/W, ΨJB = 135.94 / 133.09 °C/W)",
+      "table_ref": "THERMAL INFORMATION"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Maximum junction temperature TJ = +150°C (specified TA for NCS2003/A is -40°C to +85°C per p.4, vs +125°C for NCV2003 and dual/quad NCx20032/NCx20034)",
+      "table_ref": "ABSOLUTE MAXIMUM RATINGS"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Rail-to-rail push-pull CMOS output (76 mA src / 96 mA sink typ at 5 V, collapsing to 8/14 mA at 1.8 V; Pin-1-OUT layout matches OPA333/TLV9001/NCS333A, permuted vs SOT553-5 NCS2003XV53T2G)."
+      },
+      {
+        "pin": 2,
+        "name": "VSS",
+        "role": "VEE",
+        "description": "Negative power supply (ground in single-supply operation)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Non-inverting input (ground-sensing ONLY: VCM = VSS to VDD - 0.6 V, NOT rail-to-rail input; no output phase reversal; internal clamp diode to VDD, limit IIN <= 10 mA above VDD, p.3-4)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting input (ground-sensing ONLY: VCM = VSS to VDD - 0.6 V; 1 pA typ bias, CIN = 1.2 pF, RIN = 1 TΩ; limit overdrive current <= 10 mA, p.3-5)."
+      },
+      {
+        "pin": 5,
+        "name": "VDD",
+        "role": "VCC",
+        "description": "Positive power supply (1.7 V to 5.5 V recommended operating; 7.0 V absolute maximum; bypass locally to VSS)."
+      }
+    ],
+    "pinout_source_page": 2,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 7,
+      "page": 3,
+      "condition": "Supply Voltage (VDD - VSS) abs max = 7.0 V (VIN = VSS - 0.3 V to 7.0 V with internal input-to-VDD diodes, IIN <= 10 mA Note 1; IO = 100 mA Note 2; ESD NCx2003 = 3000 V HBM / 200 V MM / 1000 V CDM; ILU = 100 mA; MSL Level 1)",
+      "table_ref": "ABSOLUTE MAXIMUM RATINGS"
+    },
+    "vs_min_v": {
+      "value": 1.7,
+      "page": 4,
+      "condition": "Minimum recommended operating supply voltage VS = (VDD - VSS) = 1.7 V single supply (±0.85 V dual; p.1 text highlights 1.8 V and EC tables are specified at +1.8 V and +5.0 V)",
+      "table_ref": "RECOMMENDED OPERATING CONDITIONS"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating supply voltage VS = (VDD - VSS) = 5.5 V single supply (±2.75 V dual)",
+      "table_ref": "RECOMMENDED OPERATING CONDITIONS"
+    },
+    "gbwp_mhz": {
+      "value": 7,
+      "page": 6,
+      "condition": "7 MHz typ at VS = +5.0 V, TA = +25°C, RL = 10 kΩ (Phase Margin ψm = 64° typ for NCx2003/A vs 56° dual/quad, Gain Margin Am = 9 dB at CL = 5 pF; drops to 5 MHz typ, ψm = 53°, Am = 12 dB at VS = +1.8 V, p.5)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (DYNAMIC PERFORMANCE)"
+    },
+    "slew_rate_v_per_us": {
+      "value": 8,
+      "page": 6,
+      "condition": "Asymmetric unity-gain slew rate at VS = +5.0 V, RL = 2 kΩ, AV = +1: 8 V/µs typ rising edge / 12.5 V/µs typ falling edge (0.6 µs 0.1% settling for 1 Vpp, CL = 20 pF; drops to 6 V/µs rising / 9 V/µs falling and 1.8 µs settling at VS = +1.8 V, p.5; Figs. 23-24 p.11)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (DYNAMIC PERFORMANCE)"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 4,
+      "page": 5,
+      "condition": "0.5 mV typ / 4.0 mV max at TA = +25°C for NCx2003 at VS = +5.0 V (p.5) and +1.8 V (p.4; 5.0 mV max over -40°C to +85°C on p.4; ΔVOS/ΔT = 2.0 µV/°C typ, no max for non-A NCS2003; A-grade NCS2003A tightens to 3.0 mV max & 6.0 µV/°C max)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (INPUT CHARACTERISTICS)"
+    },
+    "ib_typ_pa": {
+      "value": 1,
+      "page": 5,
+      "condition": "1 pA typ at TA = +25°C, VS = +5.0 V and +1.8 V (no max specified; IOS = 1 pA typ at 25°C, rising to ~2-6 pA at +125°C in Fig. 4 p.8; RIN = 1 TΩ typ, CIN = 1.2 pF typ)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (INPUT CHARACTERISTICS)"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 300,
+      "page": 6,
+      "condition": "300 µA typ / 660 µA max at TA = +25°C (1000 µA max over -40°C to +85°C, p.7) per channel at VS = +5.0 V, no load for NCx2003/A (230 µA typ / 560 µA max @ 25°C / 1000 µA max over temp at +1.8 V, p.5; dual/quad NCx20032/34 are tighter at 450/675 µA max @ 5 V)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (POWER SUPPLY)"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 90,
+      "page": 6,
+      "condition": "90 dB typ / 65 dB min at VS = +5.0 V, VIN = VSS to VDD - 0.6 V, TA = +25°C for NCx2003/A (63 dB min over temp over narrowed VIN = VSS + 0.2 V to VDD - 0.6 V; 80 dB typ / 70 dB min / 65 dB over temp at +1.8 V, p.4; Fig. 10 p.9 shows ~80 dB flat to 2 kHz, ~30 dB at 1 MHz)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (INPUT CHARACTERISTICS)"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 20,
+      "page": 6,
+      "condition": "20 nV/√Hz typ at f = 1 kHz, VS = +5.0 V (and +1.8 V, p.4; Fig. 21 p.11 shows 1/f rise to ~45 nV/√Hz at 100 Hz and ~110-130 nV/√Hz at 10 Hz; iN = 0.1 pA/√Hz typ at 1 kHz, Fig. 22 p.11)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (NOISE PERFORMANCE)"
+    },
+    "iout_short_ma": {
+      "value": 76,
+      "page": 6,
+      "condition": "Asymmetric Output Current Capability ISC at VS = +5.0 V (Note 9): 76 mA typ / 40 mA min sourcing, 96 mA typ / 50 mA min sinking (collapses ~10x at VS = +1.8 V to 8 mA typ / 5 mA min sourcing and 14 mA typ / 10 mA min sinking, p.4 & Figs. 5/7 p.8; Abs Max IO = 100 mA, p.3)",
+      "table_ref": "ELECTRICAL CHARACTERISTICS: VS = +5.0 V (OUTPUT CHARACTERISTICS)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Rail-to-Rail Output ONLY (Not RRIO): VCM Stops 0.6 V Below VDD & Over-Temp CMRR Excludes 0.2 V Above VSS",
+      "severity": "CRITICAL",
+      "detail": "Recommended Operating Conditions (p.4) limit input common-mode range to VCM = VSS to VDD - 0.6 V (only 1.2 V linear headroom at 1.8 V, 1.1 V at 1.7 V), excluding high-side shunt sensing and full-rail unity-gain buffering (Figs. 16-19 p.10 show clipping/THD+N spikes above ~1 Vpp @ 1.8 V and ~4 Vpp @ 5 V). Over-temp CMRR limits (63 dB min @ 5 V p.6; 65 dB @ 1.8 V p.4) further narrow VCM to VSS + 0.2 V .. VDD - 0.6 V. Note 1 (p.3) warns internal input-to-VDD diodes conduct if VIN > VDD (limit IIN <= 10 mA; no output phase reversal).",
+      "page": 4
+    },
+    {
+      "title": "Severe Capacitive-Load Instability: Phase Margin Collapses From 53° (5 pF) to ~18° at 100 pF & ~4° at 200 pF",
+      "severity": "CRITICAL",
+      "detail": "EC tables quote phase margin (53° at 1.8 V p.5; 64° at 5 V p.6) with a minimal CL = 5 pF load only. Figure 13 (p.9, VS = 1.8 V, RL = 10 kΩ) reveals phase margin plummeting rapidly with capacitive load: ~55° at 0 pF -> ~32° at 50 pF -> ~18° at 100 pF -> ~12° at 150 pF -> ~4° at 200 pF. Driving ADC sample-and-hold inputs, cables, or >30-50 pF stray capacitance directly will cause severe peaking or oscillation without an external series isolation resistor (RISO) or dual-feedback compensation.",
+      "page": 9
+    },
+    {
+      "title": "Extreme 355-408 °C/W θJA, +85°C Commercial Cap & Identical 'AN3' Marking vs +125°C Automotive NCV2003",
+      "severity": "CRITICAL",
+      "detail": "TSOP-5 θJA is exceptionally high at 355 °C/W (1S2P multi-layer, Note 7) and 408 °C/W (1S single-layer, Note 6, p.3; θJC(top) = 194.59 °C/W), while Page 4 caps non-automotive NCS2003/A at TA = +85°C (vs +125°C on NCV2003 and dual/quad NCx20032/34). At +85°C, allowable dissipation is just ~183 mW (1S2P) / ~159 mW (1S) — a sustained 5 V short (76-96 mA -> 380-480 mW) blows TJ max = 150°C despite Note 2 'Indefinite'. Beware: +85°C NCS2003SN2T1G and +125°C AEC-Q100 NCV2003SN2T1G share the exact same 'AN3' top marking (p.2).",
+      "page": 3
+    },
+    {
+      "title": "~10x Output Drive Collapse at 1.8 V (8 mA Source / 14 mA Sink) & Asymmetric Slew Rate (8 vs 12.5 V/µs)",
+      "severity": "WARNING",
+      "detail": "While 5.0 V output drive is strong (76 mA typ / 40 mA min sourcing, 96 mA typ / 50 mA min sinking, p.6; Figs. 6 & 8 p.8-9), lowering supply to 1.8 V collapses ISC nearly 10x to just 8 mA typ (5 mA min) sourcing and 14 mA typ (10 mA min) sinking (p.4), with Figs. 5 & 7 (p.8) showing steep rail collapse past ~6-7 mA sourcing and ~11-13 mA sinking at +85°C. Slew rate is also asymmetric: 8 V/µs rising vs 12.5 V/µs falling at 5 V (6 vs 9 V/µs at 1.8 V, p.5-6; Figs. 23-24 p.11).",
+      "page": 8
+    },
+    {
+      "title": "4.3x Over-Temp Quiescent Current Spread (1000 µA Max), Lower Single-Ch PSRR/CMRR & Minor Datasheet Errata",
+      "severity": "WARNING",
+      "detail": "Single-channel NCx2003/A specifies a wide IDD guardrail: 230 µA typ / 560 µA max at 25°C (1.8 V, p.5) and 300 / 660 µA max (5 V, p.6), jumping to 1000 µA max over temp (p.5 & p.7; vs 575/675 µA max on dual/quad NCx20032/34). Single-ch PSRR (72/80 dB, 65 dB over temp) and 5 V CMRR min (65/63 dB) also lag dual/quad (80/100 dB PSRR, 70/65 dB CMRR), and non-A NCS2003 has no max ΔVOS/ΔT (use NCS2003ASN2T1G, marking 'AN4', for 3 mV / 6 µV/°C max). Errata: p.5 5 V VOS table shifts bold 5.0 mV onto the NCx20032/34 row; p.11 Fig. 20 misprints 'f = 1 kHz' on a frequency sweep.",
+      "page": 6
+    },
+    {
+      "title": "Thin-Profile TSOP-5 / TSOT-23-5 (Case 483, <= 1.10 mm) & Permuted SOT553-5 Sibling Pinout",
+      "severity": "INFO",
+      "detail": "Although pages 1-3 label the SN2 package 'SOT23-5', Page 13 (Case 483 Issue P, 01 Apr 2024) confirms thin-profile TSOT-23-5 dimensions (3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, MSL Level 1, optional <= 0.2 mm center stub per Note 5), sharing 5-pin SOT-23-5 land patterns at 0.35 mm lower profile. Its Pin-1-OUT layout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD, p.2) matches TLV9001/OPA333/NCS333A — NOT its own SOT553-5 sibling NCS2003XV53T2G (p.2) or LMV321/AS321 (1=IN+, 2=VSS, 3=IN-, 4=OUT, 5=VDD).",
+      "page": 13
+    }
+  ],
+  "typical_use_cases": [
+    "Low-side current shunt monitoring (ground-sensing VCM down to VSS, 0.5 mV typ / 4 mV max VOS, 7 MHz GBWP, 8/12.5 V/µs SR) on 1.7 V-5.5 V rails",
+    "Fast 1.8 V-5 V active filters, motor-drive phase conditioning, and optical/photodiode TIAs leveraging 1 pA typ bias current and 0.6 µs 0.1% settling",
+    "High-speed Pin-1-OUT TSOT-23-5 second source (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD) when inputs stay <= VDD - 0.6 V and CL is isolated (<50 pF)",
+    "Low-distortion (0.002% THD+N @ 1 kHz, 5 V) general-purpose audio/sensor buffers in compact <= 1.10 mm height assemblies operating -40°C to +85°C"
+  ],
+  "engineering_summary": "The onsemi NCS2003SN2T1G is an Active, low-voltage (1.7 V-5.5 V), high-slew-rate (8 V/µs rising / 12.5 V/µs falling @ 5 V), 7 MHz GBWP, rail-to-rail output (RRO-only) CMOS single op-amp in thin-profile TSOP-5 / TSOT-23-5 (Case 483, A max = 1.10 mm, θJA = 355 °C/W 1S2P / 408 °C/W 1S, marking 'AN3'). Offering 1 pA typ bias, 0.5 mV typ / 4.0 mV max offset, 20 nV/√Hz noise, 76/96 mA 5 V drive, and 300 µA typ Iq on standard Pin-1-OUT layout (permuted vs SOT553-5), it suits fast low-side shunts and active filters—subject to non-RRIO VCM <= VDD - 0.6 V, sharp CL phase-margin collapse (~18° @ 100 pF), ~10x 1.8 V drive drop, 1000 µA over-temp Iq max, and +85°C TA cap.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2, and p.13 (NCS2003/D Rev. 13, October 2024, 20 pages) confirmed Active status for NCS2003SN2T1G (Single, Non-Automotive, marking 'AN3' / 'ANxYW▪' — NOTE: identical 'AN3' marking to AEC-Q100 +125°C NCV2003SN2T1G; distinct from 'AN4' A-grade NCS2003ASN2T1G, 3000/T&R) in thin-profile TSOP-5 / TSOT-23-5 Case 483 Issue P (01 Apr 2024, Doc 98ARB18753C: 3.00 x 1.50 x 0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, no exposed pad, Note 5 optional <= 0.2 mm center stub).",
+      "300 DPI PNG Vision on p.2 Figure 1 confirmed SOT23-5 (TSOP-5) Top View pinout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD — standard Pin-1-OUT layout matching TLV9001/OPA333/NCS333A, with minor schematic typo drawing the internal minus sign vertically near Pin 4) and explicitly contrasted permuted SOT553-5 sibling NCS2003XV53T2G (1=IN+, 2=VSS, 3=IN-, 4=OUT, 5=VDD).",
+      "300 DPI PNG Vision on p.3 and p.4 confirmed Abs Max (VS = 7.0 V, VIN = VSS - 0.3 to 7.0 V with input-to-VDD diodes / IIN <= 10 mA Note 1, IO = 100 mA Indefinite subject to PD/TJ max Note 2, TJ = 150°C, NCx2003 ESD = 3000 V HBM / 200 V MM / 1000 V CDM, ILU = 100 mA, MSL Level 1), Thermal Info for SOT23-5/TSOP-5 (θJA = 355 °C/W 1S2P JEDEC51-7 Note 7 / 408 °C/W 1S JEDEC51-3 Note 6, θJC(top) = 194.59 °C/W, ΨJT = 39.58/39.06 °C/W, ΨJB = 135.94/133.09 °C/W), and Recommended Operating Conditions (VS = 1.7 to 5.5 V, VCM = VSS to VDD - 0.6 V -> rail_to_rail_in=false, and critical TA cap = -40°C to +85°C for NCS2003/A vs +125°C for NCV2003 & dual/quad NCx20032/34).",
+      "300 DPI PNG Vision on p.4–7 verified both VS = +1.8 V and VS = +5.0 V EC tables specifically separating NCx2003 from A-grade NCS2003A and dual/quad NCx20032/34: VOS = 0.5 typ / 4.0 max @ 25°C (5.0 mV max over temp p.4; p.5 5 V table shifts bold 5.0 mV row onto NCx20032/34), ΔVOS/ΔT = 2.0 µV/°C typ (no max for non-A), IIB = 1 pA, IOS = 1 pA, RIN = 1 TΩ, CIN = 1.2 pF, CMRR @ 5 V = 90 typ / 65 min (63 min over temp on VSS+0.2..VDD-0.6 V; 80/70/65 dB @ 1.8 V), AVOL = 92 dB typ (86/78 min @ 5 V 10 kΩ), ISC @ 5 V = 40/76 mA src & 50/96 mA sink (collapsing to 5/8 mA src & 10/14 mA sink @ 1.8 V), VOH/VOL RRO (4.95/4.99 V & 8/50 mV @ 5 V 10 kΩ), eN = 20 nV/√Hz & iN = 0.1 pA/√Hz @ 1 kHz, GBWP = 7 MHz @ 5 V (5 MHz @ 1.8 V), SR = 8 rising / 12.5 falling V/µs @ 5 V (6 / 9 V/µs @ 1.8 V), ψm = 64° @ 5 V / 53° @ 1.8 V (CL = 5 pF!), tS(0.1%) = 0.6 µs @ 5 V / 1.8 µs @ 1.8 V, THD+N = 0.002% @ 1 kHz 5 V, PSRR = 72/80/65 dB, IDD = 300/660 µA @ 25°C & 1000 µA max over temp @ 5 V (230/560/1000 µA @ 1.8 V).",
+      "300 DPI PNG Vision on p.8–11 verified Typical Characteristics: Figs. 2–3 Iq vs VS/Temp, Fig. 4 IOS ~2–6 pA at +125°C, Figs. 5–8 sharp 1.8 V VOL/VOH current collapse (~6–7 mA src / ~11–13 mA sink @ +85°C) vs strong 20 mA 5 V drive, Figs. 9–10 PSRR/CMRR AC rolloff, Figs. 11–12 Bode plots at CL = 5 pF, Fig. 13 severe Phase Margin collapse vs CL (~32° @ 50 pF, ~18° @ 100 pF, ~4° @ 200 pF), Figs. 14–19 transient steps & THD+N clipping above VCM ceiling (~1 Vpp @ 1.8 V, ~4 Vpp @ 5 V), Fig. 20 THD+N vs freq (misprinted 'f = 1 kHz'), Figs. 21–22 1/f noise (~110–130 nV/√Hz @ 10 Hz) & ~0.1 pA/√Hz current noise, and Figs. 23–24 asymmetric slew-rate histograms."
+    ]
+  }
+}

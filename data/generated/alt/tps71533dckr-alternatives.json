@@ -4,8 +4,22 @@
   "target_slug": "tps71533dckr",
   "target_opn": "TPS71533DCKR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS71533DCKR (Texas Instruments, SC-70-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 11 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS71533DCKR (Texas Instruments, SC-70-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 11 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (2.1 µA vs 3.2 µA); Higher Iout (300 mA vs 50 mA)",
+      "key_tradeoff": "Package change (SC-70-5 → SOT-23-5) requires PCB layout mod",
+      "vs_slug": null
+    },
     {
       "alt_slug": "ap7387-33w5-7",
       "alt_opn": "AP7387-33W5-7",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tps7a2433dbvr",
-      "alt_opn": "TPS7A2433DBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (2 µA vs 3.2 µA); Higher Iout (200 mA vs 50 mA)",
-      "key_tradeoff": "Package change (SC-70-5 → SOT-23-5) requires PCB layout mod; Lower Vin,max (18 V vs 24 V)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ncp500sn33t1g",
       "alt_opn": "NCP500SN33T1G",
       "manufacturer": "onsemi",
@@ -167,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (24 V rec / 24 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

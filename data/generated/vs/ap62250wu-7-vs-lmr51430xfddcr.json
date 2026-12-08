@@ -1,0 +1,184 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap62250wu-7-vs-lmr51430xfddcr",
+  "category": "dcdc",
+  "part_a_slug": "ap62250wu-7",
+  "part_b_slug": "lmr51430xfddcr",
+  "part_a_opn": "AP62250WU-7",
+  "part_b_opn": "LMR51430XFDDCR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": false,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SW / SW)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "CAUTION",
+      "note": "Reference voltage differs (0.8 V vs 0.6 V): recalculate external R1/R2 divider to maintain target VOUT."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "BST",
+      "part_a_role": "BOOT",
+      "part_b_name": "CB",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Functionally identical BOOT pin (BST vs CB)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Synchronous)",
+      "part_b_value": "buck (Synchronous)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TSOT-23-6 (TSOT26 (WU), EP: None, p.1)",
+      "part_b_value": "SOT-23-6 (DDC, EP: None, p.3)",
+      "winner": "CONTEXT",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.2 to 18 V (p.4)",
+      "part_b_value": "4.5 to 36 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "20 V (p.4)",
+      "part_b_value": "38 V (p.4)",
+      "winner": "B",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "0.8 to 7 V (p.4) (Adj)",
+      "part_b_value": "0.6 to 34.2 V (p.4) (Adj)",
+      "winner": "B",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "2500 mA (p.1) [Iout max]",
+      "part_b_value": "3000 mA (p.4) [Iout max]",
+      "winner": "B",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "155 µA (p.5)",
+      "part_b_value": "40 µA (p.5)",
+      "winner": "B",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "1300 kHz (p.5)",
+      "part_b_value": "500 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "92 % (p.6)",
+      "part_b_value": "95.5 % (p.1)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "2.2 µH (p.15)",
+      "part_b_value": "6.8 µH (p.16)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "0.8 V (p.5)",
+      "part_b_value": "0.6 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "70 °C/W (p.4) · 125 °C",
+      "part_b_value": "107.8 °C/W (p.5) · 150 °C",
+      "winner": "A",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CAUTION PACKAGE HEIGHT/PROFILE: AP62250WU-7 (TSOT-23-6) vs LMR51430XFDDCR (SOT-23-6) share the same JEDEC land pattern pitch, but thin-profile TSOT (~1.0 mm) vs standard SOT (~1.45 mm) differs in body height; verify enclosure Z-clearance, SMT nozzle height, and solder fillet spec.",
+    "CRITICAL SWITCH-VOLTAGE OVERSTRESS RISK: AP62250WU-7 is rated up to only 7 V output (p.4) vs LMR51430XFDDCR up to 34.2 V (p.4); exceeding the internal switch BVdss ceiling destroys the SW MOSFET.",
+    "HIGH MINIMUM OUTPUT VOLTAGE FLOOR: AP62250WU-7 cannot regulate below 0.8 V (p.4) vs LMR51430XFDDCR down to 0.6 V (p.4); verify your target rail sits above the higher Vout,min floor.",
+    "HIGH VREF MISMATCH: Feedback reference differs (AP62250WU-7: 0.8 V p.5 vs LMR51430XFDDCR: 0.6 V p.5); dropping in without recalculating R1/R2 will output the wrong voltage rail.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 62% (AP62250WU-7: 1300 kHz p.5 vs LMR51430XFDDCR: 500 kHz p.5); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (AP62250WU-7: 2.2 µH p.15 vs LMR51430XFDDCR: 6.8 µH p.16); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (AP62250WU-7: 18 V p.4 vs LMR51430XFDDCR: 36 V p.4); verify line transients stay below Vin,abs,max.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: AP62250WU-7 has a lower Vin,abs,max rating (20 V, p.4) than LMR51430XFDDCR (38 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 20 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 54% higher on LMR51430XFDDCR (AP62250WU-7: 70 °C/W p.4 vs LMR51430XFDDCR: 107.8 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP62250WU-7: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C TJ) vs LMR51430XFDDCR: -40..150 °C Extended Industrial (-40°C to +150°C TJ)); AP62250WU-7 hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CRITICAL EN FLOATING BEHAVIOR: An unconnected EN pin defaults to 'enable' on AP62250WU-7 but 'forbidden' on LMR51430XFDDCR; boards relying on internal EN pull resistors will change power-up state.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max below counterpart Vin,max (AP62250WU-7 EN abs max 6 V (p.4) < LMR51430XFDDCR Vin,max 36 V); EN abs max drops >=15% (AP62250WU-7: 6 V vs LMR51430XFDDCR: 38 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "AP62250WU-7 (Diodes Incorporated, TSOT-23-6) and LMR51430XFDDCR (Texas Instruments, SOT-23-6) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because package code differs (TSOT-23-6 vs SOT-23-6; same land pattern, different body profile); adjustable Vout,max ceiling drops >=20% (7 V vs 34.2 V — switch-voltage overstress risk); minimum programmable Vout,min rises (0.6 V vs 0.8 V). Power-stage deltas: buck (sync) vs buck (sync), switching frequency 1300 kHz (p.5) vs 500 kHz (p.5) (2.6x ratio), typical inductor 2.2 µH (p.15) vs 6.8 µH (p.16), feedback Vref 0.8 V (p.5) vs 0.6 V (p.5), and package θJA 70 vs 107.8 °C/W. Primary bench gotchas to watch: AP62250WU-7 \"CRITICAL: Pin 5 (EN) Abs Max Is ONLY +6.0 V (Tighter Than AP62200/AP62300's 8.0 V) — NEVER Tie to 12 V VIN\" (p.4) and LMR51430XFDDCR \"FPWM Variant ('4BXF') Collapses Light-Load Efficiency (<10% @ 1 mA) & Actively Sinks Up to -1.6 A Reverse Current\" (p.7). BOM decision: Choose AP62250WU-7 when matching your existing Diodes Incorporated TSOT-23-6 (TSOT26 (WU)) qualification and -40..85 °C grade; choose LMR51430XFDDCR when bus voltage exceeds 18 V (rated to 36 V) or higher load current capacity (3000 mA) is required. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-08"
+}

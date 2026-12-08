@@ -299,18 +299,27 @@ describe('Stage 3: Cross-Reference Compatibility Engine', () => {
     assert.throws(() => evaluateCompatibility(AP7313_SAG, TPS54302), /Cross-category/i);
   });
 
-  it('maintains 100% Stage 3 vs Web Client parity and A<->B symmetry across all 350 generated VS pairs', async () => {
+  it('maintains 100% Stage 3 vs Web Client parity and A<->B symmetry across all generated VS pairs', async () => {
     const { comparePartsClient } = await loadWebXrefClient();
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(ROOT_DIR, 'data', 'pilot-manifest.json'), 'utf8'),
+    );
 
-    // Load all 136 parts by slug
+    // Load all verified parts by slug
     const partBySlug = new Map();
     for (const full of collectJsonFiles(path.join(ROOT_DIR, 'data', 'parts'))) {
       const part = JSON.parse(fs.readFileSync(full, 'utf8'));
       partBySlug.set(part.slug, part);
     }
+    assert.equal(partBySlug.size, manifest.parts.length);
 
     const vsFiles = collectJsonFiles(path.join(ROOT_DIR, 'data', 'generated', 'vs'));
-    assert.equal(vsFiles.length, 350, `Expected 350 generated VS pairs, found ${vsFiles.length}`);
+    assert.equal(
+      vsFiles.length,
+      manifest.vs_pairs.length,
+      `Expected ${manifest.vs_pairs.length} generated VS pairs from manifest, found ${vsFiles.length}`,
+    );
+    assert.ok(vsFiles.length >= 374, `Expected >= 374 generated VS pairs, found ${vsFiles.length}`);
 
     const mismatches = [];
     for (const file of vsFiles) {

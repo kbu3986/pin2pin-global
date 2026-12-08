@@ -4,8 +4,22 @@
   "target_slug": "ncp730asn330t1g",
   "target_opn": "NCP730ASN330T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP730ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP730ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 66,
+      "key_advantage": "Higher Iout (300 mA vs 150 mA); Higher Vin,max (45 V vs 38 V)",
+      "key_tradeoff": "Higher Iq (2.1 µA vs 1.3 µA)",
+      "vs_slug": null
+    },
     {
       "alt_slug": "ncp114asn330t1g",
       "alt_opn": "NCP114ASN330T1G",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (0.2 µA vs 1.3 µA); Higher Iout (200 mA vs 150 mA)",
       "key_tradeoff": "Lower Vin,max (6 V vs 38 V)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "ap2127k-3-3trg1",
-      "alt_opn": "AP2127K-3.3TRG1",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 60,
-      "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (170 mV vs 290 mV)",
-      "key_tradeoff": "Higher Iq (60 µA vs 1.3 µA); Lower Vin,max (6 V vs 38 V)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (38 V rec / 40 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

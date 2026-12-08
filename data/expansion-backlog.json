@@ -1,6 +1,6 @@
 {
   "backlog_version": "2.1.0",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "drip_feed_policy": {
     "daily_batch_min": 6,
     "daily_batch_max": 10,
@@ -1024,7 +1024,7 @@
     },
     {
       "wave": "5A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5a-ldo",
       "category": "ldo",
       "opn": "TLV75801PDBVR",
@@ -1033,7 +1033,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV758P"
+      "hint_product_url": "https://www.ti.com/product/TLV758P",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "5A",
@@ -1093,7 +1094,7 @@
     },
     {
       "wave": "5B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5b-dcdc",
       "category": "dcdc",
       "opn": "TPS61070DDCR",
@@ -1102,7 +1103,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps61070.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS61070"
+      "hint_product_url": "https://www.ti.com/product/TPS61070",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "5B",
@@ -1120,7 +1122,7 @@
     },
     {
       "wave": "5B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5b-dcdc",
       "category": "dcdc",
       "opn": "NCP3063BDR2G",
@@ -1129,7 +1131,8 @@
       "manufacturer": "onsemi",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp3063-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3063"
+      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3063",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "5C",
@@ -1147,7 +1150,7 @@
     },
     {
       "wave": "5C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5c-opamp",
       "category": "opamp",
       "opn": "OPA1612AIDR",
@@ -1156,11 +1159,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa1612.pdf",
-      "hint_product_url": "https://www.ti.com/product/OPA1612"
+      "hint_product_url": "https://www.ti.com/product/OPA1612",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "5C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave5c-opamp",
       "category": "opamp",
       "opn": "TLV7031DBVR",
@@ -1169,7 +1173,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv7031.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV7031"
+      "hint_product_url": "https://www.ti.com/product/TLV7031",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "5C",
@@ -1240,7 +1245,7 @@
     },
     {
       "wave": "6A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6a-ldo",
       "category": "ldo",
       "opn": "AP7375-33W5-7",
@@ -1249,7 +1254,8 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP7375.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP7375"
+      "hint_product_url": "https://www.diodes.com/part/view/AP7375",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "6A",
@@ -1305,7 +1311,7 @@
     },
     {
       "wave": "6B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6b-dcdc",
       "category": "dcdc",
       "opn": "AP62250WU-7",
@@ -1314,7 +1320,8 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "TSOT-23-6",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP62250.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP62250"
+      "hint_product_url": "https://www.diodes.com/part/view/AP62250",
+      "completed_at": "2026-12-08"
     },
     {
       "wave": "6B",
@@ -1383,16 +1390,17 @@
     },
     {
       "wave": "6C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6c-opamp",
       "category": "opamp",
       "opn": "NCS2003SN2T1G",
       "slug": "ncs2003sn2t1g",
       "family": "NCS2003",
       "manufacturer": "onsemi",
-      "expected_package": "SOT-23-5",
+      "expected_package": "TSOT-23-5",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2003-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2003"
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2003",
+      "completed_at": "2026-12-08"
     }
   ]
 }

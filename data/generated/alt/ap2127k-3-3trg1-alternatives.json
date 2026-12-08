@@ -4,7 +4,7 @@
   "target_slug": "ap2127k-3-3trg1",
   "target_opn": "AP2127K-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP2127K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 14 ranked replacements (8 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP2127K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 15 ranked replacements (8 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2033pdbvr",
@@ -201,6 +201,20 @@
       "key_advantage": "Lower Iq (3.2 µA vs 60 µA); Higher Vin,max (24 V vs 6 V)",
       "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Lower Iout (150 mA vs 300 mA)",
       "vs_slug": "ap2127k-3-3trg1-vs-tlv70433dbvr"
+    },
+    {
+      "alt_slug": "tlv75801pdbvr",
+      "alt_opn": "TLV75801PDBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (25 µA vs 60 µA); Higher Iout (500 mA vs 300 mA)",
+      "key_tradeoff": "Not drop-in: fixed vs adjustable LDO feedback configuration mismatch",
+      "vs_slug": "ap2127k-3-3trg1-vs-tlv75801pdbvr"
     }
   ],
   "selection_checklist": [
@@ -209,5 +223,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

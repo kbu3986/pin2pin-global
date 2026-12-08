@@ -1,0 +1,227 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP7375-33W5-7",
+  "slug": "ap7375-33w5-7",
+  "family": "AP7375",
+  "manufacturer": "Diodes Incorporated",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP7375.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP7375",
+    "source_domain": "www.diodes.com",
+    "revision": "DS44490 Rev. 8 - 2 (March 2025)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 18
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "W5 (SOT25)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin SOT25 (W5) package (3.00 x 1.60 mm body typ, 2.80 mm span, 0.95 mm pitch, 1.30 mm max height, p.15; 5-pad footprint p.17) has no exposed pad (only U-DFN2020-6 has an EP, p.1–2); tie Pin 4 (NC) to GND copper (p.2)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 153,
+      "page": 3,
+      "condition": "SOT25 junction-to-ambient thermal resistance θJA = 153 °C/W (JEDEC STD.51 High-K 3x3 inch multilayer board, 1 oz internal power/ground planes, 2 oz top/bottom copper, Note 4b; vs 164 °C/W SOT23, 95 °C/W SOT89, 99.5 °C/W U-DFN2020-6)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 54,
+      "page": 4,
+      "condition": "SOT25 junction-to-case thermal resistance θJC = 54 °C/W typ (Note 4; vs 85 °C/W SOT23, 44 °C/W SOT89, and 15.8 °C/W U-DFN2020-6)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum operating junction temperature TJ = +150 °C (Recommended operating TJ = -40°C to +125°C, p.4; CAUTION: thermal shutdown TOTSD = +150 °C typ / +20 °C hyst on p.4 coincides with abs max TJ and resets at ~130 °C)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply pin (3.0 V to 45 V operating, 55 V abs max; 3.3 V regulation needs VIN >= 3.3 V + VDROP); bypass closely to GND with >= 1 uF ceramic capacitor via wide trace (p.1–4, p.10)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; connect directly to PCB ground plane and CIN/COUT returns with wide low-impedance copper traces (p.1–2, p.10)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high Enable input (VENH >= 1.0 V enabled, VENL <= 0.4 V disabled, -0.3 to 55 V abs max; ties to VIN up to 45 V); floating state, IEN, and ISHDN are unspecified — drive actively or tie to VIN (p.1–4)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not connected internally; datasheet recommends connecting to GND to maximize PCB copper area for thermal dissipation (p.1–2)."
+      },
+      {
+        "pin": 5,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (300 mA min rated subject to 153 °C/W SOT25 thermal limits; VOUT abs max = 6 V, VOUT-to-VIN <= +0.3 V); bypass closely with >= 1 uF (10 uF typ) X7R/X5R ceramic COUT (p.1–4, p.10)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 55,
+      "page": 3,
+      "condition": "Absolute maximum supply input voltage VIN = -0.3 V to 55 V (10 V surge margin above 45 V max operating VIN; VOUT abs max = -0.3 V to 6 V; VOUT to VIN = -55 V to +0.3 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.0,
+      "page": 4,
+      "condition": "Family minimum recommended operating input voltage = 3.0 V (Note 5 p.4: internal circuitry requires VIN >= max[3 V, VOUT + VDROPOUT(MAX)]; fixed 3.3 V at full 300 mA needs VIN >= 4.4–5.0 V over temp per p.6 dropout curve)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 45,
+      "page": 4,
+      "condition": "Maximum recommended operating supply input voltage = 45 V (continuous output current is severely thermally derated at high VIN due to 153 °C/W SOT25 θJA)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 13,
+      "condition": "Fixed 3.3 V output option (Active OPN AP7375-33W5-7, SOT25 W5 package with EN pin, top marking ID 'H5C', 3,000/7-inch T&R, p.11 & p.13; do NOT confuse with reversed-pinout no-EN sibling AP7375-33WR-7 marking 'H5N')",
+      "table_ref": "Marking Information"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 4,
+      "condition": "±2.0% (VOUT x 98% to VOUT x 102%) at TA = +25°C, VIN = 12 V, IOUT = 10 mA (25°C-only EC table; add ~+0.73% [+24 mV] drift over -40..+125°C [p.6], load reg up to 0.025%/mA [1–100 mA], and line reg up to 0.02%/V [p.4])",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 300,
+      "page": 4,
+      "condition": "300 mA min / 350 mA typ rated output current at TA = +25°C (ILIMIT = 500 mA typ in EC table p.4, though Page 7 3.3 V resistor-load curve plots flat ~425–465 mA across 5–45 V with no foldback; severely thermally limited in SOT25)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 2.1,
+      "page": 4,
+      "condition": "IGND = 2.1 uA typ / 5 uA max at VIN = 12 V, No Load, TA = +25°C (CAUTION: Page 5 curves show 3.3 V IQ rising linearly with VIN and temp to ~3.8 uA @ 25°C, ~5.2 uA @ 85°C, and ~6.2 uA @ 125°C at VIN = 45 V, and ~4.85 uA @ 12 V / 125°C)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 350,
+      "page": 4,
+      "condition": "350 mV typ / 360 mV max at IOUT = 100 mA (1/3 load; 35 mV typ / 50 mV max at 10 mA; VIN = VOUTNOM - 0.1 V, TA = +25°C) — CAUTION: EC table omits full 300 mA dropout; Page 6 curve shows ~1080 mV @ 25°C, ~1420 mV @ 85°C, and ~1720 mV @ 125°C at 300 mA",
+      "table_ref": "Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 85,
+      "page": 4,
+      "condition": "85 dB typ at VIN = 12 V, IOUT = 10 mA, VOUT = 3.3 V @ 1 kHz (Note 6 guaranteed by design; Page 7 curve shows 10 mA PSRR dipping sharply to ~57 dB at 15–20 kHz and 1 mA dipping to ~69 dB at 6–7 kHz)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "1 uF minimum (10 uF typical & used for all EC/transient characterization, p.2, p.4, p.10), X7R or X5R ceramic capacitor; higher capacitance may be used to reduce undershoot/overshoot (p.10)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 55,
+      "page": 3,
+      "condition": "Absolute maximum EN to GND voltage VEN = -0.3 V to 55 V (high-voltage tolerant EN can tie directly to VIN up to 45 V operating; VENH >= 1.0 V enabled, VENL <= 0.4 V disabled, p.1, p.3–4; IEN, ISHDN, and floating default are NOT specified)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "EC Table Hides Full 300 mA Dropout (~1.08 V @ 25°C, ~1.72 V @ 125°C vs 350 mV @ 100 mA Headline)",
+      "severity": "CRITICAL",
+      "detail": "Page 1 and Page 4 specify VDROP only at 10 mA (35/50 mV) and 100 mA (350/360 mV, one-third of rated load), completely omitting full 300 mA dropout. Page 6 'Dropout Voltage vs. Output Current (VOUT = 3.3V)' reveals 300 mA dropout jumps to ~1,080 mV at 25°C, ~1,420 mV at 85°C, and ~1,720 mV at 125°C (~5x the 350 mV headline). Full-load 3.3 V regulation fails on single-cell Li-ion (3.7–4.2 V) and even a 5.0 V ±5% (4.75 V) bus at elevated TJ; budget VIN >= 5.1–5.5 V for 300 mA.",
+      "page": 6
+    },
+    {
+      "title": "Severe High-VIN Thermal Wall in SOT25 (153 °C/W), Flat ~430 mA Limit & +150 °C OTP = TJ Max",
+      "severity": "CRITICAL",
+      "detail": "With SOT25 θJA = 153 °C/W (JEDEC High-K 3x3 board, p.3), keeping TJ <= 125 °C at TA = 85 °C caps PD at 261 mW — limiting continuous load to ~154 mA from 5 V, ~30 mA from 12 V, ~12.6 mA from 24 V, and ~6.3 mA from 45 V (continuous 300 mA at 85 °C TA is thermally impossible since allowable ΔV = 0.87 V < 1.42 V dropout). Page 7 shows flat ~425–465 mA current limiting (no foldback, ~19 W into a 45 V short), and TOTSD = +150 °C typ (p.4) equals abs max TJ (+150 °C, resetting at ~130 °C).",
+      "page": 3
+    },
+    {
+      "title": "Dangerous SOT25 'W5' vs 'WR' Ordering Trap — Identical Package With Reversed Power Pins & No EN",
+      "severity": "CRITICAL",
+      "detail": "Both AP7375-33W5-7 (marking 'H5C', p.13) and sibling AP7375-33WR-7 (marking 'H5N') ship in identical 5-pin SOT25 packages but have incompatible pinouts (p.1–2): W5 is standard SOT-23-5 with EN (1=VIN, 2=GND, 3=EN, 4=NC, 5=VOUT), whereas WR swaps power pins and deletes EN (1=GND, 2=VIN, 3=VOUT, 4=NC, 5=NC). A BOM mix-up reverses VIN/GND polarity and shorts VOUT to EN. Note also a Page 2 table typo ('SOT25 (W)' instead of W5) and verify Pin 4 (NC) connects to GND copper.",
+      "page": 1
+    },
+    {
+      "title": "Missing EN Pin Specifications (No ISHDN, No IEN, No Floating Default) & No Active Discharge",
+      "severity": "CRITICAL",
+      "detail": "Although AP7375-33W5-7 includes a 55 V-tolerant active-high EN pin (VENH >= 1.0 V, VENL <= 0.4 V, p.3–4), the datasheet completely omits shutdown current (ISHDN), EN input leakage (IEN), EN turn-on timing, and internal pull-up/pull-down state. Never leave Pin 3 floating — drive actively or tie directly to VIN (up to 45 V) for always-on use. The Functional Block Diagram (p.3) also shows no active output discharge FET on VOUT, so lightly loaded rails decay slowly when disabled.",
+      "page": 4
+    },
+    {
+      "title": "No Reverse-Current Protection (VOUT - VIN <= +0.3 V Abs Max) & 6 V VOUT Ceiling",
+      "severity": "WARNING",
+      "detail": "Page 3 Absolute Maximum Ratings explicitly constrain VOUT to -0.3 V to 6 V and VOUT to VIN to -55 V to +0.3 V, consistent with the unblocked PMOS pass transistor in the Functional Block Diagram (p.3). If VIN shorts or collapses faster than COUT discharges — or if an external debugger/backup source drives the 3.3 V rail while VIN = 0 V — reverse current flows through the body diode and violates abs max ratings; add an external Schottky reverse-blocking diode across VOUT-to-VIN.",
+      "page": 3
+    },
+    {
+      "title": "IQ Climbs ~3x at 45 V / 125°C (~6.2 uA), 25°C-Only EC Limits & 15–20 kHz PSRR Trough (~57 dB)",
+      "severity": "WARNING",
+      "detail": "The 2.1 uA typ (5 uA max) IGND spec on Page 4 applies only at VIN = 12 V, TA = +25 °C. Page 5 curves show 3.3 V IQ rising linearly with VIN and temp to ~3.8 uA @ 25°C, ~5.2 uA @ 85°C (exceeding the 25°C max), and ~6.2 uA @ 125°C at 45 V (~4.85 uA @ 12 V/125°C). Moreover, all EC limits are 25°C-only (±2% VOUT plus ~+0.73% temp drift p.6 and up to 0.025%/mA load reg), Page 7 shows ILIMIT ~425–465 mA vs 500 mA table typ, and 10 mA PSRR dips from 85 dB @ 1 kHz to ~57 dB at 15–20 kHz.",
+      "page": 5
+    }
+  ],
+  "typical_use_cases": [
+    "Industrial 12 V, 24 V, or 36–45 V sensor, PLC, and smoke-detector 3.3 V bias rails needing 55 V surge tolerance and EN gating at low average load (< 13–30 mA)",
+    "Multi-cell Li-ion (3S–10S) battery-powered IoT nodes and home appliances leveraging 2.1 uA typ IQ at 12 V and direct-to-VIN 45 V Enable control",
+    "Standard SOT-23-5 (1=VIN, 2=GND, 3=EN, 4=NC, 5=VOUT) wide-VIN upgrade replacing 5–6 V LDOs on 12–24 V rails with >= 1 uF (10 uF typ) ceramic COUT",
+    "Low-duty-cycle 3.3 V MCU/radio rails drawing brief 100–300 mA bursts from 5.5–12 V inputs where 10 uF ceramic COUT absorbs load transients"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP7375-33W5-7 is an Active, 3.0–45 V input (55 V abs max), 300 mA fixed 3.3 V (±2% @ 25°C) wide-VIN LDO in standard 5-pin SOT-23-5 (W5/SOT25; 1=VIN, 2=GND, 3=EN, 4=NC, 5=VOUT; θJA = 153 °C/W, θJC = 54 °C/W) with 2.1 uA typ IQ @ 12 V, 85 dB PSRR @ 1 kHz, and a 55 V-tolerant EN pin. Key traps include omitted 300 mA EC dropout (~1.08–1.72 V on p.6 vs 350 mV @ 100 mA), severe SOT25 thermal limits (< 30 mA @ 12 V / < 6.3 mA @ 45 V at 85°C TA; +150°C OTP = TJ max), reversed-pinout SOT25 'WR' sibling risk, missing ISHDN/IEN/floating-EN specs, no reverse-current protection (VOUT-VIN <= +0.3 V), and ~6.2 uA IQ at 45 V/125°C.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 confirmed Active status (no NRND banner; DS44490 Rev. 8 - 2, March 2025, 18 pages; automotive variant separate AP7375Q), SOT25 (W5) Top View pinout (1=VIN, 2=GND, 3=EN, 4=NC tied to GND copper for thermal spreading, 5=VOUT; no exposed pad on SOT25), critical incompatibility with same-package sibling SOT25 (WR) (1=GND, 2=VIN, 3=VOUT, 4=NC, 5=NC, no EN), Page 2 column typo ('SOT25 (W)' vs 'W5'), and 1 uF CIN / 10 uF COUT typical circuit.",
+      "300 DPI PNG Vision on p.3–4 confirmed Functional Block Diagram (1.2 V ref, unblocked PMOS pass FET, EN -> ON/OFF Control with no pull resistor or active output discharge FET), Abs Max (VIN -0.3..55 V, VOUT -0.3..6 V, VOUT to VIN -55..+0.3 V, VEN -0.3..55 V, TJ +150 °C, TA -40..+85 °C, SOT25 θJA = 153 °C/W on JEDEC High-K 3x3 board, HBM 4 kV / CDM 1.5 kV [typo '4V'/'1.5V' with kV unit & 'Change Device Model']), Rec Op (VIN 3.0–45 V, VOUT <= 5 V, TJ -40..+125 °C, CIN 1 uF typ, COUT 1 uF min / 10 uF typ), and 25°C-only EC table (IGND 2.1/5 uA @ 12 V, VOUT ±2% @ 10 mA, IOUT_MAX 300 mA min / 350 mA typ, VDROP 35/50 mV @ 10 mA & 350/360 mV @ 100 mA [300 mA omitted], Load Reg 0.02/0.025%/mA, Line Reg 0.01/0.02%/V, ILIMIT 500 mA typ, TOTSD +150 °C / +20 °C hyst, PSRR 85 dB @ 1 kHz/10 mA, VENH >= 1 V, VENL <= 0.4 V [ISHDN & IEN omitted], SOT25 θJC = 54 °C/W).",
+      "300 DPI PNG Vision on p.5–9 confirmed critical curve-only findings: 3.3 V IQ rising linearly with VIN & temp to ~3.8 uA @ 25°C, ~5.2 uA @ 85°C, ~6.2 uA @ 125°C at 45 V and ~4.85 uA @ 12 V/125°C (p.5); 3.3 V dropout at full 300 mA reaching ~770 mV @ -40°C, ~1,080 mV @ 25°C, ~1,420 mV @ 85°C, ~1,720 mV @ 125°C and VOUT rising +24 mV (+0.73%) from -40 to +125°C (p.6); 10 mA PSRR dipping to ~57 dB at 15–20 kHz (1 mA ~69 dB at 6–7 kHz) and flat ~425–465 mA resistor-load current limit with no foldback across 5–45 V (below 500 mA table typ, p.7); monotonic ~0.4–0.5 ms Power On, ~±5 mV 4.3–12 V line transient, and ~-90/+120 mV 10–300 mA load transient with 10 uF COUT (p.8–9).",
+      "300 DPI PNG Vision on p.10–11, p.13, p.15 & p.17 confirmed 1 uF min X7R/X5R COUT & 1 uF min CIN text (p.10), Active OPN AP7375-33W5-7 (33 = 3.3 V, W5 = SOT25, 7 = 3,000/7-inch T&R, top marking ID 'H5C' vs sibling AP7375-33WR-7 'H5N', p.11 & p.13), SOT25 mechanical outline (3.00 x 1.60 mm body typ, 2.80 mm span, 0.95 mm pitch, 1.30 mm max height, no exposed pad, p.15), and SOT25 5-pad footprint + MSL1 matte-tin leads (0.018 g, p.17)."
+    ]
+  }
+}

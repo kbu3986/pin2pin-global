@@ -174,8 +174,8 @@ export function verifyGoldenPart(rawObj, fileLabel = '') {
     );
   }
 
-  // 3. Thermal physics sanity
-  if (pkg.tj_max_c.value < 100 || pkg.tj_max_c.value > 185) {
+  // 3. Thermal physics sanity (up to 200 C for dielectrically isolated bipolar silicon e.g. TI OPA1612A)
+  if (pkg.tj_max_c.value < 100 || pkg.tj_max_c.value > 200) {
     errors.push(`PHYSICS: Unreasonable tj_max_c=${pkg.tj_max_c.value} C.`);
   }
   if (pkg.theta_ja_c_per_w.value < 10 || pkg.theta_ja_c_per_w.value > 500) {

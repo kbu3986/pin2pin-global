@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS61070DDCR",
+  "slug": "tps61070ddcr",
+  "family": "TPS61070",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "boost",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps61070.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS61070",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS510E (July 2006 – Revised March 2015)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 29
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DDC",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin thin SOT-23 (DDC / SOT-23-THIN, 2.75–3.05 x 1.45–1.75 mm body, 1.1 mm max height, 0.95 mm pitch, JEDEC MO-193, DDC0006A p.26) without exposed pad; marking 'AUH' (p.22)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 139.1,
+      "page": 4,
+      "condition": "DDC 6-pin thin SOT-23 per SPRA953 (RθJB = 42.5 °C/W, ψJT = 1.4 °C/W, ψJB = 40.7 °C/W; RθJC(bot) = n/a)",
+      "table_ref": "Section 8.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 34.8,
+      "page": 4,
+      "condition": "RθJC(top), DDC 6-pin thin SOT-23 (RθJC(bot) = n/a)",
+      "table_ref": "Section 8.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Recommended operating virtual junction temperature -40°C to +125°C (Abs Max TJ = 150°C p.4; Overtemperature protection = 140°C typ / 20°C hysteresis p.5; Sec. 13.3 p.20 uses 125°C TJmax)",
+      "table_ref": "Section 8.3 Recommended Operating Conditions"
+    },
+    "pd_max_mw": {
+      "value": 288,
+      "page": 20,
+      "condition": "PD(MAX) = (TJ(MAX) - TA) / RθJA = (125°C - 85°C) / 139.1 °C/W = 288 mW at TA = 85°C (Eq. 8)",
+      "table_ref": "Section 13.3 Thermal Considerations"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "SW",
+        "role": "SW",
+        "description": "Boost and synchronous rectifying switch node (480 mOhm typ NMOS / 600 mOhm typ PMOS at VOUT = 3.3 V; -0.3 to 7 V abs max); connect directly to 4.7 uH boost inductor (p.3–5)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "IC ground connection for logic and power; star-connect separate power GND (CIN/COUT) and quiet control GND (R2 divider) directly at Pin 2 (p.3, p.19)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable with true load disconnect in shutdown (VBAT-ratiometric VIH >= 0.8*VBAT, VIL <= 0.2*VBAT; 0.01 uA typ leakage, NO internal pull — do not float; 7 V abs max, p.3–5)."
+      },
+      {
+        "pin": 4,
+        "name": "FB",
+        "role": "FB",
+        "description": "Voltage feedback input (VFB = 500 mV typ, 495–505 mV, IFB ~0.01 uA); keep R2 near 200 kOhm (180 kOhm in Eq. 1) for internal compensation stability, else add CparR1 (p.3, p.5, p.9, p.12)."
+      },
+      {
+        "pin": 5,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Synchronous boost converter output (1.8 V to 5.5 V adjustable; 7 V abs max); actively isolated from VBAT by PMOS backgate switching when EN = GND (p.3–5, p.9–10)."
+      },
+      {
+        "pin": 6,
+        "name": "VBAT",
+        "role": "VIN",
+        "description": "Input supply voltage pin (0.9 V to 5.5 V after start-up; 1.1 V typ / 1.2 V max minimum cold start-up at RL = 270 Ohm; 0.8 V typ UVLO falling; 7 V abs max); bypass with >= 10 uF CIN (p.3–5, p.13)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "boost",
+    "vin_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "Input voltage on SW, VOUT, VBAT, EN, FB: -0.3 V to 7 V (ESD: HBM ±2000 V, CDM ±750 V)",
+      "table_ref": "Section 8.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 0.9,
+      "page": 4,
+      "condition": "0.9 V min operating VBAT after start-up (TA = 25°C, Sec. 8.5 p.5; UVLO falling 0.8 V typ); cold start-up requires 1.1 V typ / 1.2 V max at RL = 270 Ohm (vs 2.3 V min on TPS61073)",
+      "table_ref": "Section 8.3 Recommended Operating Conditions & Section 8.5"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended supply voltage at VBAT (5.5 V); Sec. 11.1 (p.12) notes boost output regulation is only maintained when applied VIN < programmed VOUT",
+      "table_ref": "Section 8.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 1.8,
+      "page": 5,
+      "condition": "Minimum adjustable output voltage for TPS61070/71/72 (vs 2.3 V min on TPS61073); requires VIN < VOUT for regulation",
+      "table_ref": "Section 8.5 Electrical Characteristics"
+    },
+    "vout_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Maximum recommended adjustable output voltage 5.5 V (VOUT & SW abs max = 7.0 V p.4)",
+      "table_ref": "Section 8.5 Electrical Characteristics"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.5,
+      "page": 5,
+      "condition": "V(FB) = 500 mV typ (495 mV min to 505 mV max, ±1.0%; total accuracy 3% max incl. 1% line & 1% load reg; IFB ~0.01 uA p.12)",
+      "table_ref": "Section 8.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 600,
+      "page": 5,
+      "condition": "Peak NMOS switch current limit I(SW) = 600 mA typ (500 mA min / 700 mA max at VOUT = 3.3 V; halved to 0.5*ISW during start-up; 480 mOhm NMOS / 600 mOhm PMOS); continuous IOUT = 75 mA @ 0.9->3.3 V, 150 mA @ 1.8->3.3 V, 200 mA @ 3.3->5 V (p.1, Fig. 1 p.6)",
+      "table_ref": "Section 8.5 Electrical Characteristics"
+    },
+    "is_switch_limit": true,
+    "iq_typ_ua": {
+      "value": 19,
+      "page": 5,
+      "condition": "19 uA typ / 30 uA max into VOUT + 0.5 uA typ / 1 uA max into VBAT (19.5 uA total IC non-switching at IO = 0 mA, VEN = VBAT = 1.2 V, VOUT = 3.3 V, TA = 25°C; Fig. 9 p.7 ~18 uA @ 25°C / ~20 uA @ 85°C; ISD = 0.05/0.5 uA at VEN = 0 V)",
+      "table_ref": "Section 1 Features & Section 8.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1200,
+      "page": 5,
+      "condition": "1200 kHz typ (960 kHz min to 1440 kHz max, ±20% for TPS61070/71/73; vs 600 kHz on TPS61072); TPS61070 skips pulses at light load in automatic Power-Save Mode (Sec. 10.4.1 p.11)",
+      "table_ref": "Section 8.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 94,
+      "page": 6,
+      "condition": "TPS61070 peaks ~94% on Fig. 4 (p.6) at VBAT = 3.6 V -> VO = 5.0 V, IO = 100–200 mA (~93% at 2.4 V -> 3.3 V on Fig. 3; p.1 headlines 90% efficient; Fig. 5–6 p.7 reach ~95–97% near VIN ≈ VOUT; PFM sustains ~80–85% at 0.5–1 mA vs <25% for FPWM TPS61071)",
+      "table_ref": "Figure 4 Efficiency vs Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 4.7,
+      "page": 13,
+      "condition": "4.7 uH recommended for typical applications (optimized range 2.2 uH to 10 uH; Eq. 4 computes 4 uH; p.1 & Figs. 10, 25–29 all use 4.7 uH; Table 1 lists TDK, Wurth, EPCOS, Cooper, Taiyo Yuden)",
+      "table_ref": "Section 11.2.2.2 Inductor Selection"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 4.5,
+      "page": 14,
+      "condition": "4.5 uF calculated minimum effective COUT for 10 mV ripple (Eq. 5); Sec. 11.2.2.3.2 recommends 10 uF range for transients & MLCC DC-bias/SRF derating (prefer parallel 0603 caps, e.g., 2 x 4.7 uF in Figs. 25–29 or 10 uF p.1)",
+      "table_ref": "Section 11.2.2.3.2 Output Capacitor"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "EN pin abs max -0.3 V to 7 V (Sec. 8.1 p.4); TPS61070/71/72 use VBAT-ratiometric thresholds (VIH >= 0.8*VBAT, VIL <= 0.2*VBAT, p.5), unlike fixed 1.8 V-logic TPS61073 (VIH >= 1.2 V, VIL <= 0.4 V)",
+      "table_ref": "Section 8.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "1.2 V Max Cold-Start Voltage (Despite 0.9 V Running Spec) & Halved 300 mA Startup Current Limit",
+      "severity": "CRITICAL",
+      "detail": "Page 1 headlines 0.9–5.5 V input, but Sec. 8.5 (p.5) specifies 0.9 V ONLY after start-up (at TA = 25°C; UVLO falling = 0.8 V typ). Cold start-up into RL = 270 Ohm requires 1.1 V typ / 1.2 V max. Furthermore, Sec. 10.3.1.4 & Fig. 11 (p.10–11) limit precharge current to only ~25–30 mA at VBAT = 1.2 V (~75–80 mA at 1.8 V) and clamp boost switch current to 0.5*ISW (~300 mA typ / 250 mA min) at 70% fixed duty cycle until VOUT reaches 1.8 V/regulation — heavy startup loads will stall a single-cell battery start.",
+      "page": 5
+    },
+    {
+      "title": "EN Thresholds Are VBAT-Ratiometric (VIH >= 0.8*VBAT) & Cannot Float — 1.8 V/3.3 V MCUs Fail on Li-Ion",
+      "severity": "CRITICAL",
+      "detail": "Pin 3 (EN) has no internal pull resistor (0.01 uA typ leakage, p.5 & Block Diagram p.9) so it must never float. Critically, TPS61070/71/72 reference EN to VBAT (VIH >= 0.8*VBAT, VIL <= 0.2*VBAT, Sec. 6 p.3 & Sec. 8.5 p.5): at VBAT = 4.2 V (Li-Ion), VIH reaches 3.36 V, so neither a 1.8 V nor a 3.3 V MCU GPIO can guarantee turn-on! Systems using low-voltage logic enable on >= 2.3 V supplies must switch to sibling TPS61073DDCR (fixed VIH >= 1.2 V / VIL <= 0.4 V) or add a level shifter.",
+      "page": 5
+    },
+    {
+      "title": "600 mA Is Peak Switch Limit (500 mA Min), Not Load Current — Plus 288 mW Thermal Limit at 85°C",
+      "severity": "CRITICAL",
+      "detail": "I(SW) is 600 mA typ (500 mA min / 700 mA max at VOUT = 3.3 V, p.5) with 480 mOhm NMOS / 600 mOhm PMOS switches; actual load capability drops sharply with boost ratio (75 mA at 0.9->3.3 V, 150 mA at 1.8->3.3 V, 200 mA at 3.3->5 V per p.1 & Fig. 1 p.6). In padless DDC SOT-23-6 (RθJA = 139.1 °C/W, p.4), Sec. 13.3 Eq. 8 (p.20) caps total IC dissipation at PD(MAX) = 288 mW at TA = 85°C (TJmax = 125°C), and thermal shutdown trips at 140°C typ (only 15°C margin above TJmax, p.5).",
+      "page": 5
+    },
+    {
+      "title": "Internal Compensation Couples to FB Divider — Keep R2 Near 200 kOhm (Else Add CparR1) With 0.500 V VREF",
+      "severity": "WARNING",
+      "detail": "The Block Diagram (p.9) connects internal 50 kOhm/160 kOhm/5 pF/3 pF compensation directly to Pin 4 (FB, VREF = 500 mV ±1%). Sec. 11.2.2.1 (p.12) mandates R2 < 500 kOhm (for >= 1 uA vs 0.01 uA IFB) AND in the ~200 kOhm range (Eq. 1 uses 180 kOhm; 1 MOhm R1 for 3.3 V). Using much lower R2 values (e.g., 10–47 kOhm from another boost IC) shifts loop dynamics and can destabilize VOUT unless a feedforward cap CparR1 = 3 pF*(200 kOhm/R2 - 1) is added across R1 (Eq. 2 p.12).",
+      "page": 12
+    },
+    {
+      "title": "True Shutdown Load Disconnect (Active Backgate Switch), But No Down-Mode Regulation When VIN > VOUT",
+      "severity": "WARNING",
+      "detail": "Unlike non-synchronous or body-diode-leaking boosts (e.g., TPS61221/TPS61040), TPS61070 actively switches the PMOS backgate in shutdown (EN = GND) for true battery-to-load disconnect (0.05 uA typ / 0.5 uA max ISD, p.5 & Sec. 10.3.1.1 p.10; no active output discharge is specified). However, when enabled, Sec. 11.1 (p.12) warns output regulation is ONLY maintained while VIN < programmed VOUT — unlike TPS61099/TPS61200, it lacks linear Down-Mode or buck-boost regulation for VIN >= VOUT.",
+      "page": 10
+    },
+    {
+      "title": "Family Variant Selection (TPS61070/71/72/73) & Verified SLVS510E Datasheet Errata",
+      "severity": "WARNING",
+      "detail": "Confirm markings on p.22: TPS61070 ('AUH', 1.2 MHz PFM) vs FPWM TPS61071 ('AUJ', only variant with -Q1 automotive p.23; <5% eff @ 0.1 mA p.6), 600 kHz FPWM TPS61072 ('BUM'), and 1.8 V-EN / 2.3 V-min TPS61073 ('BUN'). Verified SLVS510E errata: (1) Sec. 11.2.1 p.12 misprints 'TPS61200'; (2) Eq. 3 p.13 drops 'I' from 'IL'; (3) Sec. 8.5 p.5 merges 19 uA IQ across FPWM TPS61071/72; (4) Addendum p.22 lists Op temp '-40 to 125' (TJ) for TPS61070DDCR vs '-40 to 85' (TA) for DDCRG4 & Sec. 8.3/13.3.",
+      "page": 22
+    }
+  ],
+  "typical_use_cases": [
+    "Single-cell (0.9–1.5 V) or 2–3x alkaline/NiMH battery boost to regulated 3.3 V (75–150 mA) with true shutdown load disconnect",
+    "Single-cell Li-Ion or 3.3 V rail step-up to 5.0 V at up to 200 mA for portable audio, handheld medical, and battery IoT sensors",
+    "Compact thin 1.1 mm SOT-23-6 (DDC) white-LED constant-current driver (up to 30 mA) and auxiliary dual-rail charge-pump bias supplies"
+  ],
+  "engineering_summary": "The Texas Instruments TPS61070DDCR is an Active, 1.2 MHz synchronous boost converter in thin 1.1 mm DDC SOT-23-6 (marking 'AUH', RθJA = 139.1 °C/W, PDmax = 288 mW @ 85°C TA) with a 600 mA typ (500 mA min) peak switch limit, 19 uA typ VOUT IQ (0.05 uA shutdown), automatic Power-Save Mode (~94% peak eff @ 3.6->5 V), adjustable 1.8–5.5 V output (VREF = 0.500 V), and true PMOS backgate load disconnect in shutdown. Pinout (Top View: 1=SW, 2=GND, 3=EN, 4=FB, 5=VOUT, 6=VBAT) requires careful checking of 1.2 V max cold-start (0.9 V running), VBAT-ratiometric EN (0.8*VBAT, no float — use TPS61073 for 1.8 V logic), ~200 kOhm R2 for internal compensation, and VIN < VOUT.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 20, 22, 23, 26],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–3 confirmed PRODUCTION DATA SLVS510E (July 2006 – Revised March 2015, 29 pages; Rev D/E history p.2), 0.9–5.5 V input / up to 5.5 V output, 19 uA typ IQ, 600 mA peak switch (75 mA @ 0.9->3.3 V, 150 mA @ 1.8->3.3 V, 200 mA @ 3.3->5 V), true shutdown load disconnect, Sec. 6 Device Comparison Table (TPS61070 1200 kHz PFM / VBAT EN vs 71/72/73), and DDC 6-pin Top View pinout & table (1=SW, 2=GND, 3=EN, 4=FB, 5=VOUT, 6=VBAT).",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (-0.3 to 7 V on SW/VOUT/VBAT/EN/FB, TJ -40..150°C), ESD (±2000 V HBM / ±750 V CDM), Rec Op (VBAT 0.9–5.5 V for TPS61070/71/72 vs 2.3–5.5 V for TPS61073, TA -40..85°C, TJ -40..125°C), DDC Thermal Info (RθJA 139.1, RθJCtop 34.8, RθJB 42.5, ψJT 1.4, ψJB 40.7 °C/W, RθJCbot n/a), and Sec. 8.5 specs (start-up 1.1 V typ / 1.2 V max @ RL=270 Ohm, running 0.9–5.5 V @ 25°C, VO 1.8–5.5 V, VFB 495–505 mV, f 960–1440 kHz / 1200 kHz typ, ISW 500–700 mA / 600 mA typ, startup limit 0.5*ISW, RDS(on) 480 mOhm boost / 600 mOhm rectifying @ 3.3 V, IQ 0.5/1 uA VBAT + 19/30 uA VOUT, ISD 0.05/0.5 uA, UVLO 0.8 V, EN 0.2*VBAT / 0.8*VBAT / 0.01–0.1 uA, OTP 140°C / 20°C hyst).",
+      "300 DPI PNG Vision on p.6–7 & p.9–11 confirmed Fig. 1 max IOUT vs VIN, Fig. 2–4 efficiency vs IOUT (TPS61070 peak ~94% at 3.6->5 V Fig. 4 & ~93% at 2.4->3.3 V Fig. 3; PFM vs FPWM TPS61071 light-load divergence), Fig. 5–6 eff vs VIN (~95–97% near VIN≈VOUT), Fig. 7–8 VOUT vs IOUT, Fig. 9 VOUT IQ (~18 uA @ 25°C / ~20 uA @ 85°C), p.9 Block Diagram (Backgate Control, Vref = 0.5 V, internal 50 k/160 k/5 pF & 5 k/3 pF FB compensation), p.10–11 PMOS backgate shutdown disconnect, 0.8 V UVLO, Fig. 11 precharge/short-circuit limit (~25–30 mA @ 1.2 V VBAT), 70% fixed duty / 50% ISW startup, and Power-Save Mode.",
+      "300 DPI PNG Vision on p.12–14 & p.20 confirmed VIN < VOUT regulation rule (Sec. 11.1), R2 ~200 kOhm compensation rule & Eq. 1–2 (180 kOhm R2 / 1 MOhm R1 for 3.3 V, CparR1), 'TPS61200' copy-paste erratum (p.12), Eq. 3 missing 'I' typo & 4.7 uH typ (2.2–10 uH range, >= 10 uF CIN, p.13), Eq. 5 4.5 uF min / 10 uF recommended COUT & MLCC SRF parallel-cap guidance (p.14), and Sec. 13.3 Eq. 8 PD(MAX) = 288 mW at TA = 85°C / TJmax = 125°C (p.20).",
+      "300 DPI PNG Vision on p.22–23 & p.26 confirmed 10-Nov-2025 Package Option Addendum listing Active Production TPS61070DDCR (SOT-23-THIN DDC 6-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, marking 'AUH'; Op temp '-40 to 125' vs '-40 to 85' on DDCRG4 & Sec. 8.3), p.23 TPS61071-Q1 note, and Mechanical Outline DDC0006A (4214841/E 08/2024, SOT-23 1.1 mm max height, 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, JEDEC MO-193)."
+    ]
+  }
+}

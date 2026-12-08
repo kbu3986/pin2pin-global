@@ -1,0 +1,234 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA1612AIDR",
+  "slug": "opa1612aidr",
+  "family": "OPA1612",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C Specified; -55°C to +125°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa1612.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA1612",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS450C (July 2009 – Revised August 2014)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (8-Pin SOIC)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE"
+    },
+    "theta_ja_c_per_w": {
+      "value": 150,
+      "page": 6,
+      "condition": "θJA = 150 °C/W typ for SOIC-8 (D) package (only θJA is listed in SBOS450C; no θJC/θJB/ψJT table and no DRG SON-8 thermal resistance are provided; copper leadframe per Sec. 7.3.1 p.12)",
+      "table_ref": "Section 6.4 Electrical Characteristics (Temperature Range)"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 200,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature TJ = 200°C (Sec. 6.1 p.4; plastic SOIC-8 storage limit Tstg = -65°C to +150°C in Sec. 6.2 p.4, operating TA = -55°C to +125°C, specified TA = -40°C to +85°C in Sec. 6.3–6.4 p.4 & p.6; no thermal shutdown)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT A",
+        "role": "OUT_A",
+        "description": "Rail-to-rail push-pull output, channel A (within 200 mV @ 10 kOhm / 600 mV @ 2 kOhm; +55/-62 mA ISC typ; isolate CLOAD >100 pF with ~50 Ohm RS; p.3, p.6, p.10, p.17)."
+      },
+      {
+        "pin": 2,
+        "name": "-IN A",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel A (bipolar super-beta input with back-to-back differential clamp diodes to +IN A; limit fault/pulse current to ±10 mA max; p.3–5, p.12, p.14)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN A",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel A (non-RRI: VCM = (V-)+2 V to (V+)-2 V; ±60 nA typ / ±250 nA max IB; 1.1 nV/√Hz en, 1.7 pA/√Hz In; phase-reversal free; p.3–5, p.14–15)."
+      },
+      {
+        "pin": 4,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply; decouple closely with low-ESR 0.1 uF ceramic cap (note DRG SON-8 exposed pad ties to V-, whereas SOIC-8 D has no pad; p.3, p.19–20)."
+      },
+      {
+        "pin": 5,
+        "name": "+IN B",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel B (non-RRI: VCM = (V-)+2 V to (V+)-2 V; ±60 nA typ / ±250 nA max IB; 1.1 nV/√Hz en, 1.7 pA/√Hz In; phase-reversal free; p.3–5, p.14–15)."
+      },
+      {
+        "pin": 6,
+        "name": "-IN B",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel B (bipolar super-beta input with back-to-back differential clamp diodes to +IN B; limit fault/pulse current to ±10 mA max; p.3–5, p.12, p.14)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT B",
+        "role": "OUT_B",
+        "description": "Rail-to-rail push-pull output, channel B (completely independent dual circuitry, -130 dB channel separation @ 1 kHz; +55/-62 mA ISC typ; p.1, p.3, p.5–6, p.9)."
+      },
+      {
+        "pin": 8,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (4.5 V to 36 V single or ±2.25 V to ±18 V dual; 40 V abs max); decouple closely to GND with low-ESR 0.1 uF ceramic cap (p.3–4, p.19–20)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 40,
+      "page": 4,
+      "condition": "Supply voltage VS = (V+) - (V-) max: 40 V single supply (±20 V dual supply); HBM ESD = ±3000 V, CDM = ±1000 V, MM = ±200 V (Sec. 6.2 p.4)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 4.5,
+      "page": 4,
+      "condition": "Minimum recommended operating & specified supply voltage VS = (V+) - (V-): 4.5 V single supply (±2.25 V dual supply; asymmetric supplies supported per Sec. 7.3.3 p.14)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 36,
+      "page": 4,
+      "condition": "Maximum recommended operating & specified supply voltage VS = (V+) - (V-): 36 V single supply (±18 V dual supply)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 40,
+      "page": 5,
+      "condition": "40 MHz typ unity-gain bandwidth at G = 1 (also listed as 80 MHz typ GBW at G = 100 due to open-loop gain shaping in Fig. 5 p.7; p.1 Features & Sec. 8.2 p.15 cite 40 MHz at G = +1)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "slew_rate_v_per_us": {
+      "value": 27,
+      "page": 5,
+      "condition": "27 V/us typ at G = -1, TA = 25°C, RL = 2 kOhm (overload recovery = 500 ns at G = -10; Fig. 4 p.7 shows ~29 VPP undistorted output up to ~300 kHz at ±15 V; table lists 4 MHz FPBW at VO = 1 VPP)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.5,
+      "page": 5,
+      "condition": "±100 uV typ / ±500 uV (0.5 mV) max at VS = ±15 V, TA = 25°C; dVOS/dT = 1 uV/°C typ / 4 uV/°C max over TA = -40°C to +85°C (by design/char); PSRR = 0.1 uV/V (140 dB) typ / 1 uV/V (120 dB) max over ±2.25..±18 V",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 60000,
+      "page": 5,
+      "condition": "±60 nA (60,000 pA) typ / ±250 nA max at VCM = 0 V, TA = 25°C in SOIC-8 D (±300 nA max in DRG SON-8; 350 nA max over TA = -40..+85°C; IOS = ±25 nA typ / ±175 nA max; bipolar diff ZIN = 20 kOhm || 8 pF, CM ZIN = 10^9 Ohm || 2 pF)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 3600,
+      "page": 6,
+      "condition": "3.6 mA (3600 uA) typ / 4.5 mA max per channel at IOUT = 0 A, TA = 25°C (5.5 mA/ch max over TA = -40..+85°C; dual package draws 7.2 mA typ / 9.0 mA max @ 25°C and up to 11 mA max over temp)",
+      "table_ref": "Section 6.4 Electrical Characteristics (continued)"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 120,
+      "page": 5,
+      "condition": "120 dB typ / 110 dB min over (V-) + 2 V <= VCM <= (V+) - 2 V at TA = 25°C (Fig. 14 p.9 maintains ~120 dB flat out to ~50 kHz)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 1.1,
+      "page": 5,
+      "condition": "1.1 nV/√Hz typ / 1.5 nV/√Hz max at f = 1 kHz (1.5 nV/√Hz @ 100 Hz, 2 nV/√Hz @ 10 Hz, 1.2 uVPP over 20 Hz–20 kHz); high bipolar current noise In = 1.7 pA/√Hz @ 1 kHz & 3 pA/√Hz @ 10 Hz (optimal only for RS < 1 kOhm, Sec. 8.2 p.15)",
+      "table_ref": "Section 6.4 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 55,
+      "page": 6,
+      "condition": "+55 mA sourcing / -62 mA sinking typ at TA = 25°C (derates to ~45 mA sourcing / ~55 mA sinking at +85°C in Fig. 26 p.11; continuous short-circuit to VS/2 limited strictly to ONE channel per package per Sec. 6.1 fn. 2 p.4)",
+      "table_ref": "Section 6.4 Electrical Characteristics (continued)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Back-to-Back Input Clamp Diodes (~±0.6 V) Forbid Comparators, Unprotected MUXs & Fast G=+1 Steps",
+      "severity": "CRITICAL",
+      "detail": "Fig. 29 (p.12) and Sec. 7.3.4 / Fig. 31 (p.14) show anti-parallel diodes directly across IN+ and IN-. Differential inputs >~0.6–0.7 V forward-bias these diodes and must be limited to <= ±10 mA (p.4), disqualifying OPA1612 from comparators, peak detectors, or fast MUX buffers. Even at G=+1, fast ramps outrun the 27 V/us slew rate and turn on the diodes (Fig. 17 p.9); series RI/RF limits current but hurts noise. Also, VIN > (V+)+0.5 V or unpowered-rail inputs can back-power supplies and trigger destructive ESD absorption latchup (Fig. 30 p.13–14).",
+      "page": 14
+    },
+    {
+      "title": "High Bipolar Current Noise (1.7 pA/√Hz) & Bias Current (±60/250 nA) Ruin High-Z Circuits (RS > 1 kOhm)",
+      "severity": "CRITICAL",
+      "detail": "While en = 1.1 nV/√Hz at 1 kHz is flagship-grade, OPA1612's bipolar super-beta input exhibits In = 1.7 pA/√Hz @ 1 kHz (3 pA/√Hz @ 10 Hz, ~30 pA/√Hz @ 0.1 Hz in Fig. 1 p.7), IB = ±60 nA typ / ±250 nA max (350 nA max over -40..+85°C), IOS = ±25/±175 nA, and 20 kOhm diff input resistance (p.5). Sec. 8.2 (p.15) restricts low-noise use to RS < 1 kOhm: at RS = 10 kOhm, In*RS hits 17 nV/√Hz and 350 nA IB adds 3.5 mV offset error. Even RSOURCE = 600 Ohm degrades 20 kHz THD+N from -136 dB to ~-118 dB (Fig. 8/10 p.8). Use FET/CMOS parts (OPA2134UA / OPA2192IDR) for high-Z sources.",
+      "page": 15
+    },
+    {
+      "title": "3.6–5.5 mA/ch Quiescent Current Drives 39–59°C Self-Heating in 150 °C/W SOIC-8 at ±18 V (No TSD)",
+      "severity": "CRITICAL",
+      "detail": "Dual-channel idle current is 7.2 mA typ / 9.0 mA max at 25°C and up to 11 mA max over -40..+85°C (p.6; Fig. 24 p.10). On ±18 V (36 V) rails, idle power alone is 259–396 mW, causing 39–59°C die rise in SOIC-8 (θJA = 150 °C/W, p.6)—pushing TJ to 144°C at TA = +85°C before driving any 600 Ohm or 2 kOhm load! OPA1612 lacks internal thermal shutdown, restricts continuous short-circuit (to VS/2 only) to ONE channel per package (p.4 fn. 2), and drops hot simultaneous dual-channel drive to ~35 mA at +85°C (Fig. 27 p.11). Solder directly to wide copper traces without sockets (Sec. 7.3.1 p.12).",
+      "page": 6
+    },
+    {
+      "title": "Non-Rail-to-Rail Inputs ((V-)+2 V to (V+)-2 V) Shrink 4.5–5 V Single-Supply Input Window to 0.5–1.0 V",
+      "severity": "CRITICAL",
+      "detail": "Although specified down to 4.5 V (±2.25 V, excluding 3.3 V rails), OPA1612 requires 2.0 V common-mode headroom from BOTH rails (p.5; Fig. 23 p.10). On 5 V single supply, VCM is squeezed to 2.0–3.0 V (1.0 Vpp max noninverting swing), and on 4.5 V to just 0.5 V (2.0–2.5 V)—despite its common-emitter rail-to-rail output swinging within 200 mV (10 kOhm, AOL >= 114 dB) or 600 mV (2 kOhm, AOL >= 110 dB) of rails (p.6). Also note electrical specs are guaranteed only to +85°C (not +125°C like OPA2192IDR).",
+      "page": 5
+    },
+    {
+      "title": "Unity-Gain Capacitive Loads >100 pF Cause >45% Overshoot Without 25–50 Ohm Series RISO",
+      "severity": "WARNING",
+      "detail": "With 40 MHz unity-gain bandwidth (80 MHz GBW at G = 100, Fig. 5–6 p.7), OPA1612 peaks sharply under capacitive loads: Fig. 15 (p.9) already shows ~20% overshoot at CL = 50 pF, and Fig. 19 (p.10) climbs past 45% overshoot at just 120–150 pF with RS = 0 Ohm at G = +1. Sec. 8.4 (p.17) advises isolating cable or ADC capacitance with a series output resistor (RS = 50 Ohm keeps G = +1 overshoot <13% across 0–600 pF and G = -1 <7% up to 1 nF with CF = 5.6 pF, Fig. 19–20 p.10).",
+      "page": 10
+    },
+    {
+      "title": "SBOS450C Datasheet Errata & Package Differences (±30 vs ±40 mA, Missing θJC/DRG Thermal, 200°C TJ)",
+      "severity": "INFO",
+      "detail": "Audited SBOS450C discrepancies: (1) p.1 quotes ±30 mA drive while Sec. 7.1 (p.12) quotes ±40 mA (Fig. 27 p.11 shows ~35 mA hot / ~42 mA @ 25°C dual-ch knee); (2) only SOIC-8 θJA = 150 °C/W is published (no θJC/θJB or DRG SON-8 thermal data; DRG exposed pad ties to V- per p.3 fn. 2 and has looser ±300 nA max IB vs ±250 nA for SOIC-8 D, p.5); (3) Sec. 6.1 p.4 lists legacy Abs Max TJ = 200°C vs Tstg = 150°C; (4) p.5 FPBW 4 MHz uses VP=1 V (=2 VPP) instead of 1 VPP, Fig. 22 prints '50' for 60°C, Fig. 25 prints '3,2', and Sec. 8.5 p.18 text mislabels the DAC I/V filter as a headphone amp.",
+      "page": 12
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-low-noise (1.1 nV/√Hz) and ultra-low-distortion (0.000015% / -136 dB THD+N) studio DAC I/V converters and balanced line stages",
+    "Low-source-impedance (<1 kOhm) microphone preamplifiers, analog/digital mixing consoles, and broadcast audio equipment on ±12 V to ±18 V rails",
+    "Pin-compatible SOIC-8 precision audio upgrade over NE5532DR (4.5x lower voltage noise, 5.4x faster slew rate, RRO swing, 36 V rated)",
+    "Audio test & measurement front ends and active low-impedance filters requiring -130 dB dual-channel separation and 40 MHz unity-gain bandwidth"
+  ],
+  "engineering_summary": "The Texas Instruments OPA1612AIDR is an Active SoundPlus dual bipolar-input audio op-amp in SOIC-8 (D, no exposed pad, θJA = 150 °C/W, MSL-2, marking 'OPA 1612A', -40°C to +85°C specified) operating on 4.5–36 V (±2.25–±18 V). It delivers 1.1 nV/√Hz 1 kHz noise, 0.000015% (-136 dB) THD+N, 40 MHz unity-gain BW (80 MHz @ G=100), 27 V/us SR, 120 dB CMRR, ±500 uV max VOS, and rail-to-rail output (200 mV @ 10 kOhm / 600 mV @ 2 kOhm). Key caveats: internal ±0.6 V back-to-back input clamp diodes, 1.7 pA/√Hz current noise & ±60 nA IB (keep RS < 1 kOhm), non-RRI (V-)+2 V..(V+)-2 V inputs, 3.6–5.5 mA/ch SOIC-8 self-heating without TSD, and >100 pF peaking.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23, 31],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.22, and p.23 confirmed PRODUCTION DATA (SBOS450C, July 2009 – Revised August 2014, 34 pp) and 10-Nov-2025 Package Option Addendum verifying Active Production OPN OPA1612AIDR (SOIC D 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-2-260C-1 YEAR, Op temp -40 to 85°C, two-line marking 'OPA / 1612A'; Automotive version OPA1612-Q1 noted on p.23).",
+      "300 DPI PNG Vision on p.3 and p.31 confirmed OPA1612 D (SOIC-8) Top View pinout (1=OUT A, 2=-IN A, 3=+IN A, 4=V-, 5=+IN B, 6=-IN B, 7=OUT B, 8=V+; NO exposed pad, distinct from DRG SON-8 whose pad ties to V-) and D0008A mechanical outline (4.81–5.00 x 3.81–3.98 mm body, 1.75 mm max height, 1.27 mm pitch, JEDEC MS-012 var. AA).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VS = 40 V / ±20 V, VIN = (V-)-0.5 to (V+)+0.5 V, Iin = ±10 mA, TA = -55..+125°C, TJ = 200°C, 1-ch continuous short-circuit to VS/2 footnote), Handling/ESD (Tstg = -65..+150°C, HBM ±3000 V, CDM ±1000 V, MM ±200 V), Rec Op (4.5–36 V / ±2.25–±18 V, -40..+85°C specified), and full EC table: THD+N = 0.000015% (-136 dB), GBW = 40 MHz (G=1) / 80 MHz (G=100), SR = 27 V/us, en = 1.1 typ / 1.5 max nV/√Hz @ 1 kHz, In = 1.7 pA/√Hz @ 1 kHz (3 pA/√Hz @ 10 Hz), VOS = ±100/±500 uV, dVOS/dT = 1/4 uV/°C, PSRR = 0.1/1 uV/V, IB = ±60/±250 nA SOIC-8 (±300 nA DRG, 350 nA over temp -> 60000 pA typ), IOS = ±25/±175 nA, VCM = (V-)+2 V..(V+)-2 V, CMRR = 110 min / 120 typ dB, AOL = 130 typ / 114 min dB @ 10 kOhm & 114/110 dB @ 2 kOhm, VOUT swing = 0.2 V @ 10 kOhm & 0.6 V @ 2 kOhm, ISC = +55/-62 mA, IQ = 3.6/4.5 mA/ch @ 25°C (5.5 mA max over temp -> 3600 uA/ch typ), and SOIC-8 θJA = 150 °C/W.",
+      "300 DPI PNG Vision on p.7–15 verified noise vs freq & RS (Fig. 1–3, Fig. 32 & Sec. 8.2 RS < 1 kOhm rule), FPBW & gain/phase (Fig. 4–6), THD+N degradation with RSOURCE up to 600 Ohm (Fig. 7–12), CMRR/PSRR & G=+1 fast-step input diode clamping with RF=0 vs 75 Ohm (Fig. 13–18), >45% overshoot above 120 pF without 25–50 Ohm RS (Fig. 19–20), IB/IOS/IQ temp & VCM behavior (Fig. 21–25), hot ISC & dual-channel VOUT vs IOUT derating (Fig. 26–28), common-emitter RRO & back-to-back input diodes schematic (Fig. 29 p.12), ESD steering diodes & absorption latchup risk (Fig. 30 p.13–14), pulsed input protection (Fig. 31 p.14), plus SBOS450C errata (±30 vs ±40 mA drive on p.1 vs p.12, Fig. 22 '50' typo, Fig. 25 '3,2' typo, FPBW VP vs VPP discrepancy, and Sec. 8.5 p.18 headphone vs DAC I/V mismatch)."
+    ]
+  }
+}

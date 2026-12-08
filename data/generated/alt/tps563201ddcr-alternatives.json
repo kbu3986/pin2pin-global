@@ -4,7 +4,7 @@
   "target_slug": "tps563201ddcr",
   "target_opn": "TPS563201DDCR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS563201DDCR (Texas Instruments, SOT-23-6, buck): evaluated 41 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS563201DDCR (Texas Instruments, SOT-23-6, buck): evaluated 44 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps563208ddcr",
@@ -153,5 +153,5 @@
     "Check feedback reference Vref (0.768 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

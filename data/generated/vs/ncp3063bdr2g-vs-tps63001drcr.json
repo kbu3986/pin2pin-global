@@ -1,0 +1,221 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ncp3063bdr2g-vs-tps63001drcr",
+  "category": "dcdc",
+  "part_a_slug": "ncp3063bdr2g",
+  "part_b_slug": "tps63001drcr",
+  "part_a_opn": "NCP3063BDR2G",
+  "part_b_opn": "TPS63001DRCR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": false,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "SWC",
+      "part_a_role": "SW",
+      "part_b_name": "VOUT",
+      "part_b_role": "VOUT",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: NCP3063BDR2G assigns SWC (SW) whereas TPS63001DRCR assigns VOUT (VOUT) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "SWE",
+      "part_a_role": "SW",
+      "part_b_name": "L2",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Functionally identical SW pin (SWE vs L2)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "TCAP",
+      "part_a_role": "OTHER",
+      "part_b_name": "PGND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: NCP3063BDR2G assigns TCAP (OTHER) whereas TPS63001DRCR assigns PGND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "L1",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: NCP3063BDR2G assigns GND (GND) whereas TPS63001DRCR assigns L1 (SW) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "COMP (FB)",
+      "part_a_role": "FB",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: NCP3063BDR2G assigns COMP (FB) (FB) whereas TPS63001DRCR assigns VIN (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "VCC",
+      "part_a_role": "VIN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 6: NCP3063BDR2G assigns VCC (VIN) whereas TPS63001DRCR assigns EN (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "IPK",
+      "part_a_role": "OTHER",
+      "part_b_name": "PS/SYNC",
+      "part_b_role": "PS",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 7: NCP3063BDR2G assigns IPK (OTHER) whereas TPS63001DRCR assigns PS/SYNC (PS) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "N.C.",
+      "part_a_role": "NC",
+      "part_b_name": "VINA",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 8: NCP3063BDR2G assigns N.C. (NC) whereas TPS63001DRCR assigns VINA (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 9,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (8-pin SOIC-8 vs 10-pin VSON-10)."
+    },
+    {
+      "pin": 10,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (8-pin SOIC-8 vs 10-pin VSON-10)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck-boost (Non-Sync Diode)",
+      "part_b_value": "buck-boost (Synchronous)",
+      "winner": "B",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOIC-8 (SOIC-8 (D Suffix, Case 751-07), EP: None, p.2)",
+      "part_b_value": "VSON-10 (DRC, EP: GND, p.3)",
+      "winner": "CONTEXT",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "5 to 40 V (p.4)",
+      "part_b_value": "1.8 to 5.5 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "40 V (p.3)",
+      "part_b_value": "7 V (p.4)",
+      "winner": "A",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "1.25 to 38 V (p.9/p.3) (Adj)",
+      "part_b_value": "3.3 to 3.3 V (p.1) (Fixed)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "1500 mA (p.3) [Isw limit]",
+      "part_b_value": "1200 mA (p.1) [Iout max]",
+      "winner": "CONTEXT",
+      "note": "For boost/switch-limited converters, usable Iout ≈ Isw × (Vin / Vout) × η minus half ripple ΔIL/2."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "3700 µA (p.6)",
+      "part_b_value": "41 µA (p.5)",
+      "winner": "B",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "150 kHz (p.4)",
+      "part_b_value": "1500 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "89 % (p.11)",
+      "part_b_value": "96 % (p.1)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "47 µH (p.10)",
+      "part_b_value": "2.2 µH (p.1)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1.25 V (p.4)",
+      "part_b_value": "N/A (Fixed)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "180 °C/W (p.3) · 150 °C",
+      "part_b_value": "46.8 °C/W (p.4) · 125 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: NCP3063BDR2G uses SOIC-8 (8-pin, SOIC-8 (D Suffix, Case 751-07)) while TPS63001DRCR uses VSON-10 (10-pin, DRC); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (SW vs VOUT), Pin 3 (OTHER vs GND), Pin 4 (GND vs SW), Pin 5 (FB vs VIN), Pin 6 (VIN vs EN), Pin 7 (OTHER vs PS), Pin 8 (NC vs VIN), Pin 9 (NONE vs GND), Pin 10 (NONE vs FB). Soldering TPS63001DRCR onto a NCP3063BDR2G footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "Exposed thermal pad/tab mismatch (SOIC-8: NONE vs VSON-10: GND); PCB land pattern & solder-mask change required.",
+    "CRITICAL RECTIFICATION LAYOUT DIFFERENCE: NCP3063BDR2G is non-synchronous and requires an external Schottky catch/freewheeling diode footprint near SW, whereas the counterpart integrates a synchronous low-side MOSFET.",
+    "CRITICAL FEEDBACK LAYOUT DIFFERENCE: One converter is fixed-output while the other is adjustable; adding or removing the external R1/R2 feedback divider and feedforward capacitor requires a PCB layout change.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 90% (NCP3063BDR2G: 150 kHz p.4 vs TPS63001DRCR: 1500 kHz p.5); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (NCP3063BDR2G: 47 µH p.10 vs TPS63001DRCR: 2.2 µH p.1); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (NCP3063BDR2G: 40 V p.4 vs TPS63001DRCR: 5.5 V p.4); verify line transients stay below Vin,abs,max.",
+    "CAUTION CURRENT RATING BASIS: NCP3063BDR2G specifies 1500 mA (switch current limit Isw, p.3) vs TPS63001DRCR 1200 mA (continuous Iout, p.1). Remember boost/switch-limited Iout,max is strictly less than Isw due to duty-cycle and inductor ripple scaling.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TPS63001DRCR has a lower Vin,abs,max rating (7 V, p.4) than NCP3063BDR2G (40 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 7 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 285% higher on NCP3063BDR2G (NCP3063BDR2G: 180 °C/W p.3 vs TPS63001DRCR: 46.8 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: NCP3063BDR2G requires Vin,min >= 5 V (p.4) vs 1.8 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (NCP3063BDR2G: -40..125 °C Extended Industrial (-40°C to +125°C TJ) vs TPS63001DRCR: -40..85 °C Industrial (-40°C to 85°C TA, TJ max 125°C)); TPS63001DRCR hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "NCP3063BDR2G (onsemi, SOIC-8) and TPS63001DRCR (Texas Instruments, VSON-10) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (SW vs VOUT), Pin 3 (OTHER vs GND), Pin 4 (GND vs SW), Pin 5 (FB vs VIN), Pin 6 (VIN vs EN), Pin 7 (OTHER vs PS), Pin 8 (NC vs VIN), Pin 9 (NONE vs GND), Pin 10 (NONE vs FB); exposed pad / thermal tab net mismatch. Specific pin conflicts: Pin 1 (SW vs VOUT), Pin 3 (OTHER vs GND), Pin 4 (GND vs SW), Pin 5 (FB vs VIN). Power-stage deltas: buck-boost (non-sync) vs buck-boost (sync), switching frequency 150 kHz (p.4) vs 1500 kHz (p.5) (10x ratio), typical inductor 47 µH (p.10) vs 2.2 µH (p.1), output mode adjustable vs fixed, and package θJA 180 vs 46.8 °C/W. Primary bench gotchas to watch: NCP3063BDR2G \"NOT a Drop-In for MC34063A PCBs: Pin 8 Is N.C. (No DRC), VIPK Drops 33% (200 vs 300 mV) & CT Currents Are ~7.5x Higher\" (p.2) and TPS63001DRCR \"Pin 10 (FB) MUST Be Connected Directly to VOUT on Fixed 3.3 V TPS63001\" (p.3). BOM decision: Choose NCP3063BDR2G when bus voltage exceeds 5.5 V (rated to 40 V); choose TPS63001DRCR when you want synchronous rectification without an external Schottky diode or light-load battery standby needs 41 µA Iq. Always verify Pin 1 orientation (TOP_VIEW p.2 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-08"
+}

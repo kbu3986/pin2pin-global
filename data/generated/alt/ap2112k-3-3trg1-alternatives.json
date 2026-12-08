@@ -4,7 +4,7 @@
   "target_slug": "ap2112k-3-3trg1",
   "target_opn": "AP2112K-3.3TRG1",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP2112K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 18 ranked replacements (0 Level 1 Candidate Drop-In, 18 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP2112K-3.3TRG1 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 19 ranked replacements (0 Level 1 Candidate Drop-In, 18 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv75733pdbvr",
@@ -77,6 +77,20 @@
       "vs_slug": "ap2112k-3-3trg1-vs-tps7a0233pdbvr"
     },
     {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 66,
+      "key_advantage": "Lower Iq (2.1 µA vs 55 µA); Higher Vin,max (45 V vs 6 V)",
+      "key_tradeoff": "Lower Iout (300 mA vs 600 mA); Higher dropout (350 mV vs 250 mV)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "tps70933dbvr",
       "alt_opn": "TPS70933DBVR",
       "manufacturer": "Texas Instruments",
@@ -102,20 +116,6 @@
       "score": 66,
       "key_advantage": "Lower Iq (0.2 µA vs 55 µA)",
       "key_tradeoff": "Lower Iout (200 mA vs 600 mA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "ap2127k-3-3trg1",
-      "alt_opn": "AP2127K-3.3TRG1",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 65,
-      "key_advantage": "Lower dropout (170 mV vs 250 mV)",
-      "key_tradeoff": "Lower Iout (300 mA vs 600 mA)",
       "vs_slug": null
     },
     {
@@ -257,6 +257,20 @@
       "key_advantage": "onsemi multi-source option in TSOT-23-5",
       "key_tradeoff": "[EOL] Not recommended for new production designs; Lower Iout (500 mA vs 600 mA)",
       "vs_slug": "ap2112k-3-3trg1-vs-cat6219-330td-gt3"
+    },
+    {
+      "alt_slug": "tlv75801pdbvr",
+      "alt_opn": "TLV75801PDBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 44,
+      "key_advantage": "Lower Iq (25 µA vs 55 µA); Lower dropout (95 mV vs 250 mV)",
+      "key_tradeoff": "Not drop-in: fixed vs adjustable LDO feedback configuration mismatch; Lower Iout (500 mA vs 600 mA)",
+      "vs_slug": "ap2112k-3-3trg1-vs-tlv75801pdbvr"
     }
   ],
   "selection_checklist": [
@@ -265,5 +279,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

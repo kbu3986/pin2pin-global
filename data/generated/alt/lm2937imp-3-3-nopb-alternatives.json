@@ -4,7 +4,7 @@
   "target_slug": "lm2937imp-3-3-nopb",
   "target_opn": "LM2937IMP-3.3/NOPB",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for LM2937IMP-3.3/NOPB (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 53 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LM2937IMP-3.3/NOPB (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap7361c-33e-13",
@@ -46,6 +46,20 @@
       "score": 45,
       "key_advantage": "Lower Iq (65 µA vs 2000 µA); Higher Iout (1000 mA vs 400 mA)",
       "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Lower Vin,max (6 V vs 26 V)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "ap7375-33w5-7",
+      "alt_opn": "AP7375-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (2.1 µA vs 2000 µA); Higher Vin,max (45 V vs 26 V)",
+      "key_tradeoff": "Package change (SOT-223-3 → SOT-23-5) requires PCB layout mod; Lower Iout (300 mA vs 400 mA)",
       "vs_slug": null
     },
     {
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv1117-33idcyr",
-      "alt_opn": "TLV1117-33IDCYR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-223-3",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (65 µA vs 2000 µA); Higher Iout (800 mA vs 400 mA)",
-      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Lower Vin,max (15 V vs 26 V)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ams1117-3-3",
       "alt_opn": "AMS1117-3.3",
       "manufacturer": "Advanced Monolithic Systems",
@@ -167,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (26 V rec / 26 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-07"
+  "generated_at": "2026-12-08"
 }

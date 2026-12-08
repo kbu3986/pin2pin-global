@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap7375-33w5-7-vs-tlv73333pdbvr",
+  "category": "ldo",
+  "part_a_slug": "ap7375-33w5-7",
+  "part_b_slug": "tlv73333pdbvr",
+  "part_a_opn": "AP7375-33W5-7",
+  "part_b_opn": "TLV73333PDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Functionally identical VIN pin (VIN vs IN)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (NC / NC)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "OUT",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Functionally identical VOUT pin (VOUT vs OUT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 (W5 (SOT25), EP: None, p.1)",
+      "part_b_value": "SOT-23-5 (DBV (SOT-23-5), EP: None, p.4)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "3 to 45 V (p.4)",
+      "part_b_value": "1.4 to 5.5 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "55 V (p.3)",
+      "part_b_value": "6 V (p.5)",
+      "winner": "A",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±2% (p.4)",
+      "part_b_value": "3.3 V ±1.4% (p.6)",
+      "winner": "B",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "300 mA (p.4)",
+      "part_b_value": "300 mA (p.5)",
+      "winner": "TIE",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "2.1 µA (p.4)",
+      "part_b_value": "34 µA (p.6)",
+      "winner": "A",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "350 mV (p.4)",
+      "part_b_value": "125 mV (p.6)",
+      "winner": "B",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=1 µF · Low-ESR MLCC compatible",
+      "part_b_value": "Ceramic OK · >=0 µF · Low-ESR MLCC compatible",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "85 dB (p.4)",
+      "part_b_value": "68 dB (p.6)",
+      "winner": "A",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "120 µVrms (p.6)",
+      "winner": "B",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "153 °C/W (p.3)",
+      "part_b_value": "228.4 °C/W (p.5)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.3)",
+      "part_b_value": "150 °C (p.5)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 100x (AP7375-33W5-7: 1 µF p.4 vs TLV73333PDBVR: 0 µF p.16); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: TLV73333PDBVR is rated to only 5.5 V rec. (6 V abs max, p.5) vs AP7375-33W5-7 at 45 V rec. (55 V abs max, p.3). Verify worst-case input transient spikes.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (AP7375-33W5-7: 350 mV p.4 vs TLV73333PDBVR: 125 mV p.6); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TLV73333PDBVR has a lower Vin,abs,max rating (6 V, p.5) than AP7375-33W5-7 (55 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 49% higher on TLV73333PDBVR (AP7375-33W5-7: 153 °C/W p.3 vs TLV73333PDBVR: 228.4 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: AP7375-33W5-7 requires Vin,min >= 3 V (p.4) vs 1.4 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP7375-33W5-7: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ) vs TLV73333PDBVR: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); AP7375-33W5-7 hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CAUTION EN ABS MAX: AP7375-33W5-7 specifies EN abs max 55 V (p.3), whereas TLV73333PDBVR omits a separate en_abs_max_v record; verify TLV73333PDBVR's EN pin absolute maximum in its official datasheet before tying EN directly to VIN."
+  ],
+  "engineering_verdict": "AP7375-33W5-7 (Diodes Incorporated, SOT-23-5) and TLV73333PDBVR (Texas Instruments, SOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because minimum output capacitance requirement differs 100x; Vin,max rating drops >=20%; dropout voltage headroom differs (225 mV / 2.8x). Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 39 °C on AP7375-33W5-7 (θJA 153 °C/W) vs 58.2 °C on TLV73333PDBVR (θJA 228.4 °C/W), while quiescent draw spans a 16.2x ratio (2.1 µA (p.4) vs 34 µA (p.6)). Primary bench gotchas to watch: AP7375-33W5-7 \"EC Table Hides Full 300 mA Dropout (~1.08 V @ 25°C, ~1.72 V @ 125°C vs 350 mV @ 100 mA Headline)\" (p.6) and TLV73333PDBVR \"Tight 3.6 V Absolute Maximum on VOUT & VEN <= VIN + 0.3 V Sequencing Limit\" (p.5). BOM decision: Choose AP7375-33W5-7 when battery sleep budget demands 2.1 µA Iq or input rails climb above 5.5 V (rated to 45 V); choose TLV73333PDBVR when low Vin-Vout headroom requires 125 mV dropout. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-08"
+}

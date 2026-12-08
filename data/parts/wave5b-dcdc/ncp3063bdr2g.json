@@ -1,0 +1,243 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCP3063BDR2G",
+  "slug": "ncp3063bdr2g",
+  "family": "NCP3063",
+  "manufacturer": "onsemi",
+  "category": "dcdc",
+  "sub_topology": "buck-boost",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp3063-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3063",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCP3063/D Rev. 11 (May, 2023)",
+    "verified_at": "2026-12-08",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 20
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "SOIC-8 (D Suffix, Case 751-07)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-lead narrow-body SOIC-8 NB (Case 751-07 Issue AK, 4.80–5.00 x 3.80–4.00 mm body, 1.35–1.75 mm height, 1.27 mm pitch, p.18) has NO exposed pad (RθJA = 180 °C/W). Fig. 3 (p.2) & p.3 EP Flag applies ONLY to DFN-8 (Case 488AF)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 180.0,
+      "page": 3,
+      "condition": "SOIC-8 (Case 751) Junction-to-Air thermal resistance RθJA = 180 °C/W (vs 80 °C/W on DFN-8 with exposed pad; TJ = TA + RθJA * PD, Note 3)",
+      "table_ref": "Power Dissipation and Thermal Characteristics"
+    },
+    "theta_jc_c_per_w": {
+      "value": 45.0,
+      "page": 3,
+      "condition": "SOIC-8 (Case 751) Junction-to-Case thermal resistance RθJC = 45 °C/W",
+      "table_ref": "Power Dissipation and Thermal Characteristics"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum junction temperature +150°C (NCP3063B operating TJ = -40°C to +125°C vs commercial NCP3063 0°C to +70°C; internal thermal shutdown TSD = 160°C typ / 10°C hysteresis, p.4 & p.8)",
+      "table_ref": "Power Dissipation and Thermal Characteristics"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "SWC",
+        "role": "SW",
+        "description": "Switch Collector of internal 40 V / 1.5 A Darlington switch (driver collector internally tied to Pin 1, Fig. 4 p.2; VSWC = 0 to +40 V, p.3). Ties to IPK/Rsc in buck/inverting or inductor/diode in boost (pp.10–12)."
+      },
+      {
+        "pin": 2,
+        "name": "SWE",
+        "role": "SW",
+        "description": "Switch Emitter of internal Darlington switch (VSWE = -0.6 to +VCC when OFF, VSWCE = 0 to +40 V, p.3). Drives inductor/Schottky in buck/inverting (1.6–2.25 V drop, Figs. 7/9 p.5) or ties to GND in boost (p.11)."
+      },
+      {
+        "pin": 3,
+        "name": "TCAP",
+        "role": "OTHER",
+        "description": "Timing Capacitor Oscillator Input (VTCAP abs max -0.2 to +1.4 V, p.3). Connect CT to GND (2.2 nF -> 150 kHz typ, ICHG = 275 uA / IDISCHG = 1650 uA, p.4); do not exceed 1.4 V if adding R6 pulse feedback (p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground return for all internal circuits (p.2–3). Connects to system 0 V in buck (p.10) and boost (p.11), or floats at negative -VOUT rail in voltage-inverting topology where |VIN| + |VOUT| <= 40 V (Fig. 22 p.12)."
+      },
+      {
+        "pin": 5,
+        "name": "COMP (FB)",
+        "role": "FB",
+        "description": "Comparator Inverting Input for external R1/R2 feedback divider (VTH = 1.250 V typ, ±2% on NCP3063B over -40..+125°C; ICII = ±1000 nA max; VCII = -0.2 V to +VCC, p.3–4). Hysteretic feedback; not a compensation output."
+      },
+      {
+        "pin": 6,
+        "name": "VCC",
+        "role": "VIN",
+        "description": "Positive power supply input (0 to +40 V abs max, p.3; EC guaranteed 5.0–40 V p.4; typical curves to 3.0 V pp.5–6). Decouple closely with 0.1 uF ceramic + 220–470 uF low-ESR electrolytic (pp.10–12)."
+      },
+      {
+        "pin": 7,
+        "name": "IPK",
+        "role": "OTHER",
+        "description": "Peak Current Sense Input (VIPK = -0.2 V to VCC + 0.2 V, p.3). Monitors drop across external Rsc from VCC (VIPK(Sense) = 200 mV typ, 165–235 mV static, p.4; 350 ns dynamic delay overshoot, p.8)."
+      },
+      {
+        "pin": 8,
+        "name": "N.C.",
+        "role": "NC",
+        "description": "Pin Not Connected (p.2–3; unlike MC34063A Pin 8 Driver Collector DRC, driver collector is internally tied to Pin 1 SWC, Fig. 4 p.2). Note 4 (p.3): undefined pins may not be loaded by external signals."
+      }
+    ],
+    "pinout_source_page": 2,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck-boost",
+    "vin_abs_max_v": {
+      "value": 40.0,
+      "page": 3,
+      "condition": "VCC (Pin 6), VSWC (Pin 1), and VSWCE (Pins 1–2) abs max = 0 to +40 V (zero headroom above 40 V op max); VSWE (OFF) = -0.6 to +VCC; VCII = -0.2 to +VCC; VIPK = -0.2 to VCC + 0.2 V; VTCAP = -0.2 to +1.4 V",
+      "table_ref": "Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 5.0,
+      "page": 4,
+      "condition": "Electrical Characteristics guarantee REGLINE and ICC over VCC = 5.0 V to 40 V (p.4; typical curves Fig. 6 p.5 and Fig. 13 p.6 plot operation down to 3.0 V; inverting demo p.12 tests 4.5–6 V VIN with VCC-GND = 16.5–18 V)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "Maximum operating supply voltage 40 V (p.1 Features & p.4 EC; equals 40 V abs max on p.3; in inverting mode |VIN| + |VOUT| <= 40 V since Pin 4 connects to -VOUT, Fig. 22 p.12)",
+      "table_ref": "Electrical Characteristics & Features (p.1)"
+    },
+    "vout_min_v": {
+      "value": 1.25,
+      "page": 9,
+      "condition": "Minimum programmable positive output voltage equals VTH = 1.250 V typ (Vout = VTH * (R2/R1 + 1), Fig. 15 p.9 & EC p.4; inverting topology outputs negative rails |Vout| >= 1.25 V, e.g., -12 V in Fig. 22 p.12)",
+      "table_ref": "Figure 15 Design Equations & Electrical Characteristics (p.4)"
+    },
+    "vout_max_v": {
+      "value": 38.0,
+      "page": 3,
+      "condition": "Practical internal-switch boost ceiling below 40 V VSWC/VSWCE abs max minus Schottky VF (~0.4 V) and ringing margin (Fig. 19 p.11 demonstrates 12 V -> 24 V / 350 mA; buck bounded by 84.6% min Dmax and 1.6–2.25 V VSWCE; external FET extends higher, Fig. 25 p.13)",
+      "table_ref": "Maximum Ratings (VSWC / VSWCE) & Figure 19 (p.11)"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.25,
+      "page": 4,
+      "condition": "VTH = 1.250 V typ @ 25°C; NCP3063B & NCV3063 (-40..+125°C) = ±2% (1.225–1.275 V) vs ±1.5% on commercial NCP3063 (0..+70°C) only; REGLINE = ±6.0 mV max (5–40 V); ICII = -100 nA typ / ±1000 nA max",
+      "table_ref": "Electrical Characteristics (Comparator)"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1500,
+      "page": 3,
+      "condition": "1.5 A MAXIMUM PEAK Darlington switch current rating ISW (NOT continuous Iout!): demo boards deliver 800 mA buck (12 V->3.3 V p.10), 350 mA boost (12 V->24 V p.11), and 100 mA inverting (+5 V->-12 V p.12); cycle-by-cycle IPK limit via Rsc = 0.20 V / Ipk with 350 ns delay overshoot (p.8–9)",
+      "table_ref": "Maximum Ratings & Peak Current Sense Comparator (p.8)"
+    },
+    "is_switch_limit": true,
+    "iq_typ_ua": {
+      "value": 3700,
+      "page": 6,
+      "condition": "Standby ICC ≈ 3.7 mA (3700 uA) typ at VCC = 5.0 V per Fig. 13 p.6 (climbs from 3.5 mA @ 3 V to 4.0 mA @ 13 V and ~4.75 mA @ 40 V; EC table p.4 specifies 7.0 mA max over 5–40 V with CT = 2.2 nF, Pin 5/7 = VCC, Pin 2 = GND; no shutdown/EN pin)",
+      "table_ref": "Figure 13 Standby Supply Current vs. Supply Voltage & EC Table (p.4)"
+    },
+    "fsw_typ_khz": {
+      "value": 150,
+      "page": 4,
+      "condition": "Oscillator frequency 150 kHz typ (110–190 kHz, ±26.7% @ CT = 2.2 nF, VPin 5 = 0 V, TJ = 25°C; IDISCHG/ICHG = 6.0 typ / 5.5–6.5 -> 85.7% typ / 84.6% min Dmax); programmable via CT (Fig. 5 p.5, Fig. 15 p.9), drifts ~148–164 kHz over 3–40 V (Fig. 6 p.5); hysteretic gated oscillator skips pulses at light load",
+      "table_ref": "Electrical Characteristics (Oscillator)"
+    },
+    "efficiency_peak_pct": {
+      "value": 89.0,
+      "page": 11,
+      "condition": "Peak ~89.0% in Boost demo (12 V -> 24 V @ ~0.16–0.18 A, >85.5% from 50–350 mA, Fig. 21 p.11); Buck demo peaks ~74.0% (12 V -> 3.3 V @ 0.5–0.7 A, >73% 400–800 mA, Fig. 18 p.10) due to 1.6–1.9 V emitter-follower VSWCE; Inverting demo reaches 49.8% (+5 V -> -12 V @ 100 mA, Fig. 24 p.12)",
+      "table_ref": "Figure 21 Boost Efficiency & Figures 18, 24 (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 47.0,
+      "page": 10,
+      "condition": "47 uH (Isat > 1.5 A) in primary 12 V -> 3.3 V / 800 mA Buck schematic (Fig. 1 p.1 & Fig. 16 p.10); Boost 12 V -> 24 V / 350 mA uses 100 uH (Fig. 19 p.11) and Inverting +5 V -> -12 V / 100 mA uses 22 uH (Fig. 22 p.12)",
+      "table_ref": "Figure 16 Buck Application Schematic & Value of Components"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 470.0,
+      "page": 10,
+      "condition": "470 uF / 25 V low-ESR electrolytic (+ 100 nF ceramic) in primary Buck (Fig. 1 p.1, Fig. 16 p.10) and Inverting (Fig. 22 p.12) demos; Boost demo uses 330 uF / 50 V low-ESR electrolytic (Fig. 19 p.11); size per Fig. 15 ripple equations (p.9)",
+      "table_ref": "Figure 16 Buck Application Schematic & Figure 15 (p.9)"
+    },
+    "en_active_high": null,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "NOT a Drop-In for MC34063A PCBs: Pin 8 Is N.C. (No DRC), VIPK Drops 33% (200 vs 300 mV) & CT Currents Are ~7.5x Higher",
+      "severity": "CRITICAL",
+      "detail": "Despite p.1 calling NCP3063 a higher-frequency MC34063A upgrade, blind replacement fails: (1) Pin 8 is N.C. (p.2–3; internal driver collector ties directly to Pin 1 SWC, Fig. 4 p.2, blocking non-Darlington low-Vsat boost wiring, and p.3 Note 4 forbids loading undefined pins with external signals); (2) VIPK(Sense) is 200 mV typ (165–235 mV, p.4) instead of MC34063A's 300 mV, cutting peak switch current by 33% unless Rsc is resized; (3) ICHG/IDISCHG = 275/1650 uA (150 kHz @ CT = 2.2 nF, p.4), ~7.5x faster than MC34063A for the same CT cap.",
+      "page": 2
+    },
+    {
+      "title": "1.5 A Is Peak Darlington Switch Limit (NOT Iout) & 350 ns IPK Comparator Delay Causes Peak-Current Overshoot",
+      "severity": "CRITICAL",
+      "detail": "ISW = 1.5 A (p.1, p.3) is the absolute maximum peak switch current, NOT continuous output load: datasheet demos deliver 800 mA buck (12 V->3.3 V p.10), 350 mA boost (12 V->24 V p.11), and 100 mA inverting (+5 V->-12 V p.12). Moreover, p.8 warns that VIPK(Sense) = 200 mV is static only — actual dynamic turn-off overshoots per Vturn_off = Vipk(sense) + Rs * (t_delay * di/dt) with t_delay = 350 ns typ! Verify worst-case high-VIN/low-L overshoot never exceeds 1.5 A (or add an external MOSFET/PNP per Figs. 25–30, pp.13–15).",
+      "page": 8
+    },
+    {
+      "title": "High Emitter-Follower VSWCE (1.63–2.25 V in Buck) & Padless SOIC-8 RθJA = 180 °C/W Severely Cap Dissipation",
+      "severity": "CRITICAL",
+      "detail": "EC table p.4 only lists Common-Emitter VSWCE(DROP) = 1.0 V typ / 1.3 V max (1 A, Pin 2 to GND, 25°C; Fig. 8/10 p.5 plot ~1.12 V @ 1 A). In Emitter-Follower Buck mode, Figs. 7 & 9 (p.5) show VSWCE jumps to ~1.63 V @ 1 A / 25°C, ~1.88 V @ 1.5 A / 25°C, and ~2.25 V @ 1 A / -40°C, limiting 12 V->3.3 V Buck efficiency to ~74% (Fig. 18 p.10). Padless SOIC-8 Case 751 has RθJA = 180 °C/W (vs 80 °C/W on DFN-8 EP, p.3): just 0.45 W raises TJ by +81 °C. Internal TSD (160°C typ / 10°C hyst, p.4 & p.8) is fault protection only.",
+      "page": 5
+    },
+    {
+      "title": "NCP3063B VREF Tolerance Is ±2% (Not Headline ±1.5%), EC Guaranteed 5–40 V Only, Zero 40 V Margin & No EN Pin",
+      "severity": "WARNING",
+      "detail": "Page 1 headlines 'Precision 1.5% Reference' and 'Low Standby Current', but p.4 EC shows ±1.5% applies ONLY to 0..70°C NCP3063 — extended-temp NCP3063BDR2G (-40..+125°C) widens VTH tolerance to ±2% (with ±1000 nA max ICII bias current, so keep R1 <= ~3 kOhm) and draws 3.5–4.75 mA typ (Fig. 13 p.6) / 7.0 mA max (p.4) with NO shutdown/EN pin. Also note: VCC/VSWC/VSWCE abs max = op max = 40 V (zero transient margin; |VIN|+|VOUT| <= 40 V in inverting mode p.12), EC guarantees REGLINE/ICC over 5–40 V (3 V only on curves pp.5–6), and fOSC spans 110–190 kHz (±26.7%).",
+      "page": 4
+    },
+    {
+      "title": "Hysteretic Ripple, VTCAP <= 1.4 V Pulse-Feedback Limit, SWE Snubber & Datasheet Errata (p.10 C202 / p.14 Fig. 27)",
+      "severity": "WARNING",
+      "detail": "Hysteretic gated-oscillator switching needs no compensation network (p.7) but yields larger ripple (<= 85 mVpp buck p.10, <= 350 mVpp boost p.11, <= 300 mVpp inverting p.12 even with 330–470 uF low-ESR electrolytics). For VIN > 12 V or lower ripple, p.14 & Fig. 31 (p.16) add 10–68 kOhm pulse feedback (SWE->TCAP, increasing fOSC ~20%; NEVER exceed VTCAP = 1.4 V abs max, p.3 & p.14) and a 10–22 Ohm / 2.2–6.8 nF SWE RC snubber. Errata verified via 300 DPI Vision: p.10 BOM duplicates C202 (220 uF & 100 nF) instead of C206; p.14 text cites Fig. 27 instead of Fig. 25.",
+      "page": 14
+    }
+  ],
+  "typical_use_cases": [
+    "Cost-sensitive 5–40 V industrial step-down (buck), step-up (boost), or voltage-inverting auxiliary rails needing minimal BOM and -40..+125°C TJ",
+    "150 kHz upgrade over MC34063A/MC33063A designs adding cycle-by-cycle current limit and 160°C TSD (after retuning Rsc, CT, and Pin 8)",
+    "Constant-current high-power LED drivers, battery chargers, and >1.5 A controllers driving external NMOS, PMOS, or low-VCE(sat) PNP switches"
+  ],
+  "engineering_summary": "The onsemi NCP3063BDR2G is an Active, Pb-free, -40..+125°C TJ multi-topology (buck/boost/inverting) 150 kHz hysteretic non-synchronous Darlington switching regulator in padless SOIC-8 NB (Case 751-07; RθJA = 180 °C/W, RθJC = 45 °C/W, marking '3063B'). Rated to 40 V abs/op max (EC 5–40 V, curves to 3 V) with a 1.5 A peak switch (NOT Iout), 1.250 V ±2% VTH (B-grade), cycle-by-cycle IPK limit, and 160°C TSD, it peaks ~89% in boost (12->24 V) and ~74% in buck (12->3.3 V). Key traps: NOT an MC34063A drop-in (Pin 8 N.C., 200 vs 300 mV VIPK, 7.5x CT), 350 ns IPK overshoot, 1.6–2.25 V buck VSWCE, 3.7–7 mA ICC, no EN pin.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 14, 16, 18],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–3 confirmed onsemi NCP3063/D Rev. 11 (May, 2023, 20 pp), Step-Up/Down/Inverting 1.5 A regulator, Fig. 1 Typical Buck (12 V->3.3 V/800 mA, 47 uH, 470 uF, 220 uF, 2.2 nF, 0.15 Ohm, 3.9k/2.4k), SOIC-8 Case 751 marking '3063B / ALYW' (x = B), Fig. 2 SOIC-8 Top View pinout (1=SWC, 2=SWE, 3=TCAP, 4=GND, 5=Comparator Inverting Input, 6=VCC, 7=Ipk Sense, 8=N.C.) vs Fig. 3 DFN-8 EP Flag, Fig. 4 Block Diagram (driver collector internally tied to Pin 1, Pin 8 N.C.), Maximum Ratings (VCC/VSWC/VSWCE = 40 V, ISW = 1.5 A, VSWE = -0.6..+VCC, VCII = -0.2..+VCC, VIPK = -0.2..VCC+0.2 V, VTCAP = -0.2..+1.4 V, ESD HBM 2000 V / MM 200 V, Note 4 undefined pins), and Thermal Table (SOIC-8 RθJA = 180 °C/W, RθJC = 45 °C/W, TJ MAX = +150°C, NCP3063B TJ = -40..+125°C vs NCP3063 0..+70°C).",
+      "300 DPI PNG Vision on p.4–6 confirmed Electrical Characteristics (VCC = 5.0 V / 5.0–40 V, fOSC = 110–190 kHz / 150 kHz typ @ CT = 2.2 nF, IDISCHG/ICHG = 5.5–6.5 / 6.0 typ, 1650/275 uA, VIPK(Sense) = 165–235 mV / 200 mV typ, VSWCE(DROP) = 1.0/1.3 V @ 1 A Pin 2=GND, IC(OFF) = 0.01/100 uA, VTH = 1.250 V typ ±2% for NCP3063B/NCV3063 vs ±1.5% for NCP3063, REGLINE = ±6 mV, ICII = -100 typ / ±1000 nA max, ICC = 7.0 mA max, TSD = 160°C / 10°C hyst), Figs. 5–10 (fOSC vs CT and 3–40 V VCC ~148–164 kHz; Emitter-Follower VSWCE ~1.63 V @ 1 A/25°C, ~1.88 V @ 1.5 A, ~2.25 V @ -40°C vs Common-Emitter ~1.12 V @ 1 A/25°C, ~1.25 V @ 1.5 A), and Figs. 11–13 (VTH & VIPK vs T, Standby ICC ~3.5 mA @ 3 V, ~3.7 mA @ 5 V, 4.0 mA @ 13 V, ~4.75 mA @ 40 V).",
+      "300 DPI PNG Vision on p.8–12 & p.14 confirmed dynamic IPK turn-off formula Vturn_off = Vipk(sense) + Rs*(t_delay*di/dt) with t_delay = 350 ns typ (p.8), Fig. 15 Design Equations for Step-Down/Step-Up/Inverting (p.9), Buck demo Fig. 16–18 (12 V->3.3 V/800 mA, 47 uH, 470 uF, >73% / ~74% peak, <=85 mVpp, BOM C202 typo for C206, p.10), Boost demo Fig. 19–21 (12 V->24 V/350 mA, 100 uH, 330 uF, >85.5% / ~89% peak, <=350 mVpp, p.11), Inverting demo Fig. 22–24 (+5 V->-12 V/100 mA, 22 uH, 470 uF, 49.8% eff, <=300 mVpp, Pin 4 at -12 V, p.12), and Fig. 27–28 PMOS buck + 10–68 kOhm pulse feedback (TC <= 1.4 V, Fig. 27 self-reference typo, p.14).",
+      "300 DPI PNG Vision on p.16 & p.18 confirmed Fig. 31 RC snubber (10–22 Ohm, 2.2–6.8 nF) & pulse feedback, Ordering Information listing Pb-Free OPN NCP3063BDR2G (SOIC-8, 2500 / Tape & Reel; Active confirmed on official onsemi.com), and Mechanical Case Outline SOIC-8 NB Case 751-07 Issue AK (Doc 98ASB42564B, 4.80–5.00 x 3.80–4.00 mm body, 1.35–1.75 mm height, 5.80–6.20 mm overall span, 1.27 mm BSC pitch, no exposed pad)."
+    ]
+  }
+}
