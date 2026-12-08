@@ -97,7 +97,7 @@
         "pin": 8,
         "name": "N.C.",
         "role": "NC",
-        "description": "Pin Not Connected (p.2–3; unlike MC34063A Pin 8 Driver Collector DRC, driver collector is internally tied to Pin 1 SWC, Fig. 4 p.2). Note 4 (p.3): undefined pins may not be loaded by external signals."
+        "description": "Pin Not Connected (p.2–3; unlike MC34063A Pin 8 Driver Collector DRC, driver collector is internally tied to Pin 1 SWC, Fig. 4 p.2). Note 4 (p.3) warns that pins which are not defined may not be loaded by external signals."
       }
     ],
     "pinout_source_page": 2,
