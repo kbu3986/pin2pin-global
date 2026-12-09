@@ -4,8 +4,22 @@
   "target_slug": "tps7a2033pdbvr",
   "target_opn": "TPS7A2033PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2033PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 55 same-category OPNs and shortlisted the top 11 ranked replacements (2 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2033PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 58 same-category OPNs and shortlisted the top 11 ranked replacements (3 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "ncp161asn330t1g",
+      "alt_opn": "NCP161ASN330T1G",
+      "manufacturer": "onsemi",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Candidate Drop-In",
+      "score": 92,
+      "key_advantage": "Higher Iout (450 mA vs 300 mA)",
+      "key_tradeoff": "Higher Iq (18 µA vs 6.5 µA); Higher dropout (225 mV vs 145 mV)",
+      "vs_slug": "ncp161asn330t1g-vs-tps7a2033pdbvr"
+    },
     {
       "alt_slug": "tlv73333pdbvr",
       "alt_opn": "TLV73333PDBVR",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv75733pdbvr",
-      "alt_opn": "TLV75733PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 68,
-      "key_advantage": "Higher Iout (1000 mA vs 300 mA)",
-      "key_tradeoff": "Higher Iq (25 µA vs 6.5 µA); Higher dropout (300 mV vs 145 mV)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps7a0233pdbvr",
       "alt_opn": "TPS7A0233PDBVR",
       "manufacturer": "Texas Instruments",
@@ -167,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }

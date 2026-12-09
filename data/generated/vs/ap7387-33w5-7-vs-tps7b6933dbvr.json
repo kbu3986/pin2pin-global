@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap7387-33w5-7-vs-tps7b6933dbvr",
+  "category": "ldo",
+  "part_a_slug": "ap7387-33w5-7",
+  "part_b_slug": "tps7b6933dbvr",
+  "part_a_opn": "AP7387-33W5-7",
+  "part_b_opn": "TPS7B6933DBVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Functionally identical VIN pin (VIN vs IN)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "NC",
+      "part_b_role": "NC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: AP7387-33W5-7 assigns GND (GND) whereas TPS7B6933DBVR assigns NC (NC) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: AP7387-33W5-7 assigns NC (NC) whereas TPS7B6933DBVR assigns GND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "NC",
+      "part_a_role": "NC",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: AP7387-33W5-7 assigns NC (NC) whereas TPS7B6933DBVR assigns GND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "OUT",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Functionally identical VOUT pin (VOUT vs OUT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 (W5 (SOT25), EP: None, p.1)",
+      "part_b_value": "SOT-23-5 (DBV (SOT-23, 5-Pin), EP: None, p.3)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "5 to 60 V (p.3)",
+      "part_b_value": "4 to 40 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "80 V (p.3)",
+      "part_b_value": "45 V (p.4)",
+      "winner": "A",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±2% (p.4)",
+      "part_b_value": "3.3 V ±3% (p.5)",
+      "winner": "A",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "150 mA (p.4)",
+      "part_b_value": "150 mA (p.5)",
+      "winner": "TIE",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "2 µA (p.4)",
+      "part_b_value": "15 µA (p.5)",
+      "winner": "A",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "1100 mV (p.4)",
+      "part_b_value": "450 mV (p.6)",
+      "winner": "B",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=10 µF · Low-ESR MLCC compatible",
+      "part_b_value": "Ceramic OK · >=2.2 µF · 0.001–2 Ω (p.4)",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "70 dB (p.4)",
+      "part_b_value": "60 dB (p.5)",
+      "winner": "A",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "Not specified",
+      "winner": "CONTEXT",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "150 °C/W (p.3)",
+      "part_b_value": "210.4 °C/W (p.4)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.3)",
+      "part_b_value": "125 °C (p.4)",
+      "winner": "A",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 2 (GND vs NC), Pin 3 (NC vs GND), Pin 4 (NC vs GND). Soldering TPS7B6933DBVR onto a AP7387-33W5-7 footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 4.5x (AP7387-33W5-7: 10 µF p.10 vs TPS7B6933DBVR: 2.2 µF p.4); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: TPS7B6933DBVR is rated to only 40 V rec. (45 V abs max, p.4) vs AP7387-33W5-7 at 60 V rec. (80 V abs max, p.3). Verify worst-case input transient spikes.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (AP7387-33W5-7: 1100 mV p.4 vs TPS7B6933DBVR: 450 mV p.6); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TPS7B6933DBVR has a lower Vin,abs,max rating (45 V, p.4) than AP7387-33W5-7 (80 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 45 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 40% higher on TPS7B6933DBVR (AP7387-33W5-7: 150 °C/W p.3 vs TPS7B6933DBVR: 210.4 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: AP7387-33W5-7 requires Vin,min >= 5 V (p.3) vs 4 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP7387-33W5-7: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C Operating TJ) vs TPS7B6933DBVR: -40..105 °C Industrial (-40°C to +105°C TA; +125°C TJ max)); AP7387-33W5-7 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "AP7387-33W5-7 (Diodes Incorporated, SOT-23-5) and TPS7B6933DBVR (Texas Instruments, SOT-23-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 2 (GND vs NC), Pin 3 (NC vs GND), Pin 4 (NC vs GND). Specific pin conflicts: Pin 2 (GND vs NC), Pin 3 (NC vs GND), Pin 4 (NC vs GND). Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 38.3 °C on AP7387-33W5-7 (θJA 150 °C/W) vs 53.7 °C on TPS7B6933DBVR (θJA 210.4 °C/W), while quiescent draw spans a 7.5x ratio (2 µA (p.4) vs 15 µA (p.5)). Primary bench gotchas to watch: AP7387-33W5-7 \"Always-On SOT25 Pinout Has NO Enable Pin (Pins 3 & 4 Are NC) — Breaks Standard SOT-23-5 Swaps\" (p.2) and TPS7B6933DBVR \"Non-Standard Always-On SOT-23-5 Pinout (No EN Pin; Pin 2=NC, Pins 3–4=GND) Shorts Standard EN Nets\" (p.3). BOM decision: Choose AP7387-33W5-7 when battery sleep budget demands 2 µA Iq or input rails climb above 40 V (rated to 60 V); choose TPS7B6933DBVR when low Vin-Vout headroom requires 450 mV dropout. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-09"
+}

@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV3701IDBVR",
+  "slug": "tlv3701idbvr",
+  "family": "TLV3701",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv3701.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV3701",
+    "source_domain": "www.ti.com",
+    "revision": "SLCS137E (November 2000 – Revised December 2025)",
+    "verified_at": "2026-12-09",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 43
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin JEDEC MO-178 SOT-23 (DBV0005A 4214839/K 08/2024, 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, p.26) has no exposed thermal pad (RθJC(bot) = —, p.7)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 193.6,
+      "page": 7,
+      "condition": "TLV3701 DBV (SOT-23, 5 pins) package (distinct from TLV3701 D SOIC-8 = 124.8 °C/W, P PDIP-8 = 82.8 °C/W, and dual TLV3702 D = 116.7 / DGK = 163.9 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information – TLV3701"
+    },
+    "theta_jc_c_per_w": {
+      "value": 102.4,
+      "page": 7,
+      "condition": "RθJC(top), TLV3701 DBV (SOT-23, 5 pins) package (RθJB = 54.3 °C/W, ψJT = 16.9 °C/W, ψJB = 53.6 °C/W, RθJC(bot) = —)",
+      "table_ref": "Section 6.4 Thermal Information – TLV3701"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Maximum junction temperature TJ = 150°C (storage temperature Tstg = -65°C to +150°C, lead temp 260°C for 10 s)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Push-pull CMOS comparator output (held low during 3 ms POR; ±10 mA abs max IO; ultra-weak ~5.5 mA source / ~7.5 mA sink saturation ceiling at 12 V; North West DBV pinout matching TLV7031/TLV7011/TLV3201, p.4, p.6, p.10–11, p.13)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "VEE",
+        "description": "Ground or negative split-supply rail (-1.35 V to -8 V for I-suffix; reverse battery protected up to 20 V per p.1; snapback ESD clamps return to V-, p.4, p.6, p.13)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Positive (noninverting) input (over-the-rail VCM = -0.1 V to min(VCC + 5 V, 20 V); fail-safe to 16 V even when VCC = 0 V; IB jumps to 55–85 nA above V+; limit II <= ±10 mA, p.4, p.6, p.10, p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Negative (inverting) input (over-the-rail VCM = -0.1 V to min(VCC + 5 V, 20 V); fail-safe to 16 V even when VCC = 0 V; IB jumps to 55–85 nA above V+; limit II <= ±10 mA, p.4, p.6, p.10, p.14)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (2.7 V to 16 V single or ±1.35 V to ±8 V split for I-suffix TLV3701IDBVR; 17 V abs max; bypass closely with 0.1 µF or 0.01 µF || 10 µF, p.4, p.6, p.16)."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 17,
+      "page": 6,
+      "condition": "Supply voltage VCC absolute maximum = 17 V (VID = ±20 V, VI = 0 to min(VCC + 5 V, 20 V) per fn. 3, II = ±10 mA, IO = ±10 mA; Sec. 6.2 ESD ratings left '±TBD' in Rev. E)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 6,
+      "condition": "Minimum recommended operating supply voltage for I-suffix TLV3701IDBVR (-40°C to +125°C): 2.7 V single supply (±1.35 V split); NOTE: 2.5 V min applies ONLY to commercial C-suffix (0°C to +70°C)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 16,
+      "page": 6,
+      "condition": "Maximum recommended operating supply voltage: 16 V single supply or ±8 V split supply (NOTE: Sec. 7.3.1 p.13 misprints '±16V' dual supply — true split-supply max is ±8 V)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 16000,
+      "page": 9,
+      "condition": "t(PLH) = 16 µs (16,000 ns) typ and t(PHL) = 16 µs (16,000 ns) typ at 50 mV overdrive (f = 10 kHz, VSTEP = 100 mV, CL = 10 pF, VCC = 2.7/5/15 V); slows to t(PLH) = 34 µs / t(PHL) = 45 µs at 10 mV OD (~55 µs H-L at 125°C in Fig. 6-13 p.12); tr = tf = 0.2 µs (200 ns); tsu = 3 ms POR (NOTE: Table 4-1 p.3 retains stale 56/83 µs legacy figures)",
+      "table_ref": "Section 6.8 Switching Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 5,
+      "page": 8,
+      "condition": "250 µV (0.25 mV) typ / 5000 µV (5 mV) max at TA = 25°C, 7000 µV (7 mV) max over -40°C to +125°C at VIC = VCC/2, RS = 50 Ω (αVIO = 3 µV/°C typ; internal hysteresis VHYS = 1 mV min / 2.8 mV typ / 5 mV max at 25°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 80,
+      "page": 8,
+      "condition": "80 pA typ / 250 pA max at TA = 25°C, 1500 pA max over -40°C to +125°C at VIC = VCC/2 (IIO = 20/100/1000 pA; CAUTION: Sec. 7.4.1.1 p.14 & Fig. 6-5 p.10 show IB jumping to <14 nA above V+-1 V and 55 nA typ @ 25°C / ~85 nA @ 125°C when over-the-rail > V+)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 0.56,
+      "page": 8,
+      "condition": "560 nA (0.56 µA) typ / 800 nA (0.80 µA) max at TA = 25°C, 1000 nA (1.0 µA) max over -40°C to +125°C (Output state high; CAUTION: p.1 Features misprints '56nA' missing a zero; Rev. E curves Fig. 6-8..6-11 p.11 show ~440 nA High / ~380 nA Low at 25°C rising to ~605/535 nA at 125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 76,
+      "page": 8,
+      "condition": "76 dB typ at VIC = 0 to 5 V, RS = 50 Ω, TA = 25°C (72 dB typ for VIC = 0 to 2.7 V; 88 dB typ for VIC = 0 to 15 V; PSRR = 75 min / 100 dB typ 2.7–5 V, 85 min / 105 dB typ 5–15 V)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 5.5,
+      "page": 10,
+      "condition": "Curve-derived sourcing saturation ceiling ~5.5 mA typ at VS = 12 V, TA = 25°C (drops to ~4.0 mA at +125°C; Fig. 6-7 p.11 shows sinking saturation ~7.5 mA at 25°C / ~5.8 mA at +125°C; EC does not tabulate ISC; Abs Max IO = ±10 mA on p.6)",
+      "table_ref": "Figure 6-6. Output Voltage vs. Output Sourcing Current, 12V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "North West SOT-23-5 Pinout (1=OUT, 2=GND, 3=IN+, 4=IN-, 5=VCC) Conflicts With LMV331/TLV1701/AS331; Mini-Reel IDBVT Obsolete",
+      "severity": "CRITICAL",
+      "detail": "TLV3701IDBVR (marking VBCI) uses TI's North West DBV pinout (1=OUT, 2=GND, 3=IN+, 4=IN-, 5=VCC, p.4), matching TLV7031DBVR, TLV7011DBVR, TLV3201AIDBVR, and single op-amps (TLV9001/OPA333). Do NOT drop onto LMV331/TLV1701 (1=IN+, 3=IN-, 4=OUT), AS331KTR-G1 (1=IN-, 3=IN+, 4=OUT), or reversed-supply TLV7031L (2=VCC, 5=VEE). Per p.20 Addendum (5-Dec-2026), only 3000-reel TLV3701IDBVR is Active; mini-reels TLV3701IDBVT and TLV3701CDBVT are Obsolete.",
+      "page": 4
+    },
+    {
+      "title": "Ultra-Weak Push-Pull Output (50 µA EC Test, Collapses at 4–5.5 mA Source / 5.8–7.5 mA Sink) & No Wired-OR",
+      "severity": "CRITICAL",
+      "detail": "Push-pull PMOS/NMOS output (NOT open-drain like TLV3401; upper PMOS body diode blocks pulling OUT above VCC, p.13) cannot be wired-OR'd and has high output impedance: EC VOH/VOL are rated ONLY at 50 µA (VCC - 450 mV / 300 mV max full range, p.8). Figs. 6-6/6-7 (p.10–11) show ~350–380 mV droop at 1 mA, ~1.2–1.5 V at 3 mA, and hard current-limit collapse at ~5.5 mA source / ~7.5 mA sink at 25°C (~4.0 / ~5.8 mA at +125°C; Abs Max IO = ±10 mA, p.6). Buffer before driving LEDs or optocouplers.",
+      "page": 10
+    },
+    {
+      "title": "Over-the-Rail Fail-Safe Inputs (Up to 16 V / VCC+5 V) Jump IB 1000x to 55–85 nA & Shift VIO Above V+ - 1 V",
+      "severity": "CRITICAL",
+      "detail": "Inputs use snapback clamps to V- without upper diodes to V+ (p.13), remaining fail-safe up to 16 V even when VCC = 0 V (abs max min(VCC + 5 V, 20 V), p.6/14). However, Sec. 7.4.1.1 (p.14) and Fig. 6-5 (p.10) show IB jumping from <1 pA (<V+-1 V) to <14 nA (V+-1 V..V+) and 55 nA typ at 25°C (~85 nA at +125°C) above V+—creating 55–85 mV error across a 1 MΩ divider—while Fig. 6-3/6-4 show a ±2–3 mV VIO crossover bump and +0.5 mV hysteresis step near V+.",
+      "page": 10
+    },
+    {
+      "title": "Very Slow 16–45 µs Propagation Delay & Long 3 ms Power-On-Reset Low Blanking",
+      "severity": "CRITICAL",
+      "detail": "Nanopower 560 nA biasing makes TLV3701 over 5x slower than TLV7031DBVR (3 µs): Sec. 6.8 (p.9) specifies 16 µs typ at 50 mV OD and 34 µs L-H / 45 µs H-L at 10 mV OD (reaching ~55 µs H-L at +125°C in Fig. 6-13 p.12, with 200 ns rise/fall at 10 pF). Furthermore, internal POR holds OUT strictly LOW for up to tsu = 3 ms after VCC crosses 1.5 V (p.9 & Fig. 7-1 p.13; 15x longer than TLV7031's 200 µs POR), delaying fast power-good or wake-up signaling.",
+      "page": 9
+    },
+    {
+      "title": "I-Suffix Needs 2.7 V Min (Not 2.5 V), ±8 V Split Max & Critical SLCS137E Typos ('56 nA', '±16 V', '±TBD' ESD)",
+      "severity": "WARNING",
+      "detail": "Industrial TLV3701IDBVR (-40..+125°C) requires 2.7 V min (±1.35 V split), NOT 2.5 V (0..70°C C-suffix only, p.6). Watch four SLCS137E (Dec 2025) errata: (1) p.1 Features misprints '56nA' instead of 560 nA (10x error), (2) Sec. 7.3.1 (p.13) misprints '±16V' dual supply (32 V total destroys 17 V abs max IC—true max is ±8 V, p.6), (3) Sec. 6.2 (p.6) leaves HBM/CDM ESD as '±TBD', and (4) Table 4-1 (p.3) retains stale 56/83 µs delay and 22/8 µs edge figures contradicting Sec. 6.8 (p.9), while p.8 VOL misprints IOH for IOL.",
+      "page": 6
+    },
+    {
+      "title": "±5–7 mV Offset + 1–5 mV Internal Hysteresis Sets Up to ±9.5 mV Total Trip Uncertainty",
+      "severity": "INFO",
+      "detail": "While typical VIO is 250 µV (3 µV/°C drift), max VIO widens to ±5 mV at 25°C and ±7 mV over -40°C to +125°C (p.8), paired with 2.8 mV typ (1 mV min / 5 mV max at 25°C) internal hysteresis that climbs from ~2.4 mV at -40°C to ~3.3 mV at +125°C (Fig. 6-2 p.10). Budget up to ±(VIO + VHYS/2) ≈ ±9.5 mV worst-case threshold spread before adding external hysteresis.",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 3 V–15 V battery stack monitors, reverse-battery-protected (20 V) supervisors, and handheld security sensors needing 560 nA Iq",
+    "High-voltage (up to 16 V) over-the-rail threshold detection sensing signals up to VCC + 5 V (or 16 V unpowered) from a 3.3 V or 5 V rail",
+    "Pin-compatible higher-voltage (16 V vs 6.5 V) SOT-23-5 companion to TLV7031DBVR / TLV7011DBVR when 16–45 µs delay and 50 µA CMOS logic drive suffice",
+    "Nanopower consumer medical wearables and REF3312-paired 1.25 V voltage detectors driving high-Z MCU inputs without pull-up resistors"
+  ],
+  "engineering_summary": "The Texas Instruments TLV3701IDBVR is an Active, wide-supply (2.7–16 V I-suffix, 17 V abs max, 20 V reverse-battery protected) nanopower (560 nA typ / 1 µA max) push-pull single CMOS comparator in SOT-23-5 (DBV, RθJA = 193.6 °C/W, MSL-1, marking 'VBCI', -40°C to +125°C). Featuring over-the-rail fail-safe inputs (-0.1 V to min(VCC+5 V, 20 V); 16 V unpowered), 2.8 mV typ internal hysteresis, and TI's North West DBV pinout (1=OUT, 2=GND, 3=IN+, 4=IN-, 5=VCC—not LMV331/AS331), it pairs 16 V capability with 560 nA draw—but beware its 50 µA EC drive (~4–5.5 mA source collapse), 16–45 µs delay, 3 ms POR blanking, 55–85 nA over-the-rail IB jump, and SLCS137E typos ('56 nA', '±16 V').",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20, 26],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.3, p.20 (Package Option Addendum dated 5-Dec-2026), and p.26 confirmed PRODUCTION DATA (SLCS137E Nov 2000 – Rev. Dec 2025, 43 pp) and Active Production status for TLV3701IDBVR (SOT-23 DBV 5-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, -40 to 125°C, marking 'VBCI'; mini-reels TLV3701IDBVT & TLV3701CDBVT marked Obsolete) in standard JEDEC MO-178 SOT-23-5 (DBV0005A 4214839/K 08/2024: 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, no exposed pad).",
+      "300 DPI PNG Vision on p.4 (Figure 5-1 & TLV3701 Pin Functions) verified TLV3701 DBV North West Top View pinout: 1=OUT, 2=GND(VEE), 3=IN+, 4=IN-, 5=VCC, matching TLV7031DBVR/TLV7011DBVR/TLV3201AIDBVR and permuted relative to LMV331/TLV1701/AS331.",
+      "300 DPI PNG Vision on p.6–7 verified Abs Max (VCC = 17 V, VID = ±20 V, VI = 0..min(VCC+5 V, 20 V) fn. 3, II = ±10 mA, IO = ±10 mA, TJ = 150°C), ESD Ratings (printed '±TBD' in Rev. E), Rec Op (I-suffix 2.7–16 V / ±1.35–±8 V, -40..+125°C; C-suffix 2.5–16 V, 0..+70°C; VICR = -0.1..VCC+5 V), and Sec. 6.4 TLV3701 DBV thermal metrics (RθJA = 193.6 °C/W, RθJC(top) = 102.4 °C/W, RθJB = 54.3 °C/W, ψJT = 16.9 °C/W, ψJB = 53.6 °C/W, RθJC(bot) = —).",
+      "300 DPI PNG Vision on p.8–14 verified EC & Switching specs (VIO = 250/5000 µV @ 25°C, 7000 µV full range; αVIO = 3 µV/°C; VHYS = 1/2.8/5 mV; CMRR = 72/76/88 dB @ 2.7/5/15 V; AVD = 1000 V/mV; IIB = 80/250/1500 pA; IIO = 20/100/1000 pA; ri(d) = 300 MΩ; VOH = VCC-80 mV @ 2 µA & VCC-320/450 mV @ -50 µA; VOL = 8 mV @ 2 µA & 80/200/300 mV @ 50 µA [IOH typo for IOL]; ICC = 560/800/1000 nA [catching p.1 '56nA' typo]; PSRR = 75/100 dB @ 2.7–5 V & 85/105 dB @ 5–15 V; tPLH = 34/16 µs & tPHL = 45/16 µs @ 10/50 mV OD, tr = tf = 0.2 µs, tsu = 3 ms POR [catching stale Table 4-1 56/83 µs]), Fig. 6-5 over-the-rail IB jump to 55–85 nA, Fig. 6-6/6-7 weak ~5.5 mA source / ~7.5 mA sink collapse at 12 V 25°C (~4.0/5.8 mA @ 125°C), Fig. 6-8..6-13 curves, and Sec. 7.2–7.4 POR/fail-safe behavior (catching Sec. 7.3.1 '±16V' typo)."
+    ]
+  }
+}

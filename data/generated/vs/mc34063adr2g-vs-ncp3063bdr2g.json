@@ -1,0 +1,195 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "mc34063adr2g-vs-ncp3063bdr2g",
+  "category": "dcdc",
+  "part_a_slug": "mc34063adr2g",
+  "part_b_slug": "ncp3063bdr2g",
+  "part_a_opn": "MC34063ADR2G",
+  "part_b_opn": "NCP3063BDR2G",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "SWC",
+      "part_a_role": "SW",
+      "part_b_name": "SWC",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SWC / SW)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "SWE",
+      "part_a_role": "SW",
+      "part_b_name": "SWE",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SWE / SW)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "CT",
+      "part_a_role": "OTHER",
+      "part_b_name": "TCAP",
+      "part_b_role": "OTHER",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on specialized pin 3: MC34063ADR2G assigns CT (OTHER) whereas NCP3063BDR2G assigns TCAP (OTHER) — incompatible auxiliary functions require PCB modification."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "COMP (FB)",
+      "part_a_role": "FB",
+      "part_b_name": "COMP (FB)",
+      "part_b_role": "FB",
+      "status": "MATCH",
+      "note": "Identical pin assignment (COMP (FB) / FB)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "VCC",
+      "part_a_role": "VIN",
+      "part_b_name": "VCC",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VCC / VIN)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "IPK",
+      "part_a_role": "OTHER",
+      "part_b_name": "IPK",
+      "part_b_role": "OTHER",
+      "status": "MATCH",
+      "note": "Matching specialized pin (IPK / IPK, role OTHER); verify pin electrical threshold in both datasheets."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "DRC",
+      "part_a_role": "OTHER",
+      "part_b_name": "N.C.",
+      "part_b_role": "NC",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 8: MC34063ADR2G assigns DRC (OTHER) whereas NCP3063BDR2G assigns N.C. (NC) — direct drop-in risks rail short or IC destruction."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck-boost (Non-Sync Diode)",
+      "part_b_value": "buck-boost (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOIC-8 (SOIC-8 (D Suffix, Case 751-07), EP: None, p.2)",
+      "part_b_value": "SOIC-8 (SOIC-8 (D Suffix, Case 751-07), EP: None, p.2)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "3 to 40 V (p.1)",
+      "part_b_value": "5 to 40 V (p.4)",
+      "winner": "A",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "40 V (p.2)",
+      "part_b_value": "40 V (p.3)",
+      "winner": "TIE",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "1.25 to 38 V (p.11/p.2) (Adj)",
+      "part_b_value": "1.25 to 38 V (p.9/p.3) (Adj)",
+      "winner": "TIE",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "1500 mA (p.2) [Isw limit]",
+      "part_b_value": "1500 mA (p.3) [Isw limit]",
+      "winner": "TIE",
+      "note": "For boost/switch-limited converters, usable Iout ≈ Isw × (Vin / Vout) × η minus half ripple ΔIL/2."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "3150 µA (p.4)",
+      "part_b_value": "3700 µA (p.6)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "33 kHz (p.3)",
+      "part_b_value": "150 kHz (p.4)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "87.7 % (p.5)",
+      "part_b_value": "89 % (p.11)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "220 µH (p.7)",
+      "part_b_value": "47 µH (p.10)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1.25 V (p.3)",
+      "part_b_value": "1.25 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "160 °C/W (p.2) · 150 °C",
+      "part_b_value": "180 °C/W (p.3) · 150 °C",
+      "winner": "A",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 3 (OTHER vs OTHER), Pin 8 (OTHER vs NC). Soldering NCP3063BDR2G onto a MC34063ADR2G footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 78% (MC34063ADR2G: 33 kHz p.3 vs NCP3063BDR2G: 150 kHz p.4); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (MC34063ADR2G: 220 µH p.7 vs NCP3063BDR2G: 47 µH p.10); check inductor Isat against peak switch current limit.",
+    "HIGH MINIMUM SUPPLY FLOOR: NCP3063BDR2G requires Vin,min >= 5 V (p.4) vs 3 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (MC34063ADR2G: 0..70 °C Commercial (0°C to +70°C TA; +150°C TJ Max) vs NCP3063BDR2G: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); MC34063ADR2G cold limit only 0 °C, MC34063ADR2G hot limit only 70 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "MC34063ADR2G (onsemi, SOIC-8) and NCP3063BDR2G (onsemi, SOIC-8) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 3 (OTHER vs OTHER), Pin 8 (OTHER vs NC). Specific pin conflicts: Pin 3 (OTHER vs OTHER), Pin 8 (OTHER vs NC). Power-stage deltas: buck-boost (non-sync) vs buck-boost (non-sync), switching frequency 33 kHz (p.3) vs 150 kHz (p.4) (4.5x ratio), typical inductor 220 µH (p.7) vs 47 µH (p.10), feedback Vref 1.25 V (p.3) vs 1.25 V (p.4), and package θJA 160 vs 180 °C/W. Primary bench gotchas to watch: MC34063ADR2G \"Commercial Temp Grade ONLY (0°C to +70°C TA) — Use MC33063A (-40..+85°C) or NCV33063A (-40..+125°C) for Industrial\" (p.2) and NCP3063BDR2G \"NOT a Drop-In for MC34063A PCBs: Pin 8 Is N.C. (No DRC), VIPK Drops 33% (200 vs 300 mV) & CT Currents Are ~7.5x Higher\" (p.2). BOM decision: Choose MC34063ADR2G when matching your existing onsemi SOIC-8 (SOIC-8 (D Suffix, Case 751-07)) qualification and 0..70 °C grade; choose NCP3063BDR2G when matching your existing onsemi SOIC-8 (SOIC-8 (D Suffix, Case 751-07)) qualification and -40..125 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.2 vs TOP_VIEW p.2) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-09"
+}

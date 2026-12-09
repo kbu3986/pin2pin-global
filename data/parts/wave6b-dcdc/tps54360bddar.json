@@ -1,0 +1,254 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS54360BDDAR",
+  "slug": "tps54360bddar",
+  "family": "TPS54360B",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 150,
+    "grade_label": "Extended Industrial (-40°C to +150°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps54360b.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS54360B",
+    "source_domain": "www.ti.com",
+    "revision": "SNVSB93 (December 2018)",
+    "verified_at": "2026-12-09",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 48
+  },
+  "package": {
+    "code": "SOIC-8E",
+    "mfg_package_code": "DDA (8-Pin HSOIC PowerPAD)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed PowerPAD (Pin 9, 2.8–3.4 x 2.11–2.71 mm, DDA0008B JEDEC MS-012, 1.7 mm max height, p.45) MUST be electrically connected to Pin 7 (GND) and soldered to PCB ground plane with thermal vias for proper operation (p.3, p.36)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 42.0,
+      "page": 4,
+      "condition": "8-pin DDA (HSOIC PowerPAD) JEDEC junction-to-ambient thermal resistance RθJA = 42 °C/W (RθJB = 23.4 °C/W, ψJT = 5.9 °C/W, ψJB = 23.4 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 3.6,
+      "page": 4,
+      "condition": "RθJC(bot) through exposed PowerPAD = 3.6 °C/W (RθJC(top) = 45.8 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum and recommended operating junction temperature -40°C to +150°C (Sec. 6.1 & Sec. 6.3 p.4; thermal shutdown 176°C typ / 12°C hysteresis -> 164°C reset, p.5 & p.18)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "BOOT",
+        "role": "BOOT",
+        "description": "Bootstrap gate-drive pin for internal HS N-MOSFET; connect 0.1 uF (>= 10 V X5R/X7R) ceramic cap to SW (BOOT 73 V / BOOT-SW 8 V abs max; recharge FET disabled >= 24 V VOUT, p.3–4, p.12, p.27)."
+      },
+      {
+        "pin": 2,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Wide input supply voltage (4.5 V to 60 V operating, 65 V abs max); bypass closely to GND with >= 3 uF effective X5R/X7R ceramic cap (e.g., 2 x 2.2 uF 100 V, p.3–5, p.22, p.26)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable / UVLO (1.2 V typ, -1.2 uA / -3.4 uA hyst pull-up; float to enable; STRICT 8.4 V ABS MAX — NEVER tie to 12–60 V VIN; add Zener clamp on wide-VIN UVLO dividers, p.3–5, p.13–14)."
+      },
+      {
+        "pin": 4,
+        "name": "RT/CLK",
+        "role": "SYNC",
+        "description": "Timing resistor to GND (100–2500 kHz; 200 kΩ = 500 kHz; 0.5 V bias) or external clock sync (160–2300 kHz, 10 pF AC coupled; 3.6 V abs max; keep trace short & noise-free, p.3–5, p.14, p.16, p.36)."
+      },
+      {
+        "pin": 5,
+        "name": "FB",
+        "role": "FB",
+        "description": "Inverting input of gm error amplifier (VREF = 0.800 V ±1%, IFB = 50 nA typ; 3 V abs max; OVP 109%/106%; keep RLS < 800 kΩ for > 1 uA divider current, p.3–5, p.13, p.18, p.28)."
+      },
+      {
+        "pin": 6,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "Error amplifier output (gm = 350 uS normal / 77 uS SS) and PWM comparator input; connect external Type-2A/2B/1 RC frequency compensation network to GND (3 V abs max, p.3–5, p.20, p.22)."
+      },
+      {
+        "pin": 7,
+        "name": "GND",
+        "role": "GND",
+        "description": "Analog and power ground return; MUST be tied directly to exposed PowerPAD (Pin 9) and PCB ground plane (p.3, p.36)."
+      },
+      {
+        "pin": 8,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switching node and source of internal 92 mΩ HS N-MOSFET (-0.6 V to 65 V DC, -2 V 10-ns transient abs max); route tightly to external >= 60 V Schottky catch diode cathode and inductor (p.3–4, p.26, p.36)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 65.0,
+      "page": 4,
+      "condition": "VIN (-0.3 to 65 V) and SW (-0.6 to 65 V DC, -2 to 65 V 10-ns transient) abs max; BOOT = 73 V; BOOT-SW = 8 V; STRICT EN = 8.4 V; RT/CLK = 3.6 V; FB & COMP = 3 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.5,
+      "page": 5,
+      "condition": "Minimum operating VIN = 4.5 V (internal UVLO rising 4.1 V min / 4.3 V typ / 4.48 V max, 325 mV typ hysteresis -> ~3.975 V falling, p.5 & Fig. 20 p.9; maintain VIN >= VO + VDO per Eq. 1 p.12)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 60.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage = 60 V",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 4,
+      "condition": "Adjustable down to 0.8 V VREF (Sec. 6.3 p.4); constrained at high VIN by 135 ns typ tON(min) and /8 short-circuit foldback (Eq. 9–10 p.15: e.g., 60 V -> 5 V caps fSW <= 710 kHz, 60 V -> 3.3 V caps fSW <= ~488 kHz)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 58.8,
+      "page": 4,
+      "condition": "Recommended operating VO up to 58.8 V (Sec. 6.3 p.4); CAUTION: Sec. 7.3.4 (p.12) disables the integrated BOOT recharge FET at VOUT >= 24 V (re-enables at 21.5 V), disabling ~100% duty light-load dropout above 24 V",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 5,
+      "condition": "0.800 V typ (0.792 V to 0.808 V, ±1.0% over full TJ = -40°C to +150°C and VIN = 4.5–60 V; IFB = 50 nA typ)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3500,
+      "page": 4,
+      "condition": "3.5 A continuous output current via 92 mΩ typ / 190 mΩ max HS NFET @ 12 V / BOOT-SW = 6 V (rises to ~160–200 mΩ at 150°C, Fig. 1 p.6); open-loop current limit 4.5 A min / 5.5 A typ / 6.8 A max over all VIN & TJ (p.5) plus 60 ns delay overshoot (p.6 & p.15)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions & Section 6.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 146,
+      "page": 5,
+      "condition": "146 uA typ / 175 uA max operating non-switching VIN supply current at FB = 0.9 V, TA = 25°C (Sec. 8.2.2.12 p.29 notes 270 uA total no-load input current in 12 V->5 V Eco-mode; shutdown 2.25 uA typ / 4.5 uA max at EN = 0 V, 25°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 500,
+      "page": 5,
+      "condition": "500 kHz typ (450–550 kHz) at RT = 200 kΩ; resistor-programmable 100–2500 kHz (RT = 101756 * fSW^-1.008, p.14), external CLK sync 160–2300 kHz (p.5); Fig. 32 5 V example uses 600 kHz (162 kΩ) and Fig. 45 3.3 V uses 300 kHz",
+      "table_ref": "Section 6.5 Electrical Characteristics (RT/CLK)"
+    },
+    "efficiency_peak_pct": {
+      "value": 94.0,
+      "page": 32,
+      "condition": "Peak ~94.0% at VIN = 8 V, VOUT = 5 V, fSW = 600 kHz, IO = 0.7–1.0 A in Fig. 43 p.32 (~92.0% @ 12 V, ~88.5% @ 24 V, ~85.5% @ 36 V, ~82.5% @ 48 V, ~79.5% @ 60 V; 3.3 V @ 300 kHz Fig. 45 p.33 peaks ~89.5% @ 8 V / ~87.0% @ 12 V / ~76.0% @ 60 V)",
+      "table_ref": "Figure 43 Efficiency vs Load Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 8.2,
+      "page": 22,
+      "condition": "8.2 uH (WE 7447797820, Isat = 5.8 A / Irms = 5.05 A; Lmin = 7.3 uH) in primary 8.5–60 V -> 5 V / 3.5 A / 600 kHz schematic (Fig. 32 p.22 & Sec. 8.2.2.3 p.24; ripple must exceed 150 mA for stable current-mode PWM; Isat >= 5.5 A recommended)",
+      "table_ref": "Figure 32 & Section 8.2.2.3 Output Inductor Selection"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 29.2,
+      "page": 25,
+      "condition": "29.2 uF derated minimum for 4% transient load step in 5 V / 3.5 A / 600 kHz design (Eq. 32 p.25; ripple floor 7.8 uF Eq. 34, unload overshoot floor 24.6 uF Eq. 33); Fig. 32 implements 2 x 47 uF / 10 V ceramic (58.3 uF derated, 5 mΩ ESR)",
+      "table_ref": "Section 8.2.2.4 Output Capacitor (Eq. 32)"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 8.4,
+      "page": 4,
+      "condition": "EN to GND abs max is STRICTLY -0.3 V to 8.4 V (NEVER tie EN to 12–60 V VIN! Add Zener clamp per Fig. 22 p.14 on low-UVLO 60 V dividers; float to enable via -1.2 uA pull-up)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict 8.4 V EN Abs Max — Even TI's Fig. 32 Divider Violates 8.4 V at 60 V VIN & Prints '84.5' Without 'k'!",
+      "severity": "CRITICAL",
+      "detail": "Despite 60 V operating / 65 V abs max VIN, Pin 3 (EN) is strictly capped at 8.4 V abs max (p.4; float-to-enable via -1.2 uA pull-up, never tie to 12–60 V VIN). Two traps in TI's own Figure 32 (p.22): (1) R2 prints '84.5' (missing 'k' for 84.5 kΩ, p.27); (2) even with 523 kΩ / 84.5 kΩ and NO Zener drawn on Fig. 32, at VIN = 60 V, VEN reaches 60*(84.5/607.5) + 4.6 uA*(523k||84.5k) = 8.68 V (> 8.4 V abs max, 9.38 V at 65 V)! Always add the Fig. 22 (p.14) Zener clamp (e.g., 5.1–6.8 V) on wide-VIN low-UVLO dividers.",
+      "page": 22
+    },
+    {
+      "title": "Non-Synchronous Catch Diode Dissipates 2.58 W at 60 V -> 5 V & Narrow -0.6 V DC / -2 V SW Negative Limit",
+      "severity": "CRITICAL",
+      "detail": "TPS54360B is non-synchronous and requires an external >= 60 V Schottky catch diode (p.26). At 60 V -> 5 V / 3.5 A / 600 kHz, Equation 37 (p.26) calculates 2.58 W total loss in the B560C-13-F diode (2.25 W conduction + 0.33 W capacitive switching from Cj = 300 pF) — over 4x the IC's 0.616 W loss at 12 V (p.30) and enough to overheat an SMC package without heavy copper or a larger DPAK/lower-fSW design! Also minimize SW loop inductance: SW abs max is only -0.6 V DC / -2 V (10-ns transient) (p.4).",
+      "page": 26
+    },
+    {
+      "title": "135 ns Typ tON(min), 60 ns Current-Limit Delay Overshoot & Short-Circuit Foldback Cap Max fSW Far Below 2.5 MHz",
+      "severity": "CRITICAL",
+      "detail": "Although RT/CLK programs 100–2500 kHz, tON(min) = 135 ns typ (no MAX spec, p.6) and /8 digital foldback strictly bound fSW at high VIN (Eq. 9–10, p.15 & p.23): 60 V -> 5 V caps fSW <= 710 kHz (60 V -> 3.3 V caps <= ~488 kHz) or pulse-skipping / short-circuit runaway occurs. Moreover, 60 ns current-limit delay (p.6, Fig. 23 p.15) adds ΔCLPeak = (VIN/L)*60 ns above the 6.8 A max open-loop limit (+0.44 A @ 60 V / 8.2 uH; +1.09 A @ 3.3 uH) — size inductor Isat well above 5.5–7.5 A and ensure ripple > 150 mA (p.24).",
+      "page": 15
+    },
+    {
+      "title": "DDA Pinout Requires External COMP (Pin 6) & Conflicts With LMR16030P (PG), LMR14030S (SS) & TPS54332 (Pin 4 SS)",
+      "severity": "CRITICAL",
+      "detail": "TPS54360BDDAR's 8-pin DDA PowerPAD pinout (1=BOOT, 2=VIN, 3=EN, 4=RT/CLK, 5=FB, 6=COMP, 7=GND, 8=SW, Pin 9 PowerPAD=GND, p.3) is NOT drop-in with LMR16030PDDAR (Pin 6=PGOOD, 65 V EN, 0.75 V FB), LMR14030SDDAR (Pin 6=SS, 42 V EN), AP64350SP-13 (synchronous, 40 V), or TPS54332DDAR (Pin 4=SS, 28 V). External Type-2A/2B/1 RC compensation on Pin 6 (3 V abs max) and an RT resistor on Pin 4 (3.6 V abs max, noise-sensitive, p.36) are mandatory; PowerPAD MUST tie to Pin 7 GND.",
+      "page": 3
+    },
+    {
+      "title": "BOOT Recharge FET Disables at VOUT >= 24 V (No Light-Load 100% Duty Above 24 V) & Soft-Start Scales With 1/fSW",
+      "severity": "WARNING",
+      "detail": "Section 7.3.4 (p.12) reveals the integrated low-side BOOT recharge MOSFET is disabled at VOUT >= 24 V (re-enables at 21.5 V) to cut high-voltage losses, eliminating light-load ~100% duty low-dropout operation for > 24 V outputs. Internal digital soft-start takes a fixed 1024 switching cycles (Eq. 6 p.14, Fig. 21 p.9): tSS stretches to 10.24 ms at 100 kHz (2.1 ms @ 500 kHz) and shrinks to 0.42 ms at 2.5 MHz (inrush risk with large COUT). Also note HS RDS(on) climbs from 92 mΩ to ~160–200 mΩ at 150 °C (Fig. 1 p.6).",
+      "page": 12
+    },
+    {
+      "title": "Marking Is '54360C' (Not '54360B'), MSL-2 Rating & Verified SNVSB93 Errata (Swapped Eq. 9/10 Text, Fig. 11 Legend)",
+      "severity": "INFO",
+      "detail": "Package Option Addendum (10-Nov-2025, p.39) confirms Active Production OPN TPS54360BDDAR carries top marking '54360C' (avoid false counterfeit rejects!) and MSL-2 (260°C, 1 yr floor life). Verified SNVSB93 errata: (1) Sec. 7.3.10 p.15 swaps text references for Eq. (9) fSW(maxskip) and Eq. (10) fSW(shift) (p.23 cites them correctly) and prints 'TPS543060B'; (2) Fig. 11 p.8 legend says 'Threshold+50mV' while plotting -1.2 uA (actually Threshold-50mV); (3) Sec. 6.2 p.4 prints 'Charged device model (HBM)'.",
+      "page": 39
+    }
+  ],
+  "typical_use_cases": [
+    "12 V, 24 V, and 48 V industrial, PLC, telecom, and PoE distributed bus step-down converters (4.5–60 V input, 65 V transient) delivering up to 3.5 A continuous",
+    "Noise-sensitive instrumentation and multi-rail systems needing external clock sync (160–2300 kHz PLL via RT/CLK) and ±1% 0.8 V reference over -40..+150°C",
+    "Compact 8-pin PowerPAD (42 °C/W) positive buck, inverting buck-boost, or coupled-inductor split-rail supplies with Eco-mode (146 uA non-switching IQ)"
+  ],
+  "engineering_summary": "The Texas Instruments TPS54360BDDAR is an Active, 4.5–60 V (65 V abs max), 3.5 A non-synchronous current-mode buck converter in 8-pin DDA HSOIC PowerPAD (SOIC-8E; RθJA = 42 °C/W, RθJC(bot) = 3.6 °C/W, MSL-2, marking '54360C') integrating a 92 mΩ HS NFET, 0.800 V ±1% VREF, 100–2500 kHz RT/CLK sync oscillator, 1024-cycle internal soft-start, 146 uA IQ, and Eco-mode (~94% peak @ 8 V->5 V, ~79.5% @ 60 V->5 V). Critical traps: STRICT 8.4 V EN abs max (even TI's Fig. 32 divider hits 8.68 V @ 60 V without a Zener and omits 'k' on 84.5 kΩ), 2.58 W catch-diode loss at 60 V->5 V, 135 ns tON(min) & 60 ns CL overshoot, external COMP (Pin 6) conflict vs LMR16030P, and BOOT recharge disable >= 24 V.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 14, 15, 22, 23, 26, 28, 32, 33, 36, 39, 40, 45],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 & p.39–40 confirmed Active PRODUCTION DATA (SNVSB93, December 2018, 48 pp; Package Option Addendum 10-Nov-2025), exact Active Production OPN TPS54360BDDAR (SO PowerPAD DDA 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU | NIPDAUAG, Level-2-260C-1 YEAR, -40..150°C, part marking '54360C'), Automotive Q100 sibling TPS54360B-Q1, and non-synchronous Simplified Schematic.",
+      "300 DPI PNG Vision on p.3, p.36 & p.45 confirmed DDA 8-Pin HSOIC Top View pinout (1=BOOT, 2=VIN, 3=EN, 4=RT/CLK, 5=FB, 6=COMP, 7=GND, 8=SW; PowerPAD Pin 9 MUST tie electrically to Pin 7 GND), Fig. 52 PCB Layout Example with 6 thermal vias under PowerPAD, and DDA0008B Package Outline (4214849/B 09/2025, 4.8–5.0 x 3.8–4.0 mm body, 5.8–6.2 mm span, 1.27 mm pitch, 1.7 mm MAX height, JEDEC MS-012, 2.8–3.4 x 2.11–2.71 mm EP).",
+      "300 DPI PNG Vision on p.4–9 confirmed Abs Max (VIN=65 V, STRICT EN=8.4 V, BOOT=73 V, BOOT-SW=8 V, SW=-0.6..65 V DC / -2 V 10-ns, FB/COMP=3 V, RT/CLK=3.6 V, TJ=-40..150°C; ESD HBM ±2000 V / CDM ±500 V with '(HBM)' typo), Rec Op (VIN VO+VDO..60 V, VO 0.8–58.8 V, IO 0–3.5 A, TJ -40..150°C), Thermal Info (RθJA 42 °C/W, RθJC(bot) 3.6 °C/W, RθJC(top) 45.8 °C/W, RθJB 23.4 °C/W, ψJT 5.9 °C/W), EC & Timing tables (UVLO 4.1/4.3/4.48 V, hyst 325 mV, ISD 2.25/4.5 uA, IQ 146/175 uA, VEN 1.1/1.2/1.3 V, IEN -1.2 / -4.6 uA, IHYS -3.4 uA, VREF 0.792–0.808 V ±1%, RDS(on) 92/190 mΩ rising to ~160–200 mΩ @ 150°C Fig. 1, ILIM 4.5/5.5/6.8 A, TSD 176/12°C, RT 100–2500 kHz / 500 kHz @ 200 kΩ, CLK 160–2300 kHz, tSS 2.1 ms @ 500 kHz / 0.42 ms @ 2.5 MHz, tON(min) 135 ns typ, tCLdelay 60 ns typ), and Figs. 1–21 (including Fig. 11 legend typo).",
+      "300 DPI PNG Vision on p.12, p.14–15, p.22–23, p.26, p.28 & p.32–33 confirmed Sec. 7.3.4 BOOT recharge FET disable >= 24 V VOUT (re-enable 21.5 V), Fig. 22 optional EN Zener clamp & Eq. 4–8, Sec. 7.3.10 Fig. 23 60 ns CL delay overshoot and swapped Eq. 9/10 text refs, Fig. 32 5 V/3.5 A/600 kHz ref circuit (8.2 uH, 2x47 uF, B560C, 162k RT, 523k/84.5[k] UVLO violating 8.4 V EN abs max at 60 V without Zener, Type-2A COMP 13k/6800pF/39pF), Eq. 37 2.58 W B560C catch-diode dissipation, >= 3 uF effective CIN, Eq. 43 min VIN 5.56 V, and Fig. 43–49 efficiency (~94% peak @ 8 V->5 V, ~92% @ 12 V, ~79.5% @ 60 V; 3.3 V @ 300 kHz ~89.5% @ 8 V / ~76% @ 60 V), Bode plot, and load/line regulation."
+    ]
+  }
+}

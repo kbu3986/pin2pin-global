@@ -4,7 +4,7 @@
   "target_slug": "tlv75801pdbvr",
   "target_opn": "TLV75801PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV75801PDBVR (Texas Instruments, SOT-23-5, adj-ldo): evaluated 55 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV75801PDBVR (Texas Instruments, SOT-23-5, adj-ldo): evaluated 58 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap2112k-3-3trg1",
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 0.55 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }

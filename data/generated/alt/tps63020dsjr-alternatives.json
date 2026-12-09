@@ -4,7 +4,7 @@
   "target_slug": "tps63020dsjr",
   "target_opn": "TPS63020DSJR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS63020DSJR (Texas Instruments, VSON-14, buck-boost): evaluated 44 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS63020DSJR (Texas Instruments, VSON-14, buck-boost): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps63001drcr",
@@ -19,6 +19,20 @@
       "key_advantage": "Texas Instruments multi-source option in VSON-10",
       "key_tradeoff": "Not drop-in: fixed vs adjustable output feedback footprint mismatch (R1/R2 divider); Higher Iq (41 µA vs 25 µA)",
       "vs_slug": "tps63001drcr-vs-tps63020dsjr"
+    },
+    {
+      "alt_slug": "mc34063adr2g",
+      "alt_opn": "MC34063ADR2G",
+      "manufacturer": "onsemi",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Wider Vin,max (40 V vs 5.5 V)",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (3150 µA vs 25 µA)",
+      "vs_slug": null
     },
     {
       "alt_slug": "ncp3063bdr2g",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "lm2596dsadjr4g",
-      "alt_opn": "LM2596DSADJR4G",
-      "manufacturer": "onsemi",
-      "package_code": "TO-263-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 28,
-      "key_advantage": "Wider Vin,max (40 V vs 5.5 V)",
-      "key_tradeoff": "Not drop-in: DC-DC topology mismatch (buck-boost vs buck); Higher Iq (5000 µA vs 25 µA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps61023drlr",
       "alt_opn": "TPS61023DRLR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.5 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }

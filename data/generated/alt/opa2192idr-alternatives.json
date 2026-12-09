@@ -4,7 +4,7 @@
   "target_slug": "opa2192idr",
   "target_opn": "OPA2192IDR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for OPA2192IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 42 same-category OPNs and shortlisted the top 8 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for OPA2192IDR (Texas Instruments, SOIC-8, opamp-dual): evaluated 44 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "opa2197idr",
@@ -77,6 +77,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "opa2171aidr",
+      "alt_opn": "OPA2171AIDR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOIC-8",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 74,
+      "key_advantage": "Lower Iq/ch (475 µA vs 1000 µA)",
+      "key_tradeoff": "Wider Vos (1.8 mV vs 0.025 mV)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "opa2188aidr",
       "alt_opn": "OPA2188AIDR",
       "manufacturer": "Texas Instruments",
@@ -125,5 +139,5 @@
     "Verify input common-mode headroom (RR-In), output swing (RR-Out), and Vos (0.025 mV max) against signal chain budget.",
     "Check closed-loop bandwidth (GBWP / Acl), full-power slew rate (SR / 2π·Vpeak), and capacitive-load phase margin on the bench."
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }

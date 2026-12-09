@@ -1,0 +1,187 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap62300wu-7-vs-tlv62569dbvr",
+  "category": "dcdc",
+  "part_a_slug": "ap62300wu-7",
+  "part_b_slug": "tlv62569dbvr",
+  "part_a_opn": "AP62300WU-7",
+  "part_b_opn": "TLV62569DBVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: AP62300WU-7 assigns GND (GND) whereas TLV62569DBVR assigns EN (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: AP62300WU-7 assigns SW (SW) whereas TLV62569DBVR assigns GND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: AP62300WU-7 assigns VIN (VIN) whereas TLV62569DBVR assigns SW (SW) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: AP62300WU-7 assigns FB (FB) whereas TLV62569DBVR assigns VIN (VIN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: AP62300WU-7 assigns EN (EN) whereas TLV62569DBVR assigns FB (FB) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "BST",
+      "part_a_role": "BOOT",
+      "part_b_name": "— (No Pin)",
+      "part_b_role": "NONE",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (6-pin TSOT-23-6 vs 5-pin SOT-23-5)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Synchronous)",
+      "part_b_value": "buck (Synchronous)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TSOT-23-6 (TSOT26 (WU), EP: None, p.1)",
+      "part_b_value": "SOT-23-5 (DBV (SOT-23, 5-Pin), EP: None, p.3)",
+      "winner": "CONTEXT",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.2 to 18 V (p.4)",
+      "part_b_value": "2.5 to 5.5 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "20 V (p.4)",
+      "part_b_value": "6 V (p.3)",
+      "winner": "A",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "0.8 to 7 V (p.4) (Adj)",
+      "part_b_value": "0.6 to 5.5 V (p.4) (Adj)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "3000 mA (p.1) [Iout max]",
+      "part_b_value": "2000 mA (p.4) [Iout max]",
+      "winner": "A",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "155 µA (p.5)",
+      "part_b_value": "35 µA (p.4)",
+      "winner": "B",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "750 kHz (p.5)",
+      "part_b_value": "1500 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "94 % (p.2)",
+      "part_b_value": "95.5 % (p.11)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "3.3 µH (p.17)",
+      "part_b_value": "2.2 µH (p.9)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "0.8 V (p.5)",
+      "part_b_value": "0.6 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "70 °C/W (p.4) · 125 °C",
+      "part_b_value": "188.2 °C/W (p.4) · 150 °C",
+      "winner": "A",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: AP62300WU-7 uses TSOT-23-6 (6-pin, TSOT26 (WU)) while TLV62569DBVR uses SOT-23-5 (5-pin, DBV (SOT-23, 5-Pin)); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (GND vs EN), Pin 2 (SW vs GND), Pin 3 (VIN vs SW), Pin 4 (FB vs VIN), Pin 5 (EN vs FB), Pin 6 (BOOT vs NONE). Soldering TLV62569DBVR onto a AP62300WU-7 footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CRITICAL SWITCH-VOLTAGE OVERSTRESS RISK: TLV62569DBVR is rated up to only 5.5 V output (p.4) vs AP62300WU-7 up to 7 V (p.4); exceeding the internal switch BVdss ceiling destroys the SW MOSFET.",
+    "HIGH MINIMUM OUTPUT VOLTAGE FLOOR: AP62300WU-7 cannot regulate below 0.8 V (p.4) vs TLV62569DBVR down to 0.6 V (p.4); verify your target rail sits above the higher Vout,min floor.",
+    "HIGH VREF MISMATCH: Feedback reference differs (AP62300WU-7: 0.8 V p.5 vs TLV62569DBVR: 0.6 V p.4); dropping in without recalculating R1/R2 will output the wrong voltage rail.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 50% (AP62300WU-7: 750 kHz p.5 vs TLV62569DBVR: 1500 kHz p.5); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (AP62300WU-7: 3.3 µH p.17 vs TLV62569DBVR: 2.2 µH p.9); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (AP62300WU-7: 18 V p.4 vs TLV62569DBVR: 5.5 V p.4); verify line transients stay below Vin,abs,max.",
+    "CAUTION CURRENT RATING BASIS: AP62300WU-7 specifies 3000 mA (continuous Iout, p.1) vs TLV62569DBVR 2000 mA (continuous Iout, p.4). Verify continuous load current and peak inductor saturation margin (Isat >= Iout + ΔIL/2).",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TLV62569DBVR has a lower Vin,abs,max rating (6 V, p.3) than AP62300WU-7 (20 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 169% higher on TLV62569DBVR (AP62300WU-7: 70 °C/W p.4 vs TLV62569DBVR: 188.2 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: AP62300WU-7 requires Vin,min >= 4.2 V (p.4) vs 2.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP62300WU-7: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C TJ) vs TLV62569DBVR: -40..125 °C Extended Industrial (-40°C to +125°C TJ)); AP62300WU-7 hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CRITICAL EN FLOATING BEHAVIOR: An unconnected EN pin defaults to 'enable' on AP62300WU-7 but 'forbidden' on TLV62569DBVR; boards relying on internal EN pull resistors will change power-up state.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max below counterpart Vin,max (TLV62569DBVR EN abs max 6 V (p.3) < AP62300WU-7 Vin,max 18 V); EN abs max drops >=15% (TLV62569DBVR: 6 V vs AP62300WU-7: 8 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "AP62300WU-7 (Diodes Incorporated, TSOT-23-6) and TLV62569DBVR (Texas Instruments, SOT-23-5) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (GND vs EN), Pin 2 (SW vs GND), Pin 3 (VIN vs SW), Pin 4 (FB vs VIN), Pin 5 (EN vs FB), Pin 6 (BOOT vs NONE). Specific pin conflicts: Pin 1 (GND vs EN), Pin 2 (SW vs GND), Pin 3 (VIN vs SW), Pin 4 (FB vs VIN). Power-stage deltas: buck (sync) vs buck (sync), switching frequency 750 kHz (p.5) vs 1500 kHz (p.5) (2x ratio), typical inductor 3.3 µH (p.17) vs 2.2 µH (p.9), feedback Vref 0.8 V (p.5) vs 0.6 V (p.4), and package θJA 70 vs 188.2 °C/W. Primary bench gotchas to watch: AP62300WU-7 \"CRITICAL: Pin 5 (EN) Abs Max Is ONLY 8.0 V — Direct 12 V VIN Tie Destroys AP62300WU-7\" (p.4) and TLV62569DBVR \"Padless SOT-23-5 DBV Thermal Wall: RθJA = 188.2 °C/W (77% Worse Than 6-Pin DDC's 106.2 °C/W) Caps 2 A Margin\" (p.4). BOM decision: Choose AP62300WU-7 when bus voltage exceeds 5.5 V (rated to 18 V) or higher load current capacity (3000 mA) is required; choose TLV62569DBVR when light-load battery standby needs 35 µA Iq. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-09"
+}

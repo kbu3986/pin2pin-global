@@ -195,6 +195,24 @@
         "Uncovered severe pinout, EN & thermal traps: TLV7031DBVR three incompatible DBV pinouts in one datasheet (Standard vs 'S' vs reversed-supply 'L'), 1.6 V min (not headline 1.2 V) & 335 nA single IQ (not 315 nA); AP7375-33W5-7 same-package SOT25 'WR' reversed-pinout sibling, omitted 300 mA dropout (~1.08–1.72 V vs 350 mV @ 100 mA), 45 V thermal wall (<6.3 mA @ 85 C) & missing ISHDN/IEN specs; AP62250WU-7 strict +6.0 V EN abs max (tighter than AP62200/AP62300's 8 V), ~74% DMAX dropout at 1.3 MHz & 4.5x Eq. 3 EN-cap erratum; TPS61070DDCR VBAT-ratiometric EN (0.8*VBAT blocking 1.8/3.3 V MCUs on Li-Ion), 1.2 V cold-start & ~200 kOhm R2 internal compensation; NCP3063BDR2G non-drop-in MC34063A Pin 8 N.C. / 200 vs 300 mV VIPK / 7.5x CT & 1.63–2.25 V buck VSWCE",
         "Hardened automated regression tests (tests/bom-checker.test.mjs, tests/xref-engine.test.mjs, tests/schema-and-physics.test.mjs) to enforce dynamic manifest parity + 200 C Tj boundary across all 144 parts / 374 VS pairs (41/41 PASS)"
       ]
+    },
+    {
+      "run_id": "2026-12-09-wave6-daily-expansion-wave7-refill",
+      "date": "2026-12-09",
+      "wave": "Wave 6A/6B/6C Daily Autonomous Expansion (8 OPNs) + Wave 7 Backlog Refill (15 OPNs)",
+      "parts_added": 8,
+      "total_parts": 152,
+      "total_vs": 400,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 734,
+      "qa_gates_passed": "8/8",
+      "highlights": [
+        "Crossed 150-part and 400-VS milestones (144 -> 152 parts, 374 -> 400 VS incl. 2 auto-L1 pairs, 692 -> 734 EN pages) with 8 Dual-Path 300 DPI PNG Vision-verified & main-agent cross-audited Active OPNs (0 defects): TPS7B6933DBVR, TLV71333PDBVR, NCP161ASN330T1G (LDO), TPS54360BDDAR, TLV62569DBVR, MC34063ADR2G (DC-DC), OPA2171AIDR, TLV3701IDBVR (Op-Amp/Comparator)",
+        "Enforced AUD-01 zero-fabrication gate on AZV393MTR-G1: official Diodes DS36552 Rev. 1-4 (16 pp) completely omits both RθJA and PD; marked skipped_missing_thermal and substituted Wave 6C Active comparator TLV3701IDBVR",
+        "Uncovered severe pinout, EN, thermal, and errata traps via 300 DPI PNG Vision: TPS7B6933DBVR non-standard always-on SOT-23-5 pinout (1=IN, 2=NC, 3/4=GND, 5=OUT — dead-shorts standard Pin-3 EN nets), 210.4 C/W + 125 C TJ max wall, 200 ms-only 45 V rating & MSL-2; TLV71333PDBVR strict VEN <= VIN+0.3 V & 3.6 V VOUT abs max, Rev F <1 ms UVLO lockup, 250–500 mV cap-free droop & 249 C/W thermal wall; NCP161ASN330T1G Case 527AH 1.45 mm standard SOT-23-5 (not TSOT), 218 C/W thermal wall, 225/305 mV SOT23-5 dropout (vs 150 mV headline) & 68–89x loaded IGND surge; TPS54360BDDAR strict 8.4 V EN abs max violated by TI's own Fig. 32 (8.68 V @ 60 V without Zener + missing 'k' on 84.5 kOhm), 2.58 W B560C catch-diode loss, '54360C' top marking & BOOT recharge disable >= 24 V; TLV62569DBVR no-PG 5-pin DBV with 188.2 C/W thermal wall (vs 106.2 C/W DDC), Table 4 >=22–44 uF COUT floor below 1.8 V & no active discharge; MC34063ADR2G commercial 0..+70 C TA ceiling ONLY, zero internal TSD, 625 mW SOIC-8 cap, Pin 8 DRC / 300 mV Vipk / 7.5x CT mismatch vs NCP3063B & 4 Rev. 27 errata; OPA2171AIDR (V+)-2 V upper VCM cliff (28x VOS jump, 4x lower GBW), 2.7 V vs 4.5 V datasheet contradiction & back-to-back input clamps; TLV3701IDBVR ultra-weak 50 uA EC / ~4–5.5 mA output collapse, 16–45 us delay + 3 ms POR, 55–85 nA over-the-rail IB jump, obsolete IDBVT mini-reel & SLCS137E (Dec 2025) typos ('56 nA', '±16 V', '±TBD' ESD)",
+        "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + verified RθJA + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 7A/7B/7C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), leaving 18 balanced pending OPNs (6 LDO, 6 DC-DC, 6 Op-Amp/Comparator)"
+      ]
     }
   ]
 }

@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS7B6933DBVR",
+  "slug": "tps7b6933dbvr",
+  "family": "TPS7B69",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 105,
+    "grade_label": "Industrial (-40°C to +105°C TA; +125°C TJ max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps7b69.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS7B69",
+    "source_domain": "www.ti.com",
+    "revision": "SLVSDI2 (April 2016)",
+    "verified_at": "2026-12-09",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 22
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 (2.90 x 1.60 mm nom body, 2.6–3.0 mm span, 1.45 mm max height, DBV0005A, JEDEC MO-178, p.1 & p.19) has NO exposed pad (Fig. 22 p.14 pours GND copper across Pins 2, 3 & 4 with vias)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 210.4,
+      "page": 4,
+      "condition": "DBV (SOT-23, 5-pin) JEDEC high-K (JESD 51-7, 2s2p, 2-oz Cu) RθJA = 210.4 °C/W (3.28x higher than DCY 4-pin SOT-223 at 64.2 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 126.1,
+      "page": 4,
+      "condition": "DBV (SOT-23, 5-pin) junction-to-case(top) thermal resistance RθJC(top) = 126.1 °C/W (RθJB = 38.4 °C/W, ψJT = 16 °C/W, ψJB = 37.5 °C/W; no exposed pad)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature TJ = -40°C to +125°C (recommended operating TA = -40°C to +105°C leaves only 20°C rise budget at TA = 105°C; Tstg = -65..+150°C; Tsd = 175°C typ / Thys = 25°C, p.4–5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "High-voltage unregulated input (4 V to 40 V operating, 45 V for 200 ms abs max); bypass closely to GND with > 0.1 uF ceramic cap (add 10 uF electrolytic if remote supply, p.3–4, p.9, p.13)."
+      },
+      {
+        "pin": 2,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection (NON-STANDARD: standard SOT-23-5 LDOs place GND here; Fig. 22 p.14 floods GND copper over Pin 2 for heat spreading, p.3 & p.14)."
+      },
+      {
+        "pin": 3,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin (CRITICAL: NO EN pin exists; standard SOT-23-5 boards driving EN/VIN on Pin 3 will dead-short VIN to GND, p.3 & p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "GND",
+        "role": "GND",
+        "description": "Second ground reference pin; tie Pins 3 and 4 directly to a wide GND plane with thermal vias to mitigate 210.4 °C/W DBV RθJA (p.3–4, p.13–14)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Always-on fixed 3.3 V output (150 mA max, ±3%, 7 V abs max, no active discharge); requires 2.2–100 uF EFFECTIVE capacitance (use >= 4.7 uF nom ceramic) with 0.001–2 Ω ESR (p.1, p.3–5, p.9)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 45,
+      "page": 4,
+      "condition": "Absolute maximum input voltage IN = -0.3 V to 45 V (Footnote 3: withstands 45 V for 200 ms transient ONLY; continuous operating max = 40 V; OUT abs max = -0.3 V to 7 V wrt GND)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.0,
+      "page": 4,
+      "condition": "Recommended operating VIN minimum = 4.0 V (3.3-V fixed at IO = 1 mA, p.5; UVLO rising min 3.65 V, falling max 3 V; CAUTION: ±3% VO spec requires VI = 5 V to 40 V)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 40.0,
+      "page": 4,
+      "condition": "Maximum recommended continuous operating input voltage = 40 V (continuous load current heavily thermally derated on 210.4 °C/W DBV package)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 15,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TPS7B6933DBVR, SOT-23 DBV 5-pin, marking 'ZBFY', 3000/LARGE T&R, RoHS Yes, NIPDAU|SN, Level-2-260C-1 YEAR MSL, -40..105°C, Addendum-Page 1; automotive Q100 version TPS7B69-Q1, p.16)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 3.0,
+      "page": 5,
+      "condition": "±3% max over VI = 5 to 40 V, IO = 1 to 150 mA, TJ = -40°C to +125°C (line reg 10 mV max over 6–40 V @ 10 mA; load reg 20 mV max over 1–150 mA; Fig. 2 p.5 shows VO rising gently ~3.29–3.32 V from -40°C to +105°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 150,
+      "page": 5,
+      "condition": "150 mA rated continuous output current (subject to 210.4 °C/W DBV thermal limit; short-to-GND current limit IOCL = 150 mA min to 500 mA max, no foldback)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 15,
+      "page": 5,
+      "condition": "15 uA typ / 25 uA max at VI = 4 to 40 V, IO = 0.2 mA over TJ = -40..+125°C (Fig. 6 p.6 flat across 4–40 V; CAUTION: Fig. 5 p.6 shows IQ rising linearly with load to ~113 uA @ 150 mA / 25°C and ~138 uA @ 150 mA / 105°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 450,
+      "page": 6,
+      "condition": "~450 mV typ at IO = 100 mA, TA = 25°C (Fig. 7 p.6 & p.1 Features; CAUTION: Table 6.5 p.5 specifies MAX ONLY for 3.3 V — 799 mV max @ 50 mA and 800 mV max @ 100 mA, with 220/400 mV @ 50 mA & 450/800 mV @ 100 mA listed under 5 V; Fig. 7 p.6 climbs to ~680 mV @ 150 mA / 25°C and ~1010 mV @ 150 mA / 105°C)",
+      "table_ref": "Section 6.6 Typical Characteristics (Figure 7) & Section 6.5"
+    },
+    "psrr_db": {
+      "value": 60,
+      "page": 5,
+      "condition": "60 dB typ at f = 100 Hz, IO = 10 mA, Vrip = 0.5 Vpp, CO = 2.2 uF (Footnote 1: characterized, not production-tested; Fig. 8 p.6 @ 100 mA shows ~65 dB @ 100 Hz, ~68 dB @ 1 kHz, dipping to ~42 dB @ 200 kHz; Fig. 9 p.7 @ 10 mA shows ~75 dB @ 100 Hz & ~70 dB @ 1 kHz)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 2.2,
+      "page": 4,
+      "condition": "2.2 uF EFFECTIVE minimum output capacitance (Footnote 1, Sec. 6.3 p.4 & Sec. 7.3.3 p.9); size nominal X5R/X7R ceramic >= 4.7 uF (as in p.1 & Fig. 19 p.11) to maintain >= 2.2 uF effective after DC-bias, tolerance & temperature derating",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": {
+      "value": 0.001,
+      "page": 4,
+      "condition": "0.001 Ω (1 mΩ) minimum COUT ESR at f = 10 kHz (Footnote 2, Sec. 6.3 p.4 & Fig. 10 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_max_ohm": {
+      "value": 2.0,
+      "page": 4,
+      "condition": "2 Ω maximum COUT ESR at f = 10 kHz across 2.2–100 uF effective stable region (Footnote 2, Sec. 6.3 p.4 & Fig. 10 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": {
+      "value": 100,
+      "page": 4,
+      "condition": "100 uF EFFECTIVE maximum output capacitance for loop stability (Footnote 1, Sec. 6.3 p.4 & Fig. 10 p.7)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "Non-Standard Always-On SOT-23-5 Pinout (No EN Pin; Pin 2=NC, Pins 3–4=GND) Shorts Standard EN Nets",
+      "severity": "CRITICAL",
+      "detail": "Unlike standard 5-pin SOT-23 LDOs (1=IN, 2=GND, 3=EN, 4=NC/BP/FB, 5=OUT), TPS7B6933DBVR has NO enable pin and assigns 1=IN, 2=NC, 3=GND, 4=GND, 5=OUT (p.3 & Fig. 22 p.14). Dropping TPS7B6933DBVR onto a standard SOT-23-5 footprint leaves GND floating on Pin 2 and dead-shorts Pin 3 (often tied directly to VIN for always-on EN) straight to GND. Always verify symbol and layout against Section 5 (p.3) and Figure 22 (p.14).",
+      "page": 3
+    },
+    {
+      "title": "Severe 210.4 °C/W DBV Thermal Wall & 125 °C TJ Abs Max (Only 20 °C Margin at 105 °C Ambient)",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 (p.4) caps TJ abs max strictly at +125 °C (NOT 150 °C) and TA at +105 °C, while DBV SOT-23-5 has RθJA = 210.4 °C/W (3.28x worse than DCY SOT-223's 64.2 °C/W, p.4). Maximum continuous PD is only 475 mW at 25 °C (~55 mA @ 12 V, ~23 mA @ 24 V, ~13 mA @ 40 V), 190 mW at 85 °C (~22 mA @ 12 V, ~9 mA @ 24 V), and just 95 mW at 105 °C (~11 mA @ 12 V, ~2.6 mA @ 40 V). Delivering 150 mA from 14 V dissipates 1.61 W (ΔT = 338 °C) and trips 175 °C TSD instantly.",
+      "page": 4
+    },
+    {
+      "title": "45 V Abs Max Is a 200 ms Transient Only (40 V Continuous Max) & No Reverse-Current Blocking",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 Footnote 3 (p.4) specifies that the 45 V input rating is a 200 ms transient withstand limit only — continuous input must stay <= 40 V (add a TVS clamp on 24 V industrial or automotive load-dump rails). Furthermore, the Functional Block Diagram (Sec. 7.2 p.9) shows an unblocked intrinsic PMOS body diode from OUT to IN with no reverse-current protection and no active output discharge; add an external series or bypass diode if OUT can exceed IN.",
+      "page": 9
+    },
+    {
+      "title": "2.2–100 uF Output Capacitor Limit Is Effective Capacitance (Use >= 4.7 uF Nominal Ceramic)",
+      "severity": "WARNING",
+      "detail": "Section 6.3 Footnote 1 (p.4) and Section 7.3.3 (p.9) stipulate that the 2.2 uF to 100 uF COUT stability window (ESR 1 mΩ to 2 Ω at 10 kHz, Fig. 10 p.7) is EFFECTIVE capacitance, not nominal. A nominal 2.2 uF MLCC in 0603/0402 easily derates below 2.2 uF under 3.3 V DC bias, tolerance, and temperature, risking oscillation — size >= 4.7 uF nominal X5R/X7R (matching Page 1 & Fig. 19 p.11 schematics) and place COUT/CIN on the same PCB side close to pins (Sec. 10.1 p.13).",
+      "page": 4
+    },
+    {
+      "title": "3.3 V Dropout Hits 800 mV Max @ 100 mA (~1.01 V @ 150 mA / 105 °C) & ±3% Accuracy Needs VI >= 5 V",
+      "severity": "WARNING",
+      "detail": "Page 1's 450 mV typical dropout applies to 5 V at 100 mA; Table 6.5 (p.5) specifies MAX ONLY for 3.3 V (799 mV max @ 50 mA and 800 mV max @ 100 mA, bounded by the 4 V VI min floor) and omits a 150 mA EC row. Figure 7 (p.6) reveals dropout climbing to ~680 mV at 150 mA / 25 °C and ~1,010 mV at 150 mA / 105 °C. Likewise, ±3% output accuracy is guaranteed only for VI = 5 V to 40 V and IO = 1 to 150 mA (not down to 4 V or 0 mA), ruling out single-cell Li-ion regulation.",
+      "page": 5
+    },
+    {
+      "title": "Loaded IQ Climbs 9x (~138 uA @ 150 mA / 105 °C), Loose UVLO (3.0–3.65 V), 500 mA Flat Short & MSL-2",
+      "severity": "WARNING",
+      "detail": "While light-load IQ is 15 uA typ / 25 uA max (IO = 0.2 mA, p.5), Figure 5 (p.6) shows IQ climbing linearly with load to ~113 uA @ 150 mA (25 °C) and ~138 uA @ 150 mA (105 °C). UVLO thresholds are loosely bounded (rising >= 3.65 V, falling <= 3.0 V with no falling min specified, Sec. 6.5 p.5 & Sec. 7.4.1 p.10). Short-circuit limit IOCL reaches up to 500 mA with no foldback (20 W @ 40 V before 175 °C TSD), and Page 15 lists MSL Level-2-260C-1 YEAR (not MSL-1).",
+      "page": 6
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 12 V / 24 V / 36 V to 3.3 V low-current keep-alive standby MCU supply (<= 10–50 mA) for e-meters, water/gas meters, and smart thermostats",
+    "Fire alarm, smoke detector, and building-automation 24 V bus standby rails leveraging 15 uA typ light-load IQ and 45 V / 200 ms surge withstand",
+    "White-goods and industrial appliance control auxiliary bias rails needing low component count (no EN control) and low-ESR ceramic stability",
+    "Commercial counterpart to AEC-Q100 TPS7B69-Q1 (p.16) on dedicated 1=IN, 2=NC, 3/4=GND, 5=OUT SOT-23-5 PCB footprints"
+  ],
+  "engineering_summary": "The Texas Instruments TPS7B6933DBVR is an Active, always-on 40 V (45 V for 200 ms abs max), 150 mA fixed 3.3 V (±3% over VI = 5–40 V) high-voltage LDO in a 5-pin DBV SOT-23-5 (1=IN, 2=NC, 3=GND, 4=GND, 5=OUT; no EN pin; no exposed pad; RθJA = 210.4 °C/W) with 15 uA typ light-load IQ and 2.2–100 uF effective ceramic stability. Critical traps: non-standard pinout dead-shorts standard Pin-3 EN nets to GND, 210.4 °C/W + 125 °C TJ max caps continuous PD at 475 mW @ 25 °C (95 mW @ 105 °C), 45 V is 200 ms transient only, no reverse-current blocking, 2.2 uF COUT floor is effective (use >= 4.7 uF nom), dropout hits ~1.01 V @ 150 mA / 105 °C, loaded IQ reaches ~138 uA, and MSL is Level 2.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 16, 19],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1 & p.15–16 confirmed Active PRODUCTION DATA (SLVSDI2 – APRIL 2016, 22 pages; Package Option Addendum dated 10-Nov-2025), exact Active Production OPN TPS7B6933DBVR (SOT-23 DBV 5-pin, marking 'ZBFY', 3000 LARGE T&R, RoHS Yes, NIPDAU|SN, Level-2-260C-1 YEAR MSL, -40..105°C; DCY SOT-223 absent from current addendum), and automotive sibling TPS7B69-Q1 (p.16).",
+      "300 DPI PNG Vision on p.3, p.14 & p.19 confirmed DBV 5-pin SOT-23 Top View pinout (1=IN, 2=NC, 3=GND, 4=GND, 5=OUT; NO EN pin; NO exposed pad), Figure 22 (p.14) SOT-23 layout corroborating exact pad assignments with GND copper poured across Pins 2–4, and DBV0005A JEDEC MO-178 outline (1.45 mm max height, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch).",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (IN -0.3..45 V with Footnote 3: withstands 45 V for 200 ms, OUT -0.3..7 V, TJ -40..125°C, Tstg -65..150°C, HBM ±2000 V / CDM ±500 V), Rec Op (VI 4–40 V, VO 0–5.5 V, CO 2.2–100 uF EFFECTIVE per Footnote 1, ESR 0.001–2 Ω at 10 kHz, TA -40..105°C), DBV Thermal Information (RθJA = 210.4 °C/W, RθJC(top) = 126.1 °C/W, RθJB = 38.4 °C/W, ψJT = 16 °C/W, ψJB = 37.5 °C/W vs DCY 64.2 °C/W), and EC table (VI 4–40 V, IQ 15/25 uA @ 0.2 mA, UVLO rising >= 3.65 V / falling <= 3 V, VO ±3% at VI = 5–40 V & IO = 1–150 mA, line reg 10 mV max, load reg 20 mV max, 3.3 V VDROP MAX ONLY 799 mV @ 50 mA & 800 mV @ 100 mA [5 V: 220/400 mV & 450/800 mV], IO 0–150 mA, IOCL 150–500 mA, PSRR 60 dB @ 100 Hz / 10 mA characterized, Tsd 175°C / Thys 25°C; noted Fig. 2 caption typo 'vs t Temperature').",
+      "300 DPI PNG Vision on p.6–10 uncovered critical curve/architecture details: Fig. 5 (p.6) IQ climbing linearly with load to ~113 uA @ 150 mA / 25°C and ~138 uA @ 150 mA / 105°C; Fig. 6 (p.6) flat light-load IQ across 4–40 V; Fig. 7 (p.6) dropout rising to ~450 mV @ 100 mA / 25°C, ~680 mV @ 150 mA / 25°C, and ~1010 mV @ 150 mA / 105°C; Fig. 8–9 (p.6–7) PSRR ~65–75 dB @ 100 Hz dipping to ~42 dB @ 200 kHz (100 mA); Fig. 10 (p.7) 2.2–100 uF / 0.001–2 Ω ESR stable region; Fig. 12/14/16/18 (p.7–8) 3.3 V load/line transients (~70–100 mV load steps, ~10 mV line step) and clean ~250 us soft-start; Sec. 7.2 (p.9) Functional Block Diagram showing unblocked PMOS body diode from OUT to IN (no reverse blocking, no active discharge) and Sec. 7.4.1 (p.10) confirming no minimum falling UVLO voltage specified."
+    ]
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCP161ASN330T1G",
+  "slug": "ncp161asn330t1g",
+  "family": "NCP161",
+  "manufacturer": "onsemi",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp161-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/ncp161",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCP161/D Rev. 20 (May, 2024)",
+    "verified_at": "2026-12-09",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 24
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "SN (SOT23-5L, Case 527AH)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin SOT-23 (Case 527AH Issue A, 2.90 x 1.60 mm body BSC, 2.80 mm span, 0.95 mm pitch, 1.45 mm max height A vs 1.2 mm nom on p.1, p.20) has NO exposed pad (only XDFN4 Case 711AJ has EPAD, p.1–2)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 218,
+      "page": 3,
+      "condition": "SOT23-5 junction-to-air thermal resistance RθJA = 218 °C/W per JESD51-7 (Note 3; vs 108 °C/W CSP4 and 198.1 °C/W XDFN4; Fig. 54 p.16 climbs to ~255 °C/W on 50 mm² 1 oz Cu down to ~218 °C/W at 600 mm² 1 oz / ~211 °C/W 2 oz)",
+      "table_ref": "Thermal Characteristics"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum junction temperature TJ = 150 °C (limit operating TJ to -40°C..+125°C per EC header p.4 & Eq. 1 p.15; thermal shutdown TSDH = 160°C typ / TSDL = 140°C typ, p.4 & p.14)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input voltage supply pin (1.9 V to 5.5 V operating, 6 V abs max); bypass as close as possible to GND with >= 1 uF X7R/X5R ceramic capacitor (p.1–4, p.14)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Common ground connection; use wide PCB copper traces to CIN and COUT returns to minimize transient drop and improve heat spreading (p.1–2, p.16)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high chip enable (VENH >= 1.2 V ON, VENL <= 0.4 V OFF, 6 V abs max); internal 200 nA typ pulldown keeps LDO OFF when floating; tie directly to IN if unused (p.1–4, p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "Not connected internally (explicitly labeled NC on p.1 SOT23-5 Top View pinout; omitted from p.2 Pin Function Description table)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V regulated output (450 mA rated; abs max min[VIN+0.3 V, 6 V]; 280 Ω active discharge on Version A when disabled; >= 1 uF nom / >= 0.7 uF eff MLCC, ESR < 2 Ω, p.1–4, p.14)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 3,
+      "condition": "Input voltage VIN abs max = -0.3 V to 6 V (Note 1: refer to EC & App Info for SOA; VOUT abs max = -0.3 V to VIN + 0.3 V, max 6 V; ESD HBM 2000 V / MM 200 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 1.9,
+      "page": 4,
+      "condition": "Family operating input voltage minimum = 1.9 V; for fixed 3.3 V SOT23-5 regulation maintain VIN >= 3.3 V + VDO (up to 3.605 V at 450 mA max dropout; EC tested at VIN = VOUT + 1 V = 4.3 V)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum operating input voltage = 5.5 V",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 19,
+      "condition": "Fixed 3.3 V option (Active Pb-Free OPN NCP161ASN330T1G, SOT23-5L Case 527AH, top marking 'JAG', Version A 450 mA Active Discharge, 3000 / Tape & Reel, p.19)",
+      "table_ref": "Ordering Information (SOT23-5L)"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 4,
+      "condition": "±2% output voltage accuracy over -40°C <= TJ <= 125°C at VIN = VOUT(NOM) + 1 V (Note 4: production tested at TA = 25°C; CAUTION: SOT23-5 LoadReg is 0.005 %/mA typ / 0.008 %/mA max — Fig. 14 p.6 shows ~37–57 mV droop from 1 to 450 mA)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 450,
+      "page": 4,
+      "condition": "450 mA continuous rated output current (ICL = 450 mA min / 700 mA typ at VOUT = 90% VOUT(NOM); ISC = 690 mA typ at VOUT = 0 V with unlimited short-circuit duration, p.3–4, Fig. 25–26 p.9)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 18,
+      "page": 4,
+      "condition": "IQ = 18 uA typ / 23 uA max strictly at IOUT = 0 mA (CAUTION: Fig. 16 p.7 for 3.3 V shows ground current IGND surging 68–89x with load to ~1.22 mA @ 25°C and ~1.60 mA @ 125°C at 450 mA)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.01,
+      "page": 4,
+      "condition": "Shutdown current IDIS = 0.01 uA (10 nA) typ / 1 uA max at VEN <= 0.4 V, VIN = 4.8 V (p.1 Features prints 0.1 uA typ, while p.4 EC, p.14 text & Fig. 29 p.9 confirm ~10–11 nA @ 25°C rising to ~84 nA @ 125°C)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 225,
+      "page": 4,
+      "condition": "SOT23-5 package-specific dropout for 3.3 V at IOUT = 450 mA: VDO = 225 mV typ / 305 mV max (Note 5: VOUT drops 100 mV; 50% higher than p.1 headline 150 mV and higher than WLCSP4/XDFN4 3.3 V 160/260 mV due to leadframe/bondwire resistance)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 98,
+      "page": 4,
+      "condition": "98 dB typ at f = 1 kHz, IOUT = 20 mA (91 dB @ 100 Hz, 82 dB @ 10 kHz, 48 dB @ 100 kHz; CAUTION: Fig. 34 p.11 at VIN = 3.6 V / 450 mA collapses to ~65 dB @ 1 kHz, ~45 dB @ 10 kHz, ~20 dB @ 100 kHz, and ~4 dB @ 700 kHz)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 10,
+      "page": 4,
+      "condition": "VN = 10 uVRMS typ at IOUT = 250 mA (14 uVRMS at IOUT = 1 mA), f = 10 Hz to 100 kHz without bypass cap (CAUTION: Fig. 32 p.10 3.3 V inset table measures slightly higher: 16.9 uVRMS @ 1 mA, 12.64 @ 10 mA, 11.96 @ 250 mA, 11.50 @ 450 mA)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0.7,
+      "page": 14,
+      "condition": "Minimum effective output capacitance = 0.7 uF over temperature, DC bias, and package size (1 uF nominal X7R/X5R recommended; Fig. 51 p.14 shows 0201 MLCC loses >50% capacitance at 3.3 V DC bias)",
+      "table_ref": "Applications Information - Output Decoupling (COUT)"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": {
+      "value": 2.0,
+      "page": 14,
+      "condition": "Maximum COUT ESR < 2 Ω with NO minimum ESR requirement (Fig. 36 p.11 confirms stability down to 0 Ω and instability above ~1.9–2.0 Ω at 450 mA; tantalum caps not recommended)",
+      "table_ref": "Applications Information - Output Decoupling (COUT)"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 3,
+      "condition": "Chip Enable Input VCE abs max = -0.3 V to 6 V (independent of VIN; VENH >= 1.2 V, VENL <= 0.4 V; internal 200 nA typ / 500 nA max pulldown current source, p.3–4 & p.14)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": null,
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "SOT23-5 218 °C/W Thermal Wall Blocks 5 V -> 3.3 V @ 450 mA & Fig. 54 PD(MAX) Plots 150 °C TJ",
+      "severity": "CRITICAL",
+      "detail": "SOT23-5 RθJA is 218 °C/W (p.3 — over 2x worse than CSP4's 108 °C/W) and climbs to ~255 °C/W on 50 mm² 1 oz Cu (Fig. 54, p.16). At 5.0 V -> 3.3 V and 450 mA, PD = 773 mW yields ΔT = 168.5 °C on JESD51-7, tripping 160 °C thermal shutdown even at TA = 25 °C! Eq. 1 (p.15) limits continuous PD to (125°C - TA) / RθJA = 459 mW at 25 °C (capping VIN <= 4.32 V at 450 mA), whereas Fig. 54's PD(MAX) curve (~0.50–0.60 W) is actually drawn to TJ = 150 °C abs max — do not design to Fig. 54's PD(MAX) without derating to 125 °C.",
+      "page": 16
+    },
+    {
+      "title": "PMOS Body Diode Has No Reverse-Current Protection & Version A Adds Mandatory 280 Ω Discharge",
+      "severity": "CRITICAL",
+      "detail": "Page 16 ('Reverse Current') explicitly warns the PMOS pass FET's inherent body diode forward-biases whenever VOUT > VIN (VOUT abs max = min[VIN + 0.3 V, 6 V], p.3), requiring external blocking if OUT can be back-powered or held high during VIN collapse. Furthermore, Version A (NCP161ASN330T1G, marking 'JAG', p.19) activates an internal 280 Ω active output discharge FET whenever VEN < 0.4 V (p.2, p.4, p.14); non-discharge 'B' options exist ONLY in WLCSP4 and XDFN4, NOT SOT23-5L.",
+      "page": 16
+    },
+    {
+      "title": "SOT23-5 Has 50% Higher Dropout (225/305 mV vs 150 mV Headline) & >15x Worse Load Regulation",
+      "severity": "WARNING",
+      "detail": "Page 1 headlines '150 mV at 450 mA' (which only applies to WLCSP4/XDFN4 at 3.5 V), whereas Page 4 rates SOT23-5 at 3.3 V / 450 mA at 225 mV typ / 305 mV max (vs 160/260 mV WLCSP4/XDFN4; Fig. 24 p.8 confirms ~100 mV SOT23-5 bondwire penalty). SOT23-5 Load Regulation is also degraded to 0.005 %/mA typ / 0.008 %/mA max (vs 0.001 %/mA WLCSP4/XDFN4, p.4); Figure 14 (p.6) shows 1–450 mA droop reaching ~46 mV at 25 °C and ~57 mV at 125 °C (~1.7% of 3.3 V vs ~3 mV on WLCSP4).",
+      "page": 4
+    },
+    {
+      "title": "18 uA No-Load IQ Surges ~68–89x to 1.22–1.60 mA at 450 mA & Low-Headroom PSRR Collapses",
+      "severity": "WARNING",
+      "detail": "The 18 uA typ (23 uA max) IQ spec applies strictly at IOUT = 0 mA (p.4); Figure 16 (p.7, 3.3 V) shows ground current IGND jumping sharply with load to ~0.35 mA @ 50 mA, ~0.85 mA @ 250 mA, and ~1.22 mA @ 25 °C / ~1.60 mA @ 125 °C at 450 mA. Likewise, 98 dB PSRR holds only at 20 mA (p.4): Figure 34 (p.11, VIN = 3.6 V, 300 mV headroom) shows 450 mA PSRR collapsing to ~65 dB @ 1 kHz, ~20 dB @ 100 kHz, and ~4 dB near 700 kHz, while 3.3 V noise (Fig. 32 p.10) is 11.5–16.9 uVRMS (vs 10/14 uVRMS EC).",
+      "page": 7
+    },
+    {
+      "title": ">= 0.7 uF Effective COUT Floor vs 0201 DC-Bias Drop & Minor Datasheet Omissions (Pin 4 NC / p.1 Specs)",
+      "severity": "WARNING",
+      "detail": "Page 14 requires >= 0.7 uF effective COUT (ESR < 2 Ω, no min ESR, Fig. 36 p.11) and Figure 51 shows 0201 MLCCs lose >50% capacitance at 3.3 V DC bias (use >= 2.2 uF 0402/0603 X5R/X7R; avoid tantalum). Minor datasheet discrepancies verified via Vision: (1) p.2 Pin Function table omits SOT23-5 Pin 4 NC (confirmed on p.1 Top View); (2) p.1 prints '0.1 uA' standby current vs 0.01 uA (10 nA) in EC p.4 / p.14 / Fig. 29 p.9; (3) Turn-on time defines 95% VOUT on p.4 vs 98% on p.16.",
+      "page": 14
+    },
+    {
+      "title": "'SN' Suffix Is Standard 1.45 mm SOT-23-5 (Case 527AH), NOT 1.00–1.10 mm TSOT-23-5",
+      "severity": "INFO",
+      "detail": "Page 1 lists 'SOT23-5 2.9 mm x 2.8 mm x 1.2 mm' (nominal height) and uses the same 'SN' code as onsemi TSOT-23-5 parts (e.g., Case 419AE/483 at 1.00–1.10 mm max), but the official Case 527AH Issue A mechanical drawing (p.20, Doc 98AON34320E) confirms standard SOT-23-5 with A = 0.90–1.45 mm MAX (2.90 x 1.60 mm body BSC, 2.80 mm span, 0.95 mm pitch) and standard 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT pinout. Check enclosure Z-clearance before swapping into < 1.2 mm cavities.",
+      "page": 20
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-high-PSRR (98 dB @ 1 kHz, 20 mA) and ultra-low-noise (10–12 uVRMS) 3.3 V RF, Wi-Fi/WLAN, camera, and analog rails up to 450 mA without a bypass cap",
+    "Higher-current (450 mA vs 250 mA) SOT-23-5 upgrade to NCP163ASN330T1G and LP5907 sharing identical 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT pinout and Case 527AH",
+    "Low-standby-power (10 nA shutdown, 18 uA no-load IQ) 3.7–4.3 V Li-ion or 3.8 V buck post-regulators needing 200 nA EN pulldown and 280 Ω active discharge"
+  ],
+  "engineering_summary": "The onsemi NCP161ASN330T1G is an Active, 1.9–5.5 V, 450 mA fixed 3.3 V (±2%, -40..+125°C TJ) ultra-low-noise RF/analog LDO in standard 1.45 mm SOT-23-5 (Case 527AH; 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; marking 'JAG'). It achieves 98 dB PSRR @ 1 kHz (20 mA), 10–12 uVRMS noise without a bypass cap, 18 uA no-load IQ, 10 nA shutdown, 200 nA EN pulldown, 280 Ω active discharge, and zero-min-ESR (< 2 Ω) ceramic stability (>= 0.7 uF eff). Critical traps: 218 °C/W SOT23-5 RθJA blocks 5 V->3.3 V @ 450 mA (773 mW trips TSD), higher SOT23-5 dropout (225/305 mV vs 150 mV headline) & load droop (~46–57 mV), 1.22–1.60 mA full-load IGND, low-headroom PSRR drop, and PMOS reverse conduction.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 19, 20],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 confirmed onsemi NCP161/D Rev. 20 (May, 2024, 24 pp), SOT23-5 Case 527AH Top View pinout (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; no exposed pad; p.2 table omits Pin 4 NC), Fig. 2 Version-A Active Discharge block diagram, and p.1 headline discrepancies (150 mV dropout / 0.1 uA standby / 1.2 mm nom height vs package-specific EC & outline).",
+      "300 DPI PNG Vision on p.3–4 confirmed Abs Max (VIN=-0.3..6 V, VOUT=-0.3..min[VIN+0.3 V, 6 V], VCE=-0.3..6 V, tSC=unlimited, TJ=150 °C, HBM 2000 V / MM 200 V), JESD51-7 Thermal Table (SOT23-5 RθJA=218 °C/W vs 108 CSP4 / 198.1 XDFN4), and EC table (-40..125°C TJ, VIN 1.9–5.5 V, ±2%, SOT23-5 LoadReg 0.005/0.008 %/mA vs 0.001 WLCSP4/XDFN4, SOT23-5 3.3 V VDO=225/305 mV @ 450 mA vs 160/260 mV WLCSP4/XDFN4, ICL 450/700 mA, ISC 690 mA, IQ 18/23 uA, IDIS 0.01/1 uA, VENH 1.2 V / VENL 0.4 V, IEN 0.2/0.5 uA, tON 120 us, PSRR 91/98/82/48 dB @ 20 mA, VN 14/10 uVRMS, TSDH 160 °C / TSDL 140 °C, RDIS 280 Ω).",
+      "300 DPI PNG Vision on p.6–11, p.13–14 & p.16 confirmed Fig. 14 SOT23-5 load droop (~37–57 mV vs ~3 mV WLCSP4), Fig. 16 3.3 V IGND surge (~1.22 mA @ 25°C / ~1.60 mA @ 125°C at 450 mA), Fig. 19/22/24 dropout curves & ~100 mV SOT23-5 penalty, Fig. 25–30 temp curves (IDIS ~11 nA to ~84 nA @ 125°C), Fig. 32 3.3 V noise table (16.9/12.64/11.96/11.50 uVRMS), Fig. 34 3.3 V PSRR collapse at 3.6 V / 450 mA (~65 dB @ 1 kHz, ~4 dB @ 700 kHz), Fig. 36 ESR stability (< 2 Ω, no min ESR), Fig. 45–50 transients/TSD/discharge, Fig. 51 0201 DC-bias drop & >= 0.7 uF effective COUT, Fig. 54 SOT23-5 θJA (~255–211 °C/W) and PD(MAX) plotted to 150 °C TJ vs Eq. 1 125 °C TJ, and p.16 reverse-current body-diode warning.",
+      "300 DPI PNG Vision on p.17 & p.19–20 confirmed exact Active Pb-Free OPN NCP161ASN330T1G (3.3 V, 450 mA Active Discharge, marking 'JAG', SOT23-5L, 3000/T&R; non-discharge B options unavailable in SOT23-5L) and Case 527AH Issue A (09 Jun 2021, Doc 98AON34320E) standard SOT-23-5 mechanical outline (A = 0.90–1.45 mm MAX, D = 2.90 BSC, E = 2.80 BSC, E1 = 1.60 BSC, e = 0.95 BSC — standard SOT-23-5, NOT TSOT-23-5)."
+    ]
+  }
+}

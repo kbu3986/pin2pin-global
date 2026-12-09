@@ -4,7 +4,7 @@
   "target_slug": "ap62250wu-7",
   "target_opn": "AP62250WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62250WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 44 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62250WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62300wu-7",
@@ -117,6 +117,20 @@
       "key_advantage": "Higher Iout rating (3000 mA vs 2500 mA)",
       "key_tradeoff": "Verify θJA (92.6 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": null
+    },
+    {
+      "alt_slug": "tlv62569dbvr",
+      "alt_opn": "TLV62569DBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (35 µA vs 155 µA)",
+      "key_tradeoff": "Package change (TSOT-23-6 → SOT-23-5) requires PCB layout mod; Lower Iout rating (2000 mA vs 2500 mA)",
+      "vs_slug": "ap62250wu-7-vs-tlv62569dbvr"
     }
   ],
   "selection_checklist": [
@@ -125,5 +139,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
 }
