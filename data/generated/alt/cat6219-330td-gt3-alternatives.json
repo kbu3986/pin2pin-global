@@ -4,7 +4,7 @@
   "target_slug": "cat6219-330td-gt3",
   "target_opn": "CAT6219-330TD-GT3",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for CAT6219-330TD-GT3 (onsemi, TSOT-23-5, fixed-ldo): evaluated 58 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for CAT6219-330TD-GT3 (onsemi, TSOT-23-5, fixed-ldo): evaluated 61 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv75533pdbvr",
@@ -46,6 +46,20 @@
       "score": 65,
       "key_advantage": "Lower dropout (75 mV vs 300 mV)",
       "key_tradeoff": "Higher Iq (400 µA vs 55 µA); Lower Iout (400 mA vs 500 mA)",
+      "vs_slug": null
+    },
+    {
+      "alt_slug": "ap7366ea-33w5-7",
+      "alt_opn": "AP7366EA-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 64,
+      "key_advantage": "Higher Iout (600 mA vs 500 mA); Lower dropout (210 mV vs 300 mV)",
+      "key_tradeoff": "Verify θJA (139 °C/W) and latest Diodes Incorporated datasheet revision",
       "vs_slug": null
     },
     {
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ncp730asn330t1g",
-      "alt_opn": "NCP730ASN330T1G",
-      "manufacturer": "onsemi",
-      "package_code": "TSOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 62,
-      "key_advantage": "Lower Iq (1.3 µA vs 55 µA); Higher Vin,max (38 V vs 5.5 V)",
-      "key_tradeoff": "Lower Iout (150 mA vs 500 mA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "lp2985-33dbvr",
       "alt_opn": "LP2985-33DBVR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6.5 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

@@ -1,0 +1,240 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV9152IDR",
+  "slug": "tlv9152idr",
+  "family": "TLV9152",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv9152.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV9152",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS986E (October 2019 – Revised January 2022)",
+    "verified_at": "2026-12-10",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 86
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (SOIC, 8)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-pin JEDEC MS-012 variation AA SOIC (D0008A, 4.81–5.00 x 3.81–3.98 mm body, 1.27 mm pitch, 1.75 mm max height, p.57) has no exposed thermal pad (RθJC(bot) = N/A, p.10; MSL-1, marking 'T9152D', p.38)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 138.7,
+      "page": 10,
+      "condition": "TLV9152 D (SOIC, 8 pins) package (distinct from single TLV9151 DBV = 185.7 / DCK = 202.6 °C/W, dual DDF = 143.5 / DGK = 176.5 / DSG = 77.6 / PW = 185.1 °C/W, and quad TLV9154 D SOIC-14 = 101.4 °C/W)",
+      "table_ref": "Section 6.5 Thermal Information for Dual Channel"
+    },
+    "theta_jc_c_per_w": {
+      "value": 78.7,
+      "page": 10,
+      "condition": "RθJC(top), TLV9152 D (SOIC, 8 pins) package (RθJB = 82.2 °C/W, ψJT = 27.8 °C/W, ψJB = 81.4 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 6.5 Thermal Information for Dual Channel"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 9,
+      "condition": "Absolute maximum junction temperature TJ = 150°C (operating ambient abs max -55°C to +150°C, storage -65°C to +150°C; internal thermal protection forces output High-Z — text p.24 cites >170°C vs Fig. 7-2 150°C/140°C)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT A",
+        "role": "OUT_A",
+        "description": "Rail-to-rail push-pull output, channel A (±75 mA EC typ short-circuit current, 525 Ω open-loop ZO at 1 MHz, continuous short-circuit to GND limited to one amplifier per package, p.6, p.9, p.12)."
+      },
+      {
+        "pin": 2,
+        "name": "-IN A",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel A (MUX-friendly full-supply differential input up to VS + 0.2 V without back-to-back clamps; EMI/RFI filtered, 500 Ω series R + ESD steering diodes to V+/V-, limit |IIN| <= 10 mA, p.6, p.9, p.27)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN A",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel A (true RRIO VCM = (V-)-0.1 V to (V+)+0.1 V via complementary PMOS/NMOS pairs; main precision PMOS pair <= (V+)-2 V; phase-reversal protected, p.6, p.11, p.26)."
+      },
+      {
+        "pin": 4,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply; connect to GND in single-supply circuits and bypass closely with a 0.1 µF low-ESR ceramic capacitor (p.6, p.33–34)."
+      },
+      {
+        "pin": 5,
+        "name": "+IN B",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel B (true RRIO VCM = (V-)-0.1 V to (V+)+0.1 V via complementary PMOS/NMOS pairs; main precision PMOS pair <= (V+)-2 V; phase-reversal protected, p.6, p.11, p.26)."
+      },
+      {
+        "pin": 6,
+        "name": "-IN B",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel B (MUX-friendly full-supply differential input up to VS + 0.2 V without back-to-back clamps; EMI/RFI filtered, 500 Ω series R + ESD steering diodes to V+/V-, limit |IIN| <= 10 mA, p.6, p.9, p.27)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT B",
+        "role": "OUT_B",
+        "description": "Rail-to-rail push-pull output, channel B (±75 mA EC typ short-circuit current, 525 Ω open-loop ZO at 1 MHz, continuous short-circuit to GND limited to one amplifier per package, p.6, p.9, p.12)."
+      },
+      {
+        "pin": 8,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.7 V–16 V single or ±1.35 V–±8 V dual; 20 V abs max in Sec. 6.1, note Sec. 9 CAUTION warns >16 V); bypass closely to GND with a 0.1 µF ceramic cap (p.6, p.9, p.33)."
+      }
+    ],
+    "pinout_source_page": 6,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 20,
+      "page": 9,
+      "condition": "Supply voltage VS = (V+) - (V-) absolute maximum = 20 V (0 V min; ±10 V dual supply); HBM ESD = ±2000 V, CDM ESD = ±1000 V (CAUTION: Sec. 9 p.33 warns supply > 16 V can permanently damage the device)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 9,
+      "condition": "Minimum recommended operating supply voltage VS = (V+) - (V-) = 2.7 V single supply (±1.35 V dual supply; note 2.7 V PSRR/CMRR/AOL/no-load swing are specified by characterization only per fn. 2 p.11–13)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 16,
+      "page": 9,
+      "condition": "Maximum recommended operating supply voltage VS = (V+) - (V-) = 16 V single supply (±8 V dual supply)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 4.5,
+      "page": 12,
+      "condition": "4.5 MHz typ gain-bandwidth product at TA = 25°C, RL = 10 kΩ (60° typ phase margin at G = +1, RL = 10 kΩ; Fig. 6-10 p.16 at CL = 20 pF)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "slew_rate_v_per_us": {
+      "value": 21,
+      "page": 12,
+      "condition": "21 V/µs typ at VS = 16 V, G = +1, CL = 20 pF (also 21 V/µs in Sec. 7.1 p.22; p.1 Features/Description state 20 V/µs; tS = 2.5 µs to 0.01% / 2 µs to 0.1% for 10-V step; ~200–250 kHz full-power BW at 15 VPP, Fig. 6-39 p.21)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.75,
+      "page": 11,
+      "condition": "TLV9151/TLV9152: ±125 µV typ / ±750 µV (0.75 mV) max at TA = 25°C, VCM = V- (±780 µV max over -40°C to +125°C; dVOS/dT = ±0.3 µV/°C typ, no max spec — Sec. 7.3.8 p.29 estimates 6σ ≈ 1.8 µV/°C; CAUTION: tested only at VCM = V-, stepping up to ±600–850 µV & ~2–4 µV/°C in upper NMOS pair near V+, Fig. 6-3/6-5/6-6 p.15; Sec. 7.3.8 p.29 erratum cites 675 µV)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 10,
+      "page": 11,
+      "condition": "±10 pA typ (IOS = ±10 pA typ; NO max spec in EC table; Fig. 6-12 p.16 stays within ±6 pA across VCM at 25°C, and Fig. 6-13 p.17 stays flat to ~80°C before rising to ~±90–125 pA at +125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 560,
+      "page": 12,
+      "condition": "560 µA typ / 685 µA max per amplifier at IO = 0 A, TA = 25°C (750 µA max per amplifier over -40°C to +125°C; total dual TLV9152 IQ ≈ 1.12 mA typ / 1.50 mA max over temp; Fig. 6-23/6-24 p.18 span ~500 µA @ 2.7 V to ~565 µA @ 16 V and ~525–610 µA over -40..+125°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 130,
+      "page": 11,
+      "condition": "130 dB typ / 99 dB min at VS = 16 V, (V-)-0.1 V < VCM < (V+)-2 V (Main PMOS pair), TA = -40°C to +125°C (p.1 Features cites 120 dB; Rev E lowered min from 109 to 99 dB; drops to 100/84 dB at VS = 4 V, 95/75 dB at VS = 2.7 V, and 85 dB typ / no min in Aux NMOS pair (V+)-1 V to (V+)+0.1 V)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 10.8,
+      "page": 11,
+      "condition": "10.8 nV/√Hz typ at f = 1 kHz (9.4 nV/√Hz at 10 kHz, 1.8 µVPP / 0.3 µVRMS 0.1–10 Hz, iN = 2 fA/√Hz; flat broadband floor ~9.5–10 nV/√Hz from 1–100 kHz in Fig. 6-20 p.18; note p.1 Features/Description print 10.5 nV/√Hz)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 75,
+      "page": 12,
+      "condition": "±75 mA typ in EC table p.12 (Sec. 7.1 p.22 prints ±80 mA; Fig. 6-38 p.21 shows asymmetric +65 mA sourcing / -74 mA sinking at 25°C, falling to ~+58 / -69 mA at +125°C; Sec. 6.1 fn. 2 p.9 limits continuous short-circuit to GND to ONE amplifier per package)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "PMOS/NMOS Input Crossover ((V+)-2 V to (V+)-0.5 V) Steps VOS by ±600 µV, Cuts CMRR to 85 dB & Raises Drift 10x",
+      "severity": "CRITICAL",
+      "detail": "Although TLV9152 is true RRIO ((V-)-0.1 V to (V+)+0.1 V, p.11 & Sec. 7.3.4 p.26), EC VOS (±125/±750 µV) is tested ONLY at VCM = V-, and 130 dB CMRR (99 dB min) holds only below (V+)-2 V. Crossing into the upper NMOS pair near (V+)-0.7 V to (V+)-0.5 V triggers sharp ±400–600 µV VOS steps (reaching -750 to +850 µV at V+, Fig. 6-3/6-5/6-6 p.15), ~2–4 µV/°C drift (~10x main pair), and 85 dB typ (untested) CMRR. On 2.7–3.3 V single supply, the main PMOS band is just 0–0.7 V / 0–1.3 V.",
+      "page": 15
+    },
+    {
+      "title": "525 Ω Open-Loop Output Impedance Causes 52–59% Unity-Gain Ringing Well Below Advertised 1000 pF CLOAD",
+      "severity": "CRITICAL",
+      "detail": "While EC p.12 lists CLOAD = 1000 pF typ, ZO = 525 Ω at 1 MHz (~650 Ω up to 100 kHz, Fig. 6-26 p.19) erodes unity-gain stability early: Fig. 7-3 (p.24) already shows ~37% overshoot at 200 pF and ~52% at 340 pF with RISO = 0 Ω, while Fig. 6-28/6-29 (p.19) show ~59% overshoot and ~32° phase margin at 1000 pF (~74% / 18° at 5 nF). Insert a series RISO resistor (e.g., 50 Ω cuts G = -1 overshoot to ~25% across 1–5 nF, Fig. 6-27) or operate at higher closed-loop gain.",
+      "page": 19
+    },
+    {
+      "title": "16 V Supply Ceiling (Half of OPA2192/OPA2171's 36 V), High-Z Thermal Oscillation & 1-Ch Short-Circuit Limit",
+      "severity": "WARNING",
+      "detail": "TLV9152 is strictly a 16 V device (20 V abs max p.9; Sec. 9 p.33 CAUTION warns >16 V can damage the part) — never drop it into 24 V or ±15 V LM358/OPA2171/OPA2192 sockets. With ±75 mA drive and RθJA = 138.7 °C/W (SOIC-8 D, p.10), heavy loading trips thermal protection, forcing outputs into oscillating High-Z (Sec. 7.3.2 p.24 cites >170°C while Fig. 7-2 shows 150°C/140°C), and continuous short-circuit is limited to ONE channel per package (p.9 fn. 2).",
+      "page": 24
+    },
+    {
+      "title": "MUX-Friendly Inputs Lack Back-to-Back Clamps (VS+0.2 V Vid), Yet Rail ESD Diodes Back-Power Unpowered Supplies",
+      "severity": "WARNING",
+      "detail": "Unlike OPA2171, Fig. 7-8 (p.27) and Abs Max (p.9) confirm NO back-to-back differential clamps across IN+/IN- (Vid abs max = VS + 0.2 V), making TLV9152 genuinely MUX-friendly for multiplexed DAQ and fast 21 V/µs steps. However, internal steering diodes behind 500 Ω resistors still clamp inputs to V+/V- ((V-)-0.5 V to (V+)+0.5 V); limit fault current to <= ±10 mA and guard against unpowered inputs back-powering V+.",
+      "page": 27
+    },
+    {
+      "title": "Untested Max Specs for IB & Drift, 2.7 V Characterization-Only Floor & High-Freq Crosstalk Above 200 kHz",
+      "severity": "WARNING",
+      "detail": "EC Table 6.7 (p.11) gives NO production max limit for IB (±10 pA typ; Fig. 6-13 p.17 rises to ~±90–125 pA at +125°C) or dVOS/dT (±0.3 µV/°C typ; Sec. 7.3.8 p.29 estimates 6σ ≈ 1.8 µV/°C). All VS = 2.7 V PSRR (±8.64 µV/V max), CMRR (75 dB min), AOL (101 dB min), and no-load swing limits carry fn. 2 ('characterization only'), and channel separation degrades from -118 dB (<= 10 kHz) to -60 dB at 1 MHz (Fig. 6-40 p.21).",
+      "page": 11
+    },
+    {
+      "title": "SBOS986E Internal Errata Audit: Noise, SR, ISC, VOS Text, Thermal Fig. 7-2 & Fig. 6-30 Caption",
+      "severity": "INFO",
+      "detail": "300 DPI inspection uncovered multiple SBOS986E discrepancies: p.1 prints 10.5 nV/√Hz, 20 V/µs, and 120 dB CMRR vs EC p.11–12's 10.8 nV/√Hz, 21 V/µs, and 130/99 dB; Sec. 7.1 p.22 prints ±80 mA ISC vs EC ±75 mA (Fig. 6-38 shows +65/-74 mA @ 25°C); Sec. 7.3.8 p.29 cites 675 µV max VOS vs EC 750 µV; Sec. 7.3.7 p.28 cites 500 ns overload recovery vs EC 400 ns; Sec. 7.3.2 p.24 (0.81 W/170°C) mismatches Fig. 7-2 (0.39 W/150°C); Table 6-1 says 100-mV vs Fig. 6-27/28 10-mV; Fig. 6-30 p.19 misprints 'VS = VOUT = ±17 V'.",
+      "page": 11
+    }
+  ],
+  "typical_use_cases": [
+    "3.3 V, 5 V, 12 V, and ±5 V multiplexed DAQ front ends leveraging MUX-friendly VS + 0.2 V differential inputs, 21 V/µs SR, and 2.5 µs 0.01% settling",
+    "Pin-compatible low-offset (±750 µV max), low-noise (10.8 nV/√Hz), high-drive (±75 mA) RRIO SOIC-8 upgrade over LM358DR/LMV358IDR on <= 16 V rails",
+    "Low-side current sensing, industrial active filters, and high-EMIRR (73–98 dB @ 0.4–5 GHz) sensor conditioning from -40°C to +125°C",
+    "Cost-effective 16 V RRIO alternative to 36 V OPA2197IDR/OPA2192IDR when 2.7 V single-supply capability and 560 µA/ch IQ are preferred"
+  ],
+  "engineering_summary": "The Texas Instruments TLV9152IDR is an Active, 16-V (2.7–16 V single / ±1.35–±8 V dual, 20 V abs max) dual RRIO CMOS op-amp in SOIC-8 (D, RθJA = 138.7 °C/W, MSL-1, marking 'T9152D', -40°C to +125°C). Combining ±125 µV typ / ±750 µV max VOS (at VCM = V-), ±0.3 µV/°C typ drift, 10.8 nV/√Hz noise, 4.5 MHz GBW, 21 V/µs SR, ±75 mA drive, 130 dB main-stage CMRR, and MUX-friendly VS + 0.2 V differential inputs at 560 µA/ch IQ, it upgrades <=16 V LM358/LMV358 sockets—with key caveats on its upper PMOS/NMOS crossover (±600 µV VOS step / 85 dB CMRR), 52–59% unity-gain ringing on 340–1000 pF loads (ZO = 525 Ω), 16 V ceiling, High-Z thermal oscillation, and untested max IB/drift.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 6, 9, 10, 11, 12, 15, 16, 17, 18, 19, 21, 24, 26, 27, 38, 57],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.38 (Package Option Addendum dated 6-Dec-2026), and p.57 confirmed PRODUCTION DATA (SBOS986E, Oct 2019 – Rev. Jan 2022, 86 pp) and Active Production status for TLV9152IDR (SOIC D 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, Op temp -40 to 125°C, marking 'T9152D'; Automotive TLV9152-Q1 noted on p.40) in standard JEDEC MS-012 var. AA SOIC-8 (D0008A 4214825/C 02/2019: 4.81–5.00 x 3.81–3.98 mm body, 1.27 mm pitch, 1.75 mm max height, no exposed pad).",
+      "300 DPI PNG Vision on p.6 (Figure 5-4 & Table 5-3) verified TLV9152 D SOIC-8 Top View pinout (1=OUT A, 2=-IN A, 3=+IN A, 4=V-, 5=+IN B, 6=-IN B, 7=OUT B, 8=V+).",
+      "300 DPI PNG Vision on p.9–10 verified Abs Max (VS = 0..20 V, VCM = (V-)-0.5..(V+)+0.5 V, Vid = VS+0.2 V, IIN = ±10 mA, 1-ch continuous short-circuit fn. 2, TJ = 150°C), ESD (HBM ±2000 V, CDM ±1000 V), Rec Op (VS = 2.7–16 V, VI = (V-)-0.1..(V+)+0.1 V, TA = -40..+125°C), and Sec. 6.5 Dual-Channel TLV9152 D SOIC-8 thermal metrics (RθJA = 138.7 °C/W, RθJC(top) = 78.7 °C/W, RθJB = 82.2 °C/W, ψJT = 27.8 °C/W, ψJB = 81.4 °C/W, RθJC(bot) = N/A).",
+      "300 DPI PNG Vision on p.11–12, p.15–19, p.21, p.24, and p.26–27 verified all EC specs (VOS = ±125/±750 µV @ 25°C & ±780 µV over temp at VCM = V-; dVOS/dT = ±0.3 µV/°C typ; PSRR = ±0.3/±1.6 µV/V @ 4–16 V & ±1/±8.64 µV/V @ 2.7–16 V char-only; IB/IOS = ±10 pA typ rising to ~±90–125 pA @ 125°C in Fig. 6-13; eN = 10.8 nV/√Hz @ 1 kHz / 9.4 @ 10 kHz / 1.8 µVPP 0.1–10 Hz with flat broadband floor in Fig. 6-20; VCM = (V-)-0.1..(V+)+0.1 V true RRIO via Fig. 7-6 PMOS/NMOS stage with ±400–600 µV crossover step in Fig. 6-5/6-6 & -750..+850 µV / ~2–4 µV/°C at V+ in Fig. 6-3; CMRR = 130/99 dB @ 16 V main pair vs 85 dB typ aux pair; AOL = 145/120 dB @ 16 V; GBW = 4.5 MHz; SR = 21 V/µs; tS = 2.5 µs 0.01% 10 V; VO swing = 5/10 mV no-load & 200/250 mV @ 2 kΩ; ISC = ±75 mA EC / +65..-74 mA @ 25°C in Fig. 6-38; ZO = 525 Ω @ 1 MHz & ~650 Ω @ 100 kHz in Fig. 6-26; IQ = 560/685/750 µA/ch), capacitive overshoot (37%@200 pF, 52%@340 pF, 59%/32° PM @ 1000 pF in Fig. 7-3 & 6-28/29), MUX-friendly Fig. 7-8 input ESD (500 Ω + rail diodes, no back-to-back clamps), and SBOS986E errata across p.1, p.11–12, p.19, p.22, p.24, p.28–29 & p.33."
+    ]
+  }
+}

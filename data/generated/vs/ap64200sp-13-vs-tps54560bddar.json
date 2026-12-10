@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ap64200sp-13-vs-tps54560bddar",
+  "category": "dcdc",
+  "part_a_slug": "ap64200sp-13",
+  "part_b_slug": "tps54560bddar",
+  "part_a_opn": "AP64200SP-13",
+  "part_b_opn": "TPS54560BDDAR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "BST",
+      "part_a_role": "BOOT",
+      "part_b_name": "BOOT",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Functionally identical BOOT pin (BST vs BOOT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "RT/CLK",
+      "part_a_role": "SYNC",
+      "part_b_name": "RT/CLK",
+      "part_b_role": "SYNC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (RT/CLK / SYNC)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MATCH",
+      "note": "Identical pin assignment (FB / FB)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "COMP",
+      "part_a_role": "COMP",
+      "part_b_name": "COMP",
+      "part_b_role": "COMP",
+      "status": "MATCH",
+      "note": "Identical pin assignment (COMP / COMP)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SW / SW)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Synchronous)",
+      "part_b_value": "buck (Non-Sync Diode)",
+      "winner": "A",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOIC-8E (SO-8EP (SP), EP: GND, p.1)",
+      "part_b_value": "SOIC-8E (DDA (8-Pin HSOIC PowerPAD), EP: GND, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "3.8 to 40 V (p.5)",
+      "part_b_value": "4.5 to 60 V (p.5/p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "42 V (p.5)",
+      "part_b_value": "65 V (p.4)",
+      "winner": "B",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "0.8 to 40 V (p.5) (Adj)",
+      "part_b_value": "0.8 to 58.8 V (p.4) (Adj)",
+      "winner": "B",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "2000 mA (p.1) [Iout max]",
+      "part_b_value": "5000 mA (p.4) [Iout max]",
+      "winner": "B",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "25 µA (p.6)",
+      "part_b_value": "146 µA (p.5)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "500 kHz (p.6)",
+      "part_b_value": "500 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "95 % (p.7)",
+      "part_b_value": "96 % (p.36)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "10 µH (p.14)",
+      "part_b_value": "7.2 µH (p.24)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "0.8 V (p.6)",
+      "part_b_value": "0.8 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "45 °C/W (p.5) · 160 °C",
+      "part_b_value": "42 °C/W (p.4) · 150 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL RECTIFICATION LAYOUT DIFFERENCE: TPS54560BDDAR is non-synchronous and requires an external Schottky catch/freewheeling diode footprint near SW, whereas the counterpart integrates a synchronous low-side MOSFET.",
+    "CRITICAL SWITCH-VOLTAGE OVERSTRESS RISK: AP64200SP-13 is rated up to only 40 V output (p.5) vs TPS54560BDDAR up to 58.8 V (p.4); exceeding the internal switch BVdss ceiling destroys the SW MOSFET.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (AP64200SP-13: 10 µH p.14 vs TPS54560BDDAR: 7.2 µH p.24); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (AP64200SP-13: 40 V p.5 vs TPS54560BDDAR: 60 V p.4); verify line transients stay below Vin,abs,max.",
+    "CAUTION CURRENT RATING BASIS: AP64200SP-13 specifies 2000 mA (continuous Iout, p.1) vs TPS54560BDDAR 5000 mA (continuous Iout, p.4). Verify continuous load current and peak inductor saturation margin (Isat >= Iout + ΔIL/2).",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: AP64200SP-13 has a lower Vin,abs,max rating (42 V, p.5) than TPS54560BDDAR (65 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 42 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: TPS54560BDDAR requires Vin,min >= 4.5 V (p.5) vs 3.8 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AP64200SP-13: -40..85 °C Industrial (-40°C to +85°C TA; -40°C to +125°C TJ) vs TPS54560BDDAR: -40..150 °C Extended Industrial (-40°C to +150°C TJ)); AP64200SP-13 hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max below counterpart Vin,max (AP64200SP-13 EN abs max 42 V (p.5) < TPS54560BDDAR Vin,max 60 V; TPS54560BDDAR EN abs max 8.4 V (p.4) < AP64200SP-13 Vin,max 40 V); EN abs max drops >=15% (TPS54560BDDAR: 8.4 V vs AP64200SP-13: 42 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "AP64200SP-13 (Diodes Incorporated, SOIC-8E) and TPS54560BDDAR (Texas Instruments, SOIC-8E) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to synchronous vs non-synchronous rectification mismatch (external Schottky footprint). Power-stage deltas: buck (sync) vs buck (non-sync), switching frequency 500 kHz (p.6) vs 500 kHz (p.5) (1x ratio), typical inductor 10 µH (p.14) vs 7.2 µH (p.24), feedback Vref 0.8 V (p.6) vs 0.8 V (p.5), and package θJA 45 vs 42 °C/W. Primary bench gotchas to watch: AP64200SP-13 \"Pin 6 (COMP) Needs External Type-II RC Network & Breaks Drop-In Compatibility vs LMR14030/LMR16030\" (p.3) and TPS54560BDDAR \"Strict 8.4 V EN Abs Max — TI's Own Fig. 32 Divider Hits 10.58 V at 60 V VIN & Prints '90.9' Without 'k'!\" (p.24). BOM decision: Choose AP64200SP-13 when you want synchronous rectification without an external Schottky diode or light-load battery standby needs 25 µA Iq; choose TPS54560BDDAR when bus voltage exceeds 40 V (rated to 60 V) or higher load current capacity (5000 mA) is required. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-10"
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "MC78M05BDTRKG",
+  "slug": "mc78m05bdtrkg",
+  "family": "MC78M05",
+  "manufacturer": "onsemi",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ; B-grade vs 0°C C-grade)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/mc78m00-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/mc78m05",
+    "source_domain": "www.onsemi.com",
+    "revision": "MC78M00/D Rev. 29 (November 2021)",
+    "verified_at": "2026-12-10",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 15
+  },
+  "package": {
+    "code": "TO-252-3",
+    "mfg_package_code": "DT (DPAK-3 Case 369C)",
+    "pin_count": 3,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "DPAK-3 / TO-252-3 (Case 369C Issue L, 6.10x6.54x2.28 mm, 2.29 mm pitch, p.1 & p.13) trims Pin 2 to a short stub (<=1.01 mm) internally tied to the bottom/rear metal tab (Terminal 4 = GND; 5.80x6.20 mm footprint pad)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 92,
+      "page": 2,
+      "condition": "Plastic Package DT Suffix (DPAK-3) at TA = 25°C minimum pad (Fig. 2 p.7 shows RθJA falling from ~92 °C/W at L = 0 mm min pad to ~67 °C/W at 5x5 mm, ~50 °C/W at 15x15 mm, and ~47 °C/W at 30x30 mm of 2.0-oz Cu; TO-220 T suffix = 70 °C/W)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "theta_jc_c_per_w": {
+      "value": 5.0,
+      "page": 2,
+      "condition": "Thermal Resistance, Junction-to-Case θJC = 5.0 °C/W for Plastic Package DT Suffix (DPAK-3; identical 5.0 °C/W for TO-220 T suffix)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Operating Junction Temperature Range TJ max = +150°C (EC guaranteed TJ = -40°C to +125°C for B/AB/NCV grades vs 0°C to +125°C for C/AC grades per Note 2 p.2 & p.10; Tstg = -65°C to +150°C; internal thermal overload shutdown included)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "Input",
+        "role": "VIN",
+        "description": "Unregulated DC input (7.0–25 V EC operating [7–20 V for ±5% VO], 35 V abs max); bypass closely with >= 0.33 uF low-impedance cap when supply leads are long or output load capacitance is large (p.1–2, p.9)."
+      },
+      {
+        "pin": 2,
+        "name": "Ground",
+        "role": "GND",
+        "description": "Ground reference (center lead trimmed to <= 1.01 mm stub and internally tied to DPAK-3 heatsink tab Terminal 4 = GND, p.1 & p.13; opposite of 1117 TO-252/SOT-223 where Pin 2/Tab = VOUT)."
+      },
+      {
+        "pin": 3,
+        "name": "Output",
+        "role": "VOUT",
+        "description": "Fixed 5.0 V regulated output (500 mA max with adequate heatsinking; ±4% @ 25°C / ±5% over 5–350 mA & -40..+125°C); stable at CO = 0 uF (0.1 uF ceramic recommended for transient response, p.1–2, p.8–9)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 35,
+      "page": 2,
+      "condition": "Absolute maximum Input Voltage VI = 35 Vdc for 5.0 V–18 V versions (40 Vdc applies only to 20 V–24 V versions; ESD protection exceeds 2000 V HBM per MIL-STD-883 Method 3015 & 200 V MM per Note 1)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "vin_min_v": {
+      "value": 7.0,
+      "page": 2,
+      "condition": "Minimum EC-specified input voltage VI = 7.0 Vdc (Output Voltage Variation 7.0–20 Vdc & Line Regulation 7.0–25 Vdc; required for ~2.0 V typ NPN Darlington dropout above 5.0 V output; ΔIIB tested from 8.0 Vdc)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "vin_max_v": {
+      "value": 25.0,
+      "page": 2,
+      "condition": "Maximum EC-specified operating input voltage VI = 25 Vdc (Line Regulation 7.0–25 Vdc @ 200 mA & ΔIIB 8.0–25 Vdc; CAUTION: combined ±5% VO Variation is guaranteed only to 20 Vdc, and Fig. 4 p.8 SOA folds back peak IO sharply above VI-VO = 10 V)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "vout_v": {
+      "value": 5.0,
+      "page": 2,
+      "condition": "Fixed 5.0 Vdc nominal output (Active OPN MC78M05BDTRKG, DPAK-3 Pb-Free, marking '8M05B', 2500/T&R, TJ = -40°C to +125°C, p.10; shares identical '8M05B' marking with automotive AEC-Q100 NCV78M05BDTRKG)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 4.0,
+      "page": 2,
+      "condition": "±4.0% max at TJ = 25°C (4.8 V min to 5.2 V max at VI = 10 V, IO = 350 mA for standard B/C grade MC78M05B; widens to ±5.0% [4.75–5.25 V] over VI = 7–20 V, IO = 5–350 mA, TJ = -40..+125°C; use A-grade MC78M05ABDTRKG for ±2% / ±4%)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "iout_max_ma": {
+      "value": 500,
+      "page": 1,
+      "condition": "500 mA max continuous output current with adequate heatsinking (p.1 Description & p.2 Load Regulation 5–500 mA; Peak Output Current IO = 700 mA typ, IOS = 350 mA typ @ VI = 35 V, p.2; strongly SOA- and thermally-derated per Fig. 2 p.7 & Fig. 4 p.8)",
+      "table_ref": "Description & MC78M05 ELECTRICAL CHARACTERISTICS"
+    },
+    "iq_typ_ua": {
+      "value": 3200,
+      "page": 2,
+      "condition": "Input Bias Current IIB = 3.2 mA (3200 uA) typ / 6.0 mA (6000 uA) max at TJ = 25°C, VI = 10 V, IO = 350 mA (ΔIIB <= 0.8 mA over 8–25 V & <= 0.5 mA over 5–350 mA; Figs. 8–9 p.8 confirm ~3.1 mA @ 25°C & ~2.6–2.8 mA @ 125°C flat across line/load)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "ishdn_typ_ua": null,
+    "dropout_typ_mv": {
+      "value": 2000,
+      "page": 2,
+      "condition": "2.0 Vdc (2000 mV) typ at TJ = 25°C, IO = 350 mA (NO MAX specified; standard NPN Darlington linear regulator, NOT a true LDO; Fig. 5 p.8 shows ΔVO = 100 mV dropout ~1.88 V @ 500 mA/25°C & ~1.93 V @ 0°C, rising higher at -40°C)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "psrr_db": {
+      "value": 80,
+      "page": 2,
+      "condition": "Ripple Rejection RR = 80 dB typ / 62 dB min at f = 120 Hz, IO = 300 mA, 8.0 <= VI <= 18 V, TJ = 25°C (62 dB min over full -40..+125°C at IO = 100 mA; Fig. 6 p.8 at 500 mA / CO = 0 shows ~77 dB @ 100 Hz, ~78 dB @ 1 kHz, ~67 dB @ 10 kHz, ~40 dB @ 100 kHz)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "output_noise_uvrms": {
+      "value": 40,
+      "page": 2,
+      "condition": "40 uVrms typ at TA = 25°C, 10 Hz <= f <= 100 kHz (p.7 Definitions confirms Output Noise Voltage is rms AC voltage)",
+      "table_ref": "MC78M05C/AC/B/AB, NCV78M05AB/B ELECTRICAL CHARACTERISTICS"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 0,
+      "page": 8,
+      "condition": "0 uF minimum required for stability (p.1 'No External Components Required', p.8 Figs. 6–7 tested at CO = 0, p.9 'compensation capacitors are not required' in many low-current apps; >= 0.33 uF low-impedance CIN recommended on p.9 & 0.1 uF COUT shown in Fig. 11 for transient response)",
+      "table_ref": "Figures 6–7 & Applications Information"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": null,
+    "reverse_current_protection": false,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "NOT a True LDO: 2.0 V Typ Dropout (No Max Spec) Needs VI >= 7.0 V & Worsens at -40°C",
+      "severity": "CRITICAL",
+      "detail": "MC78M05BDTRKG is a classic NPN Darlington 78M05 linear regulator (VI - VO = 2.0 Vdc typ at 25°C, no max limit, p.2), NOT a low-dropout regulator. Regulation requires VI >= 7.0 Vdc, ruling out 5.5 V or 6 V input rails. Figure 5 (p.8) shows ~1.88 V dropout at 500 mA / 25°C and ~1.93 V at 0°C, and stops at 0°C without plotting B-grade's -40°C cold extreme where rising NPN VBE pushes dropout above 2.0 V.",
+      "page": 2
+    },
+    {
+      "title": "Steep SOA Foldback & 92 °C/W Min-Pad DPAK Thermal Wall Cut Real Current Far Below 500 mA",
+      "severity": "CRITICAL",
+      "detail": "Although rated to 500 mA (IOS = 350 mA typ, Peak IO = 700 mA typ, p.2), Figure 4 (p.8) reveals aggressive Safe-Area foldback above VI - VO = 10 V: at 24 V -> 5 V (19 V drop), peak IO is capped at ~0.44 A @ 25°C (~0.32 A @ 125°C), falling to ~0.10 A at 30 V and ~0 A at ~34 V. Thermally, DPAK θJA = 92 °C/W on min pad (p.2; asymptoting at ~47 °C/W on 30x30 mm 2-oz Cu, Fig. 2 p.7) limits 12 V -> 5 V continuous current to ~155–300 mA at TA = 50°C.",
+      "page": 8
+    },
+    {
+      "title": "DPAK-3 Pinout (1=IN, 2/Tab=GND, 3=OUT) Scrambles 1117 TO-252 Footprints & Lacks Reverse Protection",
+      "severity": "CRITICAL",
+      "detail": "On Case 369C DPAK-3 (p.1 & p.13), Pin 1 = Input, trimmed center stub Pin 2 (<= 1.01 mm) plus metal tab Terminal 4 = Ground, and Pin 3 = Output. This is incompatible with 1117 TO-252/SOT-223 regulators (1=GND, 2/Tab=OUT, 3=IN): swapping them shorts VIN to GND. Also, Figure 1 (p.1) shows an unprotected NPN Darlington pass stage with no reverse-current blocking; fit an external OUT-to-IN clamp diode if large COUT can back-feed a shorted input.",
+      "page": 1
+    },
+    {
+      "title": "High 3.2 mA Typ (6.0 mA Max) Quiescent Current & 5 mA Min Load for Guaranteed EC Specs",
+      "severity": "WARNING",
+      "detail": "Bipolar IIB draws 3.2 mA typ / 6.0 mA max at 25°C plus up to 0.8 mA line and 0.5 mA load ΔIIB (p.2; Figs. 8–9 p.8 stay ~2.6–3.1 mA across line/load)—200x–1000x higher than CMOS LDOs, disqualifying battery keep-alive rails. In addition, all EC output accuracy and load-regulation specs begin at IO = 5.0 mA (not 0 mA), and full ±5% Output Voltage Variation (4.75–5.25 V) is guaranteed only over 7.0–20 Vdc and 5–350 mA (not 25 V or 500 mA).",
+      "page": 2
+    },
+    {
+      "title": "Standard B-Grade Tolerance Is ±4% @ 25°C (±5% Full Range) & Needs >= 0.33 uF Input Bypass",
+      "severity": "WARNING",
+      "detail": "Unlike A-grade MC78M05ABDTRKG (±2% @ 25°C [4.9–5.1 V], marking '8M05A'), standard B-grade MC78M05BDTRKG is ±4% at 25°C (4.8–5.2 V) and ±5% across line/load/temp (4.75–5.25 V, p.2). Although Page 1 states 'No External Components Required' (CO = 0 in Figs. 6–7 p.8), Page 9 recommends a >= 0.33 uF low-impedance input bypass capacitor mounted with shortest leads whenever input wiring is long or load capacitance is large (Fig. 11 adds 0.1 uF COUT).",
+      "page": 9
+    },
+    {
+      "title": "Identical '8M05B' Top Marking Shared With AEC-Q100 NCV78M05BDTRKG & Minor Datasheet Quirks",
+      "severity": "INFO",
+      "detail": "Page 10 Ordering Information assigns identical '8M05B' marking to industrial MC78M05BDTRKG (2500 T&R), rail MC78M05BDTG, and AEC-Q100 automotive NCV78M05BDTRKG—reel traceability is required to confirm automotive stock. Note also C-grade MC78M05CDTRKG ('78M05') is only 0°C to +125°C vs B-grade -40°C to +125°C, Fig. 10 (p.9) casually prints 'IIB = 1.5 mA' (meaning ΔIIB change rather than 3.2 mA static IIB), and Case 369C Issue L carries a 24 AUG 2026 date (p.13–14).",
+      "page": 10
+    }
+  ],
+  "typical_use_cases": [
+    "Rugged 9 V–15 V to 5.0 V industrial, appliance, and PLC local on-card logic rails needing 35 V abs max input and SOA protection",
+    "Low-cost 78M05 DPAK-3 (1=IN, 2/Tab=GND, 3=OUT) second source rated over extended industrial -40°C to +125°C TJ",
+    "Low-noise (40 uVrms, 80 dB typ 120 Hz PSRR) analog/audio post-regulation from rectified AC or 12 V DC intermediate buses",
+    "Constant-current source or PNP-boosted high-current linear regulator topologies (Figs. 10–13, p.9) on line-powered boards"
+  ],
+  "engineering_summary": "The onsemi MC78M05BDTRKG is an Active, rugged 500 mA fixed 5.0 V NPN Darlington linear regulator in DPAK-3 / TO-252-3 (Case 369C; 1=IN, 2/Tab=GND, 3=OUT; θJA = 92 °C/W min pad / ~47 °C/W large Cu, θJC = 5.0 °C/W; marking '8M05B', B-grade -40°C to +125°C TJ) with 35 V abs max VIN, 80 dB typ 120 Hz PSRR, 40 uVrms noise, and CO = 0 uF stability. Key traps: it is NOT an LDO (2.0 V typ dropout, no max, VI >= 7.0 V), aggressive SOA foldback (>10 V drop) and DPAK thermals cap continuous current far below 500 mA at 12–24 V, 1=IN/2=GND/3=OUT scrambles 1117 footprints, IIB is 3.2 mA typ (6 mA max), B-grade is ±4%/±5% (not ±2% A-grade), and '8M05B' marking is shared with NCV78M05BDTRKG.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 7, 8, 9, 10, 13, 14],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.10, p.13, and p.14 confirmed Active status for MC78M05BDTRKG (MC78M00/D Rev. 29, November 2021, 15 pages; exact Ordering row p.10: 5.0 V, TJ = -40° to +125°C, DPAK-3 Pb-Free, marking '8M05B' [shared identically with MC78M05BDTG & AEC-Q100 NCV78M05BDTRKG], 2500/T&R) in DPAK-3 / TO-252-3 Case 369C Issue L (Doc 98AON10527D, dated 24 AUG 2026: 6.10x6.54x2.28 mm nom, 2.29 mm BSC pitch, 5.80x6.20 mm footprint thermal pad).",
+      "300 DPI PNG Vision on p.1 & p.13 confirmed DPAK-3 Top View pinout (1=Input, 2=Ground [trimmed center stub <= 1.01 mm, internally tied to metal heatsink surface Terminal 4], 3=Output; opposite of 1117 TO-252/SOT-223 Tab=VOUT) and Figure 1 NPN Darlington internal schematic (28 active transistors, 0.24 Ω sense resistor, SOA compensation, no reverse-current protection diode).",
+      "300 DPI PNG Vision on p.2 verified Maximum Ratings (VI = 35 Vdc for 5–18 V versions vs 40 Vdc for 20–24 V; DT suffix PD = Internally Limited, θJA = 92 °C/W, θJC = 5.0 °C/W; TJ max = +150°C; Tstg = -65..+150°C; ESD HBM 2000 V / MM 200 V Note 1) and MC78M05B EC table (Note 2 B-grade TJ = -40°C to +125°C vs C-grade 0°C; VO = 4.8/5.0/5.2 V [±4%] @ 25°C & 4.75–5.25 V [±5%] over 7–20 V & 5–350 mA [vs A-grade ±2%/±4%]; Regline 3/50 mV over 7–25 V @ 200 mA; Regload 20/100 mV 5–500 mA & 10/50 mV 5–200 mA; IIB 3.2/6.0 mA; ΔIIB 0.8 mA line / 0.5 mA load; Vn 40 uVrms; RR 62 dB min / 80 dB typ @ 120 Hz; Dropout 2.0 V typ [no max]; IOS 350 mA @ 35 V; ΔVO/ΔT ±0.2 mV/°C; Peak IO 700 mA).",
+      "300 DPI PNG Vision on p.7–9 verified Fig. 2 DPAK θJA vs 2-oz Cu length (~92 °C/W min pad -> ~67 °C/W 5 mm -> ~50 °C/W 15 mm -> ~47 °C/W 30 mm; PD @ 50°C ~1.08–2.1 W), Fig. 4 steep SOA foldback (~0.85 A @ 25°C / ~0.60 A @ 125°C at 5–9 V drop collapsing to ~0.40/0.30 A @ 20 V, ~0.10 A @ 30 V, 0 A @ 34 V), Fig. 5 dropout vs TJ (~1.88 V @ 500 mA/25°C, ~1.93 V @ 0°C, -40°C unplotted), Figs. 6–7 PSRR at CO = 0 (~77–80 dB @ 100 Hz–1 kHz, ~40 dB @ 100 kHz), Figs. 8–9 flat ~2.6–3.1 mA IIB, and p.9 Applications Information (>= 0.33 uF low-impedance CIN for long leads/large load cap, 0.1 uF COUT in Fig. 11, Fig. 10 'IIB = 1.5 mA' quirk)."
+    ]
+  }
+}

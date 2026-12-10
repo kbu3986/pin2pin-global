@@ -4,7 +4,7 @@
   "target_slug": "lmr51430xfddcr",
   "target_opn": "LMR51430XFDDCR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LMR51430XFDDCR (Texas Instruments, SOT-23-6, buck): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMR51430XFDDCR (Texas Instruments, SOT-23-6, buck): evaluated 50 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps54302ddcr",
@@ -131,6 +131,20 @@
       "key_advantage": "Diodes Incorporated multi-source option in TSOT-23-6",
       "key_tradeoff": "Higher Iq (155 µA vs 40 µA); Lower Iout rating (2500 mA vs 3000 mA)",
       "vs_slug": "ap62250wu-7-vs-lmr51430xfddcr"
+    },
+    {
+      "alt_slug": "lmr54410fdbvr",
+      "alt_opn": "LMR54410FDBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Higher Iq (80 µA vs 40 µA)",
+      "vs_slug": "lmr51430xfddcr-vs-lmr54410fdbvr"
     }
   ],
   "selection_checklist": [
@@ -139,5 +153,5 @@
     "Check feedback reference Vref (0.6 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

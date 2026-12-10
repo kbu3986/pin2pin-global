@@ -4,7 +4,7 @@
   "target_slug": "ap62200wu-7",
   "target_opn": "AP62200WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 47 same-category OPNs and shortlisted the top 14 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 6 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 50 same-category OPNs and shortlisted the top 15 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62250wu-7",
@@ -119,6 +119,20 @@
       "vs_slug": "ap62200wu-7-vs-tps563201ddcr"
     },
     {
+      "alt_slug": "ap63200wu-7",
+      "alt_opn": "AP63200WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "TSOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (22 µA vs 135 µA); Wider Vin,max (32 V vs 18 V)",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting",
+      "vs_slug": "ap62200wu-7-vs-ap63200wu-7"
+    },
+    {
       "alt_slug": "ap63203wu-7",
       "alt_opn": "AP63203WU-7",
       "manufacturer": "Diodes Incorporated",
@@ -209,5 +223,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

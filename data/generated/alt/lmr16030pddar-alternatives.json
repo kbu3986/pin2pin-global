@@ -4,7 +4,7 @@
   "target_slug": "lmr16030pddar",
   "target_opn": "LMR16030PDDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for LMR16030PDDAR (Texas Instruments, SOIC-8E, buck): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LMR16030PDDAR (Texas Instruments, SOIC-8E, buck): evaluated 50 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "lmr14030sddar",
@@ -77,6 +77,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "ap63200wu-7",
+      "alt_opn": "AP63200WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "TSOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (22 µA vs 40 µA); Synchronous rectification (no external Schottky)",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3000 mA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap63203wu-7",
       "alt_opn": "AP63203WU-7",
       "manufacturer": "Diodes Incorporated",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ap63300wu-7",
-      "alt_opn": "AP63300WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (22 µA vs 40 µA); Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Vin,max (32 V vs 60 V)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps5450ddar",
       "alt_opn": "TPS5450DDAR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.75 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

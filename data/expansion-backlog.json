@@ -1,6 +1,6 @@
 {
   "backlog_version": "2.1.0",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "drip_feed_policy": {
     "daily_batch_min": 6,
     "daily_batch_max": 10,
@@ -1234,7 +1234,7 @@
     },
     {
       "wave": "6A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6a-ldo",
       "category": "ldo",
       "opn": "TLV76733DRVR",
@@ -1243,7 +1243,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "WSON-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv767.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV767"
+      "hint_product_url": "https://www.ti.com/product/TLV767",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "6A",
@@ -1303,7 +1304,7 @@
     },
     {
       "wave": "6B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6b-dcdc",
       "category": "dcdc",
       "opn": "LMR54410FDBVR",
@@ -1312,7 +1313,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lmr54410.pdf",
-      "hint_product_url": "https://www.ti.com/product/LMR54410"
+      "hint_product_url": "https://www.ti.com/product/LMR54410",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "6B",
@@ -1358,7 +1360,7 @@
     },
     {
       "wave": "6C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave6c-opamp",
       "category": "opamp",
       "opn": "TLV9152IDR",
@@ -1367,7 +1369,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv9152.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV9152"
+      "hint_product_url": "https://www.ti.com/product/TLV9152",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "6C",
@@ -1452,7 +1455,7 @@
     },
     {
       "wave": "7A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7a-ldo",
       "category": "ldo",
       "opn": "AP7366EA-33W5-7",
@@ -1461,11 +1464,12 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP7366EA.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP7366EA"
+      "hint_product_url": "https://www.diodes.com/part/view/AP7366EA",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "7A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7a-ldo",
       "category": "ldo",
       "opn": "MC78M05BDTRKG",
@@ -1474,11 +1478,12 @@
       "manufacturer": "onsemi",
       "expected_package": "TO-252-3",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/mc78m00-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/mc78m05"
+      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/mc78m05",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "7B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7b-dcdc",
       "category": "dcdc",
       "opn": "TPS54560BDDAR",
@@ -1487,7 +1492,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8E",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54560b.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS54560B"
+      "hint_product_url": "https://www.ti.com/product/TPS54560B",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "7B",
@@ -1517,7 +1523,7 @@
     },
     {
       "wave": "7B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7b-dcdc",
       "category": "dcdc",
       "opn": "AP63200WU-7",
@@ -1526,7 +1532,8 @@
       "manufacturer": "Diodes Incorporated",
       "expected_package": "TSOT-23-6",
       "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf",
-      "hint_product_url": "https://www.diodes.com/part/view/AP63200"
+      "hint_product_url": "https://www.diodes.com/part/view/AP63200",
+      "completed_at": "2026-12-10"
     },
     {
       "wave": "7B",
@@ -1595,7 +1602,7 @@
     },
     {
       "wave": "7C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7c-opamp",
       "category": "opamp",
       "opn": "NCS2001SN2T1G",
@@ -1604,7 +1611,203 @@
       "manufacturer": "onsemi",
       "expected_package": "TSOT-23-5",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2001-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2001"
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2001",
+      "completed_at": "2026-12-10"
+    },
+    {
+      "wave": "8A",
+      "status": "pending",
+      "batch_dir": "wave8a-ldo",
+      "category": "ldo",
+      "opn": "TPS7A2533DRVR",
+      "slug": "tps7a2533drvr",
+      "family": "TPS7A25",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "WSON-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps7a25.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS7A25"
+    },
+    {
+      "wave": "8A",
+      "status": "pending",
+      "batch_dir": "wave8a-ldo",
+      "category": "ldo",
+      "opn": "TPS79933DDCR",
+      "slug": "tps79933ddcr",
+      "family": "TPS799",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "TSOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps799.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS799"
+    },
+    {
+      "wave": "8A",
+      "status": "pending",
+      "batch_dir": "wave8a-ldo",
+      "category": "ldo",
+      "opn": "LP2981-33DBVR",
+      "slug": "lp2981-33dbvr",
+      "family": "LP2981",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lp2981.pdf",
+      "hint_product_url": "https://www.ti.com/product/LP2981"
+    },
+    {
+      "wave": "8A",
+      "status": "pending",
+      "batch_dir": "wave8a-ldo",
+      "category": "ldo",
+      "opn": "AP2125K-3.3TRG1",
+      "slug": "ap2125k-3-3trg1",
+      "family": "AP2125",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP2125.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP2125"
+    },
+    {
+      "wave": "8A",
+      "status": "pending",
+      "batch_dir": "wave8a-ldo",
+      "category": "ldo",
+      "opn": "MC7805BDTRKG",
+      "slug": "mc7805bdtrkg",
+      "family": "MC7805",
+      "manufacturer": "onsemi",
+      "expected_package": "TO-252-3",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/mc7805"
+    },
+    {
+      "wave": "8B",
+      "status": "pending",
+      "batch_dir": "wave8b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS54340DDAR",
+      "slug": "tps54340ddar",
+      "family": "TPS54340",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8E",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54340.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS54340"
+    },
+    {
+      "wave": "8B",
+      "status": "pending",
+      "batch_dir": "wave8b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS61087DRCR",
+      "slug": "tps61087drcr",
+      "family": "TPS61087",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "VSON-10",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps61087.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS61087"
+    },
+    {
+      "wave": "8B",
+      "status": "pending",
+      "batch_dir": "wave8b-dcdc",
+      "category": "dcdc",
+      "opn": "AP64100SP-13",
+      "slug": "ap64100sp-13",
+      "family": "AP64100",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOIC-8E",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP64100.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP64100"
+    },
+    {
+      "wave": "8B",
+      "status": "pending",
+      "batch_dir": "wave8b-dcdc",
+      "category": "dcdc",
+      "opn": "AP62150WU-7",
+      "slug": "ap62150wu-7",
+      "family": "AP62150",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "TSOT-23-6",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP62150.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP62150"
+    },
+    {
+      "wave": "8B",
+      "status": "pending",
+      "batch_dir": "wave8b-dcdc",
+      "category": "dcdc",
+      "opn": "NCP1599MNTWG",
+      "slug": "ncp1599mntwg",
+      "family": "NCP1599",
+      "manufacturer": "onsemi",
+      "expected_package": "DFN-6",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp1599-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp1599"
+    },
+    {
+      "wave": "8C",
+      "status": "pending",
+      "batch_dir": "wave8c-opamp",
+      "category": "opamp",
+      "opn": "OPA1656IDR",
+      "slug": "opa1656idr",
+      "family": "OPA1656",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa1656.pdf",
+      "hint_product_url": "https://www.ti.com/product/OPA1656"
+    },
+    {
+      "wave": "8C",
+      "status": "pending",
+      "batch_dir": "wave8c-opamp",
+      "category": "opamp",
+      "opn": "TLV9352IDR",
+      "slug": "tlv9352idr",
+      "family": "TLV9352",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv9352.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV9352"
+    },
+    {
+      "wave": "8C",
+      "status": "pending",
+      "batch_dir": "wave8c-opamp",
+      "category": "opamp",
+      "opn": "OPA320AIDBVR",
+      "slug": "opa320aidbvr",
+      "family": "OPA320",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa320.pdf",
+      "hint_product_url": "https://www.ti.com/product/OPA320"
+    },
+    {
+      "wave": "8C",
+      "status": "pending",
+      "batch_dir": "wave8c-opamp",
+      "category": "opamp",
+      "opn": "LMV393IDR",
+      "slug": "lmv393idr",
+      "family": "LMV393",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lmv393.pdf",
+      "hint_product_url": "https://www.ti.com/product/LMV393"
+    },
+    {
+      "wave": "8C",
+      "status": "pending",
+      "batch_dir": "wave8c-opamp",
+      "category": "opamp",
+      "opn": "NCS2250SN2T1G",
+      "slug": "ncs2250sn2t1g",
+      "family": "NCS2250",
+      "manufacturer": "onsemi",
+      "expected_package": "TSOT-23-5",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2250-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/comparators/ncs2250"
     }
   ]
 }

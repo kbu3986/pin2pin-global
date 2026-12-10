@@ -4,7 +4,7 @@
   "target_slug": "ap64350sp-13",
   "target_opn": "AP64350SP-13",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 47 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 50 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap64500sp-13",
@@ -105,18 +105,18 @@
       "vs_slug": "ap64350sp-13-vs-tps54360bddar"
     },
     {
-      "alt_slug": "lm2576sx-5-0-nopb",
-      "alt_opn": "LM2576SX-5.0/NOPB",
+      "alt_slug": "tps54560bddar",
+      "alt_opn": "TPS54560BDDAR",
       "manufacturer": "Texas Instruments",
-      "package_code": "TO-263-5",
+      "package_code": "SOIC-8E",
       "lifecycle_status": "Active",
       "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
       "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
       "tier_tag": "Functional Alternative (Layout Change)",
       "score": 45,
-      "key_advantage": "Texas Instruments multi-source option in TO-263-5",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (5000 µA vs 22 µA)",
-      "vs_slug": null
+      "key_advantage": "Higher Iout rating (5000 mA vs 3500 mA); Wider Vin,max (60 V vs 40 V)",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Higher Iq (146 µA vs 22 µA)",
+      "vs_slug": "ap64350sp-13-vs-tps54560bddar"
     },
     {
       "alt_slug": "tps5450ddar",
@@ -139,5 +139,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

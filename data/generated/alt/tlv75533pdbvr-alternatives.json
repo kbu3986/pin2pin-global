@@ -4,7 +4,7 @@
   "target_slug": "tlv75533pdbvr",
   "target_opn": "TLV75533PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV75533PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 58 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV75533PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 61 same-category OPNs and shortlisted the top 10 ranked replacements (1 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ncp161asn330t1g",
@@ -33,6 +33,20 @@
       "key_advantage": "Higher Iout (600 mA vs 500 mA)",
       "key_tradeoff": "Higher Iq (55 µA vs 25 µA); Higher dropout (250 mV vs 150 mV)",
       "vs_slug": "ap2112k-3-3trg1-vs-tlv75533pdbvr"
+    },
+    {
+      "alt_slug": "ap7366ea-33w5-7",
+      "alt_opn": "AP7366EA-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 71,
+      "key_advantage": "Higher Iout (600 mA vs 500 mA)",
+      "key_tradeoff": "Higher Iq (60 µA vs 25 µA); Higher dropout (210 mV vs 150 mV)",
+      "vs_slug": null
     },
     {
       "alt_slug": "tlv75733pdbvr",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "lp5907mfx-3-3-nopb",
-      "alt_opn": "LP5907MFX-3.3/NOPB",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 66,
-      "key_advantage": "Lower Iq (12 µA vs 25 µA)",
-      "key_tradeoff": "Lower Iout (250 mA vs 500 mA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ncp114asn330t1g",
       "alt_opn": "NCP114ASN330T1G",
       "manufacturer": "onsemi",
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

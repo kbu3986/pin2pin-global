@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lm2937imp-3-3-nopb-vs-mc78m05bdtrkg",
+  "category": "ldo",
+  "part_a_slug": "lm2937imp-3-3-nopb",
+  "part_b_slug": "mc78m05bdtrkg",
+  "part_a_opn": "LM2937IMP-3.3/NOPB",
+  "part_b_opn": "MC78M05BDTRKG",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "INPUT",
+      "part_a_role": "VIN",
+      "part_b_name": "Input",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Functionally identical VIN pin (INPUT vs Input)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "Ground",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Functionally identical GND pin (GND vs Ground)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "OUTPUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "Output",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Functionally identical VOUT pin (OUTPUT vs Output)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-223-3 (DCY (IMP), EP: GND, p.3)",
+      "part_b_value": "TO-252-3 (DT (DPAK-3 Case 369C), EP: GND, p.1)",
+      "winner": "CONTEXT",
+      "note": "Check PCB land pattern & height profile."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.3 to 26 V (p.4)",
+      "part_b_value": "7 to 25 V (p.2)",
+      "winner": "A",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "26 V (p.4)",
+      "part_b_value": "35 V (p.2)",
+      "winner": "B",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "3.3 V ±3% (p.5)",
+      "part_b_value": "5 V ±4% (p.2)",
+      "winner": "CONTEXT",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "400 mA (p.5)",
+      "part_b_value": "500 mA (p.1)",
+      "winner": "B",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "2000 µA (p.5)",
+      "part_b_value": "3200 µA (p.2)",
+      "winner": "A",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "500 mV (p.5)",
+      "part_b_value": "2000 mV (p.2)",
+      "winner": "A",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "ESR-Sensitive · >=10 µF · 0.01–3 Ω (p.13)",
+      "part_b_value": "Ceramic OK · >=0 µF · Low-ESR MLCC compatible",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "58 dB (p.9)",
+      "part_b_value": "80 dB (p.2)",
+      "winner": "B",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "Not specified",
+      "part_b_value": "40 µVrms (p.2)",
+      "winner": "B",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "58.3 °C/W (p.4)",
+      "part_b_value": "92 °C/W (p.2)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.4)",
+      "part_b_value": "150 °C (p.2)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: LM2937IMP-3.3/NOPB uses SOT-223-3 (3-pin, DCY (IMP)) while MC78M05BDTRKG uses TO-252-3 (3-pin, DT (DPAK-3 Case 369C)); PCB footprint redesign is mandatory.",
+    "CRITICAL OUTPUT VOLTAGE RAIL MISMATCH: LM2937IMP-3.3/NOPB is a fixed 3.3 V LDO (p.22) vs MC78M05BDTRKG at fixed 5 V (p.2); swapping delivers the wrong rail voltage and risks damaging downstream loads.",
+    "CRITICAL CAPACITOR ESR OSCILLATION RISK: MC78M05BDTRKG is stable with low-ESR ceramic MLCCs (>= 0 µF, p.8), whereas LM2937IMP-3.3/NOPB is NOT ceramic-cap stable (ESR window: 0.01–3 Ω (p.13)). Using an ultra-low-ESR MLCC on LM2937IMP-3.3/NOPB can trigger control-loop oscillation.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 1000x (LM2937IMP-3.3/NOPB: 10 µF p.13 vs MC78M05BDTRKG: 0 µF p.8); account for MLCC DC-bias derating.",
+    "HIGH LOAD CURRENT DERATING: LM2937IMP-3.3/NOPB supplies up to 400 mA (p.5) compared to MC78M05BDTRKG at 500 mA (p.1); confirm peak inrush and thermal dissipation margin.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (LM2937IMP-3.3/NOPB: 500 mV p.5 vs MC78M05BDTRKG: 2000 mV p.2); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: LM2937IMP-3.3/NOPB has a lower Vin,abs,max rating (26 V, p.4) than MC78M05BDTRKG (35 V, p.2); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 26 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 58% higher on MC78M05BDTRKG (LM2937IMP-3.3/NOPB: 58.3 °C/W p.4 vs MC78M05BDTRKG: 92 °C/W p.2); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: MC78M05BDTRKG requires Vin,min >= 7 V (p.2) vs 4.3 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (LM2937IMP-3.3/NOPB: -40..85 °C Industrial SOT-223 (-40°C to +85°C TJ for LM2937IMP DCY) vs MC78M05BDTRKG: -40..125 °C Extended Industrial (-40°C to +125°C TJ; B-grade vs 0°C C-grade)); LM2937IMP-3.3/NOPB hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "LM2937IMP-3.3/NOPB (Texas Instruments, SOT-223-3) and MC78M05BDTRKG (onsemi, TO-252-3) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; fixed LDO output voltage rail mismatch (3.3 V vs 5 V). Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 14.9 °C on LM2937IMP-3.3/NOPB (θJA 58.3 °C/W) vs 23.5 °C on MC78M05BDTRKG (θJA 92 °C/W), while quiescent draw spans a 1.6x ratio (2000 µA (p.5) vs 3200 µA (p.2)). Primary bench gotchas to watch: LM2937IMP-3.3/NOPB \"CRITICAL Pinout & Tab Reversal vs. 1117 Family — Installing on 1117 Pads Shorts VOUT to GND\" (p.3) and MC78M05BDTRKG \"NOT a True LDO: 2.0 V Typ Dropout (No Max Spec) Needs VI >= 7.0 V & Worsens at -40°C\" (p.2). BOM decision: Choose LM2937IMP-3.3/NOPB when low Vin-Vout headroom requires 500 mV dropout or lower package θJA (58.3 °C/W) is needed for thermal margin; choose MC78M05BDTRKG when load current exceeds 400 mA (up to 500 mA) or your BOM standardizes on low-ESR MLCC ceramic output capacitors. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.1) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-10"
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ncs2001sn2t1g-vs-ncs2003sn2t1g",
+  "category": "opamp",
+  "part_a_slug": "ncs2001sn2t1g",
+  "part_b_slug": "ncs2003sn2t1g",
+  "part_a_opn": "NCS2001SN2T1G",
+  "part_b_opn": "NCS2003SN2T1G",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "VOUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Functionally identical OUT pin (VOUT vs OUT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VEE",
+      "part_a_role": "VEE",
+      "part_b_name": "VSS",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (VEE vs VSS)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "Non-Inverting Input",
+      "part_a_role": "IN_POS",
+      "part_b_name": "IN+",
+      "part_b_role": "IN_POS",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS pin (Non-Inverting Input vs IN+)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "Inverting Input",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "IN-",
+      "part_b_role": "IN_NEG",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG pin (Inverting Input vs IN-)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VCC",
+      "part_a_role": "VCC",
+      "part_b_name": "VDD",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (VCC vs VDD)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "TSOT-23-5 · 1 ch (SN (TSOP-5 Case 483), p.1)",
+      "part_b_value": "TSOT-23-5 · 1 ch (SN (TSOP-5 Case 483), p.2)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "0.9 to 5 V (p.2)",
+      "part_b_value": "1.7 to 5.5 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "7 V (p.2)",
+      "part_b_value": "7 V (p.3)",
+      "winner": "TIE",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "1.4 MHz (p.4)",
+      "part_b_value": "7 MHz (p.6)",
+      "winner": "B",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 1.6 V/µs (p.4)",
+      "part_b_value": "SR: 8 V/µs (p.6)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "6 mV (p.2)",
+      "part_b_value": "4 mV (p.5)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "10 pA (p.2)",
+      "part_b_value": "1 pA (p.5)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "820 µA/ch (p.4)",
+      "part_b_value": "300 µA/ch (p.6)",
+      "winner": "B",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: No · OUT: Yes",
+      "winner": "A",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "70 dB (p.4) · 100 nV/√Hz (p.4)",
+      "part_b_value": "90 dB (p.6) · 20 nV/√Hz (p.6)",
+      "winner": "B",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "235 °C/W (p.2) · 150 °C",
+      "part_b_value": "355 °C/W (p.3) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (NCS2001SN2T1G: IN=RR, OUT=RR vs NCS2003SN2T1G: IN=Non-RR, OUT=RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "CAUTION BANDWIDTH & PHASE MARGIN: GBWP differs by 5x (NCS2001SN2T1G: 1.4 MHz p.4 vs NCS2003SN2T1G: 7 MHz p.6); higher-bandwidth replacements can oscillate with capacitive loads or stray feedback capacitance without an isolation resistor.",
+    "CAUTION SLEW RATE DIFFERENCE: Slew rate differs by 5x (NCS2001SN2T1G: 1.6 V/µs p.4 vs NCS2003SN2T1G: 8 V/µs p.6); check full-power bandwidth SR / (2π·Vpeak).",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 10x (NCS2001SN2T1G: 10 pA p.2 vs NCS2003SN2T1G: 1 pA p.5); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 2.7x (NCS2001SN2T1G: 820 µA/ch p.4 vs NCS2003SN2T1G: 300 µA/ch p.6); verify battery budget and total power dissipation across all channels.",
+    "HIGH THERMAL MARGIN: Package θJA is 51% higher on NCS2003SN2T1G (NCS2001SN2T1G: 235 °C/W p.2 vs NCS2003SN2T1G: 355 °C/W p.3); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: NCS2003SN2T1G requires Vs,min >= 1.7 V (p.4) vs 0.9 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (NCS2001SN2T1G: -40..105 °C Industrial (-40°C to +105°C TA; automotive NCV2001 is +125°C) vs NCS2003SN2T1G: -40..85 °C Industrial (-40°C to +85°C TA; NCV2003 & dual/quad are +125°C)); NCS2003SN2T1G hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "NCS2001SN2T1G (onsemi, TSOT-23-5) and NCS2003SN2T1G (onsemi, TSOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because rail-to-rail input/output swing differs; GBWP differs 5x; slew rate differs 5x. Signal-chain deltas: GBWP 1.4 MHz (p.4) vs 7 MHz (p.6), supply ceiling 5 V (p.2) vs 5.5 V (p.4), Vos 6 mV (p.2) vs 4 mV (p.5), Ib 10x gap (10 vs 1 pA), voltage noise 100 vs 20 nV/√Hz. Primary bench gotchas to watch: NCS2001SN2T1G \"SN2 (Style 2) vs SN1 (Style 1) Reverses VCC & VEE on Pins 2/5 — Instant Supply-Reversal Destruction\" (p.1) and NCS2003SN2T1G \"Rail-to-Rail Output ONLY (Not RRIO): VCM Stops 0.6 V Below VDD & Over-Temp CMRR Excludes 0.2 V Above VSS\" (p.4). BOM decision: Choose NCS2001SN2T1G when single-supply ADC headroom demands full Rail-to-Rail I/O swing; choose NCS2003SN2T1G when closed-loop signal bandwidth requires 7 MHz GBWP or ultra-low supply current (300 µA/ch) is prioritized. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.2) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-10"
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS2001SN2T1G",
+  "slug": "ncs2001sn2t1g",
+  "family": "NCS2001",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 105,
+    "grade_label": "Industrial (-40°C to +105°C TA; automotive NCV2001 is +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2001-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2001",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS2001/D Rev. 20 (October 2025)",
+    "verified_at": "2026-12-10",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 18
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin TSOP-5 / TSOT-23-5 (Case 483 Issue P, 01 Apr 2024, 3.00x1.50x0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, p.17) has no exposed thermal pad; Note 5 allows an optional <= 0.2 mm trimmed center stub."
+    },
+    "theta_ja_c_per_w": {
+      "value": 235,
+      "page": 2,
+      "condition": "TSOP-5 (SOT23-5) Package Thermal Resistance, Junction-to-Air RθJA = 235 °C/W (PD = 340 mW @ TA = 70°C; distinct from SC-88A / SC70-5 at 280 °C/W & 286 mW)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Maximum Junction Temperature TJ = 150°C (Operating Ambient TA = -40°C to +105°C for NCS2001 vs -40°C to +125°C for AEC-Q100 NCV2001; Tstg = -65°C to +150°C)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "pd_max_mw": {
+      "value": 340,
+      "page": 2,
+      "condition": "Power Dissipation PD = 340 mW @ TA = 70°C for TSOP-5 (SOT23-5) package (consistent with (TJmax 150°C - 70°C) / 235 °C/W = 340.4 mW; drops to 191 mW @ TA = 105°C)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "VOUT",
+        "role": "OUT",
+        "description": "Rail-to-rail complementary CMOS push-pull output (76 mA src / 96 mA sink typ @ 5 V, collapsing to 1.2 / 3.0 mA @ 0.9 V; Style 2 Pin-1-OUT layout matching OPA333/TLV9001/NCS2003, p.1, p.3–4)."
+      },
+      {
+        "pin": 2,
+        "name": "VEE",
+        "role": "VEE",
+        "description": "Negative power supply / ground (CRITICAL: Style 2 SN2T1G pinout ONLY — Style 1 sibling NCS2001SN1T1G swaps VCC onto Pin 2 and VEE onto Pin 5, causing instant reverse-supply destruction, p.1)."
+      },
+      {
+        "pin": 3,
+        "name": "Non-Inverting Input",
+        "role": "IN_POS",
+        "description": "Non-inverting depletion-NMOS input (rail-to-rail VCM = VEE to VCC down to 0.9 V, phase-reversal-free, abs max VEE-0.3 V to VEE+7.0 V; limit overdrive current < 2.0 mA, p.1–2, p.10)."
+      },
+      {
+        "pin": 4,
+        "name": "Inverting Input",
+        "role": "IN_NEG",
+        "description": "Inverting depletion-NMOS input (rail-to-rail VCM = VEE to VCC, 10 pA typ IB, Cin = 3.0 pF, Rin > 1 TΩ; add feedback Cfb when Rt > 10 kΩ per Fig. 22 & Fig. 30, limit overdrive current < 2.0 mA, p.1–2, p.8, p.10)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive power supply (0.9 V to 5.0 V EC-guaranteed, operational to 7.0 V abs max with zero headroom; Style 2 SN2T1G ONLY — Style 1 SN1T1G puts VEE on Pin 5, p.1–2, p.10)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 7.0,
+      "page": 2,
+      "condition": "Absolute maximum Supply Voltage (VCC to VEE) = 7.0 V (inputs VIDR/VICR rated VEE - 300 mV to VEE + 7.0 V per Note 1, independent of VCC; ESD HBM = 1500 V per Note 4)",
+      "table_ref": "MAXIMUM RATINGS"
+    },
+    "vs_min_v": {
+      "value": 0.9,
+      "page": 2,
+      "condition": "Guaranteed minimum operating supply voltage VS = 0.9 V (VCC = +0.45 V, VEE = -0.45 V across DC & AC EC tables pp.2–4 and p.1 '0.9 V Guaranteed Operation'; Fig. 1 p.1 & p.10 note typical sub-0.9 V functionality down to 0.8 V)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS"
+    },
+    "vs_max_v": {
+      "value": 5.0,
+      "page": 2,
+      "condition": "Highest EC-guaranteed supply voltage VS = 5.0 V (VCC = +2.5 V, VEE = -2.5 V across all DC/AC EC tables pp.2–4; no Recommended Operating Conditions table exists — p.1 Fig. 1, p.10 text & Figs. 11–13/24–25/29 show typical operation up to 7.0 V [±3.5 V], equal to 7.0 V abs max with zero overvoltage headroom)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS"
+    },
+    "gbwp_mhz": {
+      "value": 1.4,
+      "page": 4,
+      "condition": "1.4 MHz typ / 0.5 MHz min at VS = ±2.5 V (5.0 V), f = 100 kHz, TA = 25°C (1.3 MHz typ at ±1.5 V, 1.1 MHz typ at ±0.45 V; CAUTION: wide 2.8x typ-to-min spread; Fig. 19 p.7 plots ~1.13 MHz @ 25°C / ~1.04 MHz @ 75–100°C and p.10 text cites 1.0 MHz)",
+      "table_ref": "AC ELECTRICAL CHARACTERISTICS"
+    },
+    "slew_rate_v_per_us": {
+      "value": 1.6,
+      "page": 4,
+      "condition": "1.6 V/µs typ (1.0 V/µs min, 6.0 V/µs max) for both positive and negative slope at VS = ±2.5 V, VO = -2.0 V to 2.0 V, RL = 2.0 kΩ, AV = 1.0 (CAUTION: Fig. 18 p.7 shows 0.9 V [±0.45 V] SR falling to ~0.7 V/µs rising / ~0.9 V/µs falling @ 25°C and ~0.45 V/µs rising @ +100°C; p.10 text cites 2.2 V/µs)",
+      "table_ref": "AC ELECTRICAL CHARACTERISTICS"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 6.0,
+      "page": 2,
+      "condition": "0.5 mV typ / ±6.0 mV max at TA = 25°C across VS = ±0.45 V, ±1.5 V, and ±2.5 V (widens over -40°C to +125°C to ±7.5 mV max at 3 V / 5 V and ±9.5 mV max at 0.9 V; ΔVIO/ΔT = 8.0 µV/°C typ, no max specified; 12x max-to-typ spread despite p.1 '0.5 mV Trimmed' headline)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS"
+    },
+    "ib_typ_pa": {
+      "value": 10,
+      "page": 2,
+      "condition": "10 pA typ at VCC = 1.0 V to 5.0 V, TA = 25°C (no max specified; p.1 Description inconsistently prints 40 pA vs Features/EC 10 pA; Fig. 4 p.5 shows exponential rise from <1 pA @ 25°C to ~10 pA @ 75°C, ~50 pA @ 100°C, and ~200 pA @ 125°C; Rin > 1.0 TΩ, Cin = 3.0 pF, p.4)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 820,
+      "page": 4,
+      "condition": "0.82 mA (820 µA) typ / 1.50 mA (1500 µA) max at VS = ±2.5 V (5.0 V), VO = 0 V over -40°C to +125°C (0.72 mA typ / 1.40 mA max at ±1.5 V; 0.51 mA typ / 1.10 mA max at ±0.45 V [0.9 V]; Fig. 13 p.6 rises with temp from ~0.68 mA @ -40°C to ~0.88 mA @ +85°C)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS (continued)"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 70,
+      "page": 4,
+      "condition": "70 dB typ / 60 dB min at Vin = 0 to 5.0 V, TA = 25°C (PSRR = 65 dB typ / 55 dB min for VCC = 0.5–2.5 V, VEE = -2.5 V; Figs. 9–10 p.6 roll off steeply to ~60–62 dB @ 1 kHz, ~40 dB @ 10 kHz, ~20 dB @ 100 kHz)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS (continued)"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 100,
+      "page": 4,
+      "condition": "100 nV/√Hz typ at f = 1.0 kHz, VS = ±2.5 V, TA = 25°C (very high noise floor inherent to depletion-NMOS input stage; no 1/f corner curve provided)",
+      "table_ref": "AC ELECTRICAL CHARACTERISTICS"
+    },
+    "iout_short_ma": {
+      "value": 76,
+      "page": 4,
+      "condition": "Asymmetric ISC at VS = ±2.5 V (5.0 V): 76 mA typ / 40 mA min sourcing, -96 mA typ / -50 mA max (min magnitude) sinking (drops to 29/-40 mA typ at ±1.5 V, and collapses 63x to just 1.2 mA typ / 0.5 mA min sourcing & -3.0/-1.5 mA sinking at 0.9 V [±0.45 V]; Figs. 11–12 p.6 pulsed 3% duty)",
+      "table_ref": "DC ELECTRICAL CHARACTERISTICS (continued)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "SN2 (Style 2) vs SN1 (Style 1) Reverses VCC & VEE on Pins 2/5 — Instant Supply-Reversal Destruction",
+      "severity": "CRITICAL",
+      "detail": "Page 1 PIN CONNECTIONS defines two incompatible TSOP-5 pinouts differing by one digit: NCS2001SN2T1G (Style 2, marking 'AAH', p.14) assigns 1=VOUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC (matching OPA333/TLV9001/NCS2003), whereas NCS2001SN1T1G (Style 1, marking 'AAG') swaps 2=VCC and 5=VEE. Mixing SN1 and SN2 reels reverse-biases the supply rails and destroys the IC immediately. Also incompatible with LMV321/AS321 (Pin 4=OUT).",
+      "page": 1
+    },
+    {
+      "title": "63x Output Drive Collapse at 0.9 V (0.5 mA Min Source) & 5 V Short Exceeds 340 mW Thermal Limit",
+      "severity": "CRITICAL",
+      "detail": "While 5 V drive is high (76/40 mA source, 96/50 mA sink, p.4), 0.9 V (±0.45 V) operation collapses sourcing 63x to just 1.2 mA typ (0.5 mA min) and sinking to 3.0/1.5 mA, while +SR drops to ~0.7 V/µs @ 25°C and ~0.45 V/µs @ +100°C (Fig. 18 p.7). Conversely, a continuous 5 V short (96 mA -> up to 480 mW) exceeds TSOP-5's 340 mW limit at 70°C (191 mW at 105°C; RθJA = 235 °C/W, p.2) despite 'Indefinite' Note 2.",
+      "page": 4
+    },
+    {
+      "title": "No Rec-Op Table (5 V EC Max vs 7 V Abs Max), +105°C TA Cap & 1500 V HBM ESD",
+      "severity": "CRITICAL",
+      "detail": "No Recommended Operating Conditions table exists: guaranteed EC specs stop at VS = 5.0 V (±2.5 V, pp.2–4), while p.1 Fig. 1, p.10 text, and Figs. 11–13/24–25/29 show typical operation to 7.0 V (±3.5 V)—zero overvoltage headroom below the 7.0 V abs max (p.2). Commercial NCS2001SN2T1G is capped at TA = +105°C (only AEC-Q100 NCV2001SN2T1G, marking 'MBB', is +125°C, p.2 & p.14), HBM ESD is 1500 V (p.2), and input overdrive must be limited to < 2.0 mA (p.10).",
+      "page": 2
+    },
+    {
+      "title": "Wide ±6.0–9.5 mV Max Offset (12x Typ), High 100 nV/√Hz Noise & 820 µA (1.5 mA Max) IQ",
+      "severity": "WARNING",
+      "detail": "Despite p.1's '0.5 mV Trimmed' headline, guaranteed VIO reaches ±6.0 mV max @ 25°C, ±7.5 mV over temp @ 3–5 V, and ±9.5 mV @ 0.9 V (8 µV/°C typ drift, no max, p.2), with ~4 mV VCM shift near +0.4 V on ±0.45 V (Fig. 28 p.9). Its depletion-NMOS input also brings high 100 nV/√Hz 1 kHz noise (p.4), modest CMRR/PSRR (60/55 dB min, ~40 dB @ 10 kHz, Figs. 9–10 p.6), and heavy IQ of 510–820 µA typ (1.10–1.50 mA max, p.4).",
+      "page": 2
+    },
+    {
+      "title": "High Source Resistance (>10 kΩ) & Unity-Gain Capacitive Loads (>820 pF) Erode Phase Margin",
+      "severity": "WARNING",
+      "detail": "With Cin = 3.0 pF (p.4), differential source resistance Rt > 10 kΩ adds an input pole dragging Phase Margin from ~65° at 1 kΩ to ~54° at 10 kΩ and ~20° at 100 kΩ (Fig. 22 p.8); compensate with feedback cap Cfb = (Rin × Cin) / Rfb (Fig. 30 p.10). On the output, Fig. 23 (p.8) measures CL at AV = 100 only, whereas p.10 & Fig. 32 (p.11) show ringing at CL = 820 pF in unity gain (worst at cold temp & low VS)—fit a 50–500 Ω series resistor R (Figs. 31 & 33).",
+      "page": 8
+    },
+    {
+      "title": "Extensive Rev. 20 Errata (Impossible ±0.494 V Swing on ±0.45 V, Swapped Captions & Spec Conflicts)",
+      "severity": "INFO",
+      "detail": "Visually verified Rev. 20 (Oct 2025) errata: p.3 VOH/VOL typ at ±0.45 V print +0.494/+0.466/-0.494/-0.480 V (outside ±0.45 V rails); p.1 Description says 40 pA IB vs Features/EC 10 pA; p.10 cites 1.0 MHz GBW & 2.2 V/µs SR vs EC 1.4 MHz (0.5 min) & 1.6 V/µs (Fig. 19 ~1.13 MHz); Figs. 6–7 (p.5) swap Transient/Slew captions; Fig. 5 (60 dB) & Fig. 26 (55/45 dB) conflict with EC 40 kV/V (92 dB); Fig. 28 misprints VS = ±2.5 V. Case 483 TSOP-5 (A max = 1.10 mm, p.17) is TSOT-23-5.",
+      "page": 3
+    }
+  ],
+  "typical_use_cases": [
+    "Single-cell NiCd, NiMH, alkaline, or energy-harvesting sub-1 V (0.9 V–1.5 V) battery-powered signal conditioning and active filters",
+    "True rail-to-rail input/output (RRIO) 0.9 V–5.0 V single-supply high-side current sense and high-compliance current sinks (Figs. 38–39, p.14)",
+    "Low-profile (<=1.10 mm TSOT-23-5) Style 2 Pin-1-OUT op-amp socket where phase-reversal-free inputs must tolerate up to VEE + 7.0 V",
+    "General-purpose 1.0 V voiceband filters, oscillators, and unity-gain buffers tolerating moderate ±6 mV max VOS and 100 nV/√Hz noise"
+  ],
+  "engineering_summary": "The onsemi NCS2001SN2T1G is an Active, sub-1 V (0.9 V–5.0 V EC-guaranteed, typical to 7.0 V abs max) depletion-NMOS RRIO single CMOS op-amp in thin-profile TSOP-5 / TSOT-23-5 (Case 483, A max = 1.10 mm, RθJA = 235 °C/W, PD = 340 mW @ 70°C, marking 'AAH', TA = -40°C to +105°C). Offering 1.4 MHz typ (0.5 MHz min) GBW, 1.6 V/µs SR, 10 pA typ IB, and VEE-0.3..VEE+7.0 V phase-reversal-free inputs on Style 2 pinout (1=OUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC), it excels on single-cell 0.9 V rails—subject to lethal SN1/SN2 supply-pin reversal, 63x 0.9 V drive drop (0.5 mA min), ±6–9.5 mV max VOS, 100 nV/√Hz noise, 820 µA (1.5 mA max) IQ, +105°C cap, and Rev. 20 errata.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 17],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.14, p.15, and p.17 confirmed Active status for NCS2001SN2T1G (NCS2001/D Rev. 20, October 2025, 18 pages; Rev. 20 dated 10/31/2025 updated package names to TSOP-5 / SC-88A; exact Ordering row p.14: marking 'AAH' [distinct from Style 1 NCS2001SN1T1G 'AAG' & AEC-Q100 NCV2001SN2T1G 'MBB'], TSOP-5 Pb-Free, 3000/Tape & 7-inch Reel) in thin-profile TSOP-5 / TSOT-23-5 Case 483 Issue P (01 Apr 2024, Doc 98ARB18753C: 3.00x1.50x0.95 mm nom, A max = 1.10 mm, 0.95 mm pitch, no exposed pad, Note 5 optional <= 0.2 mm stub).",
+      "300 DPI PNG Vision on p.1 PIN CONNECTIONS confirmed Style 2 Pinout (SN2T1, SQ2T2) Top View: 1=VOUT, 2=VEE, 3=Non-Inverting Input (+), 4=Inverting Input (-), 5=VCC — explicitly contrasting Style 1 (SN1T1) where Pins 2 (VCC) and 5 (VEE) are reversed, and noting p.1 Description (40 pA) vs Features (10 pA) IB contradiction and Fig. 1 '0.8 V to 7.0 V' banner.",
+      "300 DPI PNG Vision on p.2–4 verified Maximum Ratings (VS = 7.0 V abs max, VIDR/VICR = VEE - 300 mV to VEE + 7.0 V Note 1, tSc = Indefinite Note 2, TJ = 150°C, TSOP-5 RθJA = 235 °C/W & PD = 340 mW @ TA = 70°C, TA = -40..+105°C for NCS2001 vs +125°C for NCV2001, ESD HBM = 1500 V) and all DC/AC EC specs (VIO = 0.5/±6.0 mV @ 25°C, ±7.5 mV over temp @ 3–5 V, ±9.5 mV @ 0.9 V; ΔVIO/ΔT = 8.0 µV/°C; IIB = 10 pA; VICR = VEE..VCC; AVOL = 20/40 kV/V @ 5 V 10 kΩ; VOH/VOL RRO within 50/100 mV [catching p.3 impossible ±0.494 V typ on ±0.45 V erratum]; CMRR = 60/70 dB; PSRR = 55/65 dB; ISC = 40/76 mA src & -50/-96 mA sink @ 5 V collapsing to 0.5/1.2 mA src & -1.5/-3.0 mA sink @ 0.9 V; ID = 0.51/1.10 mA @ 0.9 V, 0.72/1.40 mA @ 3 V, 0.82/1.50 mA @ 5 V; Rin > 1 TΩ, Cin = 3 pF, en = 100 nV/√Hz @ 1 kHz, GBW = 0.5/1.4 MHz @ 5 V / 1.1 MHz @ 0.9 V, Am = 6.5 dB, φm = 60° @ 5 pF, BWP = 80 kHz, THD = 0.008%/0.08%, SR = 1.0/1.6/6.0 V/µs).",
+      "300 DPI PNG Vision on p.5–11 verified Typical Characteristics and Application Information: Fig. 4 IIB rising to ~50 pA @ 100°C / ~200 pA @ 125°C; Figs. 6–7 swapped captions; Figs. 9–10 CMRR/PSRR steep AC rolloff (~40 dB @ 10 kHz); Figs. 11–13/24–25/29 split-supply sweeps up to ±3.5 V (7.0 V); Figs. 16–17 THD (~0.08–0.09% @ 1 kHz vs EC 0.008%); Fig. 18 0.9 V SR collapse (~0.7 V/µs @ 25°C -> ~0.45 V/µs @ 100°C); Fig. 19 GBW ~1.13 MHz @ 25°C; Fig. 22 PM drop to ~20° at Rt = 100 kΩ & Fig. 30 Cfb fix; Fig. 23 CL plotted at AV = 100 only vs p.10–11 Figs. 31–33 820 pF unity-gain ringing & 50–500 Ω RISO; Fig. 5 (60 dB) & Fig. 26 (55/45 dB) AVOL contradiction; Fig. 27–28 depletion-NMOS VCM offset (no N/P crossover glitch; Fig. 28 ±0.45 V misprinted VS = ±2.5 V); p.10 < 2.0 mA input current limit & 1.0 MHz / 2.2 V/µs text discrepancy."
+    ]
+  }
+}

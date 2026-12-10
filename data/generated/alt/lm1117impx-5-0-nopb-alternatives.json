@@ -4,7 +4,7 @@
   "target_slug": "lm1117impx-5-0-nopb",
   "target_opn": "LM1117IMPX-5.0/NOPB",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for LM1117IMPX-5.0/NOPB (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 58 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for LM1117IMPX-5.0/NOPB (Texas Instruments, SOT-223-3, fixed-ldo): evaluated 61 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ams1117-3-3",
@@ -117,6 +117,20 @@
       "key_advantage": "Lower Iq (1700 µA vs 5000 µA)",
       "key_tradeoff": "Not drop-in: fixed vs adjustable LDO feedback configuration mismatch",
       "vs_slug": null
+    },
+    {
+      "alt_slug": "mc78m05bdtrkg",
+      "alt_opn": "MC78M05BDTRKG",
+      "manufacturer": "onsemi",
+      "package_code": "TO-252-3",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 41,
+      "key_advantage": "Lower Iq (3200 µA vs 5000 µA); Higher Vin,max (25 V vs 15 V)",
+      "key_tradeoff": "Package change (SOT-223-3 → TO-252-3) requires PCB layout mod; Lower Iout (500 mA vs 800 mA)",
+      "vs_slug": "lm1117impx-5-0-nopb-vs-mc78m05bdtrkg"
     }
   ],
   "selection_checklist": [
@@ -125,5 +139,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 5 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (15 V rec / 20 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

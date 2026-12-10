@@ -4,7 +4,7 @@
   "target_slug": "tps79333dbvr",
   "target_opn": "TPS79333DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 58 same-category OPNs and shortlisted the top 10 ranked replacements (2 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 61 same-category OPNs and shortlisted the top 10 ranked replacements (2 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps73233dbvr",
@@ -91,6 +91,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "ap7366ea-33w5-7",
+      "alt_opn": "AP7366EA-33W5-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 70,
+      "key_advantage": "Lower Iq (60 µA vs 250 µA); Higher Iout (600 mA vs 200 mA)",
+      "key_tradeoff": "Higher dropout (210 mV vs 112 mV)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap7375-33w5-7",
       "alt_opn": "AP7375-33W5-7",
       "manufacturer": "Diodes Incorporated",
@@ -102,20 +116,6 @@
       "score": 70,
       "key_advantage": "Lower Iq (2.1 µA vs 250 µA); Higher Iout (300 mA vs 200 mA)",
       "key_tradeoff": "Higher dropout (350 mV vs 112 mV)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "lp5907mfx-3-3-nopb",
-      "alt_opn": "LP5907MFX-3.3/NOPB",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 70,
-      "key_advantage": "Lower Iq (12 µA vs 250 µA); Higher Iout (250 mA vs 200 mA)",
-      "key_tradeoff": "Verify θJA (193.4 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": null
     },
     {
@@ -153,5 +153,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-09"
+  "generated_at": "2026-12-10"
 }

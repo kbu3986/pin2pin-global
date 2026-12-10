@@ -1,13 +1,13 @@
 {
   "manifest_version": "2.2.0",
   "locale": "en",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "page_budget": {
-    "part_pages": 152,
-    "alt_pages": 152,
-    "vs_pages": 400,
+    "part_pages": 160,
+    "alt_pages": 160,
+    "vs_pages": 424,
     "static_hub_tool_guide_trust_pages": 30,
-    "total_en_pages": 734
+    "total_en_pages": 774
   },
   "parts": [
     {
@@ -1833,6 +1833,102 @@
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps7b69.pdf",
       "hint_product_url": "https://www.ti.com/product/TPS7B69"
+    },
+    {
+      "idx": 153,
+      "batch": "wave7b-dcdc",
+      "category": "dcdc",
+      "opn": "AP63200WU-7",
+      "slug": "ap63200wu-7",
+      "family": "AP63200",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "TSOT-23-6",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP63200"
+    },
+    {
+      "idx": 154,
+      "batch": "wave7a-ldo",
+      "category": "ldo",
+      "opn": "AP7366EA-33W5-7",
+      "slug": "ap7366ea-33w5-7",
+      "family": "AP7366EA",
+      "manufacturer": "Diodes Incorporated",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.diodes.com/assets/Datasheets/AP7366EA.pdf",
+      "hint_product_url": "https://www.diodes.com/part/view/AP7366EA"
+    },
+    {
+      "idx": 155,
+      "batch": "wave6b-dcdc",
+      "category": "dcdc",
+      "opn": "LMR54410FDBVR",
+      "slug": "lmr54410fdbvr",
+      "family": "LMR54410",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/lmr54410.pdf",
+      "hint_product_url": "https://www.ti.com/product/LMR54410"
+    },
+    {
+      "idx": 156,
+      "batch": "wave7a-ldo",
+      "category": "ldo",
+      "opn": "MC78M05BDTRKG",
+      "slug": "mc78m05bdtrkg",
+      "family": "MC78M05",
+      "manufacturer": "onsemi",
+      "expected_package": "TO-252-3",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/mc78m00-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/power-management/linear-regulators-ldo/mc78m05"
+    },
+    {
+      "idx": 157,
+      "batch": "wave7c-opamp",
+      "category": "opamp",
+      "opn": "NCS2001SN2T1G",
+      "slug": "ncs2001sn2t1g",
+      "family": "NCS2001",
+      "manufacturer": "onsemi",
+      "expected_package": "TSOT-23-5",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2001-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/amplifiers-comparators/operational-amplifiers-op-amps/ncs2001"
+    },
+    {
+      "idx": 158,
+      "batch": "wave6a-ldo",
+      "category": "ldo",
+      "opn": "TLV76733DRVR",
+      "slug": "tlv76733drvr",
+      "family": "TLV767",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "WSON-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv767.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV767"
+    },
+    {
+      "idx": 159,
+      "batch": "wave6c-opamp",
+      "category": "opamp",
+      "opn": "TLV9152IDR",
+      "slug": "tlv9152idr",
+      "family": "TLV9152",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv9152.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV9152"
+    },
+    {
+      "idx": 160,
+      "batch": "wave7b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS54560BDDAR",
+      "slug": "tps54560bddar",
+      "family": "TPS54560B",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8E",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54560b.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS54560B"
     }
   ],
   "vs_pairs": [
@@ -4235,6 +4331,150 @@
       "category": "ldo",
       "part_a": "ncp163asn330t1g",
       "part_b": "tps7b6933dbvr"
+    },
+    {
+      "slug": "ap63200wu-7-vs-ap63300wu-7",
+      "category": "dcdc",
+      "part_a": "ap63200wu-7",
+      "part_b": "ap63300wu-7"
+    },
+    {
+      "slug": "ap62200wu-7-vs-ap63200wu-7",
+      "category": "dcdc",
+      "part_a": "ap62200wu-7",
+      "part_b": "ap63200wu-7"
+    },
+    {
+      "slug": "ap62250wu-7-vs-ap63200wu-7",
+      "category": "dcdc",
+      "part_a": "ap62250wu-7",
+      "part_b": "ap63200wu-7"
+    },
+    {
+      "slug": "ap7366ea-33w5-7-vs-lp5907mfx-3-3-nopb",
+      "category": "ldo",
+      "part_a": "ap7366ea-33w5-7",
+      "part_b": "lp5907mfx-3-3-nopb"
+    },
+    {
+      "slug": "ap2112k-3-3trg1-vs-ap7366ea-33w5-7",
+      "category": "ldo",
+      "part_a": "ap2112k-3-3trg1",
+      "part_b": "ap7366ea-33w5-7"
+    },
+    {
+      "slug": "ap7366-33w5-7-vs-ap7366ea-33w5-7",
+      "category": "ldo",
+      "part_a": "ap7366-33w5-7",
+      "part_b": "ap7366ea-33w5-7"
+    },
+    {
+      "slug": "lmr50410xdbvr-vs-lmr54410fdbvr",
+      "category": "dcdc",
+      "part_a": "lmr50410xdbvr",
+      "part_b": "lmr54410fdbvr"
+    },
+    {
+      "slug": "lmr51430xfddcr-vs-lmr54410fdbvr",
+      "category": "dcdc",
+      "part_a": "lmr51430xfddcr",
+      "part_b": "lmr54410fdbvr"
+    },
+    {
+      "slug": "lmr54410fdbvr-vs-tps54202ddcr",
+      "category": "dcdc",
+      "part_a": "lmr54410fdbvr",
+      "part_b": "tps54202ddcr"
+    },
+    {
+      "slug": "lm2937imp-3-3-nopb-vs-mc78m05bdtrkg",
+      "category": "ldo",
+      "part_a": "lm2937imp-3-3-nopb",
+      "part_b": "mc78m05bdtrkg"
+    },
+    {
+      "slug": "ap7361c-33e-13-vs-mc78m05bdtrkg",
+      "category": "ldo",
+      "part_a": "ap7361c-33e-13",
+      "part_b": "mc78m05bdtrkg"
+    },
+    {
+      "slug": "lm1117impx-5-0-nopb-vs-mc78m05bdtrkg",
+      "category": "ldo",
+      "part_a": "lm1117impx-5-0-nopb",
+      "part_b": "mc78m05bdtrkg"
+    },
+    {
+      "slug": "ncs2001sn2t1g-vs-ncs2003sn2t1g",
+      "category": "opamp",
+      "part_a": "ncs2001sn2t1g",
+      "part_b": "ncs2003sn2t1g"
+    },
+    {
+      "slug": "ncs2001sn2t1g-vs-ncs333asn2t1g",
+      "category": "opamp",
+      "part_a": "ncs2001sn2t1g",
+      "part_b": "ncs333asn2t1g"
+    },
+    {
+      "slug": "ncs2001sn2t1g-vs-opa333aidbvr",
+      "category": "opamp",
+      "part_a": "ncs2001sn2t1g",
+      "part_b": "opa333aidbvr"
+    },
+    {
+      "slug": "ap7361c-33e-13-vs-tlv76733drvr",
+      "category": "ldo",
+      "part_a": "ap7361c-33e-13",
+      "part_b": "tlv76733drvr"
+    },
+    {
+      "slug": "ap7365-33yg-13-vs-tlv76733drvr",
+      "category": "ldo",
+      "part_a": "ap7365-33yg-13",
+      "part_b": "tlv76733drvr"
+    },
+    {
+      "slug": "lm2937imp-3-3-nopb-vs-tlv76733drvr",
+      "category": "ldo",
+      "part_a": "lm2937imp-3-3-nopb",
+      "part_b": "tlv76733drvr"
+    },
+    {
+      "slug": "tlv2462idr-vs-tlv9152idr",
+      "category": "opamp",
+      "part_a": "tlv2462idr",
+      "part_b": "tlv9152idr"
+    },
+    {
+      "slug": "lm358dr2g-vs-tlv9152idr",
+      "category": "opamp",
+      "part_a": "lm358dr2g",
+      "part_b": "tlv9152idr"
+    },
+    {
+      "slug": "mc33202dr2g-vs-tlv9152idr",
+      "category": "opamp",
+      "part_a": "mc33202dr2g",
+      "part_b": "tlv9152idr"
+    },
+    {
+      "slug": "tps54360bddar-vs-tps54560bddar",
+      "category": "dcdc",
+      "part_a": "tps54360bddar",
+      "part_b": "tps54560bddar"
+    },
+    {
+      "slug": "ap64200sp-13-vs-tps54560bddar",
+      "category": "dcdc",
+      "part_a": "ap64200sp-13",
+      "part_b": "tps54560bddar"
+    },
+    {
+      "slug": "ap64350sp-13-vs-tps54560bddar",
+      "category": "dcdc",
+      "part_a": "ap64350sp-13",
+      "part_b": "tps54560bddar"
     }
   ],
   "static_routes": {

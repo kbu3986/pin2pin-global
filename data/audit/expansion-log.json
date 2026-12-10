@@ -213,6 +213,24 @@
         "Uncovered severe pinout, EN, thermal, and errata traps via 300 DPI PNG Vision: TPS7B6933DBVR non-standard always-on SOT-23-5 pinout (1=IN, 2=NC, 3/4=GND, 5=OUT — dead-shorts standard Pin-3 EN nets), 210.4 C/W + 125 C TJ max wall, 200 ms-only 45 V rating & MSL-2; TLV71333PDBVR strict VEN <= VIN+0.3 V & 3.6 V VOUT abs max, Rev F <1 ms UVLO lockup, 250–500 mV cap-free droop & 249 C/W thermal wall; NCP161ASN330T1G Case 527AH 1.45 mm standard SOT-23-5 (not TSOT), 218 C/W thermal wall, 225/305 mV SOT23-5 dropout (vs 150 mV headline) & 68–89x loaded IGND surge; TPS54360BDDAR strict 8.4 V EN abs max violated by TI's own Fig. 32 (8.68 V @ 60 V without Zener + missing 'k' on 84.5 kOhm), 2.58 W B560C catch-diode loss, '54360C' top marking & BOOT recharge disable >= 24 V; TLV62569DBVR no-PG 5-pin DBV with 188.2 C/W thermal wall (vs 106.2 C/W DDC), Table 4 >=22–44 uF COUT floor below 1.8 V & no active discharge; MC34063ADR2G commercial 0..+70 C TA ceiling ONLY, zero internal TSD, 625 mW SOIC-8 cap, Pin 8 DRC / 300 mV Vipk / 7.5x CT mismatch vs NCP3063B & 4 Rev. 27 errata; OPA2171AIDR (V+)-2 V upper VCM cliff (28x VOS jump, 4x lower GBW), 2.7 V vs 4.5 V datasheet contradiction & back-to-back input clamps; TLV3701IDBVR ultra-weak 50 uA EC / ~4–5.5 mA output collapse, 16–45 us delay + 3 ms POR, 55–85 nA over-the-rail IB jump, obsolete IDBVT mini-reel & SLCS137E (Dec 2025) typos ('56 nA', '±16 V', '±TBD' ESD)",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + verified RθJA + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 7A/7B/7C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), leaving 18 balanced pending OPNs (6 LDO, 6 DC-DC, 6 Op-Amp/Comparator)"
       ]
+    },
+    {
+      "run_id": "2026-12-10-wave6-completion-wave7-start-wave8-refill",
+      "date": "2026-12-10",
+      "wave": "Wave 6 Completion (3 OPNs) + Wave 7 Start (5 OPNs) + Wave 8 Backlog Refill (15 OPNs)",
+      "parts_added": 8,
+      "total_parts": 160,
+      "total_vs": 424,
+      "total_guides": 11,
+      "total_tools": 7,
+      "total_en_pages": 774,
+      "qa_gates_passed": "8/8",
+      "highlights": [
+        "Completed Wave 6 and launched Wave 7 across 160 verified parts / 424 VS (+24) / 774 EN pages (+40) with 8 Dual-Path 300 DPI PNG Vision-verified & main-agent cross-audited Active OPNs (0 defects): TLV76733DRVR, AP7366EA-33W5-7, MC78M05BDTRKG (LDO), LMR54410FDBVR, TPS54560BDDAR, AP63200WU-7 (DC-DC), TLV9152IDR, NCS2001SN2T1G (Op-Amp)",
+        "Uncovered severe pinout, EN, and thermal traps via 300 DPI PNG Vision: TPS54560BDDAR strict 8.4 V EN abs max violated by TI's own Fig. 32 divider (10.58 V @ 60 V without Zener & missing 'k' on 90.9 kOhm), 3.43 W catch-diode loss / SOA derating (~28 C max TA @ 60->5 V 5 A), 10.0 A fault peak (9.5 A CL + 60 ns delay) exceeding TI's 7.9 A Isat inductor, & '54560C' marking; TLV76733DRVR Pin 2 SNS floating disaster (no internal OUT link -> rails VOUT to VIN), 0.9/1.4 V dropout (5% drop) +750 mV recovery overshoot, 216.5 uVRMS 3.3 V noise (3.6x headline), 180 C TSD (>150 C TJ max) & MSL-2; AP7366EA-33W5-7 active successor fixing legacy AP7366 ESR conflict (0–20 Ohm @ >=1 uF) yet hitting 139 C/W SOT25 thermal wall at 5->3.3 V / 600 mA, VIN+0.3 V EN/OUT abs max, hidden 100 Ohm discharge & ~14 dB 400 kHz PSRR notch; MC78M05BDTRKG non-LDO 2.0 V typ dropout, steep >10 V SOA foldback, DPAK 1=IN/2+Tab=GND/3=OUT clash vs 1117 & shared '8M05B' marking with NCV78M05BDTRKG",
+        "Documented critical DC-DC & Op-Amp traps and official datasheet errata: LMR54410FDBVR 1.1 MHz FPWM light-load collapse (~11–42% @ 10 mA, reverse sinking, no FPWM IQ spec), 0.80 V VFB dropping VOUT 20% on 1.00 V LMR50410/TPS560430 boards, float-forbidden EN <= VIN+0.3 V & 5 SLUSEG8E errata (Fig. 8-1 10 uF typo, stale 700 kHz math); AP63200WU-7 ('T2') scrambled TSOT26 pinout & sibling mix-up vs fixed 1.1 MHz AP63203/AP63205, 60 C derating (~1.2 A @ 85 C), missing DCM SW ringing clamp & DS41326 bogus 1.50 MHz Fig. 12; TLV9152IDR PMOS/NMOS upper crossover (±600 uV VOS step / 85 dB CMRR), 525 Ohm ZO causing 52–59% unity-gain ringing at 340–1000 pF & 8 SBOS986E internal discrepancies; NCS2001SN2T1G lethal Style 2 ('AAH') vs Style 1 ('AAG') VCC/VEE reversal, 63x drive collapse at 0.9 V (0.5 mA min), +105 C commercial TA cap & Rev. 20 p.3 impossible ±0.494 V swing on ±0.45 V rails",
+        "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + verified RθJA + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 8A/8B/8C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 25 balanced OPNs (8 LDO, 8 DC-DC, 9 Op-Amp/Comparator)"
+      ]
     }
   ]
 }

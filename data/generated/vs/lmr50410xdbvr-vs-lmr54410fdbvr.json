@@ -1,0 +1,178 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lmr50410xdbvr-vs-lmr54410fdbvr",
+  "category": "dcdc",
+  "part_a_slug": "lmr50410xdbvr",
+  "part_b_slug": "lmr54410fdbvr",
+  "part_a_opn": "LMR50410XDBVR",
+  "part_b_opn": "LMR54410FDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "CB",
+      "part_a_role": "BOOT",
+      "part_b_name": "CB",
+      "part_b_role": "BOOT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (CB / BOOT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (GND / GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "CAUTION",
+      "note": "Reference voltage differs (1 V vs 0.8 V): recalculate external R1/R2 divider to maintain target VOUT."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (EN / EN)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MATCH",
+      "note": "Identical pin assignment (SW / SW)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "buck (Synchronous)",
+      "part_b_value": "buck (Synchronous)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-6 (DBV, EP: None, p.3)",
+      "part_b_value": "SOT-23-6 (DBV, EP: None, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4 to 36 V (p.4)",
+      "part_b_value": "4 to 36 V (p.4)",
+      "winner": "TIE",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "38 V (p.4)",
+      "part_b_value": "45 V (p.4)",
+      "winner": "B",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "1 to 28 V (p.4) (Adj)",
+      "part_b_value": "0.8 to 28 V (p.4) (Adj)",
+      "winner": "B",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "1000 mA (p.4) [Iout max]",
+      "part_b_value": "1000 mA (p.4) [Iout max]",
+      "winner": "TIE",
+      "note": "Continuous DC output current rating; verify inductor Isat >= Iout + ΔIL/2 and thermal margin."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "80 µA (p.5)",
+      "part_b_value": "80 µA (p.5)",
+      "winner": "TIE",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "700 kHz (p.6)",
+      "part_b_value": "1100 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "97 % (p.7)",
+      "part_b_value": "95 % (p.8)",
+      "winner": "A",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "15 µH (p.16)",
+      "part_b_value": "15 µH (p.19)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1 V (p.5)",
+      "part_b_value": "0.8 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "173 °C/W (p.4) · 150 °C",
+      "part_b_value": "173 °C/W (p.5) · 150 °C",
+      "winner": "TIE",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "HIGH MINIMUM OUTPUT VOLTAGE FLOOR: LMR50410XDBVR cannot regulate below 1 V (p.4) vs LMR54410FDBVR down to 0.8 V (p.4); verify your target rail sits above the higher Vout,min floor.",
+    "HIGH VREF MISMATCH: Feedback reference differs (LMR50410XDBVR: 1 V p.5 vs LMR54410FDBVR: 0.8 V p.5); dropping in without recalculating R1/R2 will output the wrong voltage rail.",
+    "HIGH SWITCHING FREQUENCY SHIFT: fsw differs by 36% (LMR50410XDBVR: 700 kHz p.6 vs LMR54410FDBVR: 1100 kHz p.5); re-evaluate inductor core loss, ripple current ΔIL, output capacitor ESR ripple, and EMI harmonics.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: LMR50410XDBVR has a lower Vin,abs,max rating (38 V, p.4) than LMR54410FDBVR (45 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 38 V.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (LMR50410XDBVR: -40..150 °C Extended Industrial (-40°C to +150°C TJ) vs LMR54410FDBVR: -40..125 °C Industrial (-40°C to +125°C Op Temp; -40°C to +150°C TJ)); LMR54410FDBVR hot limit only 125 °C — verify product ambient qualification before swapping.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max drops >=15% (LMR50410XDBVR: 38 V vs LMR54410FDBVR: 45 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "LMR50410XDBVR (Texas Instruments, SOT-23-6) and LMR54410FDBVR (Texas Instruments, SOT-23-6) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because minimum programmable Vout,min rises (0.8 V vs 1 V); feedback reference voltage Vref differs; switching frequency differs >30%. Power-stage deltas: buck (sync) vs buck (sync), switching frequency 700 kHz (p.6) vs 1100 kHz (p.5) (1.6x ratio), typical inductor 15 µH (p.16) vs 15 µH (p.19), feedback Vref 1 V (p.5) vs 0.8 V (p.5), and package θJA 173 vs 173 °C/W. Primary bench gotchas to watch: LMR50410XDBVR \"Scrambled SOT-23-6 Pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW) Incompatible with TPS5430x/TPS56220x/AP6320x\" (p.3) and LMR54410FDBVR \"FPWM Variant ('541F') vs PFM Sibling ('5410'): Light-Load Efficiency Collapse, Reverse Current Sinking & No FPWM IQ Spec\" (p.8). BOM decision: Choose LMR50410XDBVR when matching your existing Texas Instruments SOT-23-6 (DBV) qualification and -40..150 °C grade; choose LMR54410FDBVR when matching your existing Texas Instruments SOT-23-6 (DBV) qualification and -40..125 °C grade. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-10"
+}

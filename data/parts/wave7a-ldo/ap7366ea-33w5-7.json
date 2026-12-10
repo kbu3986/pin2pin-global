@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP7366EA-33W5-7",
+  "slug": "ap7366ea-33w5-7",
+  "family": "AP7366EA",
+  "manufacturer": "Diodes Incorporated",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; +150°C TJ max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP7366EA.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP7366EA",
+    "source_domain": "www.diodes.com",
+    "revision": "DS43719 Rev. 1 - 2 (July 2022)",
+    "verified_at": "2026-12-10",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 17
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "W5 (SOT25)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin SOT25 (W5) package (3.00 x 1.60 mm body typ, 2.80 mm span, 0.95 mm pitch, 1.30 mm max height, p.14; 5-pad layout & MSL-1 matte-tin finish, p.15) has NO exposed pad (only U-DFN2020-6 has a GND EP, p.14–15)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 139,
+      "page": 5,
+      "condition": "SOT25 junction-to-ambient thermal resistance θJA = 139 °C/W typ (Note 7: JEDEC STD.51 High-K 3x3 inch multilayer board, 1 oz internal power/ground planes, 2 oz top/bottom traces @ +25°C; vs 46.2 °C/W for U-DFN2020-6 — 3.0x lower)",
+      "table_ref": "Electrical Characteristics (continued)"
+    },
+    "theta_jc_c_per_w": {
+      "value": 38.8,
+      "page": 5,
+      "condition": "SOT25 junction-to-case thermal resistance θJC = 38.8 °C/W typ (Note 7; vs 13 °C/W for U-DFN2020-6)",
+      "table_ref": "Electrical Characteristics (continued)"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Maximum junction temperature TJ = +150 °C (Storage -65..+150 °C; CAUTION: TSHDN = +150 °C typ / +20 °C hyst on p.4 & p.11 coincides with abs max TJ with zero margin)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Voltage input supply (2.2 V to 6.0 V operating, 6.5 V abs max); bypass to GND as close as possible with >= 1 uF MLCC capacitor via wide copper trace (p.1–3, p.10)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; route CIN and COUT returns directly to Pin 2 via wide low-impedance copper traces (p.1–2, p.10)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (VIH >= 1.0 V ON, VIL <= 0.3 V OFF; abs max = VIN + 0.3 V, VIH <= VIN); internal 3 MΩ pulldown (RENPD p.5) holds OFF when floating; tie to IN if unused (p.2–5, p.11)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection on fixed-output AP7366EA-33W5-7; leaving floating does not affect functionality (Pin 4 is ADJ feedback on adjustable AP7366EA-W5-7, p.1–2)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (600 mA rated subject to 139 °C/W SOT25 thermal limits; abs max = VIN + 0.3 V; 100 Ω active discharge RPD p.5); bypass closely with >= 1 uF MLCC (0–20 Ω ESR stable, p.2, p.10)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 3,
+      "condition": "Absolute maximum input voltage VIN = 6.5 V (only 0.5 V margin above 6.0 V max operating VIN; OUT and EN abs max = VIN + 0.3 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.2,
+      "page": 3,
+      "condition": "Family minimum recommended operating VIN = 2.2 V; for fixed 3.3 V regulation maintain VIN >= 3.3 V + VDROPOUT (EC tested at VIN = VOUT + 1 V = 4.3 V, p.4)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 3,
+      "condition": "Maximum recommended operating input voltage = 6 V (CAUTION: EC Line Regulation p.4 and p.9 plot are characterized only up to VIN = 5.5 V)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 13,
+      "condition": "Fixed 3.3 V output option (Active OPN AP7366EA-33W5-7, SOT25 W5 package, top marking ID '9R', 3,000/7-inch Tape & Reel, MSL-1, p.12–13 & p.15; active successor to NRND AP7366-33W5-7)",
+      "table_ref": "Marking Information"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "±1.0% (VOUT * 0.99 to VOUT * 1.01; table unit column prints '%' typo instead of 'V') for 1.5 V <= VOUT <= 3.9 V at TA = +25°C, IOUT = 10 mA (25°C-only EC table; add ±100 ppm/°C tempco p.5 and ±1.0% load reg over 1–600 mA p.4)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 600,
+      "page": 3,
+      "condition": "600 mA rated continuous output current (ILIMIT = 0.66 A min / 1.0 A typ at VIN = VOUT + 1 V; foldback ISHORT = 250 mA typ when VOUT < 15% of nominal, p.4, p.8 & p.11)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 60,
+      "page": 4,
+      "condition": "Input quiescent current IQ = 60 uA typ / 80 uA max at VEN = VIN, IOUT = 0 mA, TA = +25°C (Page 9 curve shows ~51 uA @ -40°C, ~60 uA @ 25°C, ~64 uA @ +85°C)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.05,
+      "page": 4,
+      "condition": "Input shutdown current ISHDN = 0.05 uA typ / 1.0 uA max (-1.0 uA min) at VEN = 0 V, IOUT = 0 mA, TA = +25°C",
+      "table_ref": "Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 210,
+      "page": 4,
+      "condition": "3.3 V option dropout at 600 mA: VDROPOUT = 210 mV typ / 320 mV max at TA = +25°C (105 mV typ / 160 mV max at 300 mA; Note 5: 2% VOUT drop; p.1 Features cites generic 300 mV; p.7 3.3 V curve shows ~145 mV @ -40°C, ~165 mV @ 25°C, ~195 mV @ +85°C at 600 mA)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 75,
+      "page": 4,
+      "condition": "75 dB typ at f = 1 kHz, IOUT = 100 mA (55 dB typ at 10 kHz; Note 6: reduced at VIN < 2.3 V; CAUTION: Page 9 3.3 V plot @ VIN = 4.3 V shows ~68 dB @ 1 kHz, ~46 dB @ 10 kHz, ~25 dB @ 100 kHz, and a ~14 dB notch near 400 kHz)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "output_noise_uvrms": null,
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 10,
+      "condition": "1 uF minimum ceramic MLCC output capacitor (p.1–2, p.4, p.10 — resolves legacy AP7366's >= 2.2 uF / 10–300 mΩ ESR conflict; higher capacitance improves transient response with no max COUT specified)",
+      "table_ref": "Application Information - Output Capacitor"
+    },
+    "esr_min_ohm": {
+      "value": 0,
+      "page": 10,
+      "condition": "0 Ω minimum COUT ESR across 0–600 mA, 10 Hz–2 MHz, -40°C to +85°C (gray shaded stable region in p.10 ESR vs. Output Current graph extends cleanly to 0 Ω, supporting ultra-low-ESR ceramic MLCCs)",
+      "table_ref": "Application Information - ESR vs. Output Current"
+    },
+    "esr_max_ohm": {
+      "value": 20,
+      "page": 10,
+      "condition": "20 Ω maximum COUT ESR across 0–600 mA, 10 Hz–2 MHz, -40°C to +85°C (gray shaded stable region in p.10 ESR vs. Output Current graph spans 0 Ω to 20 Ω)",
+      "table_ref": "Application Information - ESR vs. Output Current"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.8,
+      "page": 3,
+      "condition": "OUT, EN abs max = VIN + 0.3 V (6.8 V at VIN = 6.5 V abs max, 6.3 V at 6.0 V max operating; VIH max = VIN on p.4 — NEVER drive EN above VIN + 0.3 V when VIN is 0 V or unpowered)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": null,
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "SOT25 Thermal Wall (139 °C/W High-K) Prevents 600 mA From 5 V Even at 25 °C & TSHDN = +150 °C TJ Max",
+      "severity": "CRITICAL",
+      "detail": "Delivering 600 mA from 5.0 V -> 3.3 V dissipates 1.02 W, causing ΔT = 141.8 °C on SOT25 (θJA = 139 °C/W on a 3x3\" 2 oz High-K board, Note 7 p.5) and pushing TJ to 166.8 °C even at TA = 25 °C (max PD @ 25 °C is 899 mW, ~529 mA @ 5 V). At TA = 85 °C max, allowable PD drops to 468 mW (~275 mA @ 5 V, ~173 mA @ 6 V; full 600 mA requires VIN - VOUT <= 0.78 V). TSHDN (+150 °C typ, p.4) equals abs max TJ (+150 °C, p.3) with zero margin, and p.12's \"thermal pad\" wording applies only to U-DFN2020-6 (46.2 °C/W).",
+      "page": 5
+    },
+    {
+      "title": "EN & OUT Abs Max Track VIN + 0.3 V (No Pre-Biasing/Reverse Blocking) & Hidden 100 Ω Active Discharge",
+      "severity": "CRITICAL",
+      "detail": "Absolute Maximum Ratings (p.3) cap both OUT and EN strictly at VIN + 0.3 V (and p.4 caps VIH <= VIN), meaning an always-on MCU GPIO driving EN high while VIN = 0 V forward-biases internal ESD clamps into VIN, and back-biased outputs have no reverse-current protection. Furthermore, Page 5 specifies an internal 100 Ω active output discharge resistor (RPD @ VOL = 1 V) that is omitted from the Page 2 block diagram and will sink current from any backup or pre-charged rail when disabled.",
+      "page": 3
+    },
+    {
+      "title": "3.3 V PSRR Rolls Off Faster Than Table Headline (~68 dB @ 1 kHz, ~46 dB @ 10 kHz, ~14 dB Notch @ 400 kHz)",
+      "severity": "WARNING",
+      "detail": "Page 1 and Table 4 (p.4) advertise 75 dB PSRR at 1 kHz and 55 dB at 10 kHz (100 mA) without stating VOUT. However, 300 DPI inspection of the Page 9 VOUT = 3.3 V plot (VIN = 4.3 V + 0.5 Vpp, 100 mA, 1 uF) shows PSRR starting at ~76 dB @ 100 Hz, dropping to ~68 dB @ 1 kHz, ~46 dB @ 10 kHz (~9 dB below table), ~25 dB @ 100 kHz, and hitting a ~14 dB notch near 400 kHz (~20 dB @ 1 MHz). Do not rely on AP7366EA alone to filter 300–500 kHz buck switcher ripple without added LC/COUT filtering.",
+      "page": 9
+    },
+    {
+      "title": "25°C-Only EC Guarantees, 5.5 V Line-Reg Ceiling, 6.5 V Abs Max & Narrow +85 °C Ambient Limit",
+      "severity": "WARNING",
+      "detail": "Nearly all Page 4 EC limits (IQ, ±1.0% VOUT, ±1.0% load reg, dropout, ILIMIT, VIL/VIH) are guaranteed ONLY at TA = +25 °C; worst-case -40..+85 °C budgeting must add ±100 ppm/°C tempco (p.5) and ±1.0% load reg over 1–600 mA. Line regulation (p.4 & p.9) is characterized only up to VIN = 5.5 V despite 6.0 V max operating VIN, 6.5 V abs max leaves just 0.5 V surge margin above 6.0 V, and operating TA is capped at +85 °C (not +125 °C).",
+      "page": 4
+    },
+    {
+      "title": "250 mA Foldback Short-Circuit Limit Below 15% VOUT Can Stall High-Inrush Loads",
+      "severity": "WARNING",
+      "detail": "When VOUT is below 15% of nominal (~0.50 V for 3.3 V), short-circuit protection folds current limit from 1.0 A typ (0.66 A min) down to ~250 mA typ (~220–230 mA over -40..+85 °C, p.4, p.8 & p.11), restoring full current only once VOUT > 15%. Loads that draw > 250 mA near 0 V (constant-current sinks, large uncharged downstream rails, or heavy DC/DC converters without UVLO delay) can latch the regulator in foldback during startup.",
+      "page": 4
+    },
+    {
+      "title": "Datasheet Contradictions (3 MΩ EN Pulldown vs ±0.1 uA IEN, 150 vs 200 us Startup, Unit Typo) & Package Swap",
+      "severity": "INFO",
+      "detail": "Page 5 specifies a 3 MΩ EN pulldown (RENPD, holding floating EN OFF and drawing ~1.83 uA at 5.5 V), contradicting Page 4's ±0.1 uA IEN limit (\"VIN = 5.5 V or VEN = 0 V\"). Page 12 claims \"typically 200 us\" startup vs 150 us on p.1/p.4/p.6, Page 4 prints '%' instead of 'V' on the VOUT*0.99/1.01 row, and Page 9 misspells \"Temperatue\". Note also that AP7366EA resolves legacy NRND AP7366's ESR conflict (now 0–20 Ω @ >= 1 uF, p.10), with marking ID '9R' (vs 'YE'), while U-DFN2020-6 uses a different pinout (1=EN, 2=GND, 3=IN, 4=OUT).",
+      "page": 5
+    }
+  ],
+  "typical_use_cases": [
+    "Active successor replacing NRND AP7366-33W5-7 on standard SOT-23-5 footprints (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT) with fixed 0–20 Ω MLCC ESR stability",
+    "Low-headroom 3.7–4.2 V Li-ion or 3.8 V pre-regulated to 3.3 V sub-600 mA rails with 210 mV typ dropout and fast ~10 mV load-transient response",
+    "Compact 5 V to 3.3 V server, notebook, and FPGA/DSP I/O rails under <= 250–450 mA continuous load with 100 Ω active discharge and EN pulldown",
+    "Cost-sensitive 60 uA IQ, 150 us fast-startup consumer and industrial 3.3 V sub-rails operating up to +85 °C ambient with MSL-1 handling"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP7366EA-33W5-7 is an Active, 2.2–6.0 V (6.5 V abs max), 600 mA fixed 3.3 V (±1.0% @ 25°C) LDO in standard 5-pin SOT-23-5 (W5/SOT25; 1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; θJA = 139 °C/W High-K) that replaces NRND AP7366-33W5-7 and fixes its MLCC ESR trap (now 0–20 Ω stable @ >= 1 uF). Key features include 210 mV typ dropout @ 600 mA, 60 uA IQ, ~10 mV load transient, 3 MΩ EN pulldown, and 100 Ω active discharge. Critical traps: 139 °C/W SOT25 blocks 600 mA from 5 V even at 25°C (TSHDN = +150°C TJ max), EN/OUT abs max = VIN + 0.3 V (no pre-bias/reverse blocking), 3.3 V PSRR drops to ~14 dB @ 400 kHz, 25°C-only EC limits (+85°C TA max), and 250 mA foldback below 15% VOUT.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 confirmed Active status (no NRND/EOL banner; DS43719 Rev. 1 - 2, July 2022, 17 pages; Lead-free Green), SOT25 Fixed Output Top View pinout & Pin Descriptions (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; no exposed pad; distinct from U-DFN2020-6 pinout 1=EN, 2=GND, 3=IN, 4=OUT, 5/6=NC), 1 uF CIN/COUT typical circuit, and Fixed Output block diagram (omitting RPD and RENPD).",
+      "300 DPI PNG Vision on p.3–5 confirmed Abs Max (HBM 2000 V, CDM ±1000 V, VIN = 6.5 V, OUT/EN = VIN + 0.3 V, TST -65..+150°C, TJ = +150°C), Rec Op (VIN 2.2–6 V, VOUT 0.8–5 V, IOUT 0–600 mA, TA -40..+85°C), 25°C-only EC table (IQ 60/80 uA, VOUT ±1% for 1.5–3.9 V with '%' unit typo, ISHDN 0.05/1.0 uA, Line reg 0.01/0.1%/V @ 25°C & 0.2%/V over temp up to 5.5 V only, Load reg ±1% over 1–600 mA, 3.3 V VDROPOUT 105/160 mV @ 300 mA & 210/320 mV @ 600 mA, PSRR 75 dB @ 1 kHz / 55 dB @ 10 kHz, ISHORT 250 mA <15% VOUT, tST 150 us, ILIMIT 0.66/1.0 A, VIL <= 0.3 V, VIH 1.0..VIN, IEN ±0.1 uA contradicting p.5 RENPD, TSHDN +150°C / THYS +20°C), and p.5 RENPD = 3 MΩ, RPD = 100 Ω @ VOL = 1 V, tempco ±100 ppm/°C, SOT25 θJA = 139 °C/W & θJC = 38.8 °C/W (JEDEC STD.51 High-K 3x3\", Note 7; vs U-DFN2020-6 46.2 / 13 °C/W).",
+      "300 DPI PNG Vision on p.6–10 uncovered critical plot-only data missing from text extraction: ~150 us startup (p.6), ~±10 mV 3.3 V 100–500 mA load transient & ~145/165/195 mV 3.3 V 600 mA dropout over -40/25/85°C (p.7), ~1.12 A ILIMIT & ~225 mA ISHORT & +0.25% 3.3 V load reg (p.8), 3.3 V line reg up to 5.5 V, IQ ~51–64 uA ('Temperatue' typo), and 3.3 V PSRR dropping to ~68 dB @ 1 kHz, ~46 dB @ 10 kHz, ~25 dB @ 100 kHz, and ~14 dB notch @ ~400 kHz (p.9), plus p.10 ESR vs. Output Current gray stable zone spanning 0–20 Ω across 0–600 mA (>= 1 uF MLCC).",
+      "300 DPI PNG Vision on p.11–15 confirmed ON/OFF, 250 mA foldback, 150/130°C TSD (p.11), p.12 text contradictions ('typically 200 us' startup & 'thermal pad' mention inapplicable to SOT25), Ordering Info AP7366EA-XXW5-7 (33 = 3.3 V, W5 = SOT25, -7 = 3,000 7\" T&R, p.12), top marking ID '9R' for AP7366EA-33W5-7 (p.13), SOT25 mechanical outline (3.00 x 1.60 mm typ body, 2.80 mm span, 0.95 mm pitch, 1.00–1.30 mm height, no EP, p.14), and SOT25 5-pad layout + MSL-1 matte-tin finish (~0.015 g, p.15)."
+    ]
+  }
+}

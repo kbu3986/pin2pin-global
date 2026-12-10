@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LMR54410FDBVR",
+  "slug": "lmr54410fdbvr",
+  "family": "LMR54410",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Industrial (-40°C to +125°C Op Temp; -40°C to +150°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lmr54410.pdf",
+    "product_page_url": "https://www.ti.com/product/LMR54410",
+    "source_domain": "www.ti.com",
+    "revision": "SLUSEG8E (October 2021 – Revised January 2026)",
+    "verified_at": "2026-12-10",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 37
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DBV",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin standard-height SOT-23-6 (DBV0006A, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 1.45 mm max height, JEDEC MO-178) without exposed thermal pad (p.1, p.3, p.30, p.34)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 173.0,
+      "page": 5,
+      "condition": "DBV (SOT-23-6) 6-pin JESD 51-7 4-layer JEDEC simulated RθJA = 173 °C/W (RθJB = 31 °C/W, ψJT = 20 °C/W, ψJB = 30 °C/W; fn.2 notes ~80 °C/W achievable on a copper-poured 2-layer PCB)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 116.0,
+      "page": 5,
+      "condition": "RθJC(top), DBV (SOT-23-6) 6-pin",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum and recommended operating junction temperature -40°C to +150°C (Sec. 6.1 & Sec. 6.3 p.4; TSD-Rising = 170°C typ / TSD-Falling = 158°C typ, p.6; Addendum p.30 lists -40..125°C Op Temp on LMR54410FDBVR vs -40..150°C on .A)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "CB",
+        "role": "BOOT",
+        "description": "Bootstrap capacitor connection for high-side FET driver; connect a 100 nF (>= 16 V X7R/X5R) ceramic capacitor to SW (CBOOT-SW abs max 5.5 V, p.3–4, p.16)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power ground connected internally to low-side 240 mΩ FET source; tie directly to CIN and COUT ground with shortest CIN loop (p.3, p.25, p.27)."
+      },
+      {
+        "pin": 3,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback divider input (VFB = 0.80 V typ, 0.79–0.81 V ±1.25% over -40..+150°C TJ; 5.5 V abs max; ILKG-FB = 0.2 nA); never short to GND (p.3–5, p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "EN",
+        "role": "EN",
+        "description": "Precision active-high enable (1.23 V rising / 1.10 V falling, 130 mV hyst, 10–200 nA); DO NOT FLOAT; can tie to VIN, MUST NOT exceed VIN + 0.3 V (p.3–5, p.14)."
+      },
+      {
+        "pin": 5,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input supply (4 V to 36 V operating, 45 V DC abs max, 50 V <= 1 s 0.01% duty / 100 us transient at 25°C) for bias LDO & 450 mΩ HS FET; bypass >= 2.2 uF to GND (p.3–4, p.22)."
+      },
+      {
+        "pin": 6,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switching node (450 mΩ HS FET source / 240 mΩ LS FET drain; -0.3 V to VIN+0.3 V DC, -5.0 V to VIN+0.3 V < 10 ns transient); connect to power inductor (p.3–4)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 45.0,
+      "page": 4,
+      "condition": "VIN to GND DC abs max -0.3 V to 45 V (fn.3: sustains up to 50 V at 25°C for <= 1 s at <= 0.01% duty cycle / 100 us transient); EN & SW DC = VIN+0.3 V (SW < 10 ns = -5.0 V to VIN+0.3 V); FB & CBOOT-SW = 5.5 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.0,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 4.0 V (VIN_UVLO rising 3.55–4.0 V / 3.75 V typ, falling 3.25–3.65 V / 3.45 V typ, 0.3 V typ hysteresis, Sec. 6.5 p.5)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 36.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 36 V (Note: datasheet p.1 title prints '4V to 45V' referring to 45 V DC abs max, NOT operating VIN)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 4,
+      "condition": "Minimum recommended adjustable output voltage 0.8 V (equals VFB; fn.2: never allow VOUT < 0 V; 60 ns tON-MIN triggers frequency foldback above ~12 V VIN at 0.8 V VOUT, Fig. 7-4 p.16)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 28.0,
+      "page": 4,
+      "condition": "Maximum recommended output voltage 28 V (DMAX = 98% typ via tOFF-MIN = 110 ns frequency foldback down to ~133 kHz / FMIN = 1/(7.5 us + 110 ns), Sec. 6.7 p.7 & p.15–16)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 5,
+      "condition": "0.80 V typ (0.79 V min to 0.81 V max = ±1.25% over full TJ = -40°C to +150°C and VIN = 4–36 V, despite p.1 '±1%' feature bullet; FPWM closed-loop VOUT reg -1.5% to +1.5%, Sec. 6.7 p.7)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1000,
+      "page": 4,
+      "condition": "1 A continuous output current via 450 mΩ HS / 240 mΩ LS FETs (typ @ 25°C, no max spec, p.5); open-loop HS peak limit ISC = 1.25–1.9 A (1.6 A typ, droops to ~1.33 A typ at 150°C Fig. 6-14 p.10), LS valley limit ILS-LIMIT = 0.9–1.3 A (1.1 A typ, p.5)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions & Section 6.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 80,
+      "page": 5,
+      "condition": "80 uA typ / 120 uA max open-loop non-switching IQ-nonSW (EXPLICITLY 'PFM variant only', VEN = 3.3 V, VFB = 1.1 V, p.5; TI publishes NO operating IQ for FPWM LMR54410FDBVR because locked 1.1 MHz light-load switching draws mA-range no-load input current; shutdown ISD = 3/10 uA @ VEN = 0 V)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1100,
+      "page": 5,
+      "condition": "1100 kHz typ (935–1265 kHz, ±15% over TJ = -40..+150°C, VIN = 4–36 V); FPWM variant stays locked in continuous PWM down to 0 A except during tON-MIN (60 ns) or tOFF-MIN (110 ns) foldback (p.7, p.15–18)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 95.0,
+      "page": 8,
+      "condition": "FPWM LMR54410FDBVR peaks ~95.0% at 8 V -> 5 V (Fig. 6-4, 0.25–0.4 A) and 24 V -> 12 V (Fig. 6-6, 0.4–0.5 A) at 1100 kHz (~92.5% @ 12 V->5 V, ~89% @ 24 V->5 V, ~85.5% @ 36 V->5 V; ~91.5% @ 8 V->3.3 V Fig. 6-2); light-load FPWM collapses to ~42% @ 10 mA (12 V->5 V) and ~11% @ 10 mA (36 V->3.3 V)",
+      "table_ref": "Figures 6-2, 6-4, 6-6 Efficiency vs Load Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 15.0,
+      "page": 19,
+      "condition": "15 uH in Table 8-1, Fig. 8-1 (p.19), Fig. 8-2 (p.23), and Sec. 8.2.3 curves (p.24) for 5 V / 1 A @ 1100 kHz (Table 8-1 lists 10 uH for 3.3 V and 33 uH for 12 V; note Sec. 8.2.2.3 p.21 calculates LMIN = 9.8 uH and selects 10 uH, 1.5 A RMS / 2.5 A Isat)",
+      "table_ref": "Table 8-1 L and COUT Typical Values & Figure 8-1"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 14.3,
+      "page": 21,
+      "condition": "Sec. 8.2.2.4 (p.21) states 14.3 uF min effective COUT from Eq. 12 and selects 22 uF / 16 V X7R (NOTE erratum: 14.3 uF & 2.38 uF were copy-pasted from 700 kHz LMR50410 math; at 1100 kHz Eq. 12 yields 9.09 uF @ 8% or 14.55 uF @ 5% per Table 8-2; Table 8-1 p.19 uses 22 uF / 10 V vs Fig. 8-1's misprinted 10 uF)",
+      "table_ref": "Section 8.2.2.4 Output Capacitor Selection"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 45.0,
+      "page": 4,
+      "condition": "EN to GND abs max is VIN + 0.3 V (up to 45 V DC when VIN = 45 V; rec max = VIN <= 36 V) — NEVER drive EN > VIN + 0.3 V or apply EN while VIN = 0 V (Sec. 6.1 & 6.3 fn.1 p.4, Sec. 7.3.3 Note p.14)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "FPWM Variant ('541F') vs PFM Sibling ('5410'): Light-Load Efficiency Collapse, Reverse Current Sinking & No FPWM IQ Spec",
+      "severity": "CRITICAL",
+      "detail": "The 'F' suffix designates 1.1 MHz Forced PWM (Table 4 p.3; marking '541F' vs PFM LMR54410DBVR '5410', p.30). FPWM eliminates PFM burst ripple and tightens regulation to ±1.5% (vs -1.5..+2.5% PFM, p.7), but stays switching down to 0 A with negative inductor current sinking (bounded by an UNSPECIFIED ILS_NEG threshold, p.17 — risks draining prebiased/OR'd rails!). Light-load efficiency plunges at 10 mA to ~42% (12 V->5 V) and ~11% (36 V->3.3 V) vs ~87% / ~64% in PFM (Fig. 6-2/6-4 p.8), and TI publishes NO operating IQ for FPWM (80 uA p.5 & 90 uA p.7 are PFM-only).",
+      "page": 8
+    },
+    {
+      "title": "Scrambled SOT-23-6 Pinout & 0.80 V VFB Trap vs 1.00 V LMR50410 / TPS560430 (and Hard Conflict vs TPS5430x / AP6320x)",
+      "severity": "CRITICAL",
+      "detail": "DBV pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW, Fig. 5-1 p.3) is completely incompatible with TPS54302/TPS562208 (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BOOT) and AP63203/AP63300 (1=FB, 2=EN, 3=VIN, 4=GND, 5=SW, 6=BST). Even on pin-compatible LMR50410 / TPS560430 footprints, LMR54410 uses VFB = 0.80 V instead of 1.00 V (and 1.1 MHz vs 700 kHz / 1.1 MHz): populating LMR54410FDBVR without recalculating RFBT/RFBB drops VOUT by 20% (e.g., 4.0 V instead of 5.0 V)!",
+      "page": 3
+    },
+    {
+      "title": "EN Pin CANNOT Float (High-Z Forbidden) & Must NEVER Exceed VIN + 0.3 V During Sequencing",
+      "severity": "CRITICAL",
+      "detail": "Table 5-1 (p.3) and Sec. 7.3.3 (p.14) explicitly forbid floating Pin 4 (EN) because it is a high-Z precision input (10 nA typ / 200 nA max leakage, p.5). Critically, EN abs max is VIN + 0.3 V rather than a fixed 45 V clamp (Sec. 6.1 & 6.3 fn.1 p.4; Sec. 7.3.3 Note p.14): driving EN from an always-on 3.3 V / 5 V MCU rail while VIN = 0 V violates abs max and risks back-power latch-up or permanent damage.",
+      "page": 4
+    },
+    {
+      "title": "Title '4V to 45V' vs 36 V Max Operating VIN, 173 °C/W JEDEC RθJA, 125 °C Addendum Op-Temp & High-Temp Current-Limit Droop",
+      "severity": "WARNING",
+      "detail": "Do not misread the p.1 title ('4V to 45V'): recommended operating VIN is strictly 4–36 V (45 V is DC abs max; 50 V is 25°C-only <= 1 s at <= 0.01% duty / 100 us transient, fn.3 p.4). Padless DBV (1.45 mm max height vs 1.1 mm DDC, p.34) has 173 °C/W JEDEC RθJA (~80 °C/W 2-layer PCB, p.5) with 450/240 mΩ FETs (no max RDS(on) spec!), and Addendum (p.30) rates LMR54410FDBVR to -40..125°C Op Temp (-40..150°C only on .A). Also HS current limit droops from ~1.55 A (25°C) to ~1.33 A typ at 150°C (Fig. 6-14 p.10; 1.25 A min p.5), leaving slim margin at 1 A + ripple.",
+      "page": 4
+    },
+    {
+      "title": "Multiple SLUSEG8E Schematic & Math Errata: Fig. 8-1 Prints 10 uF COUT, Table 8-2 Prints '5V Typical VIN' & Stale 700 kHz Math",
+      "severity": "WARNING",
+      "detail": "300 DPI Vision caught five SLUSEG8E errata: (1) Fig. 8-1 (p.19) & Fig. 8-2 (p.23) print COUT = 10 uF vs Table 8-1 (22 uF/10 V), Sec. 8.2.2.4 (22 uF/16 V, p.21), and Sec. 8.2.3 (22 uF, p.24); (2) Table 8-2 (p.20) prints 'VIN: 5V typical' for a 5 V buck (Fig. 8-1 uses 12 V); (3) Table 8-1 lists 15 uH vs Sec. 8.2.2.3's 10 uH (LMIN = 9.8 uH, p.21); (4) Sec. 8.2.2.4 computes 2.38 uF & 14.3 uF using stale 700 kHz LMR50410 math (1100 kHz gives 1.52 uF & 9.09 uF @ 8% / 14.55 uF @ 5%); (5) Fig. 7-5 (p.16) mislabels VIN axis 'Load Current (A)'.",
+      "page": 19
+    },
+    {
+      "title": "60 ns tON-MIN Triggers 1.1 MHz Foldback on Low VOUT, Plus ±1.25% Actual VFB Tolerance vs ±1% Headline",
+      "severity": "INFO",
+      "detail": "At 1.1 MHz and tON-MIN = 60 ns typ (no max spec, p.7), DMIN = 6.6% forces frequency foldback whenever VIN > VOUT / 0.066 — starting at just 12 V VIN for 0.8 V VOUT (dropping to ~550 kHz at 36 V, Fig. 7-4 p.16) and ~27 V VIN for 1.8 V VOUT, defeating fixed-frequency EMI control in FPWM! Also note EC Table 6.5 (p.5) specifies VFB = 0.79–0.81 V around 0.80 V (±1.25% actual tolerance) despite the p.1 '±1%' feature claim.",
+      "page": 5
+    }
+  ],
+  "typical_use_cases": [
+    "24 V industrial PLC, DCS, smart meter, and appliance 1 A buck rails (3.3/5/12 V) needing 4–36 V VIN with 45 V DC / 50 V transient survival",
+    "Noise-sensitive instrumentation and analog/RF rails needing locked 1.1 MHz FPWM frequency, low light-load ripple, and ±1.5% regulation",
+    "Compact 6-pin DBV SOT-23-6 synchronous upgrade for LMR14010A / LMR50410 / TPS560430 footprints (re-scaling feedback divider for 0.80 V VFB)"
+  ],
+  "engineering_summary": "The Texas Instruments LMR54410FDBVR is an Active, 4–36 V operating (45 V DC abs max / 50 V short transient), 1 A synchronous buck converter in 6-pin DBV SOT-23-6 (RθJA = 173 °C/W JEDEC / ~80 °C/W app PCB, MSL-1, marking '541F') running locked 1.1 MHz FPWM with 450/240 mΩ FETs, 0.80 V VFB (±1.25% EC), 60 ns tON-MIN, 98% DMAX, and ~95% peak efficiency. Critical traps: FPWM kills light-load efficiency (~42% @ 10 mA 12->5 V, no FPWM IQ spec) and sinks reverse current; pinout matches LMR50410/TPS560430 (1=CB..6=SW) but 0.80 V VFB drops VOUT 20% if swapped blindly; never float EN or drive EN > VIN+0.3 V; ignore Fig. 8-1's 10 uF typo (use 22 uF).",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 14, 16, 19, 20, 21, 23, 27, 30, 34],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.3 & p.30 confirmed Active PRODUCTION DATA (SLUSEG8E, Oct 2021 – Rev Jan 2026, 37 pp; Package Option Addendum 15-Jul-2026), exact Active Production OPN LMR54410FDBVR (1 A, 1100 kHz, FPWM, Adjustable; SOT-23 DBV 6-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL-1 Level-1-260C-UNLIM, Op temp -40 to 125°C vs -40 to 150°C on LMR54410FDBVR.A, marking '541F' vs '5410' on PFM LMR54410DBVR), plus title '4V to 45V' (DC abs max) vs 4–36 V operating range.",
+      "300 DPI PNG Vision on p.3, p.27 & p.34 confirmed Fig. 5-1 & Table 5-1 DBV SOT-23-6 Top View pinout (1=CB, 2=GND, 3=FB, 4=EN, 5=VIN, 6=SW) with EN explicitly marked 'Do not float', Fig. 8-11 Layout Example, and DBV0006A Package Outline (4214840/G 08/2024, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch, 1.45 mm max height, JEDEC MO-178).",
+      "300 DPI PNG Vision on p.4–7 confirmed Abs Max (VIN = 45 V DC / fn.3 50 V <= 1 s <= 0.01% duty / 100 us at 25°C; EN & SW = VIN+0.3 V; SW < 10 ns = -5.0 V to VIN+0.3 V; FB & CBOOT-SW = 5.5 V; TJ = -40..150°C; ESD ±2500 V HBM / ±1000 V CDM), Rec Op (VIN 4–36 V, EN 0..VIN with fn.1 <= VIN+0.3 V, VOUT 0.8–28 V, IOUT 0–1 A), DBV Thermal Info (RθJA 173 °C/W JEDEC / ~80 °C/W 2-layer PCB, RθJC(top) 116 °C/W, RθJB 31 °C/W, ψJT 20 °C/W, ψJB 30 °C/W), and Sec. 6.5–6.7 specs (UVLO 3.75/3.45 V, IQ-nonSW 80/120 uA PFM-only, ISD 3/10 uA, VEN 1.23/1.10 V / 10–200 nA, VFB 0.79–0.81 V ±1.25% actual vs ±1% headline, FOSC 0.935–1.265 MHz / 1.1 MHz typ, ISC 1.25–1.9 A, ILS-LIMIT 0.9–1.3 A, RDS-ON 450/240 mΩ typ only, TSD 170/158°C, tON-MIN 60 ns, tOFF-MIN 110 ns, tON-MAX 7.5 us, tSS 1.8 ms, FPWM VOUT reg ±1.5% vs PFM -1.5..+2.5%, DMAX 98%, VHC 0.325 V, tD 2 ns).",
+      "300 DPI PNG Vision on p.8–10, p.14, p.16, p.19–21 & p.23 confirmed Fig. 6-2/6-4/6-6 FPWM vs PFM efficiency (~95% peak 8 V->5 V & 24 V->12 V; light-load collapse to ~42% @ 10 mA 12->5 V & ~11% @ 10 mA 36->3.3 V), Fig. 6-7..6-14 (PFM no-load uplift, 5 V dropout ~0.65 V @ 1 A, HS CL droop to ~1.33 A @ 150°C), Sec. 7.3.3 EN <= VIN+0.3 V Note, Fig. 7-4/7-5 foldback & Fig. 7-5 x-axis 'Load Current (A)' typo, Fig. 8-1 & Fig. 8-2 misprinted 10 uF COUT vs Table 8-1's 22 uF / 15 uH, Table 8-2 '5V typical VIN' typo, and Sec. 8.2.2.3–8.2.2.4 10 uH vs 15 uH mismatch & stale 700 kHz COUT calculation (2.38 uF / 14.3 uF)."
+    ]
+  }
+}
