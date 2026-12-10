@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-10T03:21:51.838Z",
+  "checked_at": "2026-12-10T12:18:47.166Z",
   "summary": {
     "total_parts": 160,
     "total_vs_pairs": 424,
     "total_en_pages": 774,
     "unique_official_pdfs": 150,
     "broken_pdfs": 0,
-    "revision_drift_detected": 1,
+    "revision_drift_detected": 0,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,15 +14,7 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [
-      {
-        "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
-        "prev_length": "2854902",
-        "curr_length": "2855044",
-        "prev_etag": "\"2b8ff6-660af9755d4a1\"",
-        "curr_etag": "\"2b9084-6622dd091ee67\""
-      }
-    ],
+    "revision_drifts": [],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
@@ -920,9 +912,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3752375",
-        "etag": "\"3941b7-661f17c5c9754\"",
-        "lastModified": "Sun, 06 Dec 2026 06:47:41 GMT"
+        "contentLength": "3752372",
+        "etag": "\"3941b4-6622ddcdb948e\"",
+        "lastModified": "Wed, 09 Dec 2026 06:49:38 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
@@ -1261,8 +1253,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1691692",
-        "etag": "\"19d02c-662056151d736\"",
-        "lastModified": "Mon, 07 Dec 2026 06:31:47 GMT"
+        "etag": "\"19d02c-6622dbf4476e6\"",
+        "lastModified": "Wed, 09 Dec 2026 06:41:22 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps562208.pdf",
@@ -1271,8 +1263,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1691692",
-        "etag": "\"19d02c-662056151d736\"",
-        "lastModified": "Mon, 07 Dec 2026 06:31:47 GMT"
+        "etag": "\"19d02c-6622dbf4476e6\"",
+        "lastModified": "Wed, 09 Dec 2026 06:41:22 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps563200.pdf",
@@ -1311,8 +1303,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "2392725",
-        "etag": "\"248295-66205692685d7\"",
-        "lastModified": "Mon, 07 Dec 2026 06:33:58 GMT"
+        "etag": "\"248295-6622da24ddac0\"",
+        "lastModified": "Wed, 09 Dec 2026 06:33:16 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
