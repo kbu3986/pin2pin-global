@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-13T03:19:21.757Z",
+  "checked_at": "2026-12-13T12:23:12.434Z",
   "summary": {
     "total_parts": 176,
     "total_vs_pairs": 472,
     "total_en_pages": 855,
     "unique_official_pdfs": 166,
     "broken_pdfs": 0,
-    "revision_drift_detected": 1,
+    "revision_drift_detected": 0,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,15 +14,7 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [
-      {
-        "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
-        "prev_length": "2855044",
-        "curr_length": "2855051",
-        "prev_etag": "\"2b9084-6622dd091ee67\"",
-        "curr_etag": "\"2b908b-6626a07b44de5\""
-      }
-    ],
+    "revision_drifts": [],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
@@ -330,7 +322,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1050765",
+        "contentLength": "1052095",
         "etag": null,
         "lastModified": null
       },
@@ -340,7 +332,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "801972",
+        "contentLength": "804022",
         "etag": null,
         "lastModified": null
       },
@@ -350,7 +342,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "447212",
+        "contentLength": "449288",
         "etag": null,
         "lastModified": null
       },
@@ -370,7 +362,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1713550",
+        "contentLength": "1715589",
         "etag": null,
         "lastModified": null
       },
@@ -380,7 +372,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "318774",
+        "contentLength": "320643",
         "etag": null,
         "lastModified": null
       },
@@ -390,7 +382,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1750668",
+        "contentLength": "1752861",
         "etag": null,
         "lastModified": null
       },
@@ -400,7 +392,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3664421",
+        "contentLength": "3665751",
         "etag": null,
         "lastModified": null
       },
@@ -410,7 +402,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1352039",
+        "contentLength": "1354082",
         "etag": null,
         "lastModified": null
       },
@@ -430,7 +422,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1467592",
+        "contentLength": "1469652",
         "etag": null,
         "lastModified": null
       },
@@ -440,7 +432,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1721014",
+        "contentLength": "1722344",
         "etag": null,
         "lastModified": null
       },
@@ -450,7 +442,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "450344",
+        "contentLength": "451294",
         "etag": null,
         "lastModified": null
       },
@@ -460,7 +452,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1796552",
+        "contentLength": "1797502",
         "etag": null,
         "lastModified": null
       },
@@ -470,7 +462,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "523972",
+        "contentLength": "526130",
         "etag": null,
         "lastModified": null
       },
@@ -480,7 +472,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "418611",
+        "contentLength": "420680",
         "etag": null,
         "lastModified": null
       },
@@ -490,7 +482,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "415341",
+        "contentLength": "416291",
         "etag": null,
         "lastModified": null
       },
@@ -500,7 +492,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "6931562",
+        "contentLength": "6932892",
         "etag": null,
         "lastModified": null
       },
@@ -510,7 +502,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "519543",
+        "contentLength": "521584",
         "etag": null,
         "lastModified": null
       },
@@ -520,7 +512,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1044406",
+        "contentLength": "1046448",
         "etag": null,
         "lastModified": null
       },
@@ -530,7 +522,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1696749",
+        "contentLength": "1698077",
         "etag": null,
         "lastModified": null
       },
@@ -540,7 +532,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "606434",
+        "contentLength": "608475",
         "etag": null,
         "lastModified": null
       },
@@ -550,7 +542,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "453193",
+        "contentLength": "454143",
         "etag": null,
         "lastModified": null
       },
@@ -560,7 +552,7 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "1286215",
+        "contentLength": "1287545",
         "etag": null,
         "lastModified": null
       },
@@ -1000,9 +992,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "3752372",
-        "etag": "\"3941b4-66241d19a9b16\"",
-        "lastModified": "Thu, 10 Dec 2026 06:38:09 GMT"
+        "contentLength": "3752409",
+        "etag": "\"3941d9-6627e3967deeb\"",
+        "lastModified": "Sun, 13 Dec 2026 06:42:08 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
