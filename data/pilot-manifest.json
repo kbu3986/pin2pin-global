@@ -1,13 +1,13 @@
 {
   "manifest_version": "2.2.0",
   "locale": "en",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-13",
   "page_budget": {
-    "part_pages": 160,
-    "alt_pages": 160,
-    "vs_pages": 424,
-    "static_hub_tool_guide_trust_pages": 30,
-    "total_en_pages": 774
+    "part_pages": 168,
+    "alt_pages": 168,
+    "vs_pages": 448,
+    "static_hub_tool_guide_trust_pages": 31,
+    "total_en_pages": 815
   },
   "parts": [
     {
@@ -1929,6 +1929,102 @@
       "expected_package": "SOIC-8E",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps54560b.pdf",
       "hint_product_url": "https://www.ti.com/product/TPS54560B"
+    },
+    {
+      "idx": 161,
+      "batch": "wave7b-dcdc",
+      "category": "dcdc",
+      "opn": "NCP3064BDR2G",
+      "slug": "ncp3064bdr2g",
+      "family": "NCP3064",
+      "manufacturer": "onsemi",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp3064-d.pdf",
+      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3064"
+    },
+    {
+      "idx": 162,
+      "batch": "wave7c-opamp",
+      "category": "opamp",
+      "opn": "OPA2365AIDR",
+      "slug": "opa2365aidr",
+      "family": "OPA2365",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOIC-8",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa2365.pdf",
+      "hint_product_url": "https://www.ti.com/product/OPA2365"
+    },
+    {
+      "idx": 163,
+      "batch": "wave7c-opamp",
+      "category": "opamp",
+      "opn": "TLV7041DBVR",
+      "slug": "tlv7041dbvr",
+      "family": "TLV7041",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv7041.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV7041"
+    },
+    {
+      "idx": 164,
+      "batch": "wave7a-ldo",
+      "category": "ldo",
+      "opn": "TLV74133PDBVR",
+      "slug": "tlv74133pdbvr",
+      "family": "TLV741P",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-5",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv741p.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV741P"
+    },
+    {
+      "idx": 165,
+      "batch": "wave7a-ldo",
+      "category": "ldo",
+      "opn": "TLV75901PDRVR",
+      "slug": "tlv75901pdrvr",
+      "family": "TLV759P",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "WSON-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv759p.pdf",
+      "hint_product_url": "https://www.ti.com/product/TLV759P"
+    },
+    {
+      "idx": 166,
+      "batch": "wave7b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS564201DDCR",
+      "slug": "tps564201ddcr",
+      "family": "TPS564201",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "SOT-23-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps564201.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS564201"
+    },
+    {
+      "idx": 167,
+      "batch": "wave7b-dcdc",
+      "category": "dcdc",
+      "opn": "TPS61170DRVR",
+      "slug": "tps61170drvr",
+      "family": "TPS61170",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "WSON-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps61170.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS61170"
+    },
+    {
+      "idx": 168,
+      "batch": "wave7a-ldo",
+      "category": "ldo",
+      "opn": "TPS7A2633DRVR",
+      "slug": "tps7a2633drvr",
+      "family": "TPS7A26",
+      "manufacturer": "Texas Instruments",
+      "expected_package": "WSON-6",
+      "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps7a26.pdf",
+      "hint_product_url": "https://www.ti.com/product/TPS7A26"
     }
   ],
   "vs_pairs": [
@@ -4475,6 +4571,150 @@
       "category": "dcdc",
       "part_a": "ap64350sp-13",
       "part_b": "tps54560bddar"
+    },
+    {
+      "slug": "mc34063adr2g-vs-ncp3064bdr2g",
+      "category": "dcdc",
+      "part_a": "mc34063adr2g",
+      "part_b": "ncp3064bdr2g"
+    },
+    {
+      "slug": "ncp3063bdr2g-vs-ncp3064bdr2g",
+      "category": "dcdc",
+      "part_a": "ncp3063bdr2g",
+      "part_b": "ncp3064bdr2g"
+    },
+    {
+      "slug": "ncp3064bdr2g-vs-tps54231dr",
+      "category": "dcdc",
+      "part_a": "ncp3064bdr2g",
+      "part_b": "tps54231dr"
+    },
+    {
+      "slug": "lm358dr2g-vs-opa2365aidr",
+      "category": "opamp",
+      "part_a": "lm358dr2g",
+      "part_b": "opa2365aidr"
+    },
+    {
+      "slug": "mc33202dr2g-vs-opa2365aidr",
+      "category": "opamp",
+      "part_a": "mc33202dr2g",
+      "part_b": "opa2365aidr"
+    },
+    {
+      "slug": "ncs20072dr2g-vs-opa2365aidr",
+      "category": "opamp",
+      "part_a": "ncs20072dr2g",
+      "part_b": "opa2365aidr"
+    },
+    {
+      "slug": "tlv3201aidbvr-vs-tlv7041dbvr",
+      "category": "opamp",
+      "part_a": "tlv3201aidbvr",
+      "part_b": "tlv7041dbvr"
+    },
+    {
+      "slug": "tlv3701idbvr-vs-tlv7041dbvr",
+      "category": "opamp",
+      "part_a": "tlv3701idbvr",
+      "part_b": "tlv7041dbvr"
+    },
+    {
+      "slug": "tlv7011dbvr-vs-tlv7041dbvr",
+      "category": "opamp",
+      "part_a": "tlv7011dbvr",
+      "part_b": "tlv7041dbvr"
+    },
+    {
+      "slug": "tlv71333pdbvr-vs-tlv74133pdbvr",
+      "category": "ldo",
+      "part_a": "tlv71333pdbvr",
+      "part_b": "tlv74133pdbvr"
+    },
+    {
+      "slug": "tlv74133pdbvr-vs-tps7a0233pdbvr",
+      "category": "ldo",
+      "part_a": "tlv74133pdbvr",
+      "part_b": "tps7a0233pdbvr"
+    },
+    {
+      "slug": "tlv74133pdbvr-vs-tps7a0533pdbvr",
+      "category": "ldo",
+      "part_a": "tlv74133pdbvr",
+      "part_b": "tps7a0533pdbvr"
+    },
+    {
+      "slug": "tlv75901pdrvr-vs-tlv76733drvr",
+      "category": "ldo",
+      "part_a": "tlv75901pdrvr",
+      "part_b": "tlv76733drvr"
+    },
+    {
+      "slug": "tlv75901pdrvr-vs-tps7a2633drvr",
+      "category": "ldo",
+      "part_a": "tlv75901pdrvr",
+      "part_b": "tps7a2633drvr"
+    },
+    {
+      "slug": "lm1117impx-adj-nopb-vs-tlv75901pdrvr",
+      "category": "ldo",
+      "part_a": "lm1117impx-adj-nopb",
+      "part_b": "tlv75901pdrvr"
+    },
+    {
+      "slug": "tps562208ddcr-vs-tps564201ddcr",
+      "category": "dcdc",
+      "part_a": "tps562208ddcr",
+      "part_b": "tps564201ddcr"
+    },
+    {
+      "slug": "tps563200ddcr-vs-tps564201ddcr",
+      "category": "dcdc",
+      "part_a": "tps563200ddcr",
+      "part_b": "tps564201ddcr"
+    },
+    {
+      "slug": "tps563201ddcr-vs-tps564201ddcr",
+      "category": "dcdc",
+      "part_a": "tps563201ddcr",
+      "part_b": "tps564201ddcr"
+    },
+    {
+      "slug": "tps610994drvr-vs-tps61170drvr",
+      "category": "dcdc",
+      "part_a": "tps610994drvr",
+      "part_b": "tps61170drvr"
+    },
+    {
+      "slug": "tps61099drvr-vs-tps61170drvr",
+      "category": "dcdc",
+      "part_a": "tps61099drvr",
+      "part_b": "tps61170drvr"
+    },
+    {
+      "slug": "tps61023drlr-vs-tps61170drvr",
+      "category": "dcdc",
+      "part_a": "tps61023drlr",
+      "part_b": "tps61170drvr"
+    },
+    {
+      "slug": "tlv76733drvr-vs-tps7a2633drvr",
+      "category": "ldo",
+      "part_a": "tlv76733drvr",
+      "part_b": "tps7a2633drvr"
+    },
+    {
+      "slug": "ap7365-33yg-13-vs-tps7a2633drvr",
+      "category": "ldo",
+      "part_a": "ap7365-33yg-13",
+      "part_b": "tps7a2633drvr"
+    },
+    {
+      "slug": "ap7361c-33e-13-vs-tps7a2633drvr",
+      "category": "ldo",
+      "part_a": "ap7361c-33e-13",
+      "part_b": "tps7a2633drvr"
     }
   ],
   "static_routes": {
@@ -4505,6 +4745,7 @@
       "/en/guides/dcdc-vref-en-polarity-traps",
       "/en/guides/opamp-vs-comparator-soic8-traps",
       "/en/guides/rail-to-rail-opamp-phase-reversal-slew",
+      "/en/guides/soic8e-industrial-buck-pinout-en-traps",
       "/en/guides/sot23-3-ldo-pinout-traps",
       "/en/guides/sot23-5-pinout-chaos-guide",
       "/en/guides/thermal-derating-tj-margin-guide"

@@ -4,7 +4,7 @@
   "target_slug": "tps563200ddcr",
   "target_opn": "TPS563200DDCR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS563200DDCR (Texas Instruments, SOT-23-6, buck): evaluated 50 same-category OPNs and shortlisted the top 8 ranked replacements (2 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS563200DDCR (Texas Instruments, SOT-23-6, buck): evaluated 53 same-category OPNs and shortlisted the top 8 ranked replacements (3 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps563201ddcr",
@@ -33,6 +33,20 @@
       "key_advantage": "Matching SOT-23-6 pinout & ratings for second-sourcing",
       "key_tradeoff": "Higher Iq (350 µA vs 190 µA)",
       "vs_slug": "tps563200ddcr-vs-tps563208ddcr"
+    },
+    {
+      "alt_slug": "tps564201ddcr",
+      "alt_opn": "TPS564201DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_1_CANDIDATE_DROP_IN",
+      "compatibility_badge": "Candidate Drop-In (Verify Datasheet Before Production)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 97,
+      "key_advantage": "Higher Iout rating (4000 mA vs 3000 mA)",
+      "key_tradeoff": "Higher Iq (400 µA vs 190 µA)",
+      "vs_slug": "tps563200ddcr-vs-tps564201ddcr"
     },
     {
       "alt_slug": "lmr51430xfddcr",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (120 µA vs 190 µA)",
       "key_tradeoff": "Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "tps562208ddcr",
-      "alt_opn": "TPS562208DDCR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 71,
-      "key_advantage": "Texas Instruments multi-source option in SOT-23-6",
-      "key_tradeoff": "Higher Iq (350 µA vs 190 µA); Lower Iout rating (2000 mA vs 3000 mA)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (0.765 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-10"
+  "generated_at": "2026-12-13"
 }

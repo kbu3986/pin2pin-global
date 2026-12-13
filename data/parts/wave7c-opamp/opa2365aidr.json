@@ -1,0 +1,240 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA2365AIDR",
+  "slug": "opa2365aidr",
+  "family": "OPA2365",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa2365.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA2365",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS365G (May 2006 – Revised May 2023)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 36
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (SOIC, 8)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-pin JEDEC MS-012 var. AA SOIC (D0008A, 4.81–5.00 x 3.81–3.98 mm body, 1.27 mm pitch, 1.75 mm max height, p.33) has no exposed thermal pad (RθJC(bot) = N/A, p.6; MSL-1, marking 'O2365A', p.25)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 115.5,
+      "page": 6,
+      "condition": "OPA2365 D (SOIC, 8 pins) dual-channel package (distinct from single OPA365 D SOIC-8 = 140.1 °C/W and DBV SOT-23-5 = 206.9 °C/W in Sec. 7.4 p.5)",
+      "table_ref": "Section 7.5 Thermal Information: OPA2365"
+    },
+    "theta_jc_c_per_w": {
+      "value": 60.1,
+      "page": 6,
+      "condition": "RθJC(top), OPA2365 D (SOIC, 8 pins) package (RθJB = 56.9 °C/W, ψJT = 9.5 °C/W, ψJB = 56.3 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 7.5 Thermal Information: OPA2365"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 5,
+      "condition": "Absolute maximum junction temperature TJ = 150°C (operating free-air TA = -40°C to +150°C, specified -40°C to +125°C, storage -65°C to +150°C)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "VOUTA",
+        "role": "OUT_A",
+        "description": "Rail-to-rail push-pull output, channel A (10/20 mV swing at 10 kΩ, 30 Ω open-loop RO @ 1 MHz; EC lists ±65 mA ISC, but Fig. 7-9 p.9 shows dual OPA2365 ISC ≈ +50/-54 mA @ 25°C; 1-ch short-circuit limit, p.4–5, p.7, p.9)."
+      },
+      {
+        "pin": 2,
+        "name": "-IN A",
+        "role": "IN_NEG_A",
+        "description": "Inverting input, channel A (Zerø-Crossover single PMOS stage via internal VCC+1.8 V charge pump; VCM = (V-)-0.1 to (V+)+0.1 V; rail ESD diodes, limit |IIN| <= 10 mA; Cin = 6 pF diff / 2 pF CM, p.4–6, p.12–13)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN A",
+        "role": "IN_POS_A",
+        "description": "Noninverting input, channel A (Zerø-Crossover RRIO VCM = (V-)-0.1 to (V+)+0.1 V, 100 dB min CMRR; CAUTION: IB spikes from ±0.2 pA to ~300–470 pA above VCM ≈ 4.2 V on 5 V rail, Fig. 7-6; limit |IIN| <= 10 mA, p.4–6, p.8)."
+      },
+      {
+        "pin": 4,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply; tie to GND in single-supply circuits (or small negative rail keeping (V+)-(V-) <= 5.5 V abs max) and bypass closely with 0.1 µF ceramic + 1 µF bulk cap (p.4–5, p.19, p.21)."
+      },
+      {
+        "pin": 5,
+        "name": "+IN B",
+        "role": "IN_POS_B",
+        "description": "Noninverting input, channel B (Zerø-Crossover RRIO VCM = (V-)-0.1 to (V+)+0.1 V, 100 dB min CMRR; CAUTION: IB spikes from ±0.2 pA to ~300–470 pA above VCM ≈ 4.2 V on 5 V rail, Fig. 7-6; limit |IIN| <= 10 mA, p.4–6, p.8)."
+      },
+      {
+        "pin": 6,
+        "name": "-IN B",
+        "role": "IN_NEG_B",
+        "description": "Inverting input, channel B (Zerø-Crossover single PMOS stage via internal VCC+1.8 V charge pump; VCM = (V-)-0.1 to (V+)+0.1 V; rail ESD diodes, limit |IIN| <= 10 mA; Cin = 6 pF diff / 2 pF CM, p.4–6, p.12–13)."
+      },
+      {
+        "pin": 7,
+        "name": "VOUTB",
+        "role": "OUT_B",
+        "description": "Rail-to-rail push-pull output, channel B (10/20 mV swing at 10 kΩ, 30 Ω open-loop RO @ 1 MHz; EC lists ±65 mA ISC, but Fig. 7-9 p.9 shows dual OPA2365 ISC ≈ +50/-54 mA @ 25°C; 1-ch short-circuit limit, p.4–5, p.7, p.9)."
+      },
+      {
+        "pin": 8,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (2.2–5.5 V single or ±1.1–±2.75 V dual; CRITICAL: 5.5 V is ALSO Abs Max — zero overvoltage headroom!); bypass closely with 0.1 µF low-ESR ceramic + 1 µF bulk cap (p.4–5, p.7, p.21)."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Supply voltage absolute maximum = 5.5 V (IDENTICAL to Recommended Operating Max 5.5 V — zero overvoltage margin due to internal VCC + 1.8 V regulated charge pump, Sec. 8.2 p.12); HBM ±4000 V, CDM ±1000 V, MM ±400 V",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.2,
+      "page": 5,
+      "condition": "Minimum recommended operating and specified supply voltage VS = (V+) - (V-) = 2.2 V single supply (±1.1 V dual supply; also Sec. 7.6 p.7 & Sec. 8.4 p.16; note Fig. 7-8 p.9 output drive collapses above ~15–25 mA at ±1.1 V)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Maximum recommended operating and specified supply voltage VS = (V+) - (V-) = 5.5 V single supply (±2.75 V dual supply; also Sec. 7.6 p.7 — equals 5.5 V Abs Max ceiling with zero margin)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 50,
+      "page": 7,
+      "condition": "50 MHz typ gain-bandwidth product at VS = 5 V, TA = 25°C, RL = 10 kΩ (unity-gain stable, ~50–55° phase margin at CL = 0 pF in Fig. 7-1 p.8; open-loop RO = 30 Ω at 1 MHz)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "slew_rate_v_per_us": {
+      "value": 25,
+      "page": 7,
+      "condition": "25 V/µs typ at VS = 5 V, G = 1 (settling time tS = 200 ns to 0.1% / 300 ns to 0.01% for 4-V step at G = +1; overload recovery < 0.1 µs; THD+N = 0.0004% at 1 kHz, 4 VPP, RL = 600 Ω, 80 kHz BW)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.2,
+      "page": 6,
+      "condition": "100 µV typ / 200 µV (0.2 mV) max at TA = 25°C, VCM = VS/2 (NO over-temp max VOS or max drift spec in EC table; dVOS/dT = 1 µV/°C typ with Fig. 7-4 p.8 distribution tail to ~3.5–4.5 µV/°C; flat zero-crossover VOS across full VCM in Fig. 8-1 p.13)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 0.2,
+      "page": 6,
+      "condition": "±0.2 pA typ / ±10 pA max at TA = 25°C, VCM = VS/2 (IOS = ±0.2 pA typ / ±10 pA max; NO over-temp max limit — Fig. 7-5 p.8 rises >3000x to ~640 pA typ at +125°C; CAUTION: Fig. 7-6 p.8 spikes >2000x to ~300–470 pA above VCM ≈ 4.2 V on 5 V rail)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 4600,
+      "page": 7,
+      "condition": "4.6 mA (4600 µA) typ / 5.0 mA (5000 µA) max per amplifier at IO = 0 mA, TA = 25°C and over -40°C to +125°C (total dual OPA2365 IQ = 9.2 mA typ / 10 mA max -> 50.6–55 mW no-load heat at 5.5 V; Fig. 7-10/7-11 p.9 span ~4.0 mA @ 2.2 V to ~4.70 mA @ 5.5 V and ~4.57–4.74 mA over temp)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 120,
+      "page": 6,
+      "condition": "120 dB typ / 100 dB min across full (V-)-0.1 V <= VCM <= (V+)+0.1 V over TA = -40°C to +125°C (single charge-pumped PMOS stage avoids crossover notch; Fig. 7-2 p.8 rolls off above ~400 Hz to ~100 dB @ 3 kHz, ~80 dB @ 25 kHz, ~60 dB @ 200 kHz)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 4.5,
+      "page": 6,
+      "condition": "4.5 nV/√Hz typ specified at f = 100 kHz ONLY (NOT 1 kHz! High ~3–5 kHz CMOS 1/f corner in Fig. 7-14 p.10: ~12 nV/√Hz at 1 kHz, ~35 nV/√Hz at 100 Hz, ~110 nV/√Hz at 10 Hz; 5 µVPP 0.1–10 Hz in EC p.6 & Fig. 7-12 p.9; iN = 4 fA/√Hz at 10 kHz)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 65,
+      "page": 7,
+      "condition": "±65 mA typ in EC table p.7 (CRITICAL DUAL DERATING: Fig. 7-9 p.9 shows ±65 mA reflects single OPA365, whereas dual OPA2365 ISC is ~20% lower at ~+50 mA source / -54 mA sink at 25°C and ~+46/-51 mA at +125°C; Sec. 7.1 fn. 3 p.5 restricts continuous short-circuit to ONE channel per package)",
+      "table_ref": "Section 7.6 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Zero Overvoltage Margin (5.5 V Abs Max = Rec Op Max) From Internal VCC+1.8 V Charge Pump — Even Fig. 9-5 Risks Violation",
+      "severity": "CRITICAL",
+      "detail": "Sec. 7.1 (p.5) sets Supply Abs Max to 5.5 V — identical to Sec. 7.3 Rec Op Max (5.5 V) — leaving zero transient headroom because the internal regulated charge pump boosts the single PMOS input stage to VCC + 1.8 V (7.3 V @ 5.5 V, Sec. 8.2 p.12). A 5 V rail with +10% overshoot or TI's own Fig. 9-5 (p.19) diode-biased V- (-0.3 to -0.7 V) on a +5 V (+5%) rail hits 5.55–5.95 V and violates Abs Max. Charge-pump clock frequency and spur levels above 100 kHz are also unspecified (Fig. 7-14 stops at 100 kHz).",
+      "page": 5
+    },
+    {
+      "title": "Zero-Crossover VOS Hides >2000x IB Spike Near V+ (~300–470 pA) & >3000x Hot IB (~640 pA @ 125°C)",
+      "severity": "CRITICAL",
+      "detail": "While the charge-pumped PMOS input eliminates VOS crossover steps (Fig. 8-1 p.13) and holds 100 dB min CMRR across (V-)-0.1 to (V+)+0.1 V (p.6), Fig. 7-6 (p.8) reveals that room-temp IB explodes from ±0.2 pA to ~140 pA at 4.75 V, ~300 pA at 5.0 V (V+), and ~470 pA at 5.1 V (right inside the specified RRIO VCM range!). Over temperature, EC gives no max IB limit and Fig. 7-5 (p.8) climbs exponentially above 75°C to ~640 pA at +125°C, causing 30–64 µV nonlinear errors across 100 kΩ sources.",
+      "page": 8
+    },
+    {
+      "title": "High Dual Quiescent Power (9.2–10 mA, 55 mW No-Load) Consumes 25% of SOIC-8 125°C Thermal Budget",
+      "severity": "CRITICAL",
+      "detail": "At 4.6 mA typ / 5.0 mA max per channel (p.7; ~4.0–4.70 mA over 2.2–5.5 V and ~4.74 mA @ 125°C, Fig. 7-10/11 p.9), dual OPA2365 draws 9.2–10 mA quiescent (55 mW at 5.5 V), causing +6.4°C self-heating at zero load in SOIC-8 (RθJA = 115.5 °C/W, p.6). At TA = +125°C, total allowable dissipation before TJ = 150°C is only 216 mW — leaving ~161 mW (~80 mW/ch) for load power. Even a single-channel 50 mA short at 5.5 V (~302 mW total, +35°C rise) exceeds TJ(max) above TA ≈ 115°C despite fn. 3 (p.5).",
+      "page": 6
+    },
+    {
+      "title": "Unity-Gain Capacitive Ringing Hits 60% Overshoot at ~500 pF (vs 1 nF Text Claim) & Requires 10–20 Ω RISO",
+      "severity": "WARNING",
+      "detail": "Despite Sec. 8.3.3 (p.14) claiming unity-gain stability up to ~1 nF pure CL, Fig. 7-15 (p.10; log x-axis mislabeled '0' instead of '10' pF!) shows G = +1 overshoot already reaches ~27% at 100 pF, ~42% at 200 pF, and hits 60% at ~500 pF (even G = -1 hits ~52% at 1 nF, and Fig. 7-16/18 show ~10–15% small-signal overshoot at CL = 0 pF). Insert a 10–20 Ω series RISO (Fig. 8-3 p.14) or 47 Ω for 2.2 nF SAR ADC caps (Fig. 9-7 p.20–21), and use 0.1 µF ceramic + 1 µF bulk supply decoupling (p.21).",
+      "page": 10
+    },
+    {
+      "title": "Dual OPA2365 Output Current Is ~20% Lower Than EC ±65 mA (~+50/-54 mA) & Collapses to ~15–25 mA at 2.2 V",
+      "severity": "WARNING",
+      "detail": "Contrary to p.1 claiming single and dual versions have identical specs, Fig. 7-9 (p.9) reveals EC ISC = ±65 mA reflects single OPA365 (+65/-67 mA @ 25°C), whereas dual OPA2365 delivers only ~+50 mA source / -54 mA sink at 25°C (~+46/-51 mA at +125°C). Fig. 7-8 (p.9) also shows severe low-voltage foldback at VS = ±1.1 V (2.2 V), limiting usable swing above ~15–25 mA; Sec. 8.3.4 (p.15) notes that true 0-V swing requires a 500 µA pulldown to a negative rail, which degrades AOL, BW, and stability.",
+      "page": 9
+    },
+    {
+      "title": "4.5 nV/√Hz Spec Is at 100 kHz Only (~12 nV/√Hz @ 1 kHz, 5 µVPP 1/f), Untested Drift/PSRR Max & SBOS365G Errata",
+      "severity": "WARNING",
+      "detail": "Fig. 7-14 (p.10) shows a high ~3–5 kHz CMOS 1/f corner: noise is ~12 nV/√Hz at 1 kHz, ~35 nV/√Hz at 100 Hz, ~110 nV/√Hz at 10 Hz, and 5 µVPP (0.1–10 Hz, p.6) — reaching 4.5 nV/√Hz only near 100 kHz. EC p.6 omits max limits for over-temp VOS, dVOS/dT (1 µV/°C typ; Fig. 7-4 tail to ~4.5 µV/°C), and PSRR (10 µV/V typ). SBOS365G errata: Sec. 7.1 p.5 omits (V-)/(V+) on signal input voltage ('-0.5 to 0.5 V'); Fig. 7-15 log x-axis starts at '0'; Sec. 8.3.3 p.14 miscomputes 20 Ω/600 Ω error as 7.5% (actual 3.2%).",
+      "page": 10
+    }
+  ],
+  "typical_use_cases": [
+    "High-speed 16-bit SAR and multiplexed ΔΣ ADC drivers (ADS8326, ADS8361, ADS1258) leveraging 50 MHz GBW, 300 ns 0.01% settling, and zero-crossover RRIO",
+    "Wideband 3.3 V / 5 V single-supply active anti-aliasing filters (100 kHz–1 MHz MFB/Sallen-Key) exploiting 4.5 nV/√Hz 100 kHz noise and 0.0004% THD+N",
+    "Full-rail sensor conditioning and differential bridge amps needing 100 dB min CMRR and ±200 µV max VOS without complementary-stage crossover notches",
+    "Fast-settling peak detectors, wideband 600 Ω buffers (above 1/f corner), and 2.2–5.5 V test-equipment front ends where 9.2 mA dual IQ is acceptable"
+  ],
+  "engineering_summary": "The Texas Instruments OPA2365AIDR is an Active, 5.5-V (2.2–5.5 V single / ±1.1–±2.75 V dual) dual 50-MHz Zerø-Crossover RRIO CMOS op-amp in SOIC-8 (D, RθJA = 115.5 °C/W, MSL-1, marking 'O2365A', -40°C to +125°C; distinct from single OPA365 and Automotive OPA2365-Q1). Its VCC+1.8 V charge-pumped PMOS input gives flat ±200 µV max VOS and 100 dB min CMRR across (V-)-0.1 to (V+)+0.1 V, 25 V/µs SR, 300 ns 0.01% settling, 0.0004% THD+N, and 4.5 nV/√Hz noise at 100 kHz—with caveats on zero overvoltage margin (5.5 V Abs Max = Rec Op Max), 9.2–10 mA dual IQ self-heating, ~300–470 pA IB spike near V+, ~50/-54 mA dual ISC, 60% ringing at 500 pF, and ~12 nV/√Hz 1 kHz 1/f noise.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 25, 26, 33],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.3, p.25 (Package Option Addendum dated 29-Jul-2026), p.26, and p.33 confirmed PRODUCTION DATA (SBOS365G, May 2006 – Rev. May 2023, 36 pp) and Active Production status for OPA2365AIDR (SOIC D 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, Op temp -40 to 125°C, marking 'O2365A'; distinct from single OPA365AIDR marking 'O365A' & DBV 'OAVQ', Automotive OPA2365-Q1/OPA365-Q1, Enhanced OPA365-EP on p.26, and TLVx365 comparison on p.3) in standard JEDEC MS-012 var. AA SOIC-8 (D0008A 4214825/C 02/2019: 4.81–5.00 x 3.81–3.98 mm body, 1.27 mm pitch, 1.75 mm max height, no exposed pad).",
+      "300 DPI PNG Vision on p.4 (Figure 6-3 & Pin Functions: OPA2365) verified OPA2365 D SOIC-8 Top View pinout (1=VOUTA, 2=-IN A, 3=+IN A, 4=V-, 5=+IN B, 6=-IN B, 7=VOUTB, 8=V+), distinct from single OPA365 D SOIC-8 (Fig. 6-2: pins 1/5/8=NC, 6=VOUT, 7=V+).",
+      "300 DPI PNG Vision on p.5–6 verified Abs Max (Supply = 5.5 V MAX — identical to 5.5 V Rec Op Max! Signal input voltage table typo omits V-/V+ as '-0.5 to 0.5 V' clarified by fn. 2; input current ±10 mA; 1-ch continuous short-circuit fn. 3; TA = -40..+150°C, TJ = 150°C, Tstg = -65..+150°C), ESD (HBM ±4000 V, CDM ±1000 V, MM ±400 V), Rec Op (VS = 2.2–5.5 V, specified -40..+125°C, operating -40..+150°C), and Sec. 7.5 OPA2365 D SOIC-8 thermal metrics (RθJA = 115.5 °C/W, RθJC(top) = 60.1 °C/W, RθJB = 56.9 °C/W, ψJT = 9.5 °C/W, ψJB = 56.3 °C/W, RθJC(bot) = N/A — distinct from single OPA365 D = 140.1 °C/W & DBV = 206.9 °C/W on p.5).",
+      "300 DPI PNG Vision on p.6–15 & p.19 verified all EC specs and curves: VOS = 100/200 µV @ 25°C (no over-temp max), dVOS/dT = 1 µV/°C typ (no max; Fig. 7-4 tail to ~4.5 µV/°C), PSRR = 10 µV/V typ (no max; Fig. 7-2 rolls off >700 Hz), IB/IOS = ±0.2/±10 pA @ 25°C (no over-temp max; Fig. 7-5 rises to ~640 pA @ 125°C; Fig. 7-6 spikes to ~300–470 pA above VCM ≈ 4.2 V on 5 V rail!), en = 4.5 nV/√Hz @ 100 kHz ONLY (~12 nV/√Hz @ 1 kHz, ~35 @ 100 Hz, ~110 @ 10 Hz in Fig. 7-14; 5 µVPP 0.1–10 Hz in Fig. 7-12; iN = 4 fA/√Hz @ 10 kHz), VCM = (V-)-0.1..(V+)+0.1 V true RRIO via Sec. 8.2 p.12 VCC+1.8 V regulated charge-pumped PMOS stage (flat VOS in Fig. 8-1 p.13; CMRR = 120/100 dB over temp), AOL = 120/100 dB @ 10 kΩ & 94 dB min @ 600 Ω over temp, GBW = 50 MHz (~50–55° PM in Fig. 7-1), SR = 25 V/µs, tS = 200/300 ns (0.1%/0.01%, 4-V step), THD+N = 0.0004%, VO swing = 10/20 mV @ 10 kΩ, ISC = ±65 mA EC vs Fig. 7-9 dual OPA2365 ~+50/-54 mA @ 25°C (~+46/-51 mA @ 125°C) and Fig. 7-8 ±1.1 V foldback, RO = 30 Ω @ 1 MHz, IQ = 4.6/5.0 mA/ch (9.2/10 mA dual -> 55 mW no-load @ 5.5 V), capacitive overshoot (Fig. 7-15 hits 60% @ ~500 pF for G=+1 with log x-axis mislabeled '0'), Fig. 8-4 p.15 500 µA pulldown caveats, Fig. 9-5 p.19 diode-biased V- risk against 5.5 V Abs Max, and Sec. 8.3.3 p.14 20 Ω/600 Ω = 7.5% math erratum (actual 3.2%)."
+    ]
+  }
+}

@@ -4,8 +4,22 @@
   "target_slug": "tlv76733drvr",
   "target_opn": "TLV76733DRVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV76733DRVR (Texas Instruments, WSON-6, fixed-ldo): evaluated 61 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 11 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV76733DRVR (Texas Instruments, WSON-6, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 12 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 12 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "tps7a2633drvr",
+      "alt_opn": "TPS7A2633DRVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "WSON-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Lower Iq (2 µA vs 60 µA); Lower dropout (355 mV vs 900 mV)",
+      "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Lower Iout (500 mA vs 1000 mA)",
+      "vs_slug": "tlv76733drvr-vs-tps7a2633drvr"
+    },
     {
       "alt_slug": "ap7375-33w5-7",
       "alt_opn": "AP7375-33W5-7",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ap7387-33w5-7",
-      "alt_opn": "AP7387-33W5-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 41,
-      "key_advantage": "Lower Iq (2 µA vs 60 µA); Higher Vin,max (60 V vs 16 V)",
-      "key_tradeoff": "Package change (WSON-6 → SOT-23-5) requires PCB layout mod; Lower Iout (150 mA vs 1000 mA)",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "ap7361c-33e-13",
       "alt_opn": "AP7361C-33E-13",
       "manufacturer": "Diodes Incorporated",
@@ -131,6 +131,20 @@
       "key_advantage": "Lower dropout (340 mV vs 900 mV)",
       "key_tradeoff": "Package change (WSON-6 → SOT-223-3) requires PCB layout mod; Lower Vin,max (6 V vs 16 V)",
       "vs_slug": "ap7361c-33e-13-vs-tlv76733drvr"
+    },
+    {
+      "alt_slug": "tlv75901pdrvr",
+      "alt_opn": "TLV75901PDRVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "WSON-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 39,
+      "key_advantage": "Lower Iq (25 µA vs 60 µA); Lower dropout (161 mV vs 900 mV)",
+      "key_tradeoff": "Not drop-in: fixed vs adjustable LDO feedback configuration mismatch; Lower Vin,max (6 V vs 16 V)",
+      "vs_slug": "tlv75901pdrvr-vs-tlv76733drvr"
     },
     {
       "alt_slug": "lm2937imp-3-3-nopb",
@@ -167,5 +181,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (16 V rec / 18 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-10"
+  "generated_at": "2026-12-13"
 }

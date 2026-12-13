@@ -1,6 +1,6 @@
 {
   "backlog_version": "2.1.0",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-13",
   "drip_feed_policy": {
     "daily_batch_min": 6,
     "daily_batch_max": 10,
@@ -1416,7 +1416,7 @@
     },
     {
       "wave": "7A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7a-ldo",
       "category": "ldo",
       "opn": "TLV75901PDRVR",
@@ -1425,11 +1425,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "WSON-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv759p.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV759P"
+      "hint_product_url": "https://www.ti.com/product/TLV759P",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7a-ldo",
       "category": "ldo",
       "opn": "TPS7A2633DRVR",
@@ -1438,11 +1439,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "WSON-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps7a26.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS7A26"
+      "hint_product_url": "https://www.ti.com/product/TPS7A26",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7A",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7a-ldo",
       "category": "ldo",
       "opn": "TLV74133PDBVR",
@@ -1451,7 +1453,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv741p.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV741P"
+      "hint_product_url": "https://www.ti.com/product/TLV741P",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7A",
@@ -1497,7 +1500,7 @@
     },
     {
       "wave": "7B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7b-dcdc",
       "category": "dcdc",
       "opn": "TPS564201DDCR",
@@ -1506,11 +1509,12 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps564201.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS564201"
+      "hint_product_url": "https://www.ti.com/product/TPS564201",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7b-dcdc",
       "category": "dcdc",
       "opn": "TPS61170DRVR",
@@ -1519,7 +1523,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "WSON-6",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tps61170.pdf",
-      "hint_product_url": "https://www.ti.com/product/TPS61170"
+      "hint_product_url": "https://www.ti.com/product/TPS61170",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7B",
@@ -1537,7 +1542,7 @@
     },
     {
       "wave": "7B",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7b-dcdc",
       "category": "dcdc",
       "opn": "NCP3064BDR2G",
@@ -1546,11 +1551,12 @@
       "manufacturer": "onsemi",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp3064-d.pdf",
-      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3064"
+      "hint_product_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp3064",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7c-opamp",
       "category": "opamp",
       "opn": "OPA2365AIDR",
@@ -1559,7 +1565,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOIC-8",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/opa2365.pdf",
-      "hint_product_url": "https://www.ti.com/product/OPA2365"
+      "hint_product_url": "https://www.ti.com/product/OPA2365",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7C",
@@ -1576,7 +1583,7 @@
     },
     {
       "wave": "7C",
-      "status": "pending",
+      "status": "completed",
       "batch_dir": "wave7c-opamp",
       "category": "opamp",
       "opn": "TLV7041DBVR",
@@ -1585,7 +1592,8 @@
       "manufacturer": "Texas Instruments",
       "expected_package": "SOT-23-5",
       "hint_pdf_url": "https://www.ti.com/lit/ds/symlink/tlv7041.pdf",
-      "hint_product_url": "https://www.ti.com/product/TLV7041"
+      "hint_product_url": "https://www.ti.com/product/TLV7041",
+      "completed_at": "2026-12-13"
     },
     {
       "wave": "7C",

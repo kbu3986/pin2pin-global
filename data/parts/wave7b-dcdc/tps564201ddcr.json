@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS564201DDCR",
+  "slug": "tps564201ddcr",
+  "family": "TPS564201",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps564201.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS564201",
+    "source_domain": "www.ti.com",
+    "revision": "SLVSDJ7B (May 2016 – Revised August 2017)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 29
+  },
+  "package": {
+    "code": "SOT-23-6",
+    "mfg_package_code": "DDC",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin thin SOT-23 (DDC0006A / SOT-23-THIN, 1.60 x 2.90 mm nom body, 1.1 mm max height, JEDEC MO-193) without exposed thermal pad (p.1, p.3, p.22, p.26)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 86.3,
+      "page": 4,
+      "condition": "DDC (SOT) 6-pin JEDEC thermal resistance (RθJB = 13.3 °C/W, ψJT = 1.8 °C/W, ψJB = 13.3 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 39.4,
+      "page": 4,
+      "condition": "RθJC(top), DDC (SOT) 6-pin",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature -40°C to +150°C (Recommended operating TJ = -40°C to +125°C, Sec. 6.3 p.4; TSDN = 172°C typ / 38°C hyst, p.5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin: source of low-side 22 mΩ power NFET and controller ground; connect sensitive VFB return at a single Kelvin point (p.3, p.19)."
+      },
+      {
+        "pin": 2,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node between integrated 50 mΩ HS and 22 mΩ LS NFETs (-2 V to 19 V DC abs max, -3.5 V to 21 V 10 ns transient; p.3–5)."
+      },
+      {
+        "pin": 3,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input voltage supply pin and drain of high-side 50 mΩ power NFET (4.5 V to 17.0 V rec operating, 19 V abs max; p.3–4)."
+      },
+      {
+        "pin": 4,
+        "name": "VFB",
+        "role": "FB",
+        "description": "Converter feedback input to external resistor divider (VFBTH = 760 mV typ CCM, 745–775 mV over TJ; 6.5 V abs max / 5.5 V rec max; p.3–5)."
+      },
+      {
+        "pin": 5,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable with internal 425 kΩ (225–900 kΩ) pulldown to GND; must pull >= 1.6 V to start (floating disables; 19 V abs max; p.3–5)."
+      },
+      {
+        "pin": 6,
+        "name": "VBST",
+        "role": "BOOT",
+        "description": "Bootstrap supply for high-side NFET gate driver; connect 0.1 µF ceramic cap to SW (VBST 25 V / VBST-SW 6.5 V abs max; p.3–4, p.15)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 19.0,
+      "page": 4,
+      "condition": "VIN and EN DC abs max -0.3 V to 19 V; SW -2 V to 19 V DC (-3.5 V to 21 V 10 ns); VBST 25 V DC (27 V 10 ns); VBST-SW and VFB 6.5 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 4.5,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 4.5 V (UVLO wake-up 4.0 V typ / 4.3 V max, shutdown 3.3 V min / 3.6 V typ, 0.4 V hyst, p.5; Sec. 9 p.18 also requires VIN >= VO / 0.75)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 17.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 17 V (NOT 24 V industrial bus compatible)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 0.76,
+      "page": 1,
+      "condition": "Minimum adjustable output voltage 0.76 V (equals typical VFBTH = 0.760 V, p.5)",
+      "table_ref": "Section 1 Features"
+    },
+    "vout_max_v": {
+      "value": 7.0,
+      "page": 1,
+      "condition": "Maximum adjustable output voltage 7.0 V (subject to 75% max recommended duty cycle, VIN >= VO / 0.75, Sec. 9 p.18)",
+      "table_ref": "Section 1 Features"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.76,
+      "page": 5,
+      "condition": "VFBTH = 760 mV typ (745–775 mV = ±1.97% over TJ = -40°C to 125°C at VO = 1.05 V CCM; p.1 headline cites 1.6% at 25°C; Rev B tightened from 739/759/779 mV, p.2)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 4000,
+      "page": 1,
+      "condition": "4 A continuous output current via 50 mΩ HS / 22 mΩ LS FETs (typ @ 25°C only, rising to ~67/30 mΩ at 125°C Figs. 5–6 p.6; valley current limit Iocl = 4.2 A min / 6 A typ / 7.7 A max at 1.05 V, L1 = 1.5 µH, NOT production tested fn.1 p.5)",
+      "table_ref": "Section 1 Features & Section 6.5"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 400,
+      "page": 5,
+      "condition": "Operating non-switching supply current IVIN = 400 µA typ / 510 µA max at VIN = 12 V, EN = 5 V, VFB = 1 V (Fig. 1 p.6 rises from ~340 µA @ -40°C to ~450 µA @ 125°C; 3.3x higher than 120 µA TPS563201/TPS562201 despite Pulse Skip mode; shutdown IVINSDN = 0.9 µA typ / 5 µA max)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 560,
+      "page": 5,
+      "condition": "560 kHz typ quasi-fixed D-CAP2 CCM frequency at VIN = 12 V, VO = 1.05 V (Sec. 6.5 prints 'FCCM mode' typo despite Pulse Skip Eco-mode; Fig. 7 p.7 shows 517–557 kHz over VIN; Fig. 8 p.7 folds down into audible <20 kHz band below ~10–30 mA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 96.5,
+      "page": 7,
+      "condition": "Peak ~96.5% at VIN = 5 V -> VOUT = 3.3 V (0.5–1 A, L = 2.2 µH, Fig. 12 p.7); ~95.5% at 9 V -> 5 V & ~94% at 12 V -> 5 V (L = 3.3 µH, Fig. 13 p.8); ~92.5% at 12 V -> 3.3 V; Eco-mode maintains ~78% at 10 mA (12 V -> 5 V) but drops to ~40% at 1 mA due to 400 µA IQ",
+      "table_ref": "Figure 12 & Figure 13 Efficiency vs Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 2.2,
+      "page": 14,
+      "condition": "Table 2 recommends 2.2 µH typ for 1.0–3.3 V outputs (1.5–4.7 µH for 1.0–1.8 V, 2.2–4.7 µH for 2.5–3.3 V) and 3.3 µH typ (3.3–4.7 µH) for 5.0–6.5 V; Fig. 14 1.05 V / 4 A ref design uses 2.2 µH (WE 74431122, 13 A Isat / 9 A Irms)",
+      "table_ref": "Table 2 Recommended Component Values"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 20.0,
+      "page": 14,
+      "condition": "Table 2 & Sec. 8.2.2.3 recommend 20 µF to 68 µF low-ESR ceramic output capacitance (Fig. 14 uses 2 x 22 µF TDK C3216X5R0J226M, 2 mΩ ESR each)",
+      "table_ref": "Table 2 Recommended Component Values"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 19.0,
+      "page": 4,
+      "condition": "EN abs max -0.3 V to 19 V (recommended operating -0.1 V to 17 V); may tie directly to VIN, drawing ~28 µA typ / 53 µA max through 425 kΩ (225–900 kΩ) internal pulldown at 12 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": {
+      "value": 68.0,
+      "page": 14,
+      "condition": "Table 2 & Sec. 8.2.2.3 cap D-CAP2 recommended low-ESR ceramic output capacitance at 68 µF so LC double pole stays aligned with internal high-frequency zero",
+      "table_ref": "Table 2 Recommended Component Values"
+    },
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "4 A Thermal Ceiling in Padless SOT-23-6 (86.3 °C/W, No Derating Curve) & Untested 4.2 A Min OCL",
+      "severity": "CRITICAL",
+      "detail": "Packing 4 A into padless DDC SOT-23-6 (RθJA = 86.3 °C/W, RθJB = 13.3 °C/W, p.4) pushes TJ near its 125 °C rec max if copper pours are starved: at 12 V→5 V/4 A (~92.5% eff, Fig. 13 p.8), ~1.1–1.25 W IC loss (RDS(on) rises to ~67/30 mΩ at 125 °C, Figs. 5–6 p.6) yields ~95–108 °C ΔT on JEDEC boards—and TI omits any thermal derating curve. Worse, valley Iocl (4.2 A min / 6 A typ / 7.7 A max) is NOT production tested (fn.1 p.5) and RDS(on) has no max spec; use Fig. 30 heavy VIN/GND/SW pours (p.19) and bench-verify TJ.",
+      "page": 4
+    },
+    {
+      "title": "425 kΩ Internal EN Pulldown Disables Floating EN & Draws Up to 53 µA at 12 V (vs 1.5 MΩ TPS56x201)",
+      "severity": "CRITICAL",
+      "detail": "Pin 5 (EN) integrates a 425 kΩ typ (225–900 kΩ) pulldown to GND (p.5)—3.5x stronger than TPS562201/TPS563201/TPS563208's 1.5 MΩ—holding the converter OFF if floated (breaking drop-in use on float-to-enable TPS54302/AP62300 PCBs). EN withstands 19 V abs max (17 V rec, p.4) so it can tie directly to VIN, but tying to 12 V draws ~28 µA typ (53 µA max). Account for REN loading and VENH >= 1.6 V / VENL <= 0.8 V (typ ~1.40 V / 1.10 V, Figs. 3–4 p.6) when sizing external VIN UVLO dividers.",
+      "page": 5
+    },
+    {
+      "title": "17 V Max Input (19 V Abs Max), 75% Duty Cap & 0.760 V VFB Offset vs Pin-Identical Peers",
+      "severity": "CRITICAL",
+      "detail": "Shares the SOT-23-6 pinout (1=GND, 2=SW, 3=VIN, 4=VFB, 5=EN, 6=VBST) with TPS562201/TPS563201/TPS563208/TPS563200, TPS54302, and AP62300, yet its 17 V rec / 19 V abs max VIN fails on 24 V buses (p.4), and Sec. 9 (p.18) limits duty cycle to 75% (VIN >= VO / 0.75, e.g. >= 6.67 V for 5 V out; tOFF(MIN) 280 ns max p.5). Its 0.760 V VFB (±1.97% over TJ vs 1.6% 25°C headline, p.5) overvolts 0.596 V TPS54302 dividers by +27.5% and shifts 0.768 V TPS563201 dividers by -1.04%.",
+      "page": 4
+    },
+    {
+      "title": "3.3x Higher Operating IQ (400 µA Typ / 510 µA Max) & Audible Pulse-Skip Band Despite Eco-Mode",
+      "severity": "WARNING",
+      "detail": "Despite Pulse Skip (Advanced Eco-mode) and low 0.9 µA typ / 5 µA max shutdown current (better than TPS563201's 8/20 µA), TPS564201 draws 400 µA typ / 510 µA max operating non-switching IQ (~450 µA at 125 °C, Fig. 1 p.6)—3.3x higher than Eco-mode TPS563201/TPS562201 (120 µA) and even above FCCM TPS563208 (350 µA), cutting 1 mA efficiency to ~40% (5 V) / ~15–20% (1.05 V, Figs. 9 & 13). Below ~0.5 A, Fig. 8 (p.7) sweeps fSW through the audible <20 kHz band (~10–30 mA); pick an FCCM part for acoustic/ripple-sensitive rails.",
+      "page": 5
+    },
+    {
+      "title": "Strict D-CAP2 20–68 µF Ceramic COUT / 1.5–4.7 µH L1 Window & Scrambled AP63300 Pinout",
+      "severity": "WARNING",
+      "detail": "D-CAP2 internal ramp emulation eliminates minimum-ESR requirements for MLCCs, but requires keeping total low-ESR ceramic COUT within 20–68 µF and L1 within 1.5–4.7 µH (2.2 µH typ for 1.0–3.3 V; 3.3 µH typ for 5.0–6.5 V, Table 2 p.14) so the LC double pole stays aligned with the internal zero—account for X5R DC-bias derating and do not exceed 68 µF without stability verification. Note Sec. 6.5 (p.5) mentions 'DISCHARGE RESISTANCE' with no spec (no discharge FET on p.9); never swap with scrambled AP63300/AP63203 (1=FB..6=BST).",
+      "page": 14
+    },
+    {
+      "title": "SLVSDJ7B Errata: Fig. 14 R1 = 3.09 kΩ (1.0 V) Typo for 1.05 V, 'FCCM' Spec Label & UVP Delay Mismatch",
+      "severity": "INFO",
+      "detail": "300 DPI Vision caught six SLVSDJ7B errata: (1) Fig. 14 (p.12) prints R1 = 3.09 kΩ for 1.05 V/4 A, yielding 0.995 V via Eq. 2 (use Table 2's 3.74 kΩ for 1.05 V, p.14); (2) Sec. 6.5 (p.5) lists Fsw = 560 kHz under 'FCCM mode' although TPS564201 is Pulse-Skip Eco-mode; (3) p.14 references 'Equation 7' (capacitor RMS) instead of Equation 6 for inductor RMS; (4) THICCUP_WAIT = 1.9 ms (p.5) vs '24 µs' UVP delay (p.11); (5) Fig. 1 (p.6) prints 'TPS56420' and 'Curr4ent'; (6) Figs. 15–16 (p.16) label % load reg '(V)' and Figs. 28–29 omit timebases.",
+      "page": 12
+    }
+  ],
+  "typical_use_cases": [
+    "High-current 4 A step-down from 5 V or 12 V rails to 1.05 V, 1.8 V, 3.3 V, or 5.0 V in compact SOT-23-6 (DDC) footprints with heavy copper pours",
+    "Pin-compatible 4 A upgrade over 2 A TPS562201DDCR or 3 A TPS563201DDCR where lower 50/22 mΩ FETs and 4.2 A min OCL are needed (re-check 0.760 V VFB & 400 µA IQ)",
+    "Digital TV, set-top box, Blu-ray, home gateway, and surveillance POL rails requiring D-CAP2 fast transient response and 1.0 ms pre-biased startup"
+  ],
+  "engineering_summary": "The Texas Instruments TPS564201DDCR is an Active, 4.5–17 V input (19 V abs max), 4 A continuous synchronous buck converter in padless 6-pin DDC SOT-23-THIN (RθJA = 86.3 °C/W, RθJB = 13.3 °C/W, MSL-1, marking '4201') with 50/22 mΩ FETs, 560 kHz D-CAP2 Pulse-Skip (Advanced Eco-mode) control, 0.760 V VFB, 1.0 ms soft-start, and ~96.5% peak efficiency (5 V→3.3 V; ~94% 12 V→5 V). Critical traps: 4 A stresses padless DDC thermals (no derating curve; untested 4.2 A min OCL), 425 kΩ EN pulldown disables floating EN, 400 µA IQ is 3.3x TPS563201's, COUT is bounded to 20–68 µF, and Fig. 14 misprints R1 = 3.09 kΩ for 1.05 V.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 22, 23, 26],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2 & p.22 confirmed Active PRODUCTION DATA (SLVSDJ7B, May 2016 – Revised August 2017, 29 pp; Package Option Addendum 10-Nov-2025), exact Active Production OPN TPS564201DDCR (SOT-23-THIN DDC 6-pin, 3000 LARGE T&R, RoHS Yes, SN lead finish, MSL-1 Level-1-260C-UNLIM, Op temp -40 to 125°C, marking '4201'), Rev B VFBTH tightening (739/759/779 -> 745/760/775 mV), and 4.5–17 V VIN / 0.76–7 V VOUT / 4 A / 50 & 22 mΩ FETs / 560 kHz Pulse-Skip D-CAP2.",
+      "300 DPI PNG Vision on p.3, p.19 & p.26 confirmed DDC 6-pin SOT Top View pinout (1=GND, 2=SW, 3=VIN, 4=VFB, 5=EN, 6=VBST) with no exposed thermal pad, active-high EN requiring pull-up, Fig. 30 heavy VIN/GND/internal-SW thermal copper layout, and DDC0006A Package Outline (4214841/E 08/2024, 1.45–1.75 x 2.75–3.05 mm body, 2.55–3.05 mm span, 0.95 mm pitch, 1.1 mm max height, JEDEC MO-193).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VIN/EN = 19 V, SW = -2..19 V DC / -3.5..21 V 10 ns, VBST = 25 V DC / 27 V 10 ns, VBST-SW & VFB = 6.5 V, TJ = -40..150°C; ESD ±4000 V HBM / ±1500 V CDM), Rec Op (VIN 4.5–17 V, EN 17 V, VFB 5.5 V, VBST-SW 6.0 V, TJ -40..125°C), DDC Thermal Info (RθJA 86.3 °C/W, RθJC(top) 39.4 °C/W, RθJB 13.3 °C/W, ψJT 1.8 °C/W, ψJB 13.3 °C/W), and Sec. 6.5–6.6 specs (IVIN 400/510 µA rising to ~450 µA @ 125°C, IVINSDN 0.9/5 µA, VENH 1.6 V / VENL 0.8 V, REN 225–900 kΩ / 425 kΩ typ, VFBTH 745–775 mV / 760 mV typ, RDS(on) 50/22 mΩ @ 25°C rising to ~67/30 mΩ @ 125°C Figs. 5–6, Iocl 4.2–7.7 A / 6 A typ fn.1 not production tested, TSDN 172°C / 38°C hyst, tOFF(MIN) 220/280 ns, tSS 1.0 ms, Fsw 560 kHz with 'FCCM mode' typo, VUVP 65%, THICCUP_WAIT 1.9 ms / RE 15.5 ms, UVLO 4.0/4.3 V wake / 3.3/3.6 V shutdown).",
+      "300 DPI PNG Vision on p.7–10, p.12–14 & p.16–18 confirmed Fig. 7–8 fSW curves (517–557 kHz over VIN; Pulse-Skip foldback into audible <20 kHz below ~10–30 mA), Fig. 9–13 efficiency (~96.5% peak 5 V->3.3 V Fig. 12; ~95.5% 9 V->5 V & ~94% 12 V->5 V Fig. 13; ~92.5% @ 12 V->5 V 4 A), p.9 Block Diagram (no output discharge FET, LS valley OCL & ZC comparator), Sec. 9 75% max duty cycle (VIN >= VO / 0.75), Table 2 (2.2/3.3 µH typ L1, 20–68 µF ceramic COUT), and SLVSDJ7B errata (Fig. 14 R1 = 3.09 kΩ typo for 1.05 V vs Table 2's 3.74 kΩ; p.14 'Equation 7' inductor RMS typo; Sec. 6.5 'FCCM mode' & missing discharge spec; p.11 24 µs vs p.5 1.9 ms UVP delay; Fig. 1 'TPS56420'/'Curr4ent' typos; Figs. 15–16 '(V)' y-axis & Figs. 28–29 missing timebases)."
+    ]
+  }
+}

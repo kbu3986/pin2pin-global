@@ -231,6 +231,24 @@
         "Documented critical DC-DC & Op-Amp traps and official datasheet errata: LMR54410FDBVR 1.1 MHz FPWM light-load collapse (~11–42% @ 10 mA, reverse sinking, no FPWM IQ spec), 0.80 V VFB dropping VOUT 20% on 1.00 V LMR50410/TPS560430 boards, float-forbidden EN <= VIN+0.3 V & 5 SLUSEG8E errata (Fig. 8-1 10 uF typo, stale 700 kHz math); AP63200WU-7 ('T2') scrambled TSOT26 pinout & sibling mix-up vs fixed 1.1 MHz AP63203/AP63205, 60 C derating (~1.2 A @ 85 C), missing DCM SW ringing clamp & DS41326 bogus 1.50 MHz Fig. 12; TLV9152IDR PMOS/NMOS upper crossover (±600 uV VOS step / 85 dB CMRR), 525 Ohm ZO causing 52–59% unity-gain ringing at 340–1000 pF & 8 SBOS986E internal discrepancies; NCS2001SN2T1G lethal Style 2 ('AAH') vs Style 1 ('AAG') VCC/VEE reversal, 63x drive collapse at 0.9 V (0.5 mA min), +105 C commercial TA cap & Rev. 20 p.3 impossible ±0.494 V swing on ±0.45 V rails",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + verified RθJA + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 8A/8B/8C OPNs across 15 brand-new families (9 TI, 3 Diodes Inc, 3 onsemi), bringing remaining pending backlog to 25 balanced OPNs (8 LDO, 8 DC-DC, 9 Op-Amp/Comparator)"
       ]
+    },
+    {
+      "run_id": "2026-12-13-wave7-expansion-sunday-guide",
+      "date": "2026-12-13",
+      "wave": "Wave 7A/7B Completion + Wave 7C Expansion (8 OPNs) + Sunday Deep Field Guide Boost",
+      "parts_added": 8,
+      "total_parts": 168,
+      "total_vs": 448,
+      "total_guides": 12,
+      "total_tools": 7,
+      "total_en_pages": 815,
+      "qa_gates_passed": "8/8",
+      "highlights": [
+        "Crossed 800 EN pages (160 -> 168 parts, 424 -> 448 VS, 11 -> 12 guides, 774 -> 815 EN pages) with 8 Dual-Path 300 DPI PNG Vision-verified & main-agent cross-audited Active OPNs (0 defects; 17 pending Wave 7C/8 OPNs remain, >= 12 threshold): TLV75901PDRVR, TPS7A2633DRVR, TLV74133PDBVR (LDO), TPS564201DDCR, TPS61170DRVR, NCP3064BDR2G (DC-DC), OPA2365AIDR, TLV7041DBVR (Op-Amp/Comparator)",
+        "Published Sunday deep engineering field guide (data/guides/soic8e-industrial-buck-pinout-en-traps.json, 4,741 words) synthesizing 12 verified SOIC-8E industrial bucks and 10 VS pairs across 7 pinout classes, 6–8.4 V EN blowouts (incl. TI Fig. 32 errata), 2.58–3.43 W catch-diode heat, tON_min limits, and LM5164's 1.5–2.5 nF CBST abs max",
+        "Uncovered severe LDO & WSON-6 traps via 300 DPI PNG Vision: TLV75901PDRVR strict Pin 5 DNC, 20,000x EN leakage surge at VEN > VIN (~225 uA), ~1.08 V low-VOUT dropout & Sec. 10.1 vs Fig. 46 thermal-via contradiction; TPS7A2633DRVR DRV Pin 2 NC / Pin 3 PG collision vs TLV76733DRVR, NO shutdown active discharge (Hi-Z), Fig. 39 line-transient brief shutdown boundary, -580 mV transient dip on 1 uF COUT & 411 uVRMS fixed-3.3 V noise; TLV74133PDBVR strict 3.6 V VOUT abs max / VEN <= VIN+0.3 V, 249 C/W + 125 C TJ max wall with inverted Fig. 29 DBV/DQN curve, 9 dB PSRR notch @ 250 kHz & Fig. 25 'mV/rtHz' 1000x unit typo",
+        "Uncovered critical DC-DC & Op-Amp/Comparator traps via 300 DPI PNG Vision: TPS564201DDCR 425 kOhm EN pulldown (3.5x stronger than TPS563201), untested 4.2 A min OCL, 400 uA Eco-mode IQ & 6 SLVSDJ7B errata (Fig. 14 3.09 kOhm typo, p.5 'FCCM mode'); TPS61170DRVR zero internal OVP on 40 V SW, permanent L1+D1 shutdown path, CTRL >= 2.5 ms shutdown / EasyScale lock-in, 2.3 mA max-only switching IQ, MSL-2 & 7 SLVS789D errata; NCP3064BDR2G Pin 8 active-high float=OFF ON/OFF (<= 25 V < VCC abs max breaking NCP3063B/MC34063A swaps), standby current jumping 4.35x to ~435 uA @ 40 V & Table 2 MPN MCR18EZHF4701 (4.7 kOhm -> 2.29 V instead of 3.3 V!); OPA2365AIDR zero margin above 5.5 V abs max (charge-pump VCC+1.8 V), >2000x IB jump near V+ (~470 pA), dual ISC ~20% below EC ±65 mA & 9.2–10 mA SOIC-8 self-heating; TLV7041DBVR opposite open-drain high-Z POR (contradicting Fig. 5-1), 3 conflicting DBV pinouts ('1IF2'/'3K3H'/'3JWH'), 1.6 V min (not 1.2 V) & p.8 omitted '(for TLV7031 only)' on 29 mA sourcing"
+      ]
     }
   ]
 }

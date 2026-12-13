@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS61170DRVR",
+  "slug": "tps61170drvr",
+  "family": "TPS61170",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "boost",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA / +125°C TJ; Addendum lists -40..125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps61170.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS61170",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS789D (November 2007 – Revised December 2014)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 37
+  },
+  "package": {
+    "code": "WSON-6",
+    "mfg_package_code": "DRV",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed Thermal Pad (#7, 1.0 x 1.6 mm on 2.0 x 2.0 x 0.8 mm max WSON-6 DRV0006D/DRV0006A) MUST solder to analog GND with thermal vias (p.3, p.24, p.31, p.34). Note p.1 mislabels 'QFN' / 'VSON (6)'."
+    },
+    "theta_ja_c_per_w": {
+      "value": 66.5,
+      "page": 4,
+      "condition": "DRV 6-pin WSON with exposed thermal pad (RθJB = 36.0 °C/W, ψJT = 1.7 °C/W, ψJB = 36.4 °C/W; Eq. 14 p.24 gives PD(max) = (125°C - TA) / RθJA)",
+      "table_ref": "Section 7.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 7.1,
+      "page": 4,
+      "condition": "RθJC(bot) = 7.1 °C/W through exposed thermal pad on DRV 6-pin WSON (RθJC(top) = 85.6 °C/W, RθJB = 36.0 °C/W)",
+      "table_ref": "Section 7.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Recommended operating junction temperature -40°C to +125°C (Eq. 14 p.24 caps normal TJ <= 125°C; Abs Max TJ = 150°C p.3; Thermal Shutdown = 160°C typ / 15°C hyst p.6)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "FB",
+        "role": "FB",
+        "description": "Voltage feedback input (VREF = 1.229 V typ, 1.204–1.254 V, IFB <= 200 nA, abs max -0.3 to 3 V ONLY); tie to R1/R2 divider (~10 kΩ R2). Note p.3 table typo says 'for current' (p.3, p.5, p.17)."
+      },
+      {
+        "pin": 2,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "Transconductance error amplifier output (Gea = 320 umho typ, Rea = 6 MΩ, ±100 uA, abs max -0.3 to 3 V ONLY); tie external RC network (typ 10 kΩ + 680 pF) to GND (p.3, p.5, p.19)."
+      },
+      {
+        "pin": 3,
+        "name": "GND",
+        "role": "GND",
+        "description": "Analog and power ground reference for the 40 V internal low-side N-FET switch and control logic; tie directly to Thermal Pad (#7) and CIN/COUT ground (p.3, p.9, p.24)."
+      },
+      {
+        "pin": 4,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node drain of integrated 40 V, 1.2 A typ (0.96 A min) low-side N-FET (0.3/0.6 Ω @ 3.6 V, -0.3 to 40 V abs max); connect to 10–22 uH inductor and external Schottky anode (p.3, p.5, p.18)."
+      },
+      {
+        "pin": 5,
+        "name": "CTRL",
+        "role": "EN",
+        "description": "Active-high enable + PWM (5–100 kHz) / EasyScale 1-wire VREF control (VIH >= 1.2 V, VIL <= 0.4 V, 20 V abs max); 800 kΩ pulldown disables floating; low >= 2.5 ms shuts down (p.3, p.5, p.10–11)."
+      },
+      {
+        "pin": 6,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input power supply pin (3.0 V to 18 V operating, -0.3 to 20 V abs max, UVLO 2.2 V typ / 2.5 V max falling); bypass locally with 1–4.7 uF ceramic cap to GND (p.3–5, p.19)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "boost",
+    "vin_abs_max_v": {
+      "value": 20.0,
+      "page": 3,
+      "condition": "Supply voltages on VIN abs max -0.3 V to 20 V (CTRL = -0.3 to 20 V; SW = -0.3 to 40 V; FB and COMP = -0.3 to 3 V only; ESD ±2000 V HBM / ±750 V CDM)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.0,
+      "page": 4,
+      "condition": "Minimum recommended operating VIN = 3.0 V (also Sec. 7.5 p.5; UVLO falling = 2.2 V typ / 2.5 V max, 70 mV typ hyst; below 3 V specs are not ensured, Sec. 8.3.3 p.10)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 18.0,
+      "page": 4,
+      "condition": "Maximum recommended operating VIN = 18 V (also Sec. 7.5 p.5; boost VOUT must stay above VIN)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 3.0,
+      "page": 4,
+      "condition": "Sec. 7.3 lists VO min = VIN (3.0 V at minimum operating VIN = 3.0 V); non-synchronous boost cannot regulate below VIN - Vf (SEPIC topology Fig. 19 p.21 allows VOUT < VIN)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_max_v": {
+      "value": 38.0,
+      "page": 4,
+      "condition": "Maximum recommended boost output voltage 38 V (40 V SW abs max leaves <= 2 V margin for Schottky Vf + ringing; NO integrated OVP; 90% Dmax min requires VIN >= ~4.0 V for 38 V)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.229,
+      "page": 5,
+      "condition": "VREF = 1.229 V typ (1.204 V min to 1.254 V max = ±2.03% over -40°C to +85°C TA; lowered on-the-fly via CTRL PWM duty or 32-step EasyScale DAC; VREF_PWM @ 492 mV = 477–507 mV; IFB <= 200 nA)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1200,
+      "page": 5,
+      "condition": "Integrated N-FET peak switch current limit ILIM = 1.2 A typ (0.96 A min / 1.44 A max at D = Dmax; rolls off above 70% duty to ~1.02 A @ 90% Fig. 4 & ~1.10 A @ 125°C Fig. 5 p.7; soft-start ILIM_Start = 0.7 A typ for 5 ms). NOT output current: ~300 mA typ at 5 V->12 V and ~150 mA at 5 V->24 V (p.1, Eq. 4 p.17)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "is_switch_limit": true,
+    "iq_typ_ua": {
+      "value": 2300,
+      "page": 5,
+      "condition": "2.3 mA (2300 uA) is the EC MAX no-load PWM switching IQ into VIN (TI publishes NO typical IQ and NO non-switching IQ; shutdown ISD = 1 uA max at CTRL = GND, VIN = 4.2 V)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1200,
+      "page": 5,
+      "condition": "Fixed PWM oscillator frequency fS = 1.2 MHz typ (1.0 MHz min to 1.5 MHz max over -40°C to +85°C TA); enters skip-cycle switching at light load / low duty when hitting 40 ns typ tmin_on (p.5, p.18, Fig. 17 p.20)",
+      "table_ref": "Section 7.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 93.0,
+      "page": 7,
+      "condition": "Headline 'Up to 93% Efficiency' (p.1); Fig. 2 (p.7) reaches ~93.5–94% at VIN = 12 V -> VOUT = 24 V (250–300 mA) and ~92.5% at 8.5 V -> 24 V; Fig. 1 peaks ~91.8% at 5 V -> 12 V, ~89% at 5 V -> 24 V, ~87% at 5 V -> 30 V (L = 10 uH TOKO, D1 = MBR0540T1)",
+      "table_ref": "Section 1 & Figures 1–2 Efficiency vs Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 10.0,
+      "page": 4,
+      "condition": "Recommended inductance 10 uH to 22 uH (Sec. 7.3 p.4; Table 5 p.18 & all boost schematics Figs. 1/12/18 use 10 uH, e.g., TOKO A915_Y-100M); NEVER use < 10 uH or internal slope compensation may destabilize (Sec. 9.2.2.4 p.18)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions & Table 5"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "Minimum recommended output capacitance 1.0 uF (Sec. 7.3 p.4 & Sec. 9.2.2.7 p.19 warn below 1 uF can destabilize the boost loop; typical schematics use 4.7 uF ceramic rated >= 1.5x VOUT for DC-bias derating)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 20.0,
+      "page": 3,
+      "condition": "CTRL pin abs max -0.3 V to 20 V independent of VIN (VIH >= 1.2 V, VIL <= 0.4 V across VIN = 3–18 V, p.3 & p.5)",
+      "table_ref": "Section 7.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "disable",
+    "max_cout_uf": {
+      "value": 10.0,
+      "page": 4,
+      "condition": "Maximum recommended output capacitance 10 uF (Sec. 7.3 p.4 fn.1 & Sec. 9.2.2.7 p.19; larger COUT shifts output pole fP2 lower and requires COMP R3/C3 re-tuning and testing)",
+      "table_ref": "Section 7.3 Recommended Operating Conditions"
+    },
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "No Integrated OVP & Tight 2 V SW Margin (38 V VOUT vs 40 V SW Abs Max) Plus No Shutdown Load Disconnect",
+      "severity": "CRITICAL",
+      "detail": "TPS61170 has NO integrated overvoltage protection (Block Diagram p.9): an open FB upper resistor R1 or shorted FB pin drives SW directly past its 40 V abs max (p.3), destroying the internal N-FET. At 38 V VOUT, Schottky Vf (~0.4–0.5 V) plus SW inductive overshoot easily breaches 40 V without tight layout and a >= 40 V Schottky (e.g., MBR0540T1). As a non-synchronous boost with no VOUT disconnect switch, VIN feeds VOUT via L1+D1 during shutdown (Fig. 16 p.20) and an output short bypasses the IC current limit.",
+      "page": 3
+    },
+    {
+      "title": "CTRL Pin Multi-Mode Trap: 2.5 ms Shutdown Hold, 5–100 kHz PWM Window & Accidental EasyScale Lock-In",
+      "severity": "CRITICAL",
+      "detail": "CTRL (Pin 5, 800 kΩ pulldown, 20 V abs max) is NOT a simple enable pin. Pulling CTRL low for < 2.5 ms (toff min, p.5) will NOT shut down the IC — worse, a low pulse >= 260 us (tes_det) after 100 us (tes_delay) inside the 1 ms startup window (tes_win) latches 1-wire EasyScale mode until a >= 2.5 ms low reset (Sec. 8.4.1 p.10). PWM VREF scaling MUST stay in 5–100 kHz (< 5 kHz misfires EasyScale; > 100 kHz hits 40 ns fixed ON-time error, p.11). EasyScale RFA=1 ACK needs open-drain or <= 500 uA series resistor (p.15).",
+      "page": 10
+    },
+    {
+      "title": "1.2 A Is Peak Switch Limit (0.96 A Min, Duty/Temp Roll-Off) & 90% Dmax Blocks 3 V -> 38 V Boost",
+      "severity": "CRITICAL",
+      "detail": "Headline '1.2-A' is peak low-side N-FET current limit (ILIM = 0.96–1.44 A, p.5), NOT load current: typical output is ~300 mA at 5 V->12 V and ~150 mA at 5 V->24 V (p.1, Eq. 4 p.17). Slope compensation rolls ILIM down above 70% duty to ~1.02 A typ at 90% (Fig. 4 p.7), temperature droops it to ~1.10 A at 125°C (Fig. 5 p.7), and soft-start clamps ILIM to ~0.7 A for 5 ms (p.5/10). Dmax = 90% min (p.5/18) blocks 3 V->38 V (D = 92.1%); VIN >= ~4.0 V is needed. Beware Table 5 (p.18) listing 0.84 A Isat LQH43PN100MR0 below ILIM min.",
+      "page": 5
+    },
+    {
+      "title": "Scrambled WSON-6 (DRV) Pinout vs TPS61099DRVR, 3 V Max FB/COMP, Mandatory COMP RC & L >= 10 uH",
+      "severity": "CRITICAL",
+      "detail": "Despite sharing the 2 x 2 mm WSON-6 (DRV) footprint and GND PowerPAD (#7) with TPS61099DRVR (1=GND, 2=VOUT, 3=FB, 4=EN, 5=SW, 6=VIN), TPS61170DRVR scrambles Pins 1–5 (1=FB, 2=COMP, 3=GND, 4=SW, 5=CTRL, 6=VIN, p.3). FB and COMP are strictly rated to 3 V abs max (p.3). External COMP RC compensation (typ 10 kΩ + 680 pF; C3 = 100 pF–10 nF, p.19) must keep crossover well below boost fRHPZ (Eq. 9 p.19), L MUST be >= 10 uH (10–22 uH) or slope compensation destabilizes (p.18), and COUT must stay 1–10 uF (p.4/19).",
+      "page": 3
+    },
+    {
+      "title": "High 2.3 mA Max Switching IQ (No Typ Spec), MSL-2 Handling & Addendum (-40..125°C) vs TA (-40..85°C) Mismatch",
+      "severity": "WARNING",
+      "detail": "EC Table 7.5 (p.5) specifies only MAX no-load PWM switching IQ = 2.3 mA (no typical or non-switching IQ published; skip-cycle triggers only at light load / 40 ns tmin_on, Fig. 17 p.20) vs 1 uA max shutdown — unsuitable for always-on coin-cell rails without CTRL gating. Addendum (p.26) rates TPS61170DRVR (marking 'BZS') as MSL-2 (260°C, 1-year floor life, stricter than MSL-1 DRV parts) and prints Op temp '-40 to 125°C' (vs '-40 to 85°C' on DRVRG4), while Sec. 7.3/7.5 & Eq. 14 (p.4–5, p.24) restrict TA = -40..85°C and TJ <= 125°C.",
+      "page": 5
+    },
+    {
+      "title": "Seven SLVS789D Datasheet Errata Caught via 300 DPI Vision (Fig. 8 '200mV', Table 2 '(mV)', Fig. 4 'A', COMP)",
+      "severity": "WARNING",
+      "detail": "300 DPI Vision caught seven SLVS789D errata: (1) Fig. 8 (p.11) prints stale white-LED '200mV'/'50mV' FB labels instead of 1.229 V; (2) Table 2 (p.12–13) labels FB VOLTAGE '(mV)' while values are in Volts (0.000–1.229 V); (3) Fig. 4 (p.7) labels Y-axis 'A' instead of 'mA' (800–1600) and Fig. 6 omits 'u' ('mhos' vs umhos); (4) p.1 schematic uses COMP R3=4.99 kΩ/C3=10 nF vs Fig. 12 (p.16) & Sec. 9.2.2.6's 10 kΩ/680 pF for the same 5V->12V/300mA rail; (5) p.3 table says 'Feedback pin for current'; (6) p.16 writes 'TPS6170'; (7) p.25 cites LDO doc SLVS319 instead of SLVA319 (p.19).",
+      "page": 11
+    }
+  ],
+  "typical_use_cases": [
+    "High-voltage 12 V, 24 V, or 36–38 V analog, sensor, op-amp, LCD/OLED bias, and ADSL modem rails boosted from 3.3 V, 5 V, or 12 V supplies",
+    "Dynamically programmable output-voltage boost rails using 5–100 kHz PWM or 32-step 1-wire EasyScale CTRL scaling",
+    "Compact 2 mm x 2 mm WSON-6 SEPIC buck-boost (e.g., 9–15 V to 12 V / 300 mA) or multi-output inverting/flyback auxiliary power stages"
+  ],
+  "engineering_summary": "The Texas Instruments TPS61170DRVR is an Active, 3–18 V input, up to 38 V output non-synchronous fixed-1.2 MHz boost converter in WSON-6 (DRV, 2 x 2 mm, RθJA = 66.5 °C/W, RθJC(bot) = 7.1 °C/W, MSL-2, marking 'BZS') with a 40 V, 1.2 A typ (0.96 A min) low-side N-FET (VREF = 1.229 V, up to ~93–94% eff.) and on-the-fly PWM/EasyScale CTRL scaling. Critical traps: NO OVP (only 2 V margin to 40 V SW); no shutdown load disconnect; CTRL needs >= 2.5 ms low to shut down and 5–100 kHz PWM to avoid EasyScale lock-in; external Schottky, L >= 10 uH, COUT 1–10 uF, and COMP RC required; 1.2 A is switch limit (~300 mA @ 5->12 V).",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18, 19, 20, 21, 24, 26, 27, 31, 34],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.26 & p.27 confirmed Active PRODUCTION DATA (SLVS789D, Nov 2007 – Rev Dec 2014, 37 pp; Package Option Addendum 10-Nov-2025), exact Active Production OPN TPS61170DRVR (WSON DRV 6-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-2-260C-1 YEAR, marking 'BZS', Addendum Op temp '-40 to 125°C' vs '-40 to 85°C' on DRVRG4 & Sec. 7.3/7.5 TA; automotive sibling TPS61170-Q1 on p.27).",
+      "300 DPI PNG Vision on p.3, p.9, p.24, p.31 & p.34 confirmed QFN/WSON-6 DRV Top View pinout (1=FB, 2=COMP, 3=GND, 4=SW, 5=CTRL, 6=VIN; Pin 7 exposed thermal pad 1.0 x 1.6 mm soldered to analog GND with thermal vias), Fig. 23 Layout Example, and both WSON-6 outlines DRV0006D (4225563/A 12/2019, p.31) & DRV0006A (4222173/D 09/2026, p.34: 1.9–2.1 x 1.9–2.1 mm body, 0.8 mm max height, 0.65 mm pitch).",
+      "300 DPI PNG Vision on p.3–6 confirmed Abs Max (VIN/CTRL -0.3..20 V, FB/COMP -0.3..3 V only, SW -0.3..40 V, TJ -40..150°C, ESD ±2000 V HBM / ±750 V CDM), Rec Op (VIN 3–18 V, VO VIN–38 V, L 10–22 uH, CI >= 1 uF, CO 1–10 uF, TA -40..85°C, TJ -40..125°C), Thermal Info (RθJA 66.5, RθJC(top) 85.6, RθJB 36.0, ψJT 1.7, ψJB 36.4, RθJC(bot) 7.1 °C/W), and exact MIN/TYP/MAX EC columns (IQ = 2.3 mA MAX no-load PWM switching with no typ spec, ISD = 1 uA MAX, UVLO 2.2/2.5 V / 70 mV, VCTRL 1.2/0.4 V, RCTRL 400/800/1600 kΩ, toff 2.5 ms MIN, VREF 1.204/1.229/1.254 V, IFB 200 nA MAX, fS 1.0/1.2/1.5 MHz, Dmax 90%/93%, tmin_on 40 ns, Gea 240/320/400 umho, RDS(on) 0.3/0.6 Ω @ 3.6 V & 0.7 Ω MAX @ 3.0 V, ILIM 0.96/1.2/1.44 A, ILIM_Start 0.7 A for 5 ms, TSD 160/15°C).",
+      "300 DPI PNG Vision on p.7–12 & p.16–21 confirmed Fig. 1–2 efficiency (~93.5–94% at 12V->24V 250–300 mA, ~91.8% at 5V->12V vs p.1 'Up to 93%'), Fig. 4–5 ILIM duty-cycle (~1.02 A @ 90%) & thermal (~1.10 A @ 125°C) roll-off, zero integrated OVP in Block Diagram p.9, no shutdown disconnect on Fig. 16 Start-Up p.20, CTRL 5–100 kHz PWM / EasyScale lock-in & RFA=1 open-drain rules (p.10–11, p.15), RHPZ Eq. 9 & L >= 10 uH slope compensation (p.18–19), and seven SLVS789D errata (Fig. 4 'A', Fig. 6 'mhos', Fig. 8 '200mV'/'50mV', Table 2 '(mV)', p.1 vs Fig. 12 COMP mismatch, p.3 'for current', p.16 'TPS6170', p.25 SLVS319)."
+    ]
+  }
+}

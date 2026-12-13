@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV74133PDBVR",
+  "slug": "tlv74133pdbvr",
+  "family": "TLV741P",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv741p.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV741P",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS309A (July 2017 – Revised September 2018)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin DBV SOT-23 (2.90 x 1.60 mm nom body, 2.6–3.0 mm span, 0.95 mm pitch, 1.45 mm max height, DBV0005A, JEDEC MO-178, p.1 & p.31) has NO exposed pad (RθJC(bot) = N/A, p.4; Thermal pad row on p.3 applies ONLY to 4-pin DQN X2SON)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 249,
+      "page": 4,
+      "condition": "DBV (SOT-23, 5-pin) JEDEC high-K junction-to-ambient thermal resistance RθJA = 249 °C/W (higher than 228.5 °C/W for 4-pin DQN X2SON and 228.4 °C/W for TLV743P DBV; NOTE: Fig. 29 p.18 plots inverted/optimistic slopes ~214 vs ~256 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 172.7,
+      "page": 4,
+      "condition": "DBV (SOT-23, 5-pin) junction-to-case(top) thermal resistance RθJC(top) = 172.7 °C/W (RθJB = 76.7 °C/W, ψJT = 49.7 °C/W, ψJB = 75.8 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Absolute maximum junction temperature TJ = -55°C to +125°C (recommended operating TJ = -40°C to +125°C, p.4; Tstg = -55..+150°C; TSD = 158°C typ / 140°C reset, p.6 & p.12 — 25°C lower TJ abs max than TLV743P's 150°C)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply pin (1.4 V to 5.5 V operating, 6 V abs max); 0.1–1 uF ceramic decoupling recommended when source impedance > 0.5 Ω or for best transient/PSRR performance (p.3–4, p.14, p.16)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; tie CIN and COUT returns directly to Pin 2 and keep separate VIN/VOUT ground planes joined only at Pin 2 for optimal PSRR/noise (p.3, p.17)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (VHI >= 0.9 V, VLO <= 0.4 V, NO internal pulldown—tie to IN if unused); STRICTLY VEN <= VIN + 0.3 V abs max (operating 0 to VIN)—never assert before VIN rises (p.3–4, p.6, p.11–12)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection; Fig. 28 (p.17) ties Pin 4 pad into the GND plane (verify PCB wiring before swapping into Pin-4 BYP/NR/FB SOT-23-5 footprints, p.3 & p.17)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (150 mA max, STRICT 3.6 V abs max, 120 Ω active discharge on 'P' version in EN-low & UVLO); use 1–100 uF X5R/X7R ceramic cap within 10 mm of OUT (p.3–4, p.6, p.12, p.16)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "Absolute maximum input voltage VIN = -0.3 V to 6 V (CAUTION: VEN abs max is strictly -0.3 V to VIN + 0.3 V and VOUT abs max is strictly -0.3 V to 3.6 V)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 1.4,
+      "page": 4,
+      "condition": "Family recommended operating VIN minimum = 1.4 V (for fixed 3.3 V regulation maintain VIN >= 3.3 V + VDO, i.e., >= 3.72 V to 85°C and >= 3.84 V to 125°C at 150 mA)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage = 5.5 V (VEN recommended operating range strictly 0 to VIN)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 21,
+      "condition": "Fixed 3.3 V active-discharge ('33P') ordering option (Active Production OPN TLV74133PDBVR, SOT-23 DBV 5-pin, marking '1CAT', 3000/LARGE T&R, RoHS Yes, NIPDAU|SN, Level-1-260C-UNLIM, -40..125°C, Addendum-Page 2; vs DQN X2SON-4 marking '8J')",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.5,
+      "page": 5,
+      "condition": "±1.5% max over -40°C <= TJ <= +125°C for VOUT >= 1.2 V (±1.0% max at TJ = 25°C for VOUT >= 1.8 V; line reg 1 mV typ / 5 mV max; load reg 10 mV typ / 30 mV max over 0–150 mA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 150,
+      "page": 4,
+      "condition": "150 mA continuous rated output current (half of 300 mA TLV743P; ILIM = 180 mA min at TJ = -40..85°C only [no 125°C EC min; Fig. 18 p.9 3.3 V knee ~255 mA], folding back to ISC = 40 mA typ at VOUT = 0 V, p.6 & p.12)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 50,
+      "page": 5,
+      "condition": "50 uA typ / 75 uA max ground pin current at IOUT = 0 mA over -40..125°C (vs 34/60 uA on TLV743P; Figs. 6–7 p.7–8 show IGND rising from ~36–53 uA at light load to ~61–78 uA at 150 mA / 125°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.1,
+      "page": 5,
+      "condition": "0.1 uA typ / 1 uA max at VEN <= 0.4 V, 2 V <= VIN <= 5.5 V, TJ = 25°C ONLY (Fig. 8 p.8 shows ISHDN reaching ~105–320 nA already at TJ = 85°C with the 125°C trace off-scale > 500 nA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 230,
+      "page": 5,
+      "condition": "230 mV typ / 420 mV max (-40..85°C) / 540 mV max (-40..125°C) at IOUT = 150 mA, 3 V <= VOUT < 3.6 V (VOUT = 0.98*VOUT(nom); 46 mV typ @ 30 mA; Fig. 5 p.7 shows 3.3 V dropout ~230 mV @ 25°C, ~285 mV @ 85°C, ~355 mV @ 125°C — ~2x TLV743P at half the current)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 70,
+      "page": 5,
+      "condition": "70 dB typ @ 100 Hz (55 dB @ 10 kHz, 55 dB @ 1 MHz; p.1 cites 65 dB @ 1 kHz) at VIN = 3.3 V, VOUT = 2.8 V, IOUT = 30 mA (CAUTION: Figs. 9–10 p.8 expose a deep 9–19 dB PSRR notch at 200–300 kHz and ~37 dB @ 10 kHz at 150 mA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 73,
+      "page": 5,
+      "condition": "73 uVRMS typ at BW = 100 Hz to 100 kHz, VIN = 2.3 V, VOUT = 1.8 V, IOUT = 10 mA (scales higher at VOUT = 3.3 V; Fig. 11 p.8 ~0.8 uV/rtHz @ 1 kHz; NOTE: Fig. 25 p.16 mislabels Y-axis as 'mV/rtHz' — 1000x unit erratum)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "1 uF minimum (100 uF max) X5R/X7R ceramic output capacitor required per Sec. 6.3 p.4 & Sec. 8.3 p.16 (place within 10 mm of OUT; unlike cap-free TLV713P's 0 uF min — ignore stray '(1) Not required' footnote on Fig. 27 p.17)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 5.8,
+      "page": 4,
+      "condition": "Enable pin VEN abs max is STRICTLY -0.3 V to (VIN + 0.3 V) — 5.8 V at VIN = 5.5 V max operating, NOT 6 V independent of VIN (driving EN while VIN = 0 V violates Abs Max; Rec Op VEN = 0 to VIN, VHI >= 0.9 V, VLO <= 0.4 V, IEN = 0.01 uA typ @ 5.5 V, p.4 & p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 100,
+      "page": 4,
+      "condition": "100 uF maximum recommended output capacitor (Sec. 6.3 p.4; larger COUT also elevates startup inrush against the 180 mA min ILIM / 40 mA foldback limit, Sec. 8.2.2 p.15)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "Strict VEN <= VIN + 0.3 V Sequencing Limit, No EN Pulldown & Ultra-Tight 3.6 V VOUT Abs Max",
+      "severity": "CRITICAL",
+      "detail": "Section 6.1 (p.4) caps EN abs max strictly at VIN + 0.3 V (operating 0 to VIN, no internal EN pulldown per p.11 block diagram & Sec. 7.3.2 p.12—tie EN to IN if unused) and VOUT abs max at strictly 3.6 V (just 300 mV above 3.3 V nominal!). Driving EN from an always-on host GPIO before VIN rises violates abs max and forward-biases internal clamps, while any 5 V bus short or external pull-up > 3.6 V risks immediate damage.",
+      "page": 4
+    },
+    {
+      "title": "High 249 °C/W DBV Thermal Wall, 125 °C TJ Abs Max & Inverted Fig. 29 Derating Curve",
+      "severity": "CRITICAL",
+      "detail": "Table 6.1 (p.4) caps TJ abs max at +125 °C (NOT +150 °C like TLV743P; TSD = 158 °C / 140 °C reset, p.6) and Table 6.4 gives DBV RθJA = 249 °C/W (max PD = 402 mW @ 25 °C, only 161 mW @ 85 °C). At 5.0 V -> 3.3 V / 150 mA (255 mW), max ambient is 61.5 °C (42.8 °C at 5.5 V), forcing derating to <= 94 mA at 85 °C. Vision caught an erratum in Fig. 29 (p.18): its red DBV curve (~214 °C/W) and black DQN curve (~256 °C/W) invert Table 6.4 (249 vs 228.5 °C/W)—always design to Table 6.4.",
+      "page": 4
+    },
+    {
+      "title": "No Reverse-Current Blocking (<= 7.5 mA Limit) & 120 Ω Active Discharge Active in UVLO",
+      "severity": "CRITICAL",
+      "detail": "The Functional Block Diagram (p.11) and Section 7.3.3 (p.12) confirm an unblocked PMOS pass-FET body diode from OUT to IN; TI explicitly warns to limit extended reverse current externally to <= 5% of rated IOUT (7.5 mA!). Moreover, the 'P' active-discharge 120 Ω pulldown MOSFET engages during BOTH EN shutdown AND UVLO disable (Sec. 7.3.1–7.3.2, p.12), sinking current from any externally backed-up or pre-charged 3.3 V rail whenever VIN falls below UVLO or EN is low.",
+      "page": 12
+    },
+    {
+      "title": "40 mA Foldback Short-Circuit Limit Can Stall Startup & ILIM Unspecified Above 85 °C",
+      "severity": "WARNING",
+      "detail": "Figure 18 (p.9, TLV74133P) shows current limit peaking near ~255 mA before folding steeply to ISC = 40 mA typ at VOUT = 0 V (~100 mA at 0.5 V—4.25x lower than TLV743P's 170 mA foldback). Table 6.5 (p.6) guarantees ILIM >= 180 mA ONLY from -40 °C to +85 °C (no 125 °C min). Constant-current loads drawing > 40 mA near 0 V, low-resistance loads (< 20 Ω), or large COUT (max 100 uF, p.4; Sec. 8.2.2 p.15) can stall the rail in foldback during startup.",
+      "page": 9
+    },
+    {
+      "title": "540 mV Max Dropout @ 125 °C (2x TLV743P) & Deep 9–19 dB PSRR Notch at 200–300 kHz",
+      "severity": "WARNING",
+      "detail": "At 3.3 V / 150 mA, dropout climbs from 230 mV typ to 420 mV max (-40..85 °C) and 540 mV max (-40..125 °C, p.5; Fig. 5 p.7 ~355 mV typ @ 125 °C)—requiring VIN >= 3.84 V worst-case (~2x TLV743P's 125/270 mV at half the current!). While p.1 & Table 6.5 advertise 65 dB @ 1 kHz and 55 dB @ 10 kHz/1 MHz (30 mA), Vision on Figs. 9–10 (p.8) exposes a deep 9–19 dB PSRR trough at 200–300 kHz (9 dB at 150 mA) and ~37 dB @ 10 kHz / 150 mA—insufficient alone to filter 250 kHz buck ripple.",
+      "page": 5
+    },
+    {
+      "title": "25 °C-Only ISHDN (> 500 nA @ 125 °C), 1.8 V Noise Spec & Multiple SBVS309A Errata",
+      "severity": "INFO",
+      "detail": "Table 6.5 (p.5) bounds ISHDN (0.1/1 uA) at 25 °C only (Fig. 8 p.8 reaches ~105–320 nA at 85 °C with 125 °C off-scale > 500 nA) and Vn (73 uVRMS) at 1.8 V only. Vision also caught SBVS309A errata: Fig. 25 (p.16) prints 'mV/√Hz' instead of 'uV/√Hz' (1000x unit typo vs Fig. 11 p.8); Fig. 9 (p.8) claims 'Over COUT' yet plots only 1 uF; Fig. 22 (p.10) misprints 'TPS74118P' and '50 ms/div'; Fig. 27 (p.17) retains '(1) Not required' on COUT despite Table 6.3's 1–100 uF spec; marking '1CAT' closely mirrors TLV74333PDBVR ('1CBT').",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Cost-optimized <= 150 mA portable handheld, MCU, and WLAN 3.3 V sub-rails on standard SOT-23-5 footprints (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT)",
+    "Battery-powered Li-ion (3.8–4.2 V -> 3.3 V) digital/RF rails needing 100 us fast startup, ±1.5% full-temp accuracy, and 120 Ω active discharge",
+    "Pin-compatible 150 mA peer to 300 mA TLV74333PDBVR offering faster 100 us startup and lower 73 uVRMS noise (@ 1.8 V) with 1–100 uF COUT",
+    "Space-constrained 5 V -> 3.3 V auxiliary rails below ~94 mA at 85 °C ambient requiring 40 mA foldback short-circuit protection and MSL-1 reflow"
+  ],
+  "engineering_summary": "The Texas Instruments TLV74133PDBVR is an Active, 150 mA fixed 3.3 V (±1% @ 25 °C, ±1.5% over -40..125 °C) PMOS LDO in a standard 5-pin DBV SOT-23-5 (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; no EP; RθJA = 249 °C/W; marking '1CAT') with 50 uA IQ, 100 us startup, 230 mV typ dropout, 40 mA foldback ISC, 1–100 uF COUT stability, and 120 Ω active discharge ('P'). Versus 300 mA peer TLV74333PDBVR, it halves IOUT, doubles dropout (540 mV max @ 125 °C), and cuts TJ abs max to 125 °C. Critical traps: VEN <= VIN + 0.3 V (no pulldown), 3.6 V VOUT abs max, 249 °C/W wall (inverted in Fig. 29), <= 7.5 mA reverse current, UVLO discharge, and a 9–19 dB PSRR notch at 200–300 kHz.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 17, 18, 20, 21, 31],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–2 & p.20–21 confirmed Active PRODUCTION DATA (SBVS309A – JULY 2017 – REVISED SEPTEMBER 2018, 34 pages; Package Option Addendum dated 16-Nov-2026), Rev A DQN addition, and exact Active Production OPN TLV74133PDBVR (SOT-23 DBV 5-pin, marking '1CAT', 3000 LARGE T&R, RoHS Yes, NIPDAU|SN, Level-1-260C-UNLIM, -40..125°C; vs DQN X2SON-4 marking '8J' and TLV74333PDBVR marking '1CBT').",
+      "300 DPI PNG Vision on p.3, p.17 & p.31 confirmed DBV 5-pin SOT-23 Top View pinout (1=IN, 2=GND, 3=EN, 4=NC, 5=OUT; no exposed pad — thermal pad applies only to 4-pin DQN X2SON), Fig. 28 (p.17) SOT-23 layout tying Pin 4 NC into GND plane (and stray '(1) Not required' footnote on Fig. 27 COUT), and DBV0005A JEDEC MO-178 outline (1.45 mm max height, 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (VIN -0.3..6 V, VEN -0.3..VIN+0.3 V strict limit, VOUT -0.3..3.6 V strict limit, TJ -55..125°C, Tstg -55..150°C, HBM ±2000 V / CDM ±500 V), Rec Op (VIN 1.4–5.5 V, VEN 0–VIN, IOUT 0–150 mA, CIN 0 min / 1 uF nom, COUT 1–100 uF, TJ -40..125°C), DBV Thermal Info (RθJA = 249 °C/W, RθJC(top) = 172.7 °C/W, RθJB = 76.7 °C/W, ψJT = 49.7 °C/W, ψJB = 75.8 °C/W, RθJC(bot) = N/A vs DQN 228.5 °C/W), and EC table (±1% @ 25°C / ±1.5% -40..125°C, line reg 1/5 mV, load reg 10/30 mV, 3.3 V VDO 230 mV typ / 420 mV max to 85°C / 540 mV max to 125°C @ 150 mA & 46 mV typ @ 30 mA, IGND 50/75 uA @ 0 mA, ISHDN 0.1/1 uA @ 25°C only, PSRR 70/55/55 dB @ 100 Hz/10 kHz/1 MHz, Vn 73 uVRMS @ 1.8 V, tSTR 100 us, VHI >= 0.9 V / VLO <= 0.4 V, IEN 0.01 uA, RPULLDOWN 120 Ω, ILIM >= 180 mA to 85°C only, ISC 40 mA, TSD 158/140°C).",
+      "300 DPI PNG Vision on p.7–12, p.16 & p.18 uncovered critical curve/architecture traps & datasheet errata: Fig. 5 (p.7) 3.3 V dropout ~230/285/355 mV at 25/85/125°C; Fig. 7–8 (p.8) IGND ~61–78 uA @ 150 mA and ISHDN ~105–320 nA @ 85°C with 125°C trace off-scale > 500 nA; Figs. 9–10 (p.8) 9–19 dB PSRR notch at 200–300 kHz and Fig. 9 'Over COUT' mislabeling (both traces 1 uF); Fig. 18 (p.9) 3.3 V foldback knee ~255 mA -> 40 mA ISC; Fig. 22 (p.10) 'TPS74118P' and '50 ms/div' typos; Block Diagram & Sec. 7.3.1–7.3.3 (p.11–12) no EN pulldown, 120 Ω discharge in both EN-low and UVLO, and unblocked PMOS body diode limiting reverse current to <= 5% (7.5 mA); Fig. 25 (p.16) 1000x 'mV/√Hz' Y-axis erratum; Fig. 29 (p.18) inverted DBV (~214 °C/W) vs DQN (~256 °C/W) derating curves contradicting Table 6.4."
+    ]
+  }
+}

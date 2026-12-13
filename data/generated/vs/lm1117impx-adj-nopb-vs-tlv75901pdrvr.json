@@ -1,0 +1,185 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lm1117impx-adj-nopb-vs-tlv75901pdrvr",
+  "category": "ldo",
+  "part_a_slug": "lm1117impx-adj-nopb",
+  "part_b_slug": "tlv75901pdrvr",
+  "part_a_opn": "LM1117IMPX-ADJ/NOPB",
+  "part_b_opn": "TLV75901PDRVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": false,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "ADJ",
+      "part_a_role": "ADJ",
+      "part_b_name": "OUT",
+      "part_b_role": "VOUT",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: LM1117IMPX-ADJ/NOPB assigns ADJ (ADJ) whereas TLV75901PDRVR assigns OUT (VOUT) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: LM1117IMPX-ADJ/NOPB assigns VOUT (VOUT) whereas TLV75901PDRVR assigns FB (FB) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: LM1117IMPX-ADJ/NOPB assigns VIN (VIN) whereas TLV75901PDRVR assigns GND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (3-pin SOT-223-3 vs 6-pin WSON-6)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "DNC",
+      "part_b_role": "NC",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (3-pin SOT-223-3 vs 6-pin WSON-6)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (3-pin SOT-223-3 vs 6-pin WSON-6)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-223-3 (DCY, EP: VOUT, p.3)",
+      "part_b_value": "WSON-6 (DRV (WSON, 6-Pin), EP: THERMAL_GND_RECOMMENDED, p.3)",
+      "winner": "CONTEXT",
+      "note": "Check PCB land pattern & height profile."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.65 to 15 V (p.7/p.4)",
+      "part_b_value": "1.5 to 6 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "20 V (p.4)",
+      "part_b_value": "6.5 V (p.3)",
+      "winner": "A",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "1.25 V ±1% (p.7)",
+      "part_b_value": "0.55 V ±1.5% (p.4)",
+      "winner": "CONTEXT",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "800 mA (p.7)",
+      "part_b_value": "1000 mA (p.4)",
+      "winner": "B",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "1700 µA (p.8)",
+      "part_b_value": "25 µA (p.4)",
+      "winner": "B",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "1200 mV (p.8)",
+      "part_b_value": "161 mV (p.5)",
+      "winner": "B",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "ESR-Sensitive · >=10 µF · 0.3–22 Ω (p.15)",
+      "part_b_value": "Ceramic OK · >=1 µF · Low-ESR MLCC compatible",
+      "winner": "B",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "75 dB (p.8)",
+      "part_b_value": "50 dB (p.5)",
+      "winner": "A",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "37.5 µVrms (p.8)",
+      "part_b_value": "53 µVrms (p.5)",
+      "winner": "A",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "61.6 °C/W (p.4)",
+      "part_b_value": "80.3 °C/W (p.4)",
+      "winner": "A",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "125 °C (p.4)",
+      "part_b_value": "150 °C (p.3)",
+      "winner": "B",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: LM1117IMPX-ADJ/NOPB uses SOT-223-3 (3-pin, DCY) while TLV75901PDRVR uses WSON-6 (6-pin, DRV (WSON, 6-Pin)); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (ADJ vs VOUT), Pin 2 (VOUT vs FB), Pin 3 (VIN vs GND), Pin 4 (NONE vs EN), Pin 5 (NONE vs NC), Pin 6 (NONE vs VIN). Soldering TLV75901PDRVR onto a LM1117IMPX-ADJ/NOPB footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CRITICAL SHORT-CIRCUIT HAZARD: Exposed thermal pad/tab net conflict (VOUT vs THERMAL_GND_RECOMMENDED) — direct swap will short power rails.",
+    "HIGH VREF MISMATCH (ADJUSTABLE LDO): Internal reference Vref differs (LM1117IMPX-ADJ/NOPB: 1.25 V p.7 vs TLV75901PDRVR: 0.55 V p.4); dropping in without recalculating external R1/R2 feedback resistors will regulate to the wrong output voltage.",
+    "CRITICAL CAPACITOR ESR OSCILLATION RISK: TLV75901PDRVR is stable with low-ESR ceramic MLCCs (>= 1 µF, p.4), whereas LM1117IMPX-ADJ/NOPB is NOT ceramic-cap stable (ESR window: 0.3–22 Ω (p.15)). Using an ultra-low-ESR MLCC on LM1117IMPX-ADJ/NOPB can trigger control-loop oscillation.",
+    "CAUTION OUTPUT CAPACITANCE: Minimum Cout differs by 10x (LM1117IMPX-ADJ/NOPB: 10 µF p.15 vs TLV75901PDRVR: 1 µF p.4); account for MLCC DC-bias derating.",
+    "HIGH INPUT VOLTAGE RATING DROP: TLV75901PDRVR is rated to only 6 V rec. (6.5 V abs max, p.3) vs LM1117IMPX-ADJ/NOPB at 15 V rec. (20 V abs max, p.4). Verify worst-case input transient spikes.",
+    "HIGH LOAD CURRENT DERATING: LM1117IMPX-ADJ/NOPB supplies up to 800 mA (p.7) compared to TLV75901PDRVR at 1000 mA (p.4); confirm peak inrush and thermal dissipation margin.",
+    "CAUTION DROPOUT HEADROOM: Typical dropout differs (LM1117IMPX-ADJ/NOPB: 1200 mV p.8 vs TLV75901PDRVR: 161 mV p.5); verify Vin,min - Vout >= Vdo across temperature and load corners.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TLV75901PDRVR has a lower Vin,abs,max rating (6.5 V, p.3) than LM1117IMPX-ADJ/NOPB (20 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6.5 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 30% higher on TLV75901PDRVR (LM1117IMPX-ADJ/NOPB: 61.6 °C/W p.4 vs TLV75901PDRVR: 80.3 °C/W p.4); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: LM1117IMPX-ADJ/NOPB requires Vin,min >= 2.65 V (p.7) vs 1.5 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max below counterpart Vin,max (TLV75901PDRVR EN abs max 6.5 V (p.3) < LM1117IMPX-ADJ/NOPB Vin,max 15 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "LM1117IMPX-ADJ/NOPB (Texas Instruments, SOT-223-3) and TLV75901PDRVR (Texas Instruments, WSON-6) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (ADJ vs VOUT), Pin 2 (VOUT vs FB), Pin 3 (VIN vs GND), Pin 4 (NONE vs EN), Pin 5 (NONE vs NC), Pin 6 (NONE vs VIN); exposed pad / thermal tab net mismatch. Specific pin conflicts: Pin 1 (ADJ vs VOUT), Pin 2 (VOUT vs FB), Pin 3 (VIN vs GND), Pin 4 (NONE vs EN). Under a representative 5 V → 0.55 V rail at 150 mA (668 mW), estimated self-heating is ΔTj ≈ 41.1 °C on LM1117IMPX-ADJ/NOPB (θJA 61.6 °C/W) vs 53.6 °C on TLV75901PDRVR (θJA 80.3 °C/W), while quiescent draw spans a 68x ratio (1700 µA (p.8) vs 25 µA (p.4)). Primary bench gotchas to watch: LM1117IMPX-ADJ/NOPB \"Pin 1 Is ADJ (NOT GND) — NEVER Drop Into Fixed 3.3 V / 5.0 V Footprints Without Feedback Resistors\" (p.3) and TLV75901PDRVR \"Pin 5 Is Strict DNC (Never Ground!), Tight 6.0 V VOUT Abs Max & Missing VFB Abs Max Rating\" (p.3). BOM decision: Choose LM1117IMPX-ADJ/NOPB when input rails climb above 6 V (rated to 15 V) or lower package θJA (61.6 °C/W) is needed for thermal margin; choose TLV75901PDRVR when load current exceeds 800 mA (up to 1000 mA) or battery sleep budget demands 25 µA Iq. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-13"
+}

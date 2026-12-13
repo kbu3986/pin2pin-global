@@ -1,0 +1,181 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "tps610994drvr-vs-tps61170drvr",
+  "category": "dcdc",
+  "part_a_slug": "tps610994drvr",
+  "part_b_slug": "tps61170drvr",
+  "part_a_opn": "TPS610994DRVR",
+  "part_b_opn": "TPS61170DRVR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": true,
+  "pinout_exact_match": false,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: TPS610994DRVR assigns GND (GND) whereas TPS61170DRVR assigns FB (FB) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VOUT",
+      "part_a_role": "VOUT",
+      "part_b_name": "COMP",
+      "part_b_role": "COMP",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: TPS610994DRVR assigns VOUT (VOUT) whereas TPS61170DRVR assigns COMP (COMP) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "GND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: TPS610994DRVR assigns FB (FB) whereas TPS61170DRVR assigns GND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "EN",
+      "part_a_role": "EN",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: TPS610994DRVR assigns EN (EN) whereas TPS61170DRVR assigns SW (SW) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "CTRL",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: TPS610994DRVR assigns SW (SW) whereas TPS61170DRVR assigns CTRL (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "VIN",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VIN / VIN)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "boost (Synchronous)",
+      "part_b_value": "boost (Non-Sync Diode)",
+      "winner": "A",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "WSON-6 (DRV, EP: GND, p.3)",
+      "part_b_value": "WSON-6 (DRV, EP: GND, p.3)",
+      "winner": "TIE",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "0.7 to 5.5 V (p.4)",
+      "part_b_value": "3 to 18 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "6 V (p.4)",
+      "part_b_value": "20 V (p.3)",
+      "winner": "B",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "3.23 to 3.37 V (p.5) (Fixed)",
+      "part_b_value": "3 to 38 V (p.4) (Adj)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "1000 mA (p.5) [Isw limit]",
+      "part_b_value": "1200 mA (p.5) [Isw limit]",
+      "winner": "B",
+      "note": "For boost/switch-limited converters, usable Iout ≈ Isw × (Vin / Vout) × η minus half ripple ΔIL/2."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "1 µA (p.5)",
+      "part_b_value": "2300 µA (p.5)",
+      "winner": "A",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "1116 kHz (p.16)",
+      "part_b_value": "1200 kHz (p.5)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "95 % (p.7)",
+      "part_b_value": "93 % (p.7)",
+      "winner": "A",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "2.2 µH (p.4)",
+      "part_b_value": "10 µH (p.4)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "N/A (Fixed)",
+      "part_b_value": "1.229 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "71.7 °C/W (p.4) · 125 °C",
+      "part_b_value": "66.5 °C/W (p.4) · 125 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (GND vs FB), Pin 2 (VOUT vs COMP), Pin 3 (FB vs GND), Pin 4 (EN vs SW), Pin 5 (SW vs EN). Soldering TPS61170DRVR onto a TPS610994DRVR footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "CRITICAL RECTIFICATION LAYOUT DIFFERENCE: TPS61170DRVR is non-synchronous and requires an external Schottky catch/freewheeling diode footprint near SW, whereas the counterpart integrates a synchronous low-side MOSFET.",
+    "CRITICAL FEEDBACK LAYOUT DIFFERENCE: One converter is fixed-output while the other is adjustable; adding or removing the external R1/R2 feedback divider and feedforward capacitor requires a PCB layout change.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (TPS610994DRVR: 2.2 µH p.4 vs TPS61170DRVR: 10 µH p.4); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (TPS610994DRVR: 5.5 V p.4 vs TPS61170DRVR: 18 V p.4); verify line transients stay below Vin,abs,max.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TPS610994DRVR has a lower Vin,abs,max rating (6 V, p.4) than TPS61170DRVR (20 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: TPS61170DRVR requires Vin,min >= 3 V (p.4) vs 0.7 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (TPS610994DRVR: -40..125 °C Industrial / Extended (-40°C to 125°C TJ) vs TPS61170DRVR: -40..85 °C Industrial (-40°C to +85°C TA / +125°C TJ; Addendum lists -40..125°C)); TPS61170DRVR hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CAUTION EN ABS MAX: TPS61170DRVR specifies EN abs max 20 V (p.3), whereas TPS610994DRVR omits a separate en_abs_max_v record; verify TPS610994DRVR's EN pin absolute maximum in its official datasheet before tying EN directly to VIN."
+  ],
+  "engineering_verdict": "TPS610994DRVR (Texas Instruments, WSON-6) and TPS61170DRVR (Texas Instruments, WSON-6) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to pinout mismatch on Pin 1 (GND vs FB), Pin 2 (VOUT vs COMP), Pin 3 (FB vs GND), Pin 4 (EN vs SW), Pin 5 (SW vs EN); synchronous vs non-synchronous rectification mismatch (external Schottky footprint); fixed vs adjustable output feedback footprint mismatch (R1/R2 divider). Specific pin conflicts: Pin 1 (GND vs FB), Pin 2 (VOUT vs COMP), Pin 3 (FB vs GND), Pin 4 (EN vs SW). Power-stage deltas: boost (sync) vs boost (non-sync), switching frequency 1116 kHz (p.16) vs 1200 kHz (p.5) (1.1x ratio), typical inductor 2.2 µH (p.4) vs 10 µH (p.4), output mode fixed vs adjustable, and package θJA 71.7 vs 66.5 °C/W. Primary bench gotchas to watch: TPS610994DRVR \"Pin 3 (FB) MUST Connect to GND on Fixed 3.3 V TPS610994 (Opposite of TPS61221)\" (p.3) and TPS61170DRVR \"No Integrated OVP & Tight 2 V SW Margin (38 V VOUT vs 40 V SW Abs Max) Plus No Shutdown Load Disconnect\" (p.3). BOM decision: Choose TPS610994DRVR when you want synchronous rectification without an external Schottky diode or light-load battery standby needs 1 µA Iq; choose TPS61170DRVR when bus voltage exceeds 5.5 V (rated to 18 V) or higher switch current capacity (1200 mA) is required. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-13"
+}

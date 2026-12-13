@@ -1,0 +1,213 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TLV7041DBVR",
+  "slug": "tlv7041dbvr",
+  "family": "TLV7041",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tlv7041.pdf",
+    "product_page_url": "https://www.ti.com/product/TLV7041",
+    "source_domain": "www.ti.com",
+    "revision": "SLVSE13J (September 2017 – Revised November 2024)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 72
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin JEDEC MO-178 SOT-23 (DBV0005A 4214839/K 08/2024, 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, p.62) has no exposed thermal pad (RθJC(bot) = N/A, p.6; unlike 5-pin X2SON DPW)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 297.2,
+      "page": 6,
+      "condition": "DBV (SOT-23, 5 pins) package, single-channel TLV7031/TLV7041 (higher than DCK SC70 = 278.8 °C/W; lower than DPW X2SON = 533.2 °C/W)",
+      "table_ref": "Section 5.4 Thermal Information (Single)"
+    },
+    "theta_jc_c_per_w": {
+      "value": 224.7,
+      "page": 6,
+      "condition": "RθJC(top), DBV (SOT-23, 5 pins) package (RθJB = 200.1 °C/W, ΨJT = 141.2 °C/W, ΨJB = 198.9 °C/W, RθJC(bot) = N/A)",
+      "table_ref": "Section 5.4 Thermal Information (Single)"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Maximum junction temperature TJ = 150°C (storage temperature Tstg = -65°C to +150°C)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Open-drain NMOS comparator output (sinks only; requires external pull-up up to 6.5 V rec / 7 V abs max independent of VCC; held high-Z / logical high during POR; North West pinout matching TLV7031/TLV7011/TLV3201)."
+      },
+      {
+        "pin": 2,
+        "name": "VEE",
+        "role": "VEE",
+        "description": "Negative (lowest) supply voltage or ground (listed as V- in Table 4-1; output low logic level is referenced to VEE; CAUTION: swapped with VCC on TLV7041LDBVR where Pin 2 = VCC and Pin 5 = VEE)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Non-inverting (+) input (rail-to-rail VEE to VCC + 0.1 V; fail-safe up to +7 V even with VCC = 0 V; diode-clamped to VEE only, limit IIN <= 10 mA below VEE - 0.3 V)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting (-) input (rail-to-rail VEE to VCC + 0.1 V; fail-safe up to +7 V even with VCC = 0 V; diode-clamped to VEE only, limit IIN <= 10 mA below VEE - 0.3 V)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive (highest) supply voltage (1.6 V to 6.5 V recommended for standard TLV7041DBVR; listed as V+ in Table 4-1; 7 V abs max; bypass with 100 nF to VEE)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 7,
+      "page": 6,
+      "condition": "Supply voltage VS = VCC - VEE absolute maximum = 7 V (-0.3 V min; inputs IN+/IN- and TLV704x open-drain OUT are ALL independently rated VEE - 0.3 V to 7 V regardless of VCC, enabling level shifting up to 6.5 V rec / 7 V abs max)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 1.6,
+      "page": 6,
+      "condition": "Recommended operating minimum supply voltage VS = VCC - VEE for standard TLV7041DBVR (NOTE: 1.2 V min applies ONLY to TLV7041S and TLV7041L variants)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 6.5,
+      "page": 6,
+      "condition": "Recommended operating maximum supply voltage VS = VCC - VEE (6.5 V single supply or ±3.25 V bipolar; open-drain OUT pull-up rail also recommended up to 6.5 V independent of VCC per Sec. 6.4.3 p.18)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 3000,
+      "page": 8,
+      "condition": "tPHL = 3 µs (3000 ns) typ and tPLH = 3 µs (3000 ns) typ at TA = 25°C, VS = 5 V, VCM = VS/2, CL = 15 pF, RP = 2.5 kΩ (TLV7041 open-drain), VOD = 100 mV (includes offset & hysteresis per p.11; tF = 4.5 ns 10%–90%, while tR is NOT specified for TLV7041 and tPLH/rise time scale with external RP × CL; Dual/Quad p.9–10 note RP >= 650 Ω; Fig. 5-32 p.16 shows H-L ~3.3 µs at -40°C / 100 mV OD rising to ~4.3 µs near 10 mV OD)",
+      "table_ref": "Section 5.8 Switching Characteristics (Single)"
+    },
+    "vos_max_mv": {
+      "value": 8,
+      "page": 8,
+      "condition": "±0.1 mV typ / ±8 mV max over TA = -40°C to +125°C, VS = 1.8 V and 5 V, VCM = VS/2 (internal hysteresis VHYS = 7 mV typ, 2 mV min, 17 mV max at 25°C for single TLV7041 adds ±VHYS/2 to trip thresholds)",
+      "table_ref": "Section 5.7 Electrical Characteristics (Single)"
+    },
+    "ib_typ_pa": {
+      "value": 2,
+      "page": 8,
+      "condition": "2 pA typ at TA = 25°C (IOS = 1 pA typ; no max specified; Sec. 6.4.1 p.18 states ~1 pA typ doubling every 10°C, corroborated by Fig. 5-17 p.14 rising from ~0.02 pA at -40°C to ~1000 pA / 1 nA at +125°C)",
+      "table_ref": "Section 5.7 Electrical Characteristics (Single)"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 0.335,
+      "page": 8,
+      "condition": "335 nA (0.335 µA) typ / 900 nA (0.90 µA) max over -40°C to +125°C at VS = 1.8 V, no load, VID = -0.1 V (Output Low) for single TLV7041 (NOTE: p.1 headline '315 nA' is dual/quad per-channel spec; Fig. 5-26/5-27 p.15–16 show ~0.23 µA at -40°C, ~0.335 µA at 25°C, ~0.56 µA at 125°C; external pull-up current during output-low adds VPULLUP / RP to total system draw)",
+      "table_ref": "Section 5.7 Electrical Characteristics (Single)"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": false,
+    "output_type": "open-drain",
+    "cmrr_typ_db": {
+      "value": 73,
+      "page": 8,
+      "condition": "73 dB typ at VEE < VCM < VCC, VS = 5 V, TA = 25°C (PSRR = 77 dB typ over VS = 1.8 V to 5 V)",
+      "table_ref": "Section 5.7 Electrical Characteristics (Single)"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 33,
+      "page": 8,
+      "condition": "VS = 5 V, TA = 25°C: 33 mA typ sinking ONLY (open-drain TLV7041 cannot source current — p.8 omits the '(for TLV7031 only)' qualifier on the 29 mA sourcing row that p.9/p.10 explicitly include for TLV7032/TLV7034; off-state ILKG = 100 pA typ at 5 V / VPULLUP = VCC, VOL = 250 typ / 350 mV max at 3 mA; sink ISC drops steeply at low supply: Fig. 5-24 p.15 shows ~6 mA at 1.8 V / 25°C and ~17 mA at 3.3 V / 25°C; Abs Max short-circuit duration is ONLY 10 s, p.6)",
+      "table_ref": "Section 5.7 Electrical Characteristics (Single)"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Three Incompatible SOT-23-5 (DBV) Pinouts in One Datasheet — Standard '1IF2' vs 'S' vs Reversed-Supply 'L'",
+      "severity": "CRITICAL",
+      "detail": "TLV7041DBVR (marking 1IF2, p.35) uses TI's North West pinout (1=OUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC, p.3), matching push-pull TLV7031DBVR (1IE2), TLV7011DBVR, and TLV3201AIDBVR. Do NOT confuse it with same-package TLV7041SDBVR (3K3H; South East U-pinout 1=IN+, 3=IN-, 4=OUT matching LMV331/TLV1701), legacy TLV7041LDBVR (3JWH; REVERSED supplies 2=VCC, 5=VEE — instant reverse-polarity damage), or AS331KTR-G1 (1=IN-, 3=IN+, 4=OUT).",
+      "page": 3
+    },
+    {
+      "title": "Open-Drain POR Holds OUT High-Z (Pulled HIGH, Opposite of TLV7031) & Figure 5-1 Shows TLV703x Only",
+      "severity": "CRITICAL",
+      "detail": "While push-pull TLV7031 holds OUT actively LOW at VEE during Power-On-Reset (tON = 200 µs after VCC > 1.6 V, p.8), Section 6.4 (p.17) specifies that open-drain TLV704x keeps OUT HIGH-IMPEDANCE (logical HIGH via the external pull-up resistor) whenever VS < 1.6 V on ramp-up or ramp-down — contradicting Figure 5-1 (p.11), which only illustrates TLV703x. Active-high downstream enables or power-good logic will false-assert during brownout or power-up unless inverted or gated.",
+      "page": 17
+    },
+    {
+      "title": "Open-Drain Sink-Only Output: Mandatory Pull-Up, RC-Limited Rise/tPLH, High-Rp Budget Trade-Off & p.8 ISC Omission",
+      "severity": "CRITICAL",
+      "detail": "TLV7041DBVR sinks only (33 mA typ at 5 V, ~6 mA at 1.8 V, Fig. 5-24 p.15; VOL <= 350 mV at 3 mA, ILKG = 100 pA typ, p.8; 10 s short limit, p.6)—p.8 omits '(for TLV7031 only)' on 29 mA sourcing shown on p.9/10. OUT tolerates 7 V abs max (6.5 V rec, p.6/18) independent of VCC for level shifting/wired-OR (p.22), but requires RP (>= 650 Ω per p.9–10 fn.1). EC tPLH = 3 µs uses RP = 2.5 kΩ / 15 pF (2 mA low-state draw swamps 335 nA Iq); tR = 4.5 ns & Fig. 5-31 apply to TLV703x ONLY, so larger nanopower RP slows rise by ~2.2×RP×CL.",
+      "page": 8
+    },
+    {
+      "title": "Standard TLV7041DBVR Is 1.6 V Min (Not 1.2 V) & 335 nA Single IQ (Not 315 nA Headline)",
+      "severity": "CRITICAL",
+      "detail": "Page 1 headlines '315 nA' and '1.2 V min supply' mislead single-channel designers: the 1.2 V minimum applies ONLY to alternate-pinout TLV7041S and TLV7041L options—standard North West TLV7041DBVR requires VS >= 1.6 V (Sec. 5.3 p.6), and its POR blanks the output for tON = 200 µs after VCC crosses 1.6 V (p.8). Likewise, single-channel ICC is 335 nA typ / 900 nA max at 1.8 V (p.8), whereas 315 nA / 750 nA max is the dual/quad per-channel rating (p.9–10).",
+      "page": 6
+    },
+    {
+      "title": "Fail-Safe +7 V Inputs Clamp Below VEE - 0.3 V, Leak ~1 nA at +125°C & Bipolar Low Tracks VEE",
+      "severity": "WARNING",
+      "detail": "Inputs omit upper ESD diodes to VCC and stay high-Z up to +7 V even at VCC = 0 V without phase reversal (Sec. 6.4.1 p.18), matching OUT's 7 V independent tolerance. However, inputs ARE diode-clamped to VEE—excursions below VEE - 0.3 V conduct exponentially and must be limited to <= 10 mA (p.6 fn.2). CMOS IB doubles every 10°C from 2 pA typ at 25°C to ~1 nA at +125°C (Fig. 5-17 p.14), shifting Fig. 7-3's 10 MΩ divider (p.22) by ~10 mV. On bipolar supplies (±3.25 V max), output low pulls to VEE, not 0 V (Sec. 7.3 p.29).",
+      "page": 18
+    },
+    {
+      "title": "Internal 7 mV Hysteresis (2–17 mV) + ±8 mV Offset Sets ±16.5 mV Trip Spread & Cold-Temp Delay (~4.3 µs)",
+      "severity": "WARNING",
+      "detail": "Single TLV7041 integrates 7 mV typ hysteresis (2 mV min / 17 mV max at 25°C, p.8; ~4 mV at -40°C to ~8 mV at +125°C, Fig. 5-9 p.13; smaller than dual/quad 10 mV / 25 mV max). Combined with ±8 mV max VIO over temperature, worst-case trip points vary by ±(VIO + VHYS/2) ≈ ±16.5 mV; external positive feedback must also account for RP in series when OUT is high-Z. Positive ICC TC (~0.23 µA at -40°C, Fig. 5-26 p.15) slows H-L delay at -40°C to ~3.3 µs at 100 mV OD and ~4.3 µs near 10 mV OD (Fig. 5-32 p.16); add a 100 nF VCC bypass for 4.5 ns falling edges (p.30).",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Wired-OR active-low window comparators (UV/OV supervisors) and shared fault/interrupt buses on 1.8 V–5 V battery-powered systems",
+    "Cross-domain logic level translation pulling open-drain OUT up to 6.5 V (7 V abs max) from a 1.8 V–3.3 V comparator supply",
+    "Always-on coin-cell or IoT voltage monitors and bipolar-to-single-ended converters requiring 335 nA quiescent current",
+    "North West SOT-23-5 (DBV) open-drain counterpart to push-pull TLV7031DBVR (1=OUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC) for shared-rail wake-up"
+  ],
+  "engineering_summary": "The Texas Instruments TLV7041DBVR is a nanopower (335 nA typ / 900 nA max Iq), 1.6 V–6.5 V (7 V abs max), rail-to-rail-input single open-drain CMOS comparator in SOT-23-5 (DBV, RθJA = 297.2 °C/W, -40°C to +125°C, Active marking 1IF2). Its open-drain output pulls up to 6.5 V rec (7 V abs max) independent of VCC for level shifting and wired-OR buses, pairing 3 µs delay (RP = 2.5 kΩ, 15 pF), 4.5 ns fall, 7 mV typ internal hysteresis, ±8 mV max offset, and +7 V fail-safe inputs on TI's North West pinout (1=OUT, 2=VEE, 3=IN+, 4=IN-, 5=VCC—not LMV331/TLV7041S or reversed-supply TLV7041L). Watch high-Z POR state, 1.6 V min (not 1.2 V), sink-only drive, and RP×CL rise delay.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 3, 6, 8, 9, 11, 13, 14, 15, 16, 17, 18, 22, 35, 62, 63],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.35 (Package Option Addendum-Page 2 dated 29-Nov-2026), p.62, and p.63 confirmed Active Production status for TLV7041DBVR (SLVSE13J Sept 2017 – Rev. Nov 2024, 72 pages; SOT-23 DBV 5-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU|SN|NIPDAUAG, MSL Level-1-260C-UNLIM, -40 to 125°C, marking '1IF2'; contrasted with TLV7041LDBVR '3JWH' and TLV7041SDBVR '3K3H') in standard JEDEC MO-178 SOT-23-5 (DBV0005A 4214839/K 08/2024: 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, no exposed pad).",
+      "300 DPI PNG Vision on p.3 (Figure 4-1 & Table 4-1) verified TLV7041 DBV North West Top View pinout: 1=OUT, 2=VEE(V-), 3=IN+, 4=IN-, 5=VCC(V+), cleanly isolated from TLV7041SDBVR (South East U-pinout: 1=IN+, 3=IN-, 4=OUT), TLV7041LDBVR (reversed supplies: 2=VCC, 5=VEE), and X2SON DPW (1=OUT, 2=VCC, 3=VEE, 4=IN-, 5=IN+, noting Fig. 4-4 symbol-font typo '± IN').",
+      "300 DPI PNG Vision on p.6 verified Abs Max (VS = -0.3..7 V, IN+/IN- = VEE-0.3..7 V with VEE clamp <= 10 mA, TLV704x open-drain OUT = VEE-0.3..7 V INDEPENDENT of VCC vs TLV703x min(VCC+0.3, 7 V), output short-circuit = 10 s max, TJ = 150°C), ESD (HBM ±2000 V, CDM ±1000 V), Rec Op (VS = 1.6..6.5 V for standard TLV7041DBVR; 1.2..6.5 V ONLY for L/S variants; TA = -40..125°C), and Sec. 5.4 Single DBV thermal metrics (RθJA = 297.2 °C/W, RθJC(top) = 224.7 °C/W, RθJB = 200.1 °C/W, ΨJT = 141.2 °C/W, ΨJB = 198.9 °C/W, RθJC(bot) = N/A).",
+      "300 DPI PNG Vision on p.8 (cross-checked against p.9 Dual) verified Single-channel open-drain EC & Switching specs: VIO = ±0.1 typ / ±8 mV max, VHYS = 2/7/17 mV at 25°C (vs Dual 3/10/25 mV), VCM = VEE..VCC+0.1 V, IB = 2 pA typ, IOS = 1 pA typ, VOH TLV7031 only, VOL = 250 typ / 350 mV max at 5 V / 3 mA (open-drain rail_to_rail_out = false), ILKG = 100 pA typ (TLV7041 only, 5 V / VPULLUP = VCC), CMRR = 73 dB, PSRR = 77 dB, ISC = 33 mA typ sinking only (catching p.8 omitted '(for TLV7031 only)' qualifier on 29 mA sourcing row shown on p.9/10), ICC = 335 nA typ / 900 nA max at 1.8 V (isolating from p.1 headline & Dual/Quad 315 nA / 750 nA), tPHL = tPLH = 3 µs at RP = 2.5 kΩ / CL = 15 pF / 100 mV OD, tR = 4.5 ns TLV7031 only, tF = 4.5 ns (10%–90%), tON = 200 µs POR, and Dual/Quad fn.1 RP >= 650 Ω.",
+      "300 DPI PNG Vision on p.11, p.13–18, and p.22 verified open-drain POR high-Z / logical-high behavior while VS < 1.6 V (Sec. 6.4 p.17 — opposite of push-pull TLV703x & Fig. 5-1 p.11), pull-up to 6.5 V independent of VCC (Sec. 6.4.3 p.18), fail-safe +7 V inputs at VCC = 0 V (Sec. 6.4.1 p.18), IB doubling per 10°C up to ~1 nA at +125°C (Fig. 5-17 p.14), VOL curves at 1.8 V & 5 V (Fig. 5-20/5-21 p.14–15), steep sink ISC roll-off to ~6 mA at 1.8 V / 25°C (Fig. 5-24 p.15), positive ICC TC (Fig. 5-26/5-27 p.15–16), TLV703x-only qualifiers on Fig. 5-30 Rise Time & Fig. 5-31 L-H Delay (p.16), slowest H-L delay at -40°C (~4.3 µs near 10 mV OD, Fig. 5-32 p.16), and TLV704x wired-OR window comparator with 10 MΩ divider (Fig. 7-3 p.22)."
+    ]
+  }
+}

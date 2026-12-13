@@ -1,0 +1,336 @@
+{
+  "slug": "soic8e-industrial-buck-pinout-en-traps",
+  "title": "24V–100V SOIC-8E Industrial Buck Converters: 7 Pinout Traps, 6V–8.4V EN Blowouts, Catch-Diode Heat & CBST Landmines",
+  "subtitle": "Datasheet-verified field guide across 12 TI and Diodes Inc 8-pin exposed-pad (DDA / SO-8EP) wide-VIN bucks covering pinout collisions, unclamped EN divider errata, non-sync Schottky SOA cliffs, tON_min limits, and LM5164's 2.5 nF CBST rule.",
+  "category": "dcdc",
+  "reading_time_min": 13,
+  "published_at": "2026-12-13",
+  "updated_at": "2026-12-13",
+  "author_role": "Senior Power Electronics & Industrial Hardware Engineer",
+  "summary": "The 8-pin thermally enhanced SOIC-8E footprint (TI DDA PowerPAD / Diodes SO-8EP) dominates 24 V, 48 V, and 72 V industrial buck regulators from 1 A to 5 A — yet our 300 DPI PNG Vision audits of 12 verified OPNs expose seven conflicting pinouts, lethal 6.0 V–8.4 V Enable abs-max traps (including official schematic errata exceeding abs max at 60 V), 2.58–3.43 W catch-diode thermal walls, NRND tape-and-reel traps, and a 2.5 nF bootstrap capacitor limit that destroys silicon if populated with standard 100 nF MLCCs.",
+  "key_takeaways": [
+    "Twelve Vision-verified industrial buck OPNs inside the exact same 8-pin SOIC-8E (DDA / SO-8EP) land pattern split into seven mutually incompatible pinout classes — including a deceptive 7-of-8 pin match where Pin 6 flips between external COMP (AP64200/AP64350/AP64500, TPS54360B/TPS54560B), SS (LMR14030S), and open-drain PGOOD (LMR16030P).",
+    "Never assume Enable (EN) tolerates VIN on wide-VIN industrial bucks: TPS54332DDAR caps EN at 6.0 V, TPS5430DDAR/TPS5450DDAR cap ENA at 7.0 V, and TPS54360BDDAR/TPS54560BDDAR cap EN at 8.4 V — where TI's own unclamped Figure 32 dividers mathematically reach 8.68 V and 10.58 V at 60 V VIN without a Zener clamp.",
+    "On LMR33630ADDAR (8-pin DDA), the bottom exposed PowerPAD is the SOLE analog ground (AGND) pin of the regulator (not an optional heatsink), while DDA MOSFETs run 95/66 mΩ vs the 75/50 mΩ page-1 headline reserved for 12-pin RNX VQFN.",
+    "Non-synchronous 60 V bucks hit severe external Schottky thermal walls (2.58 W on TPS54360B and 3.43 W on TPS54560B at 60 V -> 5 V, capping TA near 28 °C at 5 A), yet even synchronous SO-8EP AP64500SP-13 (45/20 mΩ) derates from 5 A to ~2.5–2.8 A at +85 °C ambient.",
+    "LM5164DDAR strictly caps its bootstrap capacitor (CBST) at 1.5–2.5 nF abs max (2.2 nF nominal) because installing a standard 100 nF MLCC overstresses its unbypassed internal 5 V VCC regulator — and its COT loop requires >= 20 mV external ripple injection with low-ESR ceramic outputs."
+  ],
+  "related_parts": [
+    "tps5430ddar",
+    "tps5450ddar",
+    "tps54332ddar",
+    "tps54360bddar",
+    "tps54560bddar",
+    "lmr14030sddar",
+    "lmr16030pddar",
+    "lmr33630addar",
+    "lm5164ddar",
+    "ap64200sp-13",
+    "ap64350sp-13",
+    "ap64500sp-13"
+  ],
+  "related_vs": [
+    "ap64350sp-13-vs-lmr14030sddar",
+    "ap64350sp-13-vs-tps54360bddar",
+    "ap64500sp-13-vs-lmr33630addar",
+    "ap64350sp-13-vs-tps54560bddar",
+    "lmr14030sddar-vs-lmr16030pddar",
+    "lmr14030sddar-vs-lmr33630addar",
+    "tps5430ddar-vs-tps5450ddar",
+    "tps54360bddar-vs-tps54560bddar",
+    "ap64200sp-13-vs-lm5164ddar",
+    "lmr14030sddar-vs-tps54332ddar"
+  ],
+  "sections": [
+    {
+      "heading": "1. Seven Incompatible Pinouts Inside One Identical SOIC-8E (DDA / SO-8EP) Footprint",
+      "body": [
+        "Walk through the power stage of almost any 24 V PLC, factory-automation gateway, telecom PoE front-end, or 48–72 V light-electric-vehicle controller and you will meet the 8-pin exposed-pad narrow SOIC package — designated DDA (HSOIC PowerPAD) by Texas Instruments and SO-8EP by Diodes Incorporated. Measuring ~4.9 mm by 3.9 mm with a 1.27 mm lead pitch and a bottom thermal slug tied to PCB ground, SOIC-8E hits the industrial sweet spot: hand-reworkable gull-wing leads paired with 42–49 °C/W JEDEC thermal resistance that lets a single 8-pin IC step 24–100 V down to 3.3 V or 5 V at 1 A to 5 A.",
+        "Because these footprints share identical Gerber land patterns and nearly identical naming conventions (TPS54xxxDDAR, LMR1x030xDDAR, LMR33630ADDAR, LM5164DDAR, AP64xxxSP-13), procurement teams and junior engineers routinely attempt BOM second-sourcing across families during lead-time spikes. Across Pin2Pin Global's 12 Vision-verified SOIC-8E industrial bucks, that single 8-pin footprint actually conceals seven distinct, electrically conflicting pinout topologies.",
+        "The deadliest illusion sits between Classes C, D, and E. Look closely at Pins 1, 2, 3, 4, 5, 7, 8, and the GND exposed pad across TI's TPS54360BDDAR/TPS54560BDDAR, Diodes' synchronous AP64200SP-13/AP64350SP-13/AP64500SP-13, TI's non-synchronous LMR14030SDDAR, and TI's 60 V LMR16030PDDAR. Seven of the eight peripheral leads AND the exposed pad match! The entire trap hides on Pin 6: Class C uses Pin 6 for external Type-II error-amplifier compensation (COMP, 3 V max), Class D (LMR14030SDDAR and sibling LMR16030SDDAR) uses Pin 6 for an external soft-start capacitor (SS), and Class E (LMR16030PDDAR, marking 'SB3P') uses Pin 6 for an open-drain Power-Good output (PGOOD) with fixed 4.0 ms internal soft-start. Dropping an AP64350SP-13 onto an LMR14030SDDAR board leaves a bare soft-start capacitor on COMP with no series zero resistor R5 — triggering violent loop oscillation — while dropping LMR16030SDDAR onto an LMR16030PDDAR PCB pulls SS straight up to 5 V via the PGOOD resistor and defeats soft-start completely.",
+        "Equally catastrophic is confusing the legacy SWIFT pinout (Class A: TPS5430DDAR / TPS5450DDAR, where Pin 7 = VIN, Pin 6 = GND, and Pins 2–3 = NC) or the modern low-EMI synchronous pinout (Classes F & G: LMR33630ADDAR and LM5164DDAR, where Pin 1 = PGND/GND and Pin 7 = BOOT/BST) with the Pin-1-BOOT / Pin-2-VIN convention of Classes B–E. Worse still, on 8-pin LMR33630ADDAR (SNVSAN3F Table 6-1, p.5), the bottom exposed PowerPAD is NOT merely a thermal slug — unlike the 12-pin RNX VQFN variant (which has a dedicated Pin 6 AGND), the DDA PowerPAD serves as the SOLE analog ground (AGND) return for internal regulator logic and the feedback reference! Leaving that pad un-soldered or poorly stitched to Pin 1 PGND breaks regulation and violates the ±0.3 V AGND-to-PGND absolute maximum rating (p.6)."
+      ],
+      "callout": {
+        "type": "CRITICAL",
+        "title": "The 7-of-8 Pin Illusion & Sole-AGND PowerPAD Trap",
+        "text": "AP64350SP-13 (COMP), LMR14030SDDAR (SS), and LMR16030PDDAR (PGOOD) share 7 of 8 pins plus a GND exposed pad, yet swapping any two breaks loop stability, soft-start, or synchronous/diode topology. Meanwhile, LMR33630ADDAR uses its bottom PowerPAD as the ONLY AGND pin — prototyping it on a padless SOIC-8 breakout adapter destroys regulation."
+      },
+      "table": {
+        "headers": [
+          "Pinout Class",
+          "P1 / P2 / P3",
+          "P4 / P5 / P6",
+          "P7 / P8 / EP",
+          "Sync?",
+          "VFB (V)",
+          "Verified SOIC-8E OPNs"
+        ],
+        "rows": [
+          [
+            "A. Legacy SWIFT",
+            "BOOT / NC / NC",
+            "VSENSE / ENA / GND",
+            "VIN / PH / GND",
+            "No",
+            "1.221",
+            "TPS5430DDAR (3 A), TPS5450DDAR (5 A, NRND T&R)"
+          ],
+          [
+            "B. Fixed-1MHz SS+COMP",
+            "BOOT / VIN / EN",
+            "SS / VSENSE / COMP",
+            "GND / PH / GND",
+            "No",
+            "0.800",
+            "TPS54332DDAR (28 V / 3.5 A; matches padless TPS54331DR)"
+          ],
+          [
+            "C1. 60V Non-Sync COMP",
+            "BOOT / VIN / EN",
+            "RT/CLK / FB / COMP",
+            "GND / SW / GND",
+            "No",
+            "0.800",
+            "TPS54360BDDAR (3.5 A, '54360C'), TPS54560BDDAR (5 A, '54560C')"
+          ],
+          [
+            "C2. 40V Sync COMP",
+            "BST / VIN / EN",
+            "RT/CLK / FB / COMP",
+            "GND / SW / GND",
+            "Yes",
+            "0.800",
+            "AP64200SP-13 (2 A), AP64350SP-13 (3.5 A), AP64500SP-13 (5 A)"
+          ],
+          [
+            "D. 40V Non-Sync SS",
+            "BOOT / VIN / EN",
+            "RT/SYNC / FB / SS",
+            "GND / SW / GND",
+            "No",
+            "0.750",
+            "LMR14030SDDAR (40 V / 3.5 A; internal comp, ext SS)"
+          ],
+          [
+            "E. 60V Non-Sync PG",
+            "BOOT / VIN / EN",
+            "RT/SYNC / FB / PGOOD",
+            "GND / SW / GND",
+            "No",
+            "0.750",
+            "LMR16030PDDAR (60 V / 3 A, 'SB3P'; 4 ms int SS)"
+          ],
+          [
+            "F. 36V Sync VCC/PG",
+            "PGND / VIN / EN",
+            "PG / FB / VCC",
+            "BOOT / SW / AGND*",
+            "Yes",
+            "1.000",
+            "LMR33630ADDAR (36 V / 3 A, 400 kHz; EP = sole AGND!)"
+          ],
+          [
+            "G. 100V Sync COT",
+            "GND / VIN / EN/UVLO",
+            "RON / FB / PGOOD",
+            "BST / SW / GND(rec)",
+            "Yes",
+            "1.200",
+            "LM5164DDAR (100 V / 1 A; 1.5–2.5 nF CBST abs max!)"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "2. The 6.0 V–8.4 V Enable (EN) Abs-Max Blowout — Including Unclamped Reference-Schematic Errata",
+      "body": [
+        "The single fastest way to smoke an industrial 24 V or 48 V prototype on first power-up is tying the Enable (EN) pin directly to VIN — or building a UVLO resistor divider from VIN without checking the EN pin's absolute maximum ceiling at peak line voltage. Engineers who cut their teeth on TI SIMPLE SWITCHER parts like LMR14030SDDAR (44 V EN abs max), LMR16030PDDAR (65 V EN abs max), LM5164DDAR (100 V EN abs max), or Diodes' AP64200/AP64350/AP64500SP-13 (42 V EN abs max) expect EN to carry a high-voltage internal clamp matching VIN.",
+        "That assumption instantly destroys five of TI's most popular SOIC-8E bucks. On TPS54332DDAR (SLVS875D, p.4), VIN survives 30 V abs max (28 V operating), yet Pin 3 (EN) is strictly capped at -0.3 V to 6.0 V abs max — and Figure 8-1's 150 kΩ / 48.7 kΩ divider is sized ONLY for its 15 V max example (hitting 7.35 V if fed 30 V!). On TPS5430DDAR (SLVS632L, p.4) and TPS5450DDAR (SLVS757E, p.4), VIN survives 40 V abs max, yet Pin 5 (ENA) is capped at 7.0 V abs max, floats HIGH via an internal pull-up (~1.5 MΩ / ~5 µA), and Table 4-1 even warns 'Do not connect this pin with a resistor to ground' on TPS5430DDAR — shutdown requires an open-drain transistor or <= 5 V logic pulling below 0.5 V.",
+        "The most treacherous EN landmine in our entire verified catalog sits on TI's 60 V / 65 V abs-max TPS54360BDDAR (SNVSB93) and TPS54560BDDAR (SLVSF00). Both parts cap Pin 3 (EN) at strictly 8.4 V abs max (p.4), yet our 300 DPI PNG Vision audits caught severe defects inside TI's own official reference schematics! On TPS54360BDDAR Figure 32 (p.22), lower UVLO resistor R2 prints '84.5' (omitting the 'k' for 84.5 kΩ, p.27) AND omits the Zener clamp from Figure 22 (p.14): at VIN = 60 V, VEN climbs to 60 × (84.5 / 607.5) + 4.6 µA × (523 kΩ || 84.5 kΩ) = 8.68 V — violating the 8.4 V abs max during normal 60 V operation and hitting 9.38 V at 65 V! On TPS54560BDDAR Figure 32 (p.24), R2 likewise prints '90.9' without 'k' (90.9 kΩ, p.29) and omits a Zener clamp: with R1 = 442 kΩ and R2 = 90.9 kΩ, at VIN = 60 V, VEN hits 60 × (90.9 / 532.9) + 4.6 µA × (442 kΩ || 90.9 kΩ) = 10.58 V (+2.18 V ABOVE abs max, and 11.44 V at 65 V!). Any wide-VIN low-UVLO divider on TPS54360B or TPS54560B MUST include a 5.1 V–6.8 V Zener clamp from EN to GND per Section 7.3.7 text.",
+        "Finally, watch the opposite sequencing hazard on synchronous LMR33630ADDAR (SNVSAN3F, p.5–6) and LM5164DDAR (SNVSAU4D, p.3–4, p.13). Neither part has an internal EN pull-up — floating EN is strictly FORBIDDEN (unlike float-to-enable TPS5430/5450/54332/54360B/54560B, LMR14030/16030, and AP64200/350/500). Worse, LMR33630ADDAR Footnote 2 (p.6) restricts BOTH EN and open-drain PG to strictly <= VIN + 0.3 V: driving EN or pulling up PG from an always-on 3.3 V MCU rail while the 24 V main input is unpowered (VIN = 0 V) violates abs max and back-powers the silicon. Meanwhile, on LM5164DDAR, holding EN/UVLO between 1.1 V and 1.5 V puts the IC into an active-VCC standby state rather than full shutdown, and its open-drain PGOOD pin is capped at 14 V abs max (p.4 & p.14) — far below its 100 V VIN rating."
+      ],
+      "callout": {
+        "type": "CRITICAL",
+        "title": "TI Fig. 32 Reference Dividers Violate 8.4 V EN Abs Max at 60 V on TPS54360B & TPS54560B",
+        "text": "Do NOT copy TPS54360B Fig. 32 (523 kΩ / 84.5 kΩ -> 8.68 V @ 60 V) or TPS54560B Fig. 32 (442 kΩ / 90.9 kΩ -> 10.58 V @ 60 V) without adding a 5.1–6.8 V Zener diode from EN to GND. And verify the missing 'k' suffix on R2 in both schematics!"
+      },
+      "table": {
+        "headers": [
+          "Verified OPN",
+          "VIN Op / Abs Max",
+          "EN Abs Max",
+          "Floating EN Behavior",
+          "Critical EN / Sequencing / PGOOD Trap"
+        ],
+        "rows": [
+          [
+            "TPS54332DDAR",
+            "3.5–28 V / 30 V",
+            "6.0 V",
+            "Enable (-1/-4 µA pull-up)",
+            "Never tie to 12/24 V; Fig. 8-1 divider safe only <= 15 V"
+          ],
+          [
+            "TPS5430DDAR / TPS5450DDAR",
+            "5.5–36 V / 40 V",
+            "7.0 V",
+            "Enable (~1.5 MΩ / ~5 µA)",
+            "Never tie to 12/24 V; TPS5430 warns against R to GND"
+          ],
+          [
+            "TPS54360BDDAR / TPS54560BDDAR",
+            "4.5–60 V / 65 V",
+            "8.4 V",
+            "Enable (-1.2 µA pull-up)",
+            "Fig. 32 dividers hit 8.68 V / 10.58 V @ 60 V! Add 5.1–6.8 V Zener"
+          ],
+          [
+            "LMR33630ADDAR",
+            "3.8–36 V / 38 V",
+            "min(VIN+0.3, 38 V)",
+            "FORBIDDEN (high-Z)",
+            "EN & PG MUST stay <= VIN + 0.3 V (no pre-bias at VIN = 0 V)"
+          ],
+          [
+            "LMR14030SDDAR / LMR16030PDDAR",
+            "4–40 V (44) / 4.3–60 V (65)",
+            "44 V / 65 V",
+            "Enable (1 µA pull-up)",
+            "VIN-tolerant EN, but LMR16030P PGOOD capped at 7 V abs / 5 V rec"
+          ],
+          [
+            "AP64200 / AP64350 / AP64500SP-13",
+            "3.8–40 V / 42 V",
+            "42 V",
+            "Enable (1.5 µA pull-up)",
+            "VIN-tolerant EN (+4 µA hyst > 1.18 V); RT/CLK capped at 6.0 V"
+          ],
+          [
+            "LM5164DDAR",
+            "6–100 V / 100 V",
+            "100 V (0 V margin)",
+            "FORBIDDEN (high-Z)",
+            "1.1–1.5 V enters active-VCC standby; PGOOD capped at 14 V abs max"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "3. Non-Synchronous Catch-Diode Thermal Blowout vs Synchronous SO-8EP Derating & NRND Traps",
+      "body": [
+        "At low step-down ratios like 12 V -> 5 V, a non-synchronous buck only conducts through its external Schottky catch diode for ~58% of each switching period. Move to an industrial 48 V or 60 V bus regulating 3.3 V or 5 V and the duty cycle plunges to 5.5–8.3%: the external catch diode now carries full load current for 92–95% of every cycle! Vision audits of TI's 60 V non-synchronous datasheets expose how brutally that physics undermines front-page current claims.",
+        "Take TPS54360BDDAR (3.5 A) and TPS54560BDDAR (5.0 A). At 60 V -> 5 V / 3.5 A / 600 kHz, TPS54360B Equation 37 (SNVSB93, p.26) calculates 2.58 W total loss inside the SMC B560C-13-F catch diode (2.25 W conduction plus 0.33 W capacitive switching from Cj = 300 pF) — more than 4x the IC's own 0.616 W loss at 12 V (p.30). Step up to TPS54560BDDAR at 60 V -> 5 V / 5 A / 400 kHz and Equation 37 (SLVSF00, p.28) calculates an alarming 3.43 W inside the exact same SMC B560C-13-F diode (3.21 W conduction + 0.22 W capacitive loss)! TI's own 2-oz EVM Safe Operating Area (SOA) curves (Figures 33–35, p.32–33) prove that diode heating caps maximum ambient temperature for 60 V -> 5 V @ 5 A at just ~28 °C (derating down to ~1.5 A at +85 °C TA), and even 12 V -> 5 V @ 800 kHz hits 20 °C TA at ~4.3 A without forced airflow. On 60 V non-synchronous LMR16030PDDAR (155 mΩ typ / 320 mΩ max HS FET, SNVSAH9B p.6 & p.8), 48–60 V -> 3.3 V efficiency settles at just 75.5–78.5%, demanding a >= 75–80 V / 3 A Schottky diode (Sec. 8.2.2.6, p.22). Meanwhile, watch out for TPS54332DDAR Figure 8-1 (SLVS875D, p.14): it prints a 20 V B320A diode valid ONLY for its 15 V max example (Sec. 8.2.2.10 p.20 specifies a 40 V B340A — reusing B320A on 24–28 V rails causes instant avalanche failure!).",
+        "Lifecycle traps also hit legacy non-synchronous parts. Our Vision audit of TI's 24-Mar-2026 Package Option Addendum for TPS5450DDAR (SLVS757E, p.23) confirmed that ALL 2,500-unit tape-and-reel orderables (TPS5450DDAR, TPS5450DDAR.A, TPS5450DDARG4) are marked NRND (Not Recommended for New Designs), leaving only 75-unit tubes (TPS5450DDA) Active! Its 3.0 mA typ (4.4 mA max) quiescent current and ~2 W IC loss at 24 V -> 5 V / 5 A (p.21) make synchronous migration mandatory for new SMT production. Also note genuine TI laser top-markings on Active 60 V parts: TPS54360BDDAR marks '54360C' (p.39) and TPS54560BDDAR marks '54560C' (p.42) — NOT '54360B'/'54560B' — and both carry MSL-2 (260 °C, 1-year floor life, as does TPS54332DDAR).",
+        "Migrating to synchronous SOIC-8E bucks eliminates the external catch diode and slashes standby IQ from 2–3 mA down to 10.5–25 µA — yet does NOT eliminate package thermal walls! On Diodes' 40 V synchronous AP64350SP-13 (75/45 mΩ FETs, θJA = 45 °C/W on 4-layer 2 oz FR-4, DS41976 Fig. 24 p.12), continuous 3.5 A output derates above ~56–60 °C TA down to ~2.0–2.2 A at +85 °C TA. On its 5 A sibling AP64500SP-13 (45/20 mΩ FETs, θJA = 45 °C/W, DS41979 Fig. 24 p.13), continuous 5 A holds ONLY up to ~44 °C TA at 5 V (~54–58 °C at 1.2–3.3 V), derating to ~2.5 A (5 V) / ~2.8 A (3.3 V) at +85 °C TA! Similarly, on TI's LMR33630ADDAR (SNVSAN3F p.7–8), page 1 advertises 75/50 mΩ MOSFETs and 68 ns tON_min, but Tables 7.5–7.6 reveal those numbers apply ONLY to 12-pin RNX VQFN — the 8-pin DDA HSOIC actually runs 95/66 mΩ (160/110 mΩ max) and 75/108 ns tON_min (trading higher RDS(on) for DDA's superior 42.9 vs 72.5 °C/W RθJA). And on 100 V synchronous LM5164DDAR (SNVSAU4D Fig. 5-8 p.8), high-side RDS(on) climbs from 0.725 Ω at 25 °C to ~1.23 Ω at 150 °C (LS 0.33 -> 0.55 Ω), requiring solid PowerPAD vias at 1 A."
+      ],
+      "callout": {
+        "type": "WARNING",
+        "title": "Nameplate Current Is a 25 °C Bench Spec — Check Both Diode Loss AND SO-8EP Derating",
+        "text": "At 60 V -> 5 V / 5 A, non-synchronous TPS54560BDDAR burns 3.43 W in its catch diode (~28 °C max TA on a 2-oz EVM), while even synchronous AP64500SP-13 derates from 5 A to ~2.5 A at +85 °C TA. Always verify continuous load at worst-case enclosed TA with Pin2Pin's DC-DC Calculator."
+      }
+    },
+    {
+      "heading": "4. Minimum On-Time (tON_min), RT/CLK / RON Programming, and Current-Limit Overshoot",
+      "body": [
+        "Wide-VIN industrial converters look deceptively flexible when a front-page bullet advertises '100 kHz to 2.2 MHz (or 2.5 MHz) programmable switching frequency' alongside '60 V input'. In actual silicon, every buck's high-side blanking and gate-drive delay imposes a finite minimum on-time tON_min that strictly caps maximum switching frequency for fixed-frequency PWM regulation: fSW(max) <= VOUT / (VIN_max × tON_min). Crossing that ceiling forces pulse-skipping (raising subharmonic ripple and breaking EMI pre-compliance) or frequency foldback.",
+        "Look at how hard tON_min bites across our verified catalog. Fixed-1 MHz TPS54332DDAR (110 ns typ / 135 ns max tON_min, SLVS875D p.6 & Fig. 6-9 p.8) already pushes minimum regulated VOUT to ~2.75 V at 24 V VIN and ~3.3 V at 28 V VIN (VO_MIN ≈ 0.118 × VIN_MAX, Eq. 33 p.21) — making it unusable for 24 V -> 1.8 V or 2.5 V rails without pulse skipping. Legacy 500 kHz TPS5450DDAR has a 200 ns max tON_min (Eq. 14, p.16: VOUT >= ~0.12 × VIN), blocking 36 V -> 3.3 V. Programmable 60 V TPS54360BDDAR and TPS54560BDDAR exhibit 135 ns typ tON_min (no max spec published!), capping 60 V -> 5 V at fSW <= 708–710 kHz and 60 V -> 3.3 V at <= ~490 kHz before pulse skipping or /8 short-circuit foldback runaway (SNVSB93 p.15/23; SLVSF00 p.14/25). Diodes' AP64200/AP64350/AP64500SP-13 (100 ns typ tON_min) would require VOUT >= 7.9 V at 36 V / 2.2 MHz, forcing 24–40 V designs down to 300–500 kHz (RT = 200–330 kΩ). Even faster 75 ns LMR14030SDDAR and 90 ns LMR16030PDDAR cap 48–60 V -> 3.3 V designs near 200–500 kHz (LMR14030 Fig. 5-4 restricts 2.2 MHz / 3.3 V tests to VIN <= 20 V). Meanwhile, LM5164DDAR achieves 50 ns tON_min (and 300 kHz nominal via RON), yet imposes a hidden 250 ns tOFF_min jump whenever tON < 300 ns for single-cycle BST charging (p.13).",
+        "Two subtle frequency-pin and current-limit traps amplify these limits. First, EVERY programmable RT/CLK or RT/SYNC pin in our SOIC-8E set (LMR14030S, LMR16030P, TPS54360B, TPS54560B, AP64200/350/500) is FORBIDDEN to float, and their voltage ceilings are unforgiving: LMR14030S, LMR16030P, TPS54360B, and TPS54560B cap Pin 4 at strictly 3.6 V abs max — feeding a 5 V CMOS sync clock directly into Pin 4 destroys the oscillator without level shifting! Conversely, Diodes' AP64200/AP64350/AP64500SP-13 (6.0 V abs max) require external sync logic HIGH > 3.5 V (< 0.4 V low, >= 80 ns pulse, p.13–14) — so a 3.3 V MCU GPIO clock CANNOT reliably lock the PLL, and enabling external sync automatically disables ±6% Frequency Spread Spectrum (FSS)! On LM5164DDAR, keep RRON immediately adjacent to Pin 4 with <= 20 pF parasitic capacitance to GND (Sec. 7.4.1 rule 9, p.24).",
+        "Second, watch current-limit propagation delay at 48–60 V input! On TPS54360BDDAR and TPS54560BDDAR, a 60 ns current-limit comparator delay (p.6, Fig. 23 p.15) adds ΔI_CL = (VIN / L) × 60 ns on top of the open-loop peak limit during a hard output short. On TPS54560BDDAR at 60 V with TI's own 7.2 µH example inductor, ΔI_CL = +0.50 A adds onto the 9.5 A max open-loop limit (p.5) -> 10.0 A peak fault current — EXCEEDING the 7.9 A Isat inductor TI itself selected in Fig. 32 / Sec. 8.2.2.3 (p.26, which mistakenly quoted legacy TPS54560's 7.5 A limit)! Always size inductor Isat >= I_CL(max) + (VIN_max / L) × t_delay so a short circuit never saturates the core and blows the high-side FET. Also remember that on TPS54360B/TPS54560B, internal soft-start is a fixed 1024 switching cycles (stretching to 10.24 ms at 100 kHz and shrinking to a harsh 0.42 ms at 2.5 MHz), whereas TPS54332DDAR has ZERO internal soft-start (an external CSS <= 27 nF on Pin 4 is mandatory!)."
+      ],
+      "table": {
+        "headers": [
+          "Verified OPN",
+          "tON_min (typ / max)",
+          "Max fSW @ 36V->3.3V / 60V->5V",
+          "Freq Pin Abs Max & Trap",
+          "Soft-Start & Current-Limit Caveat"
+        ],
+        "rows": [
+          [
+            "TPS5430 / TPS5450DDAR",
+            "~150 / 200 ns",
+            "Fixed 500 kHz (blocks 36->3.3 V)",
+            "Fixed 500 kHz internal",
+            "Internal SS; 3 A / 5 A non-sync; TPS5450DDAR NRND"
+          ],
+          [
+            "TPS54332DDAR",
+            "110 / 135 ns",
+            "Fixed 1 MHz (blocks 24->2.5 V)",
+            "Fixed 1 MHz (Pin 4 = SS)",
+            "NO internal SS! External CSS <= 27 nF mandatory; 3.3 A cold ILIM @ 3.5 V"
+          ],
+          [
+            "TPS54360B / TPS54560BDDAR",
+            "135 ns typ (no max)",
+            "<= 708 kHz @ 60->5 V (~490 kHz @ 3.3 V)",
+            "RT/CLK <= 3.6 V abs max (no 5 V clk!)",
+            "1024-cycle SS (scales 1/fSW); 60 ns delay -> 10.0 A fault on 54560B!"
+          ],
+          [
+            "LMR14030SDDAR / LMR16030PDDAR",
+            "75 ns / 90 ns typ",
+            "Rec 350–500 kHz / 200–500 kHz",
+            "RT/SYNC <= 3.6 V abs max, no float",
+            "LMR14030S ext SS (Pin 6) vs LMR16030P fixed 4 ms SS (Pin 6 = PG)"
+          ],
+          [
+            "AP64200 / AP64350 / AP64500SP-13",
+            "100 ns typ",
+            "Rec 300–500 kHz @ 24–40 V",
+            "RT/CLK <= 6.0 V; sync needs >3.5 V & kills ±6% FSS",
+            "Int SS 2 ms (64200/64350) vs 4 ms (64500); PFM 600–950 mA pulses"
+          ],
+          [
+            "LMR33630ADDAR",
+            "75 / 108 ns (DDA)",
+            "Fixed 400 kHz ('A' suffix)",
+            "Fixed ('A'=400k, 'B'=1.4M, 'C'=2.1M)",
+            "DDA 95/66 mΩ & 75/108 ns slower than p.1 RNX 75/50 mΩ & 68 ns"
+          ],
+          [
+            "LM5164DDAR",
+            "50 ns typ",
+            "fSW <= VOUT/(50 ns * VIN_max)",
+            "RON <= 5.5 V, <= 20 pF parasitic",
+            "1.25 A min peak / 0.95 A valley; tON < 300 ns forces tOFF_min = 250 ns"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "5. Compensation, Output Capacitors, VFB Scaling, and LM5164's Lethal 2.5 nF CBST Ceiling",
+      "body": [
+        "Even after surviving pinout alignment, EN clamps, diode heating, and tON_min math, four passive-component landmines still sink SOIC-8E industrial buck boards during bench bring-up.",
+        "Landmine #1 — LM5164DDAR's Strict 1.5–2.5 nF Abs-Max Bootstrap Capacitor (SNVSAU4D, p.4 & p.12): Nearly every integrated buck converter on earth puts a 100 nF (0.1 µF) X7R ceramic capacitor between BOOT and SW. If an engineer instinctively drops a 100 nF MLCC onto LM5164DDAR's BST-to-SW pins, they violate Section 5.1 Absolute Maximum Ratings (1.5 nF min, 2.5 nF max; 2.2 nF / 50 V X7R nominal) and destroy the IC! Why? Section 6.3.2 (p.12) explains that LM5164's internal 5 V VCC bias regulator has NO external bypass pin — charging an oversized 100 nF bootstrap capacitor pulls destructive surge current straight out of the unbypassed internal VCC regulator, whereas < 1.5 nF starves the high-side gate drive. On the flip side, remember TPS5430DDAR Footnote 3 (p.4): its 10 nF BOOT-to-PH cap MUST be rated >= 10 V despite the 6 V table listing, and TPS54360B/TPS54560B Section 7.3.4 (p.12) disables the integrated low-side BOOT recharge MOSFET whenever VOUT >= 24 V (re-enabling at 21.5 V), eliminating ~100% duty low-dropout operation on > 24 V outputs.",
+        "Landmine #2 — Control-Loop Compensation & Bare-MLCC Instability: Never swap output capacitor chemistry blindly across control architectures. Legacy voltage-mode TPS5430DDAR and TPS5450DDAR integrate fixed internal Type-III compensation (zeros at 2.17/2.59 kHz, poles at 24/54/440 kHz) that relies on a polymer or tantalum output capacitor's ESR zero (~40 mΩ, e.g., 220–330 µF POSCAP): replacing it with bare low-ESR MLCCs causes oscillation unless you add TPS5430's 4-component external Type-III network (R3, C4, C6, C7 on SLVS632L p.21–22; TPS5450 provides no ceramic-only schematic at all!). On Constant-On-Time (COT) LM5164DDAR (p.10–11, p.19–20), low-ESR ceramic outputs require >= 20 mV in-phase FB ripple (12 mV min at VIN_min) via Type-1 (RESR), Type-2 (RESR+CFF), or Type-3 (RA+CA+CB, using C0G/NP0 for CB to avoid DC-bias collapse), AND injected ripple lifts DC VOUT by ~half its scaled amplitude (~+150 mV / +1.25% load/line shift in Fig. 7-4). Meanwhile, peak-current-mode bucks with external Pin 6 COMP (TPS54332, TPS54360B, TPS54560B, AP64200, AP64350, AP64500) must recalculate Type-II RC values whenever changing inductor, COUT, or switching current tier — even pin-identical AP64200 (10 µH + 5.6 nF), AP64350 (5.5 µH + 3.3 nF), and AP64500 (3.6 µH + 15.8 kΩ / 2.7 nF + 3×22 µF) do NOT share identical compensation components!",
+        "Landmine #3 — Five Different Feedback References (VFB) & Light-Load Ripple Modes: Crossing SOIC-8E families without recalculating RFBT/RFBB shifts VOUT violently because VFB takes five distinct values: 0.750 V (LMR14030S, LMR16030P), 0.800 V (TPS54332, TPS54360B, TPS54560B, AP64200/350/500), 1.000 V (LMR33630A), 1.200 V (LM5164), and 1.221 V (TPS5430, TPS5450). Moving from 0.750 V LMR14030SDDAR to 0.800 V AP64350SP-13 jumps VOUT by +6.7% (overvolting 3.3 V logic to 3.52 V!), while moving from 1.000 V LMR33630ADDAR drops VOUT by -20%. Also check light-load modulation: AP64200/350/500 enter automatic PFM with 600–950 mA inductor pulses (~40–50 mVpp light-load ripple, Fig. 14) and TPS54332/54360B/54560B enter Eco-mode pulse-skipping — verify whether downstream analog ADCs or audio stages tolerate variable light-load burst frequencies.",
+        "Landmine #4 — Zero Overvoltage Headroom & Input Hot-Plug Damping on 100 V Buses: On LM5164DDAR (p.4), VIN, SW, and EN all hit BOTH operating max and absolute maximum at exactly 100 V (zero transient margin!). Long inductive power leads (> 5 cm) feeding ceramic CIN ring to nearly 2× VIN during hot-plug — follow LM5164 Section 7.3 (p.23) by adding a damped parallel ~10 µF / 0.5 Ω aluminum electrolytic capacitor plus a TVS diode, and size ceramic CIN on 48–60 V rails to >= 100 V X7R (LMR16030P p.22) and >= 0.5 × IOUT RMS ripple current (AP64500 p.16: > 2.5 A RMS)."
+      ],
+      "callout": {
+        "type": "CRITICAL",
+        "title": "Never Drop a 100 nF Bootstrap Cap on LM5164DDAR — 2.5 nF Is an Absolute Maximum Limit",
+        "text": "LM5164DDAR strictly specifies CBST = 1.5 nF min / 2.5 nF max (2.2 nF 50 V X7R nominal) in Section 5.1 Absolute Maximum Ratings (p.4). Standard 100 nF MLCCs overstress the unbypassed internal 5 V VCC regulator and permanently damage the IC."
+      }
+    },
+    {
+      "heading": "6. Eight-Point Pre-Layout & ECO Verification Protocol for Industrial SOIC-8E Buck Designs",
+      "body": [
+        "Run every new 24 V–100 V SOIC-8E design — and every second-source ECO — through this eight-point deterministic engineering gate before releasing Gerbers or approving assembly:",
+        "1. Lock Exact Pinout Class & Exposed-Pad Ground Role First: Map all 8 leads + Pin 9 EP against our 7 SOIC-8E classes using Pin2Pin Global's Package Pinout Trap Matrix (/en/packages/) and Reverse Pinout Finder (/en/tools/pinout-finder/). Confirm Pin 6 (COMP vs SS vs PGOOD vs VCC) and verify whether the exposed pad is the sole AGND pin (LMR33630ADDAR — mandatory solid solder + vias to PGND).",
+        "2. Audit EN Abs Max at Peak VIN Transient — Not Nominal Bus Voltage: Flag any part with EN abs max < VIN abs max (TPS54332 6 V, TPS5430/5450 7 V, TPS54360B/54560B 8.4 V). Add a 5.1–6.8 V Zener clamp on wide-VIN UVLO dividers (correcting TPS54360B/54560B Fig. 32), verify float-to-enable vs float-forbidden rules, and check VIN+0.3 V pre-bias rules on LMR33630ADDAR.",
+        "3. Check Non-Sync Schottky Dissipation & Sync SO-8EP Thermal Derating at Worst-Case TA: Calculate catch-diode loss P_D ≈ IOUT × VF × (1 − VOUT/VIN) + 0.5 × Cj × VIN² × fSW on non-sync parts (TPS54360B/54560B, LMR14030S/16030P, TPS5430/5450/54332) and verify diode VR >= 1.25× VIN_max (never 20 V B320A on 24 V!). For synchronous SO-8EP parts (AP64350/AP64500), cross-check Figure 24 SOA derating at enclosed +85 °C TA and run Pin2Pin's DC-DC Efficiency & Ripple Calculator (/en/tools/dcdc-efficiency-ripple-calculator/).",
+        "4. Verify tON_min Frequency Ceiling & Fault Peak Inductor Saturation (Isat): Compute fSW <= VOUT / (VIN_max × tON_min) with margin for worst-case max tON_min (never assume 2.2 MHz works at 36–60 V -> 3.3 V!). Size inductor Isat >= I_CL(max) + (VIN_max / L) × t_delay (especially >= 10 A on TPS54560BDDAR, correcting TI's 7.9 A example inductor).",
+        "5. Inspect RT/CLK / RON Voltage & Logic Thresholds: Never float Pin 4 on programmable bucks. Protect 3.6 V abs-max RT/SYNC pins (LMR14030S, LMR16030P, TPS54360B, TPS54560B) from 5 V clocks, verify > 3.5 V clock amplitude (and FSS disable trade-off) on AP64200/350/500, and keep LM5164 RON parasitics <= 20 pF.",
+        "6. Match Bootstrap Cap, Compensation Network & Output Cap ESR to Control Topology: Enforce 2.2 nF (1.5–2.5 nF abs max) CBST + >= 20 mV COT ripple injection on LM5164DDAR; retain ESR-matched polymer/tantalum or 4-part RC compensation on TPS5430/5450; re-tune Type-II COMP on Pin 6 when scaling AP64200/350/500 or TPS54360B/54560B; and remember mandatory CSS <= 27 nF on TPS54332DDAR.",
+        "7. Re-Scale VFB Dividers & Check PGOOD Pull-Up Ceilings: Use Pin2Pin's Feedback Resistor Divider Calculator (/en/tools/feedback-divider/) to adjust RFBT/RFBB across 0.75 V / 0.80 V / 1.00 V / 1.20 V / 1.221 V references, and verify PGOOD abs max (5 V rec / 7 V abs on LMR16030P; 14 V abs on LM5164; <= VIN+0.3 V on LMR33630A).",
+        "8. Screen Lifecycle (NRND/EOL), MSL Floor Life & Top Markings Before Purchasing: Run your entire power BOM locally inside Pin2Pin's Zero-Upload BOM Checker (/en/tools/bom-checker/) to flag NRND tape-and-reel OPNs like TPS5450DDAR, account for MSL-2 baking rules on TPS54332/54360B/54560B, and whitelist legitimate TI top markings ('54360C', '54560C', 'SB3P') in incoming QA."
+      ],
+      "callout": {
+        "type": "TIP",
+        "title": "Screen Every SOIC-8E Swap Side-by-Side Before Production Release",
+        "text": "Compare any two industrial bucks directly in Pin2Pin Global's Live Side-by-Side Comparator (/en/tools/compare/) to inspect pin-by-pin SVG diffs, EN ceilings, and VFB shifts. Every compatibility verdict — including Candidate Drop-In — is an engineering screening aid; always verify the latest official manufacturer PDF datasheet before freezing production Gerbers."
+      }
+    }
+  ]
+}

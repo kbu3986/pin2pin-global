@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ncs20072dr2g-vs-opa2365aidr",
+  "category": "opamp",
+  "part_a_slug": "ncs20072dr2g",
+  "part_b_slug": "opa2365aidr",
+  "part_a_opn": "NCS20072DR2G",
+  "part_b_opn": "OPA2365AIDR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT 1",
+      "part_a_role": "OUT_A",
+      "part_b_name": "VOUTA",
+      "part_b_role": "OUT_A",
+      "status": "MATCH",
+      "note": "Functionally identical OUT_A pin (OUT 1 vs VOUTA)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "IN- 1",
+      "part_a_role": "IN_NEG_A",
+      "part_b_name": "-IN A",
+      "part_b_role": "IN_NEG_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_A pin (IN- 1 vs -IN A)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "IN+ 1",
+      "part_a_role": "IN_POS_A",
+      "part_b_name": "+IN A",
+      "part_b_role": "IN_POS_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_A pin (IN+ 1 vs +IN A)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "VSS",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (VSS vs V-)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "IN+ 2",
+      "part_a_role": "IN_POS_B",
+      "part_b_name": "+IN B",
+      "part_b_role": "IN_POS_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_B pin (IN+ 2 vs +IN B)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "IN- 2",
+      "part_a_role": "IN_NEG_B",
+      "part_b_name": "-IN B",
+      "part_b_role": "IN_NEG_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_B pin (IN- 2 vs -IN B)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "OUT 2",
+      "part_a_role": "OUT_B",
+      "part_b_name": "VOUTB",
+      "part_b_role": "OUT_B",
+      "status": "MATCH",
+      "note": "Functionally identical OUT_B pin (OUT 2 vs VOUTB)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "VDD",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (VDD vs V+)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOIC-8 · 2 ch (SOIC-8 NB (Case 751 / 751-07), p.3)",
+      "part_b_value": "SOIC-8 · 2 ch (D (SOIC, 8), p.4)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.7 to 36 V (p.5)",
+      "part_b_value": "2.2 to 5.5 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "40 V (p.5)",
+      "part_b_value": "5.5 V (p.5)",
+      "winner": "A",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "3 MHz (p.11)",
+      "part_b_value": "50 MHz (p.7)",
+      "winner": "B",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 2.4 V/µs (p.11)",
+      "part_b_value": "SR: 25 V/µs (p.7)",
+      "winner": "B",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "3 mV (p.10)",
+      "part_b_value": "0.2 mV (p.6)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "5 pA (p.10)",
+      "part_b_value": "0.2 pA (p.6)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "465 µA/ch (p.12)",
+      "part_b_value": "4600 µA/ch (p.7)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: No · OUT: Yes",
+      "part_b_value": "IN: Yes · OUT: Yes",
+      "winner": "B",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "145 dB (p.11) · 30 nV/√Hz (p.11)",
+      "part_b_value": "120 dB (p.6) · 4.5 nV/√Hz (p.6)",
+      "winner": "CONTEXT",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "131 °C/W (p.5) · 150 °C",
+      "part_b_value": "115.5 °C/W (p.6) · 150 °C",
+      "winner": "B",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL SUPPLY VOLTAGE RATING: OPA2365AIDR is limited to 5.5 V max (5.5 V abs max, p.5) whereas NCS20072DR2G supports up to 36 V (40 V abs max, p.5). Installing a 5.5 V CMOS part on a 12 V–24 V rail causes instant breakdown.",
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (NCS20072DR2G: IN=Non-RR, OUT=RR vs OPA2365AIDR: IN=RR, OUT=RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "CAUTION BANDWIDTH & PHASE MARGIN: GBWP differs by 16.7x (NCS20072DR2G: 3 MHz p.11 vs OPA2365AIDR: 50 MHz p.7); higher-bandwidth replacements can oscillate with capacitive loads or stray feedback capacitance without an isolation resistor.",
+    "CAUTION SLEW RATE DIFFERENCE: Slew rate differs by 10.4x (NCS20072DR2G: 2.4 V/µs p.11 vs OPA2365AIDR: 25 V/µs p.7); check full-power bandwidth SR / (2π·Vpeak).",
+    "CAUTION PRECISION OFFSET SHIFT: Maximum Vos differs by 15x (NCS20072DR2G: 3 mV p.10 vs OPA2365AIDR: 0.2 mV p.6); high-gain DC sensor stages may lose accuracy or require zero-drift chopper filtering.",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 25x (NCS20072DR2G: 5 pA p.10 vs OPA2365AIDR: 0.2 pA p.6); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 9.9x (NCS20072DR2G: 465 µA/ch p.12 vs OPA2365AIDR: 4600 µA/ch p.7); verify battery budget and total power dissipation across all channels.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: OPA2365AIDR has a lower Vs,abs,max rating (5.5 V, p.5) than NCS20072DR2G (40 V, p.5); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 5.5 V.",
+    "HIGH MINIMUM SUPPLY FLOOR: NCS20072DR2G requires Vs,min >= 2.7 V (p.5) vs 2.2 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor."
+  ],
+  "engineering_verdict": "NCS20072DR2G (onsemi, SOIC-8) and OPA2365AIDR (Texas Instruments, SOIC-8) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because supply voltage Vs,max drops >=20%; rail-to-rail input/output swing differs; GBWP differs 16.7x. Signal-chain deltas: GBWP 3 MHz (p.11) vs 50 MHz (p.7), supply ceiling 36 V (p.5) vs 5.5 V (p.5), Vos 3 mV (p.10) vs 0.2 mV (p.6), Ib 25x gap (5 vs 0.2 pA), voltage noise 30 vs 4.5 nV/√Hz. Primary bench gotchas to watch: NCS20072DR2G \"Rail-to-Rail Output ONLY — PMOS Input Stage Stops 1.35 V Below VDD\" (p.5) and OPA2365AIDR \"Zero Overvoltage Margin (5.5 V Abs Max = Rec Op Max) From Internal VCC+1.8 V Charge Pump — Even Fig. 9-5 Risks Violation\" (p.5). BOM decision: Choose NCS20072DR2G when supply rails exceed 5.5 V (rated up to 36 V) or ultra-low supply current (465 µA/ch) is prioritized; choose OPA2365AIDR when closed-loop signal bandwidth requires 50 MHz GBWP or DC precision demands <= 0.2 mV max Vos. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-13"
+}
