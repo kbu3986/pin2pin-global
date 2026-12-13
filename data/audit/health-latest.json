@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-13T02:21:56.484Z",
+  "checked_at": "2026-12-13T03:19:21.757Z",
   "summary": {
-    "total_parts": 168,
-    "total_vs_pairs": 448,
-    "total_en_pages": 815,
-    "unique_official_pdfs": 158,
+    "total_parts": 176,
+    "total_vs_pairs": 472,
+    "total_en_pages": 855,
+    "unique_official_pdfs": 166,
     "broken_pdfs": 0,
-    "revision_drift_detected": 0,
+    "revision_drift_detected": 1,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,7 +14,15 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [],
+    "revision_drifts": [
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+        "prev_length": "2855044",
+        "curr_length": "2855051",
+        "prev_etag": "\"2b9084-6622dd091ee67\"",
+        "curr_etag": "\"2b908b-6626a07b44de5\""
+      }
+    ],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
@@ -45,6 +53,16 @@
         "contentLength": "930684",
         "etag": "\"55dce34e-e337c\"",
         "lastModified": "Tue, 25 Aug 2015 21:51:10 GMT"
+      },
+      {
+        "url": "https://www.diodes.com/assets/Datasheets/AP2125.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "686741",
+        "etag": "\"574dbb62-a7a95\"",
+        "lastModified": "Tue, 31 May 2016 16:27:14 GMT"
       },
       {
         "url": "https://www.diodes.com/assets/Datasheets/AP2127.pdf",
@@ -125,6 +143,16 @@
         "contentLength": "1375130",
         "etag": "\"5d4b4942-14fb9a\"",
         "lastModified": "Wed, 07 Aug 2019 21:57:22 GMT"
+      },
+      {
+        "url": "https://www.diodes.com/assets/Datasheets/AP64100.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1390761",
+        "etag": "\"6769df7d-1538a9\"",
+        "lastModified": "Mon, 23 Dec 2024 22:09:01 GMT"
       },
       {
         "url": "https://www.diodes.com/assets/Datasheets/AP64200.pdf",
@@ -277,6 +305,16 @@
         "lastModified": "Thu, 15 Sep 2022 16:10:19 GMT"
       },
       {
+        "url": "https://www.diodes.com/assets/Datasheets/AZV3001.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "663397",
+        "etag": "\"5672e064-a1f65\"",
+        "lastModified": "Thu, 17 Dec 2015 16:18:44 GMT"
+      },
+      {
         "url": "https://www.onsemi.com/pdf/datasheet/cat6219-d.pdf",
         "ok": true,
         "status": 200,
@@ -373,6 +411,16 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1352039",
+        "etag": null,
+        "lastModified": null
+      },
+      {
+        "url": "https://www.onsemi.com/pdf/datasheet/ncp1599-d.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "844155",
         "etag": null,
         "lastModified": null
       },
@@ -493,6 +541,16 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "606434",
+        "etag": null,
+        "lastModified": null
+      },
+      {
+        "url": "https://www.onsemi.com/pdf/datasheet/ncs2250-d.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "453193",
         "etag": null,
         "lastModified": null
       },
@@ -807,6 +865,16 @@
         "lastModified": "Tue, 11 Aug 2026 06:07:43 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/opa2209.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1360287",
+        "etag": "\"14c19f-658bf2cfa48d2\"",
+        "lastModified": "Tue, 11 Aug 2026 05:59:36 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/opa2333.pdf",
         "ok": true,
         "status": 200,
@@ -1102,9 +1170,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2855044",
-        "etag": "\"2b9084-6622dd091ee67\"",
-        "lastModified": "Wed, 09 Dec 2026 06:46:12 GMT"
+        "contentLength": "2855051",
+        "etag": "\"2b908b-6626a07b44de5\"",
+        "lastModified": "Sat, 12 Dec 2026 06:36:35 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
@@ -1265,6 +1333,16 @@
         "contentLength": "1861775",
         "etag": "\"1c688f-658bff36339ef\"",
         "lastModified": "Tue, 11 Aug 2026 06:55:05 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/tps54340.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "2448088",
+        "etag": "\"255ad8-658bed823c40f\"",
+        "lastModified": "Tue, 11 Aug 2026 05:35:53 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps54360b.pdf",
@@ -1577,6 +1655,16 @@
         "lastModified": "Fri, 11 Dec 2026 06:36:02 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/tps7a25.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "3705580",
+        "etag": "\"388aec-660af74428e82\"",
+        "lastModified": "Fri, 20 Nov 2026 06:35:46 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/tps7a26.pdf",
         "ok": true,
         "status": 200,
@@ -1605,8 +1693,8 @@
     "checked_static_assets": 4,
     "failed_static_assets": [],
     "static_assets_ok": true,
-    "sitemap_live_urls": 815,
-    "manifest_expected_urls": 815,
+    "sitemap_live_urls": 855,
+    "manifest_expected_urls": 855,
     "sitemap_synced": true,
     "ok": true
   },
