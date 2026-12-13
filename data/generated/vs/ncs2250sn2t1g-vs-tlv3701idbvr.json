@@ -1,0 +1,170 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "ncs2250sn2t1g-vs-tlv3701idbvr",
+  "category": "opamp",
+  "part_a_slug": "ncs2250sn2t1g",
+  "part_b_slug": "tlv3701idbvr",
+  "part_a_opn": "NCS2250SN2T1G",
+  "part_b_opn": "TLV3701IDBVR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": false,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT",
+      "part_a_role": "OUT",
+      "part_b_name": "OUT",
+      "part_b_role": "OUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT / OUT)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "VSS",
+      "part_a_role": "VEE",
+      "part_b_name": "GND",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (VSS vs GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "IN+",
+      "part_a_role": "IN_POS",
+      "part_b_name": "IN+",
+      "part_b_role": "IN_POS",
+      "status": "MATCH",
+      "note": "Identical pin assignment (IN+ / IN_POS)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "IN-",
+      "part_a_role": "IN_NEG",
+      "part_b_name": "IN-",
+      "part_b_role": "IN_NEG",
+      "status": "MATCH",
+      "note": "Identical pin assignment (IN- / IN_NEG)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VDD",
+      "part_a_role": "VCC",
+      "part_b_name": "VCC",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Functionally identical VCC pin (VDD vs VCC)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "comparator (push-pull)",
+      "part_b_value": "comparator (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "TSOT-23-5 · 1 ch (SN (TSOP-5 Case 483), p.1)",
+      "part_b_value": "SOT-23-5 · 1 ch (DBV (SOT-23, 5), p.4)",
+      "winner": "CONTEXT",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "1.8 to 5.5 V (p.3)",
+      "part_b_value": "2.7 to 16 V (p.6)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "6 V (p.3)",
+      "part_b_value": "17 V (p.6)",
+      "winner": "B",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "N/A (Comparator)",
+      "part_b_value": "N/A (Comparator)",
+      "winner": "CONTEXT",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "tpd: 50 ns (p.4)",
+      "part_b_value": "tpd: 16000 ns (p.9)",
+      "winner": "A",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "6 mV (p.4)",
+      "part_b_value": "5 mV (p.8)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "20 pA (p.4)",
+      "part_b_value": "80 pA (p.8)",
+      "winner": "A",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "150 µA/ch (p.4)",
+      "part_b_value": "0.56 µA/ch (p.8)",
+      "winner": "B",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: Yes · OUT: Yes",
+      "winner": "TIE",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "81 dB (p.4) · Not specified",
+      "part_b_value": "76 dB (p.8) · Not specified",
+      "winner": "A",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "150 °C/W (p.3) · 150 °C",
+      "part_b_value": "193.6 °C/W (p.7) · 150 °C",
+      "winner": "A",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CAUTION PACKAGE HEIGHT/PROFILE: NCS2250SN2T1G (TSOT-23-5) vs TLV3701IDBVR (SOT-23-5) share the same JEDEC land pattern pitch, but thin-profile TSOT (~1.0 mm) vs standard SOT (~1.45 mm) differs in body height; verify enclosure Z-clearance, SMT nozzle height, and solder fillet spec.",
+    "CRITICAL SUPPLY VOLTAGE RATING: NCS2250SN2T1G is limited to 5.5 V max (6 V abs max, p.3) whereas TLV3701IDBVR supports up to 16 V (17 V abs max, p.6). Installing a 5.5 V CMOS part on a 12 V–24 V rail causes instant breakdown.",
+    "HIGH SWITCHING TIMING SHIFT: Propagation delay differs by 320x (NCS2250SN2T1G: 50 ns p.4 vs TLV3701IDBVR: 16000 ns p.9); verify overcurrent/zero-crossing trip latency and hysteresis timing.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 267.9x (NCS2250SN2T1G: 150 µA/ch p.4 vs TLV3701IDBVR: 0.56 µA/ch p.8); verify battery budget and total power dissipation across all channels.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: NCS2250SN2T1G has a lower Vs,abs,max rating (6 V, p.3) than TLV3701IDBVR (17 V, p.6); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 29% higher on TLV3701IDBVR (NCS2250SN2T1G: 150 °C/W p.3 vs TLV3701IDBVR: 193.6 °C/W p.7); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH MINIMUM SUPPLY FLOOR: TLV3701IDBVR requires Vs,min >= 2.7 V (p.6) vs 1.8 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor."
+  ],
+  "engineering_verdict": "NCS2250SN2T1G (onsemi, TSOT-23-5) and TLV3701IDBVR (Texas Instruments, SOT-23-5) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because package code differs (TSOT-23-5 vs SOT-23-5; same land pattern, different body profile); supply voltage Vs,max drops >=20%; comparator propagation delay differs 320x. Signal-chain deltas: propagation delay 50 ns (p.4) vs 16000 ns (p.9), supply ceiling 5.5 V (p.3) vs 16 V (p.6), Vos 6 mV (p.4) vs 5 mV (p.8), Ib 4x gap (20 vs 80 pA). Primary bench gotchas to watch: NCS2250SN2T1G \"Zero Internal Hysteresis + Push-Pull Shoot-Through Current Risks Oscillation & Thermal Overheating\" (p.9) and TLV3701IDBVR \"North West SOT-23-5 Pinout (1=OUT, 2=GND, 3=IN+, 4=IN-, 5=VCC) Conflicts With LMV331/TLV1701/AS331; Mini-Reel IDBVT Obsolete\" (p.4). BOM decision: Choose NCS2250SN2T1G when fast trip response requires 50 ns propagation delay; choose TLV3701IDBVR when supply rails exceed 5.5 V (rated up to 16 V) or ultra-low supply current (0.56 µA/ch) is prioritized. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-13"
+}

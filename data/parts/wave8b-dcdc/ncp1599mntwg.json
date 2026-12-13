@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCP1599MNTWG",
+  "slug": "ncp1599mntwg",
+  "family": "NCP1599",
+  "manufacturer": "onsemi",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "EOL",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncp1599-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/power-management/dc-dc-power-conversion/converters/ncp1599",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCP1599/D Rev. 2 (May, 2024)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 16
+  },
+  "package": {
+    "code": "DFN-6",
+    "mfg_package_code": "DFN6 (MN Suffix, Case 506AH)",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "3.00 x 3.00 mm DFN-6 (Case 506AH Issue O, 0.95 mm pitch, 1.00 mm max height) with 2.50 x 1.60 mm nom single exposed pad (EP) electrically tied to GND; MUST be soldered to PCB GND plane with thermal vias (p.2, p.14–15)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 68.5,
+      "page": 3,
+      "condition": "DFN-6 (Case 506AH) junction-to-ambient thermal resistance RθJA = 68.5 °C/W (Note 2: measured on approximately 1 x 1 inch sq. of 1 oz copper)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 1.7,
+      "page": 14,
+      "condition": "Junction-to-case (exposed thermal pad) thermal resistance θJC = 1.7 °C/W per Eq. 27 (TJ = TC + PTOTAL * θJC)",
+      "table_ref": "Power Dissipation (Eq. 27)"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum junction temperature -40°C to +150°C (EC min/max guaranteed over -40°C < TJ < +125°C, p.5; operating TA = -40°C to +85°C, p.3; TSD = 170°C / 40°C hyst in EC p.5 vs erroneous 185°C / 30°C text on pp.13–14)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback input of error amplifier; connect external R1/R2 divider to VOUT (VFB = 0.800 V typ, ±1.5% over -40..+125°C TJ; IFB = 10/100 nA; abs max -0.3 to 6.0 V, pp.2–5)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground pin for power and control return; connect directly to the exposed thermal pad (EP) and PCB GND plane (p.2, p.14)."
+      },
+      {
+        "pin": 3,
+        "name": "LX",
+        "role": "SW",
+        "description": "Switch node connecting drains of integrated 140 mΩ HS PMOS and 90 mΩ LS NMOS; tie to inductor L1 (-0.7 V to Vin + 0.7 V DC, -5.0 V 100 ns / Vin + 1.0 V 20 ns transient, pp.2–3, p.5)."
+      },
+      {
+        "pin": 4,
+        "name": "VCCP",
+        "role": "VIN",
+        "description": "Power stage supply input for high-side PMOS (3.0–5.5 V EC / 3.3–5.5 V Fig. 2, 6.5 V abs max; bypass with 22 uF ceramic; IinVCCP = 39 uA typ no-switch; current limit unguaranteed < 4.0 V, pp.2–5)."
+      },
+      {
+        "pin": 5,
+        "name": "VCC",
+        "role": "VIN",
+        "description": "Internal bias circuitry supply input tied to VIN (3.0–5.5 V op, 6.5 V abs max; UVLO 2.75 V typ / 500 mV hyst; draws 1.8 mA typ / 2.2 mA max IQ; bypass closely with 0.1 uF ceramic, pp.2–5)."
+      },
+      {
+        "pin": 6,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "Gm error amplifier output (gm = 1000 uA/V, AV >= 55 dB) and external compensation node; requires external RC-CC series network to GND (3.4–10 kΩ / 2.2–3.3 nF; pulled to GND on fault, pp.2–5, p.10–13)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 3,
+      "condition": "Power Supply Pins (Pin 4 VCCP, Pin 5 VCC) to GND: -0.3 V DC (-1.0 V < 100 ns) to +6.5 V; All other pins (FB, COMP): -0.3 V DC (-1.0 V < 100 ns) to +6.0 V; LX: -0.7 V to Vin + 0.7 V DC (-5.0 V < 100 ns / Vin + 1.0 V < 20 ns)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.0,
+      "page": 5,
+      "condition": "EC table lists Vin Input Voltage Range 3.0–5.5 V (UVLO rising 2.75 V typ / 2.99 V max, 500 mV hyst), while Fig. 2 (p.3) & p.11 cite 3.3–5.5 V — CRITICAL: Note 4 (p.5) & p.11 warn current limit is NOT guaranteed below Vin = 4.0 V",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vin_max_v": {
+      "value": 5.5,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage 5.5 V (for 3.3 V or 5 V buses; 6.5 V abs max p.3)",
+      "table_ref": "Electrical Characteristics"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 1,
+      "condition": "Adjustable output voltage down to 0.8 V (equals VFB reference 0.800 V typ, p.1 Features, Fig. 2 p.3, p.5 EC, p.10)",
+      "table_ref": "Features & Figure 2 Application Circuit (p.3)"
+    },
+    "vout_max_v": {
+      "value": 3.3,
+      "page": 3,
+      "condition": "Figure 2 (p.3) & External Component Table (p.4) specify 0.8–3.3 V; Fig. 27 (p.14) shows 82% min duty cycle (p.5; ~84.3% typ Fig. 8 p.6) caps VOUT at ~2.68 V for VIN = 3.3 V and ~4.1 V for VIN = 5.0 V (no 100% dropout mode despite HS PMOS)",
+      "table_ref": "Figure 2 Application Circuit & Figure 27 Derating Curves (p.14)"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 5,
+      "condition": "VFB = 0.800 V typ, 0.788–0.812 V (±1.5% across -40°C < TJ < +125°C, VFB = VCOMP; line reg <= 0.03 %/V over Vin = 2.7–6.0 V; IFB = 10 nA typ / 100 nA max; Fig. 4 p.6 drifts ~800.5 to ~796 mV over TA)",
+      "table_ref": "Electrical Characteristics (Feedback Voltage)"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3000,
+      "page": 1,
+      "condition": "3.0 A headline output current via 140/175 mΩ HS PMOS & 90/100 mΩ LS NMOS (VGS = 5 V, IDS = 100 mA; ILIM = 3.83/4.18/4.54 A & ILIMSS = 4.12/4.40/4.72 A ONLY for Vin = 4.0–5.5 V per Note 4 p.5); Fig. 27 (p.14) thermally derates 4-layer eval board to <= 2.5 A @ VIN = 3.3 V and ~2.82 A @ 5 V->3.3 V",
+      "table_ref": "Title / Features (p.1), Electrical Characteristics (p.5) & Figure 27 (p.14)"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 1839,
+      "page": 5,
+      "condition": "Total non-switching quiescent current 1839 uA typ = 1.8 mA typ (2.2 mA max) into VCC (IinVCC) + 39 uA typ into VCCP (IinVCCP) at Vin = 5.0 V, VFB = 1.5 V (Fig. 7 p.6 plots ~1.78–1.84 mA over -40..+85°C); NO EN/shutdown pin or shutdown current spec despite p.10 claim",
+      "table_ref": "Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1000,
+      "page": 5,
+      "condition": "Fixed 1.0 MHz typ (0.87 MHz min to 1.13 MHz max, ±13% over -40°C < TJ < +125°C; Fig. 5 p.6 plots ~1.00 to ~0.98 MHz over TA); enters pulse-skipping Power Save Mode at light load (p.10, Figs. 15 & 17 p.8); ton(min) <= 50 ns max",
+      "table_ref": "Electrical Characteristics (Oscillator)"
+    },
+    "efficiency_peak_pct": {
+      "value": 94.0,
+      "page": 7,
+      "condition": "Peak ~94.0% at VIN = 5.0 V -> VOUT = 3.3 V (0.4–0.8 A, L = 3.3 uH, Fig. 10; ~93.5% with L = 2.2 uH; ~88.5% @ 3 A); ~90.5% peak at 5 V -> 1.8 V (~72.5% @ 3 A, Fig. 12) and ~87.0% peak at 5 V -> 1.2 V (~67% @ 3 A, Fig. 14); 10 mA eff drops to ~60–65% (3.3 V) / ~46–48% (1.2 V) due to 1.84 mA IQ",
+      "table_ref": "Figure 10, Figure 12 & Figure 14 Efficiency vs. Output Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 2.2,
+      "page": 4,
+      "condition": "2.2 uH recommended for 3.3 V & 2.5 V at 3 A (and 0.9–1.8 V at 2 A; also used in Figs. 15–24 waveforms, pp.8–9); 1.5 uH for 0.9–1.8 V at 3 A, 3.3–4.7 uH for 1–2 A (overall range 1.5–4.7 uH, Fig. 2 p.3; DCR < 0.1 Ω, Isat >= 1.3x Iout, p.11)",
+      "table_ref": "External Component Reference Data & Figure 2 (p.3)"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 44.0,
+      "page": 4,
+      "condition": "2 x 22 uF = 44 uF nominal ceramic output capacitance specified across all 0.9–3.3 V / 1–3 A configurations in Table p.4, Fig. 2 p.3 & Figs. 9–24 pp.7–9; ripple-based minimum per Eq. 3 p.12; supports ceramic, tantalum, or aluminum electrolytic",
+      "table_ref": "External Component Reference Data & Figure 2 (p.3)"
+    },
+    "en_active_high": null,
+    "en_abs_max_v": null,
+    "en_default_floating": null,
+    "max_cout_uf": {
+      "value": 546.0,
+      "page": 12,
+      "condition": "Fixed 1.0 ms soft-start & overcurrent limit cap max COUT per Eq. 5: Cout(max) = (Ilim(min) - Iload(max) - Δipp/2) / (Vout / TSS(min)) — datasheet worked example yields 546 uF at 3.3 V / 2.0 A / 20% ripple (shrinks to ~158–248 uF at full 3.0 A load with ILIM(min) = 3.83 A / ILIMSS(min) = 4.12 A)",
+      "table_ref": "Maximum Output Capacitor (Eq. 5)"
+    },
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "DISCONTINUED / EOL Device — Full-Page Watermark Across pp.1–14 (Mandatory Migration Target)",
+      "severity": "CRITICAL",
+      "detail": "300 DPI Vision on pp.1–14 uncovered a diagonal vector watermark ('DISCONTINUED — THIS DEVICE IS NOT RECOMMENDED FOR NEW DESIGN') completely absent from PDF text extraction (Rev. 2, May 2024). Do not design NCP1599MNTWG into new PCBs; migrate legacy 3x3 mm DFN-6 (Case 506AH) boards to active 5 V / 3 A synchronous bucks, noting that its split VCCP/VCC, external COMP, and missing EN pin mean NO modern SOT-23-6 / WSON-6 buck is a direct pin-for-pin drop-in.",
+      "page": 1
+    },
+    {
+      "title": "Current Limit Unguaranteed Below VIN = 4.0 V — Device Failure Risk on Advertised 3.3 V Inputs",
+      "severity": "CRITICAL",
+      "detail": "Although EC (p.5) lists Vin = 3.0–5.5 V and Fig. 2 (p.3) prints '3.3 V - 5.5 V', EC Note 4 (p.5) states 'Current limit operation not guaranteed below Vin = 4.0 V', and p.11 UVLO warns in italics that at 3.3 V input, elevated HS PMOS RDS(on) (only spec'd at VGS = 5 V, 140/175 mΩ) may break current limit and cause 'excessive heating and possible device failure.' Treat NCP1599 as a 5 V-rail (4.0–5.5 V) buck if short-circuit/OCP protection is required.",
+      "page": 5
+    },
+    {
+      "title": "Thermal Derating & 82% Duty Wall: Never Sustains 3 A at 3.3 V In (2.5 A Max) or 5 V→3.3 V (~2.82 A)",
+      "severity": "CRITICAL",
+      "detail": "High MOSFET RDS(on) (140/175 mΩ HS PMOS, 90/100 mΩ LS NMOS @ 5 V/100 mA, p.5) and TA max = +85°C (p.3; RθJA = 68.5 °C/W on 1 in² Cu, θJC = 1.7 °C/W p.14) limit real current: Fig. 27 (p.14) on onsemi's 4-layer NCP1599GEVB caps VIN = 3.3 V at 2.5 A (falling to ~2.25 A @ 2.68 V) and derates VIN = 5.0 V above VOUT ≈ 1.8 V (~2.82 A @ 3.3 V). Despite a HS PMOS, 82% min duty cycle (~84.3% typ, Fig. 8) forbids 100% dropout, walling VOUT at ~2.68 V (3.3 V in) and ~4.1 V (5 V in). EP must be soldered to GND.",
+      "page": 14
+    },
+    {
+      "title": "No EN / Shutdown Pin & 1.84 mA Non-Switching IQ (Despite p.10 'Very Low Shutdown Current' Claim)",
+      "severity": "CRITICAL",
+      "detail": "All 6 pins are occupied by FB (1), GND (2), LX (3), VCCP (4), VCC (5), and COMP (6) — there is NO Enable/Shutdown pin and NO shutdown current specification, directly contradicting p.10's copy-pasted claim of 'very low shutdown current'. Worse, IinVCC draws 1.8 mA typ / 2.2 mA max (plus 39 uA into VCCP = 1.84 mA total, p.5; ~1.78–1.84 mA over TA, Fig. 7 p.6) even when not switching, dragging 10 mA light-load efficiency down to ~60–65% (3.3 V) and ~46–48% (1.2 V, Figs. 10 & 14 p.7).",
+      "page": 2
+    },
+    {
+      "title": "Requires External COMP RC Network (Contradicts Page 1 'Internally Compensated' Headline)",
+      "severity": "WARNING",
+      "detail": "Page 1 falsely states the NCP1599 uses 'internally compensated current mode control.' In reality, Pin 6 (COMP) is the uncompensated Gm error-amplifier output (1000 uA/V, >= 55 dB, p.5) requiring an external series RC network (RC = 3.4–10 kΩ, CC = 2.2–3.3 nF per Table p.4; optional CC2 & CFF per Fig. 26 p.12) to GND for loop stability. Also keep COMP/FB traces & analog return isolated from LX/VCCP switching currents (p.14) and verify startup COUT(max) via Eq. 5 (p.12) under 1 ms soft-start.",
+      "page": 1
+    },
+    {
+      "title": "~70 mV Load Regulation Droop at 5 V→3.3 V (0–3 A) & 1 ms Soft-Start COUT(max) Hiccup Limit",
+      "severity": "WARNING",
+      "detail": "Fig. 9 (p.7) shows VOUT = 3.3 V starts at ~3.318 V at no load, steps down ~33 mV across DCM→CCM (~0.4–0.8 A), and droops to ~3.248 V at 3.0 A (~70 mV / -2.1% total droop; ~40 mV on 1.8 V Fig. 11). During startup, the fixed 1 ms soft-start ramp (p.5) plus 7-cycle OCP hiccup (2 ms wait, p.11) caps max bulk COUT via Eq. 5 (p.12): 546 uF at 3.3 V/2 A, shrinking to ~158–248 uF at 3.0 A. Note output is tri-stated on fault with NO active discharge FET (p.10).",
+      "page": 7
+    },
+    {
+      "title": "Rev. 2 Errata: 170°C/40°C vs 185°C/30°C TSD, 10x Footprint Inch Typo & Shifted Equations",
+      "severity": "INFO",
+      "detail": "300 DPI Vision caught 8 errata in Rev. 2: (1) TSD is 170°C / 40°C hyst in EC (p.5) vs +185°C / 30°C on pp.13–14; (2) Case 506AH Soldering Footprint (p.15) prints '1.700 mm / 0.685 in' (10x error; 1.700 mm = 0.0669 in!) and 'DIMESNION'; (3) Fig. 2 (p.3) drops a paren in R1 formula; (4) Fig. 4 (p.6) labels 785–815 mV as '(V)'; (5) Figs. 21–24 (p.9) omit step-load range and print 'L = 2.2 H' (Figs. 23–24); (6) p.12 shifts Eq. 2–5 refs; (7) p.13 cites both 40–100 kHz and 50–200 kHz fc & RGM = 66 kΩ vs 562 kΩ; (8) p.14 LS loss says 'top switch'.",
+      "page": 13
+    }
+  ],
+  "typical_use_cases": [
+    "Legacy 5 V input (4.0–5.5 V) to 0.8–3.3 V point-of-load buck rails in set-top boxes, LCD TVs, modems, and HDDs requiring EOL migration",
+    "Maintenance BOM cross-reference for discontinued 3x3 mm DFN-6 (Case 506AH) 1 MHz synchronous buck designs",
+    "DSP and networking core supplies (0.9–1.8 V up to 3 A from 5 V rail) using external Type II COMP tuning and pre-biased startup"
+  ],
+  "engineering_summary": "The onsemi NCP1599MNTWG is a DISCONTINUED (EOL — watermark pp.1–14) 1 MHz, 3 A synchronous buck in 3x3 mm DFN-6 with GND exposed pad (Case 506AH, RθJA = 68.5 °C/W, θJC = 1.7 °C/W, TA = -40..+85°C, mark '1599'). With 140 mΩ HS PMOS / 90 mΩ LS NMOS FETs, 0.800 V ±1.5% VFB, 1 ms soft-start, and ~94% peak eff (5 V→3.3 V), it needs external COMP RC (contradicting p.1), lacks an EN pin, and draws 1.84 mA IQ. Critical traps: OCP is unguaranteed < 4.0 V VIN (3.3 V failure risk, p.5/p.11), Fig. 27 derates 3.3 V in to <= 2.5 A & 5 V→3.3 V to ~2.82 A, 82% min duty bars 100% dropout, and Rev. 2 has 170°C vs 185°C TSD & 10x footprint inch errata.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–5 detected a full-page diagonal vector watermark across pp.1–14 ('DISCONTINUED — THIS DEVICE IS NOT RECOMMENDED FOR NEW DESIGN') completely invisible in text extraction (lifecycle_status set to EOL; NCP1599/D Rev. 2, May 2024, 16 pp). Verified exact OPN NCP1599MNTWG (DFN6 Pb-Free, Case 506AH, 3000/T&R, top mark '1599 / AYWW■'), DFN-6 Top View pinout (1=FB, 2=GND, 3=LX, 4=VCCP, 5=VCC, 6=COMP, EP=GND — NO EN pin!), Fig. 1 Block Diagram (HS PMOS + LS NMOS, no bootstrap, no active discharge FET), Fig. 2 (Vin 3.3–5.5 V, Vout 0.8–3.3 V, missing opening paren in R1 formula), Abs Max (Pin 4/5 = 6.5 V, all other pins = 6.0 V, LX = -0.7..Vin+0.7 V DC / -5.0 V 100 ns, TA = -40..+85°C, TJ = -40..+150°C, RθJA = 68.5 °C/W on 1 in² 1 oz Cu), Table p.4 (CIN = 22 uF, COUT = 2x22 uF, L = 1.5–4.7 uH, RC = 3.4–10 kΩ, CC = 2.2–3.3 nF), and EC p.5 (Vin = 3.0–5.5 V, UVLO 2.75 V typ / 500 mV hyst, IinVCC = 1.8/2.2 mA + IinVCCP = 39 uA, VFB = 0.788/0.800/0.812 V, Dmax >= 82%, ton(min) <= 50 ns, ILIM = 3.83/4.18/4.54 A & ILIMSS = 4.12/4.40/4.72 A ONLY for Vin = 4.0–5.5 V per Note 4, FSW = 0.87–1.13 MHz, RDS(on) = 140/175 mΩ HS & 90/100 mΩ LS @ 5 V/100 mA, tSS = 1.0 ms, hiccup = 2.0 ms, TSD = 170°C / 40°C hyst).",
+      "300 DPI PNG Vision on p.6–9 confirmed Figs. 3–8 over TA = -40..+85°C (UVLO ~2.80–2.57 V rising / ~2.35–2.08 V falling; Fig. 4 VFB ~800.5–796 mV with erroneous '(V)' y-axis label; FSW ~1.00–0.98 MHz; ILIM reg ~3.75–3.95 A & SS ~4.19–4.42 A; ICC ~1.78–1.84 mA; Dmax ~84.4–84.2%), Figs. 9–14 efficiency & load reg at VIN = 5 V / 2x22 uF (~94.0% peak 3.3 V Fig. 10 / ~90.5% 1.8 V Fig. 12 / ~87.0% 1.2 V Fig. 14 with L = 3.3 uH; 10 mA eff ~60–65% @ 3.3 V & ~46–48% @ 1.2 V; ~70 mV droop 3.318→3.248 V on 3.3 V Fig. 9), Figs. 15–20 DCM/CCM & 1 ms soft-start waveforms (Fig. 17 caption 200 mA/div vs scope '1A/div'; Figs. 19–20 caption Input Current vs scope 'Iout'), and Figs. 21–24 transient waveforms (captions print 'ILOAD = 100 mA' omitting ~0.1–1.0 A load step; Figs. 23–24 print 'L = 2.2 H').",
+      "300 DPI PNG Vision on p.10–14 confirmed p.10 copy-pasted 'very low shutdown current' despite zero EN pin, output tri-stating on fault (active_discharge = false), p.11 italicized UVLO warning that current limit may fail below 4.0 V (3.3 V input) causing excessive heating/device failure, 7-cycle OCP hiccup, pre-bias startup holding LS FET off, p.12 shifted Eq. 2–5 citations and Eq. 5 COUT(max) = 546 uF worked example (3.3 V / 2 A / 20% ripple), p.13 conflicting fc (40–100 kHz vs 50–200 kHz), RGM = 66 kΩ vs 562 kΩ (55 dB / 1000 uA/V), TSD = +185°C (p.13) / 30°C hyst (p.14) contradicting p.5 (170°C / 40°C), p.14 θJC = 1.7 °C/W (Eq. 27), LS loss 'top switch' typo, and Fig. 27 4-layer NCP1599GEVB derating curves (VIN = 3.3 V capped <= 2.5 A with ~2.68 V Dmax wall; VIN = 5.0 V derates above ~1.8 V to ~2.82 A @ 3.3 V with ~4.1 V Dmax wall).",
+      "300 DPI PNG Vision on p.15–16 confirmed Mechanical Case Outline DFN6 3x3 mm, 0.95 mm pitch, Single Flag (Case 506AH Issue O, 17 NOV 2004, Doc 98AON19891D): D = E = 3.00 BSC, A = 0.80–1.00 mm (0.90 nom), b = 0.35–0.45 mm, L = 0.30–0.50 mm, e = 0.95 BSC, D2 = 2.40–2.60 mm (2.50 nom), E2 = 1.50–1.70 mm (1.60 nom), K >= 0.21 mm; Bottom View pin numbering (1–3 top L→R, 6–4 bottom L→R) geometrically matches p.1 Top View; caught 10x inch typo '1.700 / 0.685' (should be 0.0669 in) and 'DIMESNION' on p.15 Soldering Footprint; p.16 contains standard onsemi legal notices only."
+    ]
+  }
+}

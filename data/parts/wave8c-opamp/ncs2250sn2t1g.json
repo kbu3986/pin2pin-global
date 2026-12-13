@@ -1,0 +1,208 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "NCS2250SN2T1G",
+  "slug": "ncs2250sn2t1g",
+  "family": "NCS2250",
+  "manufacturer": "onsemi",
+  "category": "opamp",
+  "sub_topology": "comparator-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C; AEC-Q100 sister NCV2250SN2T1G)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.onsemi.com/pdf/datasheet/ncs2250-d.pdf",
+    "product_page_url": "https://www.onsemi.com/products/amplifiers-comparators/comparators/ncs2250",
+    "source_domain": "www.onsemi.com",
+    "revision": "NCS2250/D Rev. 6 (June 2022)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 13
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "SN (TSOP-5 Case 483)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "5-pin TSOP-5 / TSOT-23-5 (Case 483 Issue P, 01 Apr 2024, 3.00 x 1.50 x 0.95 mm nom, A max = 1.100 mm, 0.95 mm pitch, p.12) has no exposed thermal pad; Note 5 allows an optional <= 0.2 mm trimmed lead stub between Pins 4 and 5."
+    },
+    "theta_ja_c_per_w": {
+      "value": 150,
+      "page": 3,
+      "condition": "TSOP-5 (SOT23-5) RθJA = 150 °C/W on single-layer 1S standard PCB with 1.0 oz copper and 50 mm² copper area (Note 8; SC-88A / SC70-5 = 162 °C/W; expect higher RθJA on minimum-footprint boards)",
+      "table_ref": "Table 4. Thermal Information"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Maximum junction temperature TJ(max) = +150°C (Tstg = -65°C to +150°C; Eq. 5 p.10 TJ = θJA × P + TA)",
+      "table_ref": "Table 3. Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Complementary CMOS push-pull rail-to-rail output (48 mA src / 52 mA sink typ at 5 V; 4 ns rise/fall; DO NOT wire-OR or pull above VDD + 0.3 V; Style 2 pinout, p.1–4, p.9)."
+      },
+      {
+        "pin": 2,
+        "name": "VSS",
+        "role": "VEE",
+        "description": "Negative power supply or ground (bypass with >= 0.1 µF if not tied to GND, p.2; Style 2 pinout matching TLV3201/TLV7031/NCS2200SN2 — REVERSED vs Style 1 SN1/TLV7041L)."
+      },
+      {
+        "pin": 3,
+        "name": "IN+",
+        "role": "IN_POS",
+        "description": "Non-inverting comparator input (rail-to-rail VCM = VSS - 0.2 V to VDD + 0.2 V; abs max clamped to VSS - 0.3 V to VDD + 0.3 V — NOT fail-safe when VDD = 0 V; CIN = 3.8 pF at 5 V, p.1–4)."
+      },
+      {
+        "pin": 4,
+        "name": "IN-",
+        "role": "IN_NEG",
+        "description": "Inverting comparator input (rail-to-rail VCM = VSS - 0.2 V to VDD + 0.2 V; abs max clamped to VSS - 0.3 V to VDD + 0.3 V — NOT fail-safe when VDD = 0 V; no internal hysteresis, p.1–4, p.9)."
+      },
+      {
+        "pin": 5,
+        "name": "VDD",
+        "role": "VCC",
+        "description": "Positive power supply (1.8 V to 5.5 V operating, 6.0 V abs max; place >= 0.1 µF bypass cap as close as possible to handle push-pull transition shoot-through spikes, p.1–3, p.9–10)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 6,
+      "page": 3,
+      "condition": "Supply voltage range (VDD - VSS) absolute maximum = 0 to 6 V (only 0.5 V transient headroom above 5.5 V operating max; VIN and VO are also strictly clamped to VSS - 0.3 V to VDD + 0.3 V)",
+      "table_ref": "Table 3. Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 1.8,
+      "page": 3,
+      "condition": "Minimum operating power supply voltage VS = VDD - VSS = 1.8 V (single supply 1.8 V–5.5 V or split supply ±0.9 V–±2.75 V; Table 7 EC verified at 1.8 V, p.5)",
+      "table_ref": "Table 5. Operating Ranges"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 3,
+      "condition": "Maximum operating power supply voltage VS = VDD - VSS = 5.5 V (Table 6 EC verified at 5.0 V, p.4; 0.5 V margin below 6.0 V abs max)",
+      "table_ref": "Table 5. Operating Ranges"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 50,
+      "page": 4,
+      "condition": "tpLH, tpHL = 50 ns typ / 64 ns max at VDD = 5 V, VOD = 100 mV, CL = 50 pF, TA = 25°C (25°C max only, guaranteed by design/char per Note 11; slows to 60 ns at 50 mV OD, 90 ns at 20 mV OD, ~130 ns at 10 mV OD Fig. 5–6 p.6; at 1.8 V Table 7 p.5: 56 ns typ / 68 ns max at 100 mV OD, 71 ns at 50 mV, 106 ns at 20 mV; trise/tfall = 4/4 ns at 5 V, 7/6 ns at 1.8 V; tSKEW = 6 ns at 100 mV OD / 1 ns at 20 mV OD)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    },
+    "vos_max_mv": {
+      "value": 6,
+      "page": 4,
+      "condition": "0.5 mV typ / 6 mV max at TA = 25°C and over TA = -40°C to +125°C (identical 0.5 mV typ / 6 mV max at both VDD = 5 V Table 6 p.4 and VDD = 1.8 V Table 7 p.5; zero internal hysteresis)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    },
+    "ib_typ_pa": {
+      "value": 20,
+      "page": 4,
+      "condition": "20 pA typ at TA = 25°C / 1000 pA (1 nA) max over TA = -40°C to +125°C at both 5 V and 1.8 V (Note 11/14 guaranteed by design/char; IOS = 20 pA typ / 1000 pA max; Figs. 11–12 p.7 rise exponentially above 75°C to ~215 pA at 125°C / 5 V and ~175 pA at 1.8 V; Figs. 9–10 p.7 drop to -7/-8 pA at VCM = -0.2 V)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 150,
+      "page": 4,
+      "condition": "No load, VDD = 5 V: 150 µA typ / 200 µA max at 25°C / 250 µA max over -40°C to +125°C (at VDD = 1.8 V Table 7 p.5: 145 µA typ / 200 µA max at 25°C / 250 µA max over temp; Fig. 16 p.8 peaks near 25–50°C; push-pull switching creates transient shoot-through current spikes, p.9)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 81,
+      "page": 4,
+      "condition": "81 dB typ / 59 dB min over -40°C to +125°C at VDD = 5 V (at VDD = 1.8 V Table 7 p.5: 76 dB typ / 55 dB min; PSRR = 88 dB typ at 5 V / 82 dB typ at 1.8 V, 62.5 dB min over temp)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 48,
+      "page": 4,
+      "condition": "Asymmetric Output Current Capability IO at VDD = 5 V, TA = 25°C: 48 mA typ sourcing / 52 mA typ sinking (conservative sourcing magnitude recorded; at 1.8 V Table 7 p.5: 25 mA src / 42 mA sink; Fig. 15 p.8 rises to ~56 mA sink / ~50 mA src at -40°C; Table 3 Note 3 p.3 warns continuous short-circuit can exceed TJ(max) = 150°C and currents > ±50 mA long-term degrade reliability)",
+      "table_ref": "Table 6. Electrical Characteristics at 5 V Supply"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Zero Internal Hysteresis + Push-Pull Shoot-Through Current Risks Oscillation & Thermal Overheating",
+      "severity": "CRITICAL",
+      "detail": "Unlike NCS2200 (8 mV) or TLV3201 (1.2 mV), NCS2250 integrates NO internal hysteresis. Application Information (p.9) explicitly warns that its complementary push-pull output creates a temporary low-resistance shoot-through path between VDD and VSS during every transition, and sustained noise-induced chatter on a 50 ns comparator elevates supply current and junction temperature. Always add external positive feedback (Figs. 17–18, p.9–10) for slow/noisy inputs and keep input traces short (CIN = 3.8–4.4 pF).",
+      "page": 9
+    },
+    {
+      "title": "Style 2 (SN2) Pinout Mismatch vs SN1/U-Pinout & Identical '5A' Marking Shared With Automotive NCV2250",
+      "severity": "CRITICAL",
+      "detail": "NCS2250SN2T1G uses Style 2 Top View pinout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD, p.1; no SN1 option exists), matching TLV3201AIDBVR/TLV7031DBVR/NCS2200SN2T1G but incompatible with Style 1 reversed-supply parts (NCS2200SN1T1G/TLV7041LDBVR: Pin 2=VCC, Pin 5=VEE — instant reverse-supply destruction) and U-pinout LMV331/TLV1701/AS331. Also, Table 1 (p.2) assigns the exact same '5A' top marking (5A AYW▪) to both non-automotive NCS2250SN2T1G and AEC-Q100 NCV2250SN2T1G (open-drain NCS2252SN2T1G marks '5D'), requiring reel-level traceability.",
+      "page": 1
+    },
+    {
+      "title": "Rail-Clamped Inputs (VDD + 0.3 V, Not Fail-Safe), Tight 6.0 V Abs Max & No Wired-OR / No POR",
+      "severity": "CRITICAL",
+      "detail": "Table 3 (p.3) caps VS at 0–6 V (only 0.5 V headroom above 5.5 V max, vs 7 V on TLV3201/TLV7031) and strictly bounds both VIN and VO to VSS - 0.3 V to VDD + 0.3 V. Unlike fail-safe comparators, driving inputs while VDD = 0 V forward-biases ESD diodes into VDD (100 mA latch-up limit); Figs. 9–10 (p.7) already show input current bending to -7/-8 pA at VCM = -0.2 V. Push-pull OUT cannot be wired-OR or pulled above VDD (use open-drain NCS2252 only for <= VDD + 0.3 V pull-ups, p.9), and no POR blanking is specified below 1.8 V.",
+      "page": 3
+    },
+    {
+      "title": "Short-Circuit Trap: 52–56 mA Sink Exceeds ±50 mA Long-Term Limit & 150 °C/W θJA Assumes 50 mm² Pad",
+      "severity": "WARNING",
+      "detail": "Although Table 3 (p.3) lists ISC = Continuous, Note 3 warns that output currents above ±50 mA long-term degrade reliability and sustained shorts can breach TJ(max) = 150°C. Actual 5 V sinking capability is already 52 mA typ at 25°C (p.4) and ~56 mA at -40°C (Fig. 15, p.8), dissipating ~260–286 mW at 5–5.5 V—breaching 150°C above TA = 111°C even at the rated RθJA = 150 °C/W. Note 8 further discloses 150 °C/W assumes a 50 mm² 1 oz copper pad; minimum-pad TSOP-5 layouts run ~235 °C/W, cutting max PD at 125°C from 167 mW to ~105 mW.",
+      "page": 3
+    },
+    {
+      "title": "Low 50 V Machine Model ESD, Steep Low-Overdrive Delay (~150 ns at 10 mV) & No Over-Temp tPD Max",
+      "severity": "WARNING",
+      "detail": "Table 3 (p.3) rates Machine Model ESD at just 50 V (HBM = 2000 V; no CDM rating published), requiring strict ESD controls during assembly. While 50 ns typ / 64 ns max at 5 V (56/68 ns at 1.8 V) is fast, the max limit is 25°C-only (not boldface) and Note 11/14 guarantee tPD and IIB by design/characterization only. Delay nearly doubles at 20 mV overdrive (90 ns at 5 V / 106 ns at 1.8 V) and hits ~130–152 ns at 10 mV OD (Figs. 5–6, p.6). VOS spans 6 mV max over -40°C to +125°C, and IIB climbs exponentially above 75°C to ~215 pA at 125°C (1 nA max, Figs. 11–12 p.7).",
+      "page": 4
+    },
+    {
+      "title": "Thin-Profile TSOP-5 (Case 483, A max = 1.10 mm), Optional Center Lead Stub & Fast 4 ns Edge Ringing",
+      "severity": "INFO",
+      "detail": "Case 483 Issue P (p.12; 3.00 × 1.50 × 0.95 mm nom, A max = 1.100 mm, 0.95 mm pitch) drops onto standard SOT-23-5 footprints 0.35 mm lower than 1.45 mm DBV packages, but Note 5 permits an optional trimmed center lead extending up to 0.2 mm between Pins 4 and 5. Its 4 ns push-pull edges (50 pF load) show >1 V ringing in Figs. 1–2 (p.6); place >= 0.1 µF ceramic decoupling right at VDD—and also at VSS on split supplies (p.2, p.10).",
+      "page": 12
+    }
+  ],
+  "typical_use_cases": [
+    "High-speed (50 ns) 1.8 V–5.5 V voltage threshold and zero-crossing detectors with 200 mV beyond-the-rail input sensing",
+    "Fast clock/data signal restoration and high-speed sampling circuits driving CMOS loads directly via 4 ns push-pull edges",
+    "Extended-temperature (-40°C to +125°C) power-supply overcurrent/overvoltage trip circuits on single or split supplies",
+    "Low-profile (<= 1.10 mm TSOT-23-5) Style 2 Pin-1-OUT comparator drop-in candidate for 150 µA / 50 ns push-pull designs"
+  ],
+  "engineering_summary": "The onsemi NCS2250SN2T1G is a 50 ns (100 mV OD), 1.8 V–5.5 V (6 V abs max), 150 µA rail-to-rail I/O single complementary push-pull CMOS comparator in thin-profile TSOP-5 / TSOT-23-5 (Case 483, A max = 1.10 mm, RθJA = 150 °C/W on 50 mm² Cu, -40°C to +125°C, Active marking '5A'). Sensing 200 mV beyond both rails on Style 2 pinout (1=OUT, 2=VSS, 3=IN+, 4=IN-, 5=VDD) with 4 ns edges, 48/52 mA drive, and 6 mV max offset, it fits fast low-voltage detection—but has zero internal hysteresis (shoot-through heating risk if oscillating), rail-clamped non-fail-safe inputs, 50 V MM ESD, and shared NCS/NCV '5A' marking.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2, p.12, and p.13 (plus official onsemi product verification) confirmed Active status for NCS2250SN2T1G (NCS2250/D Rev. 6, June 2022, 13 pages; Non-Automotive Push-Pull, 3000 T&R, marking '5A AYW▪' shared identically with AEC-Q100 NCV2250SN2T1G; distinct from SC-88A '5C' and open-drain NCS2252SN2T1G '5D') in thin-profile TSOP-5 / TSOT-23-5 Case 483 Issue P (01 Apr 2024, Doc 98ARB18753C: D=2.85–3.15, E1=1.35–1.65, A=0.900–1.100 mm, e=0.950 BSC, no exposed pad, Note 5 optional <=0.2 mm center stub).",
+      "300 DPI PNG Vision on p.1 (PIN DIAGRAM) and p.2 (Table 2) confirmed Style 2 Top View pinout (matching Case 483 p.12 rotated 90° CW): 1=OUT, 2=VSS(VEE), 3=IN+, 4=IN-, 5=VDD(VCC) — single Style 2 pinout across all NCS2250/2252 options, incompatible with Style 1 reversed-supply (NCS2200SN1/TLV7041L) and South East U-pinout (LMV331/TLV1701/AS331).",
+      "300 DPI PNG Vision on p.3 confirmed Table 3 Abs Max (VS = 0..6 V, VIN = VSS-0.3..VDD+0.3 V, VO = VSS-0.3..VDD+0.3 V, ISC = Continuous with Note 3 thermal & >±50 mA long-term reliability caveats, TJ(max) = +150°C, Tstg = -65..+150°C, ESD = 2000 V HBM / 50 V MM, ILU = 100 mA, MSL 1), Table 4 Thermal (TSOP-5 RθJA = 150 °C/W on 50 mm² 1 oz single-layer PCB per Note 8; SC-88A = 162 °C/W; θJC & PD max omitted), and Table 5 Operating Ranges (VS = 1.8..5.5 V, VCM = VSS-0.2..VDD+0.2 V, TA = -40..+125°C).",
+      "300 DPI PNG Vision on p.4 (Table 6, 5 V) and p.5 (Table 7, 1.8 V) confirmed IDD = 150 µA typ / 200 (250 over temp) max at 5 V (145 µA typ at 1.8 V), PSRR = 88/82 dB typ (62.5 min), VOS = 0.5 typ / 6 mV max over temp, IIB & IOS = 20 pA typ / 1000 pA max (Note 11/14 design/char), CMRR = 81/76 dB typ (59/55 min), CIN = 3.8/4.4 pF, VOH = VDD-0.1/-0.14 typ (VDD-0.3 min) & VOL = VSS+0.09/+0.12 typ (VSS+0.3 max) at 4 mA, IO = 48/52 mA src/sink at 5 V (25/42 mA at 1.8 V), trise/tfall = 4/4 ns at 5 V (7/6 ns at 1.8 V), tpLH/tpHL = 50 typ / 64 max (25°C only) at 100 mV OD, 60 ns @ 50 mV, 90 ns @ 20 mV (1.8 V: 56/68, 71, 106 ns), tSKEW = 6/2/1 ns (5/2/1 ns at 1.8 V), and caught minor Table 7 p.5 copy-paste erratum printing 'VS = 5.5 V' on NCS2252 ILEAK.",
+      "300 DPI PNG Vision on p.6–11 verified transient >1 V overshoot/undershoot ringing on 4 ns / 50 pF edges (Figs. 1–4 p.6), ~130–152 ns delay at 10 mV OD (Figs. 5–6 p.6), flat CL sensitivity 15–100 pF (Figs. 7–8 p.7; minor Y-axis typo 'dleay' on Fig. 8), -7/-8 pA input clamp knee at VCM = -0.2 V (Figs. 9–10 p.7), exponential IIB rise above 75°C to ~215 pA at 125°C / 5 V (Figs. 11–12 p.7), VOH/VOL vs IO curves (Figs. 13–14 p.8), ~56 mA cold sink / ~50 mA source at -40°C (Fig. 15 p.8), flat IDD vs temp (Fig. 16 p.8), zero internal hysteresis + push-pull shoot-through thermal warning & verified Eq. 1–5 hysteresis/thermal formulas (p.9–10), and SC-88A Case 419A-02 outline (p.11)."
+    ]
+  }
+}

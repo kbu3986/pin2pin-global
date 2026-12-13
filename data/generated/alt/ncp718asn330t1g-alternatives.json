@@ -4,7 +4,7 @@
   "target_slug": "ncp718asn330t1g",
   "target_opn": "NCP718ASN330T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP718ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP718ASN330T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap7375-33w5-7",
@@ -63,6 +63,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "ap2125k-3-3trg1",
+      "alt_opn": "AP2125K-3.3TRG1",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 60,
+      "key_advantage": "Lower dropout (200 mV vs 275 mV)",
+      "key_tradeoff": "Higher Iq (60 µA vs 4 µA); Lower Vin,max (6 V vs 24 V)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap2127k-3-3trg1",
       "alt_opn": "AP2127K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -93,20 +107,6 @@
     {
       "alt_slug": "tlv73333pdbvr",
       "alt_opn": "TLV73333PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Value / Second-Source",
-      "score": 60,
-      "key_advantage": "Lower dropout (125 mV vs 275 mV)",
-      "key_tradeoff": "Higher Iq (34 µA vs 4 µA); Lower Vin,max (5.5 V vs 24 V)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tlv74333pdbvr",
-      "alt_opn": "TLV74333PDBVR",
       "manufacturer": "Texas Instruments",
       "package_code": "SOT-23-5",
       "lifecycle_status": "Active",

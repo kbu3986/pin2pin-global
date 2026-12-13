@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "azv3002s-13-vs-lm2903dr",
+  "category": "opamp",
+  "part_a_slug": "azv3002s-13",
+  "part_b_slug": "lm2903dr",
+  "part_a_opn": "AZV3002S-13",
+  "part_b_opn": "LM2903DR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT1",
+      "part_a_role": "OUT_A",
+      "part_b_name": "1OUT",
+      "part_b_role": "OUT_A",
+      "status": "CAUTION",
+      "note": "CRITICAL OUTPUT STAGE DIFFERENCE: AZV3002S-13 is comparator (push-pull) vs LM2903DR comparator (open-collector); the open-collector/open-drain output can only sink current and requires an external pull-up resistor to reach logic-high, whereas the push-pull output actively drives both rails (a pull-up tied to a different rail can back-drive a push-pull stage)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "IN1-",
+      "part_a_role": "IN_NEG_A",
+      "part_b_name": "1IN-",
+      "part_b_role": "IN_NEG_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_A pin (IN1- vs 1IN-)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "IN1+",
+      "part_a_role": "IN_POS_A",
+      "part_b_name": "1IN+",
+      "part_b_role": "IN_POS_A",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_A pin (IN1+ vs 1IN+)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "VEE",
+      "part_a_role": "VEE",
+      "part_b_name": "GND",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Functionally identical VEE pin (VEE vs GND)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "IN2+",
+      "part_a_role": "IN_POS_B",
+      "part_b_name": "2IN+",
+      "part_b_role": "IN_POS_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_POS_B pin (IN2+ vs 2IN+)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "IN2-",
+      "part_a_role": "IN_NEG_B",
+      "part_b_name": "2IN-",
+      "part_b_role": "IN_NEG_B",
+      "status": "MATCH",
+      "note": "Functionally identical IN_NEG_B pin (IN2- vs 2IN-)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "OUT2",
+      "part_a_role": "OUT_B",
+      "part_b_name": "2OUT",
+      "part_b_role": "OUT_B",
+      "status": "CAUTION",
+      "note": "CRITICAL OUTPUT STAGE DIFFERENCE: AZV3002S-13 is comparator (push-pull) vs LM2903DR comparator (open-collector); the open-collector/open-drain output can only sink current and requires an external pull-up resistor to reach logic-high, whereas the push-pull output actively drives both rails (a pull-up tied to a different rail can back-drive a push-pull stage)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "VCC",
+      "part_a_role": "VCC",
+      "part_b_name": "VCC",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (VCC / VCC)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "comparator (push-pull)",
+      "part_b_value": "comparator (open-collector)",
+      "winner": "CONTEXT",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOIC-8 · 2 ch (SO-8 (S), p.1)",
+      "part_b_value": "SOIC-8 · 2 ch (D, p.3)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "1.6 to 5.5 V (p.3)",
+      "part_b_value": "2 to 30 V (p.4)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "6 V (p.2)",
+      "part_b_value": "36 V (p.4)",
+      "winner": "B",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "N/A (Comparator)",
+      "part_b_value": "N/A (Comparator)",
+      "winner": "CONTEXT",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "tpd: 800 ns (p.3)",
+      "part_b_value": "tpd: 1300 ns (p.10)",
+      "winner": "A",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "30 mV (p.3)",
+      "part_b_value": "7 mV (p.10)",
+      "winner": "B",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "1 pA (p.3)",
+      "part_b_value": "25000 pA (p.10)",
+      "winner": "A",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "4.5 µA/ch (p.3)",
+      "part_b_value": "400 µA/ch (p.10)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: Yes · OUT: Yes",
+      "part_b_value": "IN: No · OUT: No",
+      "winner": "A",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "70 dB (p.3) · Not specified",
+      "part_b_value": "Not specified · Not specified",
+      "winner": "CONTEXT",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "220 °C/W (p.2) · 150 °C",
+      "part_b_value": "148.5 °C/W (p.5) · 150 °C",
+      "winner": "B",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL OUTPUT STAGE DIFFERENCE: AZV3002S-13 (push-pull) vs LM2903DR (open-collector): the open-collector/open-drain output can only sink current and requires an external pull-up resistor to reach logic-high, whereas the push-pull output actively drives both rails (a pull-up tied to a different rail can back-drive a push-pull stage).",
+    "CRITICAL SUPPLY VOLTAGE RATING: AZV3002S-13 is limited to 5.5 V max (6 V abs max, p.2) whereas LM2903DR supports up to 30 V (36 V abs max, p.4). Installing a 5.5 V CMOS part on a 12 V–24 V rail causes instant breakdown.",
+    "HIGH HEADROOM / CLIPPING RISK: Rail-to-rail capability differs (AZV3002S-13: IN=RR, OUT=RR vs LM2903DR: IN=Non-RR, OUT=Non-RR); verify input common-mode range (Vicm) and output voltage swing against ADC full-scale range.",
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 25000x (AZV3002S-13: 1 pA p.3 vs LM2903DR: 25000 pA p.10); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "CAUTION QUIESCENT CURRENT SHIFT: Supply current per channel differs by 88.9x (AZV3002S-13: 4.5 µA/ch p.3 vs LM2903DR: 400 µA/ch p.10); verify battery budget and total power dissipation across all channels.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: AZV3002S-13 has a lower Vs,abs,max rating (6 V, p.2) than LM2903DR (36 V, p.4); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 6 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 48% higher on AZV3002S-13 (AZV3002S-13: 220 °C/W p.2 vs LM2903DR: 148.5 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (AZV3002S-13: -40..85 °C Industrial (-40°C to +85°C) vs LM2903DR: -40..125 °C Extended Industrial (-40°C to 125°C)); AZV3002S-13 hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "AZV3002S-13 (Diodes Incorporated, SOIC-8) and LM2903DR (Texas Instruments, SOIC-8) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because output stage differs (push-pull vs open-collector); supply voltage Vs,max drops >=20%; rail-to-rail input/output swing differs. Signal-chain deltas: propagation delay 800 ns (p.3) vs 1300 ns (p.10), supply ceiling 5.5 V (p.3) vs 30 V (p.4), Vos 30 mV (p.3) vs 7 mV (p.10), Ib 25000x gap (1 vs 25000 pA). Primary bench gotchas to watch: AZV3002S-13 \"Standard Dual SO-8 Pinout Matches 36 V LM393 & Dual Op-Amps — Fatal 6 V Abs Max, Wired-AND & Oscillation Trap\" (p.1) and LM2903DR \"Extended -40°C to +125°C Upgrade Over LM393DR, But Wider Offset (7 mV / 15 mV Over Temp)\" (p.10). BOM decision: Choose AZV3002S-13 when high-impedance sensors require pA-class input bias (1 pA) or single-supply ADC headroom demands full Rail-to-Rail I/O swing; choose LM2903DR when supply rails exceed 5.5 V (rated up to 30 V) or DC precision demands <= 7 mV max Vos. Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-13"
+}

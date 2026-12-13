@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP2125K-3.3TRG1",
+  "slug": "ap2125k-3-3trg1",
+  "family": "AP2125",
+  "manufacturer": "Diodes Incorporated",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; +150°C TJ max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP2125.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP2125",
+    "source_domain": "www.diodes.com",
+    "revision": "DS38144 Rev. 2 - 2 (May 2016)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 25
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "K (SOT-23-5)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin SOT-23-5 ('K'; 2.82–3.10 x 1.50–1.70 mm body, 2.65–3.00 mm span, 0.95 mm pitch, 1.45 mm max height, p.20; 5-pad layout p.23) has NO exposed pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 200,
+      "page": 3,
+      "condition": "SOT-23-5 thermal resistance θJA = 200 °C/W (same as SOT-23-3; vs 300 °C/W for SC-70-5; PCB area/JEDEC condition unstated; NOTE: p.16 No-Heatsink derating plot implies ~183 °C/W extrapolated to ~160 °C TSD rather than +150 °C TJ max)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum junction temperature TJ = +150 °C (Storage -65..+150 °C, TLEAD +260 °C / 10 s, p.3; CRITICAL: Thermal Shutdown trips at +160 °C typ / +25 °C hyst on p.8 — 10 °C ABOVE abs max TJ!)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Input supply pin (VOUT + 0.5 V = 3.8 V to 6.0 V rec. operating, 6.5 V abs max); decouple to GND with >= 1 uF ceramic capacitor (p.1–3, p.8)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; connect CIN and COUT return paths directly to Pin 2 (p.1–3)."
+      },
+      {
+        "pin": 3,
+        "name": "CE",
+        "role": "EN",
+        "description": "Active-high chip enable (VIH >= 1.5 V ON, VIL <= 0.4 V OFF, p.8); STRICTLY VCE <= VIN + 0.3 V abs max (p.3); NO documented internal pulldown—do not leave floating (p.2–3, p.8)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection (omitted from p.3 block diagram and left open in p.2 schematic; verify PCB routing before swapping into Pin-4 BYP/NR/ADJ footprints, p.1–3)."
+      },
+      {
+        "pin": 5,
+        "name": "VOUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (300 mA rated, 450 mA abs max, internal NMOS auto-discharge when CE = low per p.3 & p.15, unblocked PMOS body diode); bypass with 1 uF cap (check p.15 0.2–100 Ω ESR plot)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 6.5,
+      "page": 3,
+      "condition": "Absolute maximum input voltage VIN = 6.5 V (only 0.5 V surge margin above 6.0 V max operating VIN; VCE abs max strictly -0.3 V to VIN + 0.3 V; IOUT abs max = 450 mA; HBM ESD = 6000 V, MM = 400 V)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 3.8,
+      "page": 3,
+      "condition": "Recommended Operating Conditions explicitly specifies VIN min = VOUT + 0.5 V (= 3.8 V for fixed 3.3 V AP2125-3.3; EC tested at VIN = 4.3 V, line reg 4.3–6.0 V, p.8; p.12–13 curves enter regulation above ~3.5 V @ 300 mA)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 3,
+      "condition": "Maximum recommended operating input voltage = 6 V (p.3 Recommended Operating Conditions & p.8 AP2125-3.3 EC table; only 0.5 V below 6.5 V abs max)",
+      "table_ref": "Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 8,
+      "condition": "Fixed 3.3 V output option (Active OPN AP2125K-3.3TRG1, SOT-23-5 'K', top marking ID 'GCG' + logo, 3,000/Tape & Reel, RoHS Green, -40..+85 °C, p.17–18)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 8,
+      "condition": "±2.0% (3.234 V min to 3.366 V max) at VIN = 4.3 V, 1 mA <= IOUT <= 30 mA, TA = +25 °C ONLY (NOT bold — no over-temp Min/Max guarantee; add ±100 ppm/°C tempco [ONLY bold spec in table] and 15 mV max load reg to 300 mA)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 300,
+      "page": 8,
+      "condition": "300 mA min / 360 mA typ at VIN - VOUT = 1 V, VOUT = 3.23 V, TA = +25 °C (abs max IOUT = 450 mA p.3; folds back steeply to ISHORT = 50 mA typ at VOUT = 0 V, p.8 & p.12)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "iq_typ_ua": {
+      "value": 60,
+      "page": 8,
+      "condition": "60 uA typ / 90 uA max at VIN = 4.3 V, IOUT = 0 mA, TA = +25 °C (p.14 curves show no-load IQ ~52–56 uA over -40..+85 °C, rising with load to ~95–100 uA @ 300 mA / 4.3 V and ~113 uA @ 300 mA / 6 V)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.01,
+      "page": 8,
+      "condition": "0.01 uA typ / 1.0 uA max standby current ISTD at VIN = 4.3 V, VCE in OFF mode, TA = +25 °C only (no over-temperature ISTD curve or 85 °C limit published)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 200,
+      "page": 8,
+      "condition": "3.3 V option full-load dropout at IOUT = 300 mA: 200 mV typ / 300 mV max at TA = +25 °C (65 mV typ / 100 mV max @ 100 mA — p.1 headline — and 6.5/10 mV @ 10 mA; p.11 curves ~150/175/200 mV typ @ -40/25/+85 °C)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 65,
+      "page": 8,
+      "condition": "65 dB typ at f = 100 Hz and f = 1 kHz (0.5 Vp-p ripple, VIN = 4.3 V; 5 dB lower than p.1's 70 dB 1.8 V headline; p.16 AP2125-3.3 plot @ IOUT = 30 mA shows ~71 dB @ 100 Hz–1 kHz, ~65 dB @ 10 kHz, ~41 dB @ 100 kHz — stops at 100 kHz)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 50,
+      "page": 8,
+      "condition": "50 uVrms typ over 10 Hz <= f <= 100 kHz at TA = +25 °C (CIN = COUT = 1 uF; load current condition unstated in EC table)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 8,
+      "condition": "1 uF output capacitor used in p.2 Typical Application Circuit, p.8 EC test header, and p.15 ESR/transient plots (no dedicated Application Notes or max COUT limit in datasheet)",
+      "table_ref": "AP2125-3.3 Electrical Characteristics"
+    },
+    "esr_min_ohm": {
+      "value": 0.2,
+      "page": 15,
+      "condition": "0.2 Ω lower solid boundary of 'Stable Area' on p.15 ESR vs. Output Current plot (characterized ONLY for AP2125-1.8 at CIN = COUT = 1 uF across 0–300 mA) — conflicts with p.1 'Compatible with Low ESR Ceramic Capacitor' claim since 1 uF MLCCs typically have 10–50 mΩ ESR; validate bench phase margin",
+      "table_ref": "Performance Characteristics - ESR vs. Output Current"
+    },
+    "esr_max_ohm": {
+      "value": 100,
+      "page": 15,
+      "condition": "100 Ω upper dashed boundary of 'Stable Area' on p.15 ESR vs. Output Current plot (AP2125-1.8, CIN = COUT = 1 uF across 0–300 mA)",
+      "table_ref": "Performance Characteristics - ESR vs. Output Current"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 6.8,
+      "page": 3,
+      "condition": "Enable input VCE abs max is STRICTLY -0.3 V to (VIN + 0.3 V) — 6.8 V at VIN = 6.5 V abs max, 6.3 V at VIN = 6.0 V max operating (driving CE high while VIN = 0 V violates abs max; CE VIH >= 1.5 V, VIL <= 0.4 V, p.8)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": true
+  },
+  "design_gotchas": [
+    {
+      "title": "200 °C/W SOT-23-5 Thermal Wall, TSD (+160 °C) Exceeds +150 °C TJ Abs Max & Optimistic p.16 Plot",
+      "severity": "CRITICAL",
+      "detail": "Page 3 specifies SOT-23-5 θJA = 200 °C/W (no board/JEDEC basis, no θJC published) and TJ max = +150 °C, whereas p.8 Thermal Shutdown trips at +160 °C typ (10 °C ABOVE abs max TJ!). Dropping 5.0 V -> 3.3 V at 300 mA (510 mW) yields ΔT = 102 °C (TA <= 48 °C; derate to <= 191 mA at 85 °C, and 6.0 V / 300 mA = 810 mW hits TJ = 187 °C even at 25 °C!). Vision also caught p.16's SOT-23-5 curve plotting ~710 mW @ 25 °C / ~420 mW @ 85 °C (~183 °C/W extrapolated to ~160 °C TSD) vs Table 3's 625 / 325 mW — always design to 200 °C/W & 150 °C.",
+      "page": 3
+    },
+    {
+      "title": "Strict VCE <= VIN + 0.3 V Sequencing, No Documented CE Pulldown, 1.5 V VIH & Auto-Discharge / Body Diode",
+      "severity": "CRITICAL",
+      "detail": "Page 3 caps VCE strictly at -0.3 V to VIN + 0.3 V (driving CE from an always-on GPIO before VIN rises forward-biases clamps). Unlike AP2112K/AP2127K (3 MΩ pulldown), AP2125 documents NO internal CE pulldown resistor (p.3 block diagram & p.8 EC omit it — never leave CE floating) and requires VIH >= 1.5 V (marginal on 1.8 V logic). Page 3's SOT-23-5 block diagram also shows an unblocked PMOS body diode (no reverse-current blocking) and an NMOS auto-discharge switch (p.15 ~300–400 us fall @ 1 uF no-load, Ω unstated) that sinks pre-charged rails when CE = low.",
+      "page": 3
+    },
+    {
+      "title": "Page 15 ESR Plot Draws 0.2 Ω Lower Boundary Despite Page 1 Low-ESR Ceramic Claim (No App Notes)",
+      "severity": "WARNING",
+      "detail": "While Page 1 claims 'Compatible with Low ESR Ceramic Capacitor' and tests use CIN = COUT = 1 uF, the 25-page datasheet omits an Application Notes / Capacitor Selection section altogether, and 300 DPI Vision on p.15's ESR vs. Output Current plot (characterized ONLY for AP2125-1.8) reveals a thick solid lower stability line at 0.2 Ω (200 mΩ; upper dashed line 100 Ω). Typical 1 uF X5R/X7R MLCCs have 10–50 mΩ ESR below 0.2 Ω — verify bench load-transient ringing and phase margin (p.15 10–100 mA step already swings ~-35/+40 mV).",
+      "page": 15
+    },
+    {
+      "title": "Aggressive 50 mA Short-Circuit Foldback & VIN = 6 V Foldback Slope Can Stall Startup",
+      "severity": "WARNING",
+      "detail": "Page 8 lists ISHORT = 50 mA typ at VOUT = 0 V, and 300 DPI Vision on p.12 (AP2125-3.3 Current Limit curves) exposes steep foldback from ~360–375 mA down to ~25–50 mA at 0 V — worsening sharply at VIN = 6 V (linear diagonal foldback from ~350 mA @ 3.3 V -> ~200 mA @ 1.8 V -> ~50 mA @ 0 V) and at TC = 85 °C (~25–30 mA @ 0 V). Constant-current loads drawing > 30–50 mA near 0 V or large uncharged bulk output capacitors can latch the regulator in foldback during startup.",
+      "page": 12
+    },
+    {
+      "title": "25 °C-Only EC Table Guarantees (Only ±100 ppm/°C Is Bold), 3.8 V VIN Min & Narrow 85 °C TA Ceiling",
+      "severity": "WARNING",
+      "detail": "Page 8's EC header states 'Bold typeface applies over -40 °C <= TJ <= +85 °C', yet 300 DPI Vision confirms ONLY ±100 ppm/°C tempco is bold — every Min/Max limit (±2% VOUT only at 1–30 mA, 15 mV load/line reg, 300 mV dropout, 90 uA IQ, 1 uA ISTD, 1.5/0.4 V CE thresholds) is guaranteed ONLY at +25 °C. Recommended VIN is VOUT + 0.5 V (3.8 V min for 3.3 V) to 6.0 V max (6.5 V abs max gives only 0.5 V surge margin), and operating TA stops at +85 °C.",
+      "page": 8
+    },
+    {
+      "title": "Headline Spec Traps (65 mV @ 100 mA Dropout, 70 dB 1.8 V PSRR), Load-Rising IGND & DS38144 Errata",
+      "severity": "INFO",
+      "detail": "Page 1 headlines 65 mV dropout at 100 mA (300 mA full-load dropout is 200 mV typ / 300 mV max, p.8) and 70 dB PSRR for 1.8 V only (3.3 V EC is 65 dB @ 100 Hz/1 kHz, p.8; p.16 30 mA curve stops at 100 kHz [~41 dB] with no heavy-load/1 MHz data). Page 14 shows IGND climbing from ~55 uA no-load to ~95–113 uA at 300 mA. Vision also caught DS38144 errata: hidden 'ADVANCED INFORMATION' text layer, stray '5' under '400' on p.11 3.3 V dropout Y-axis, stray 'TC=25°C' inside p.13 multi-temp plots, and p.11 3.3 V load curve dropping ~17 mV vs 15 mV max VRLOAD.",
+      "page": 1
+    }
+  ],
+  "typical_use_cases": [
+    "General-purpose 3.8–5.0 V to 3.3 V CMOS LDO sub-rails up to <= 190–300 mA (thermally derated) on standard SOT-23-5 footprints (1=VIN, 2=GND, 3=CE, 4=NC, 5=VOUT)",
+    "Low-noise (50 uVrms) analog, RF, and sensor bias rails operating to +85 °C TA needing 65 dB PSRR (1 kHz) and 6 kV HBM ESD",
+    "Sequenced 3.3 V portable/handheld sub-rails leveraging built-in NMOS auto-discharge (~300–400 us fall @ 1 uF) and 0.01 uA typ standby current",
+    "Pin-compatible 300 mA peer to AP2127K-3.3TRG1 and AP2112K-3.3TRG1 when verifying CE pulldown absence, 3.8 V VIN min, and 0.2 Ω plotted ESR margin"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP2125K-3.3TRG1 is an Active, 300 mA fixed 3.3 V (±2% @ 25 °C) CMOS LDO in a standard 5-pin SOT-23-5 ('K'; 1=VIN, 2=GND, 3=CE, 4=NC, 5=VOUT; no EP; 1.45 mm max height; marking 'GCG') operating from 3.8–6.0 V (6.5 V abs max, -40..+85 °C TA) with 200 mV typ dropout @ 300 mA, 60 uA IQ, 0.01 uA standby, 65 dB PSRR (1 kHz), 50 uVrms noise, 6 kV HBM ESD, and NMOS auto-discharge. Critical traps: 200 °C/W SOT-23-5 wall (TSD +160 °C > +150 °C TJ max; optimistic p.16 plot), VCE <= VIN + 0.3 V with no CE pulldown (VIH >= 1.5 V), unblocked PMOS body diode, p.15 0.2–100 Ω ESR plot vs MLCC claim, 50 mA foldback (worse at 6 V/85 °C), and 25 °C-only EC limits.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 8, 11, 12, 13, 14, 15, 16, 17, 18, 20, 23],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–3 confirmed Active production datasheet DS38144 Rev. 2 - 2 (May 2016, 25 pages; NO visible NRND/EOL banner — 'ADVANCED INFORMATION' exists only in a hidden PDF text layer; Lead-free Green), standard SOT-23-5 Top View pinout & Pin Descriptions (1=VIN, 2=GND, 3=CE active-high, 4=NC, 5=VOUT; distinct from SOT-23-3 1=GND, 2=VOUT, 3=VIN), p.2 1 uF CIN/COUT typical circuit, and p.3 SOT-23-5 Functional Block Diagram showing PMOS pass FET (unblocked body diode to VIN), NMOS VOUT-to-GND auto-discharge switch (absent on SOT-23-3), and NO internal CE pulldown resistor.",
+      "300 DPI PNG Vision on p.3, p.4 & p.8 confirmed Abs Max (VIN 6.5 V, VCE -0.3..VIN+0.3 V strict limit, IOUT 450 mA, TJ +150 °C, TSTG -65..+150 °C, TLEAD +260 °C/10 s, SOT-23-5 θJA = 200 °C/W [no θJC published], HBM 6000 V, MM 400 V), Rec Op (VIN = VOUT+0.5 V to 6 V [= 3.8–6.0 V for 3.3 V], TA -40..+85 °C), and p.8 AP2125-3.3 EC table — catching that ONLY ±100 ppm/°C tempco is printed in bold (all Min/Max limits apply at +25 °C only: VOUT 3.234–3.366 V [±2% @ 1–30 mA], IOUT(MAX) 300/360 mA, VRLOAD 13/15 mV, VRLINE 1/15 mV, VDROP 6.5/10 mV @ 10 mA, 65/100 mV @ 100 mA, 200/300 mV @ 300 mA, IQ 60/90 uA, ISTD 0.01/1.0 uA, PSRR 65 dB @ 100 Hz/1 kHz [vs p.4/p.1 70 dB for 1.8 V], ISHORT 50 mA, VNOISE 50 uVrms, CE VIH >= 1.5 V / VIL <= 0.4 V, TSD +160 °C / +25 °C hyst — 10 °C above TJ abs max).",
+      "300 DPI PNG Vision on p.11–16 uncovered critical curve-only traps & datasheet errata: p.11 3.3 V load curve starts at ~3.364 V and drops ~17 mV to ~3.347 V @ 300 mA (vs 15 mV max VRLOAD), 3.3 V dropout @ 300 mA ~150/175/200 mV @ -40/25/85 °C (with stray '5' under '400' Y-axis tick); p.12 3.3 V foldback drops to ~25–50 mA @ 0 V and collapses diagonally at VIN = 6 V (~350 -> ~200 mA @ 1.8 V -> ~50 mA @ 0 V) and TC = 85 °C; p.13 multi-temp VIN-sweep plots retain stray 'TC=25°C' text and show no-load IQ stepping from ~25 uA in dropout to ~54 uA above ~3.3 V; p.14 IGND rises to ~95–100 uA @ 300 mA / 4.3 V and ~113 uA @ 300 mA / 6 V; p.15 scope confirms ~100 us turn-on and ~300–400 us NMOS auto-discharge @ 1 uF no-load (AP2125-2.8), ~-35/+40 mV 10–100 mA load transient, and ESR Stable Area spanning 0.2 Ω (solid bottom) to 100 Ω (dashed top, AP2125-1.8 only); p.16 3.3 V PSRR @ 30 mA ~71/65/41 dB @ 1/10/100 kHz and SOT-23-5 No-Heatsink derating plots ~710 mW @ 25 °C / ~420 mW @ 85 °C (~183 °C/W to ~160 °C TSD) contradicting p.3 θJA = 200 °C/W & +150 °C TJ max.",
+      "300 DPI PNG Vision on p.17–18, p.20 & p.23 confirmed Ordering Information OPN AP2125K-3.3TRG1 (K = SOT-23-5, 3.3 V fixed, TR = 3000/Tape & Reel, G1 = Green, -40..+85 °C, Marking ID 'GCG' + logo, p.17–18), standard JEDEC MO-178 SOT-23-5 mechanical outline (2.820–3.100 x 1.500–1.700 mm body, 2.650–3.000 mm span, 0.950 mm pitch, 0.900–1.300 mm body height, 1.450 mm max total height — NOT thin TSOT-23-5; no EP, p.20), and 5-pad Suggested Pad Layout (Z=3.600, G=1.600, X=0.700, Y=1.000, E1=0.950, E2=1.900 mm, p.23)."
+    ]
+  }
+}

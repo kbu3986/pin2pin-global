@@ -4,7 +4,7 @@
   "target_slug": "ne5532dr",
   "target_opn": "NE5532DR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for NE5532DR (Texas Instruments, SOIC-8, opamp-dual): evaluated 48 same-category OPNs and shortlisted the top 12 ranked replacements (2 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NE5532DR (Texas Instruments, SOIC-8, opamp-dual): evaluated 51 same-category OPNs and shortlisted the top 12 ranked replacements (2 Level 1 Candidate Drop-In, 10 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "opa2192idr",
@@ -105,17 +105,17 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "tlv9152idr",
-      "alt_opn": "TLV9152IDR",
+      "alt_slug": "opa2209aidr",
+      "alt_opn": "OPA2209AIDR",
       "manufacturer": "Texas Instruments",
       "package_code": "SOIC-8",
       "lifecycle_status": "Active",
       "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
       "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
+      "tier_tag": "Higher Current / Margin",
       "score": 76,
-      "key_advantage": "Tighter Vos (0.75 mV vs 4 mV); Full Rail-to-Rail I/O swing",
-      "key_tradeoff": "Lower Vs,max (16 V vs 30 V)",
+      "key_advantage": "Tighter Vos (0.15 mV vs 4 mV); Higher GBWP (18 MHz vs 12 MHz)",
+      "key_tradeoff": "Verify θJA (134.3 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": null
     },
     {

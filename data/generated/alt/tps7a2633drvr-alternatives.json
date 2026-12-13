@@ -4,8 +4,22 @@
   "target_slug": "tps7a2633drvr",
   "target_opn": "TPS7A2633DRVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2633DRVR (Texas Instruments, WSON-6, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 11 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A2633DRVR (Texas Instruments, WSON-6, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 1 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
+    {
+      "alt_slug": "tps7a2533drvr",
+      "alt_opn": "TPS7A2533DRVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "WSON-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 65,
+      "key_advantage": "Lower dropout (210 mV vs 355 mV)",
+      "key_tradeoff": "Lower Iout (300 mA vs 500 mA)",
+      "vs_slug": "tps7a2533drvr-vs-tps7a2633drvr"
+    },
     {
       "alt_slug": "tlv76733drvr",
       "alt_opn": "TLV76733DRVR",
@@ -102,20 +116,6 @@
       "score": 40,
       "key_advantage": "Higher Vin,max (24 V vs 18 V)",
       "key_tradeoff": "Package change (WSON-6 → TSOT-23-5) requires PCB layout mod; Higher Iq (4 µA vs 2 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "tlv75533pdbvr",
-      "alt_opn": "TLV75533PDBVR",
-      "manufacturer": "Texas Instruments",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 40,
-      "key_advantage": "Lower dropout (150 mV vs 355 mV)",
-      "key_tradeoff": "Package change (WSON-6 → SOT-23-5) requires PCB layout mod; Higher Iq (25 µA vs 2 µA)",
       "vs_slug": null
     },
     {

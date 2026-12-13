@@ -4,7 +4,7 @@
   "target_slug": "ap7387-33w5-7",
   "target_opn": "AP7387-33W5-7",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for AP7387-33W5-7 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP7387-33W5-7 (Diodes Incorporated, SOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 9 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap7375-33w5-7",
@@ -105,8 +105,8 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ap2127k-3-3trg1",
-      "alt_opn": "AP2127K-3.3TRG1",
+      "alt_slug": "ap2125k-3-3trg1",
+      "alt_opn": "AP2125K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
       "package_code": "SOT-23-5",
       "lifecycle_status": "Active",
@@ -114,7 +114,7 @@
       "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
       "tier_tag": "Functional Alternative (Layout Change)",
       "score": 44,
-      "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (170 mV vs 1100 mV)",
+      "key_advantage": "Higher Iout (300 mA vs 150 mA); Lower dropout (200 mV vs 1100 mV)",
       "key_tradeoff": "Pinout or exposed-pad mismatch requires PCB rerouting; Higher Iq (60 µA vs 2 µA)",
       "vs_slug": null
     },

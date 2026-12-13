@@ -4,7 +4,7 @@
   "target_slug": "mc78m05bdtrkg",
   "target_opn": "MC78M05BDTRKG",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for MC78M05BDTRKG (onsemi, TO-252-3, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for MC78M05BDTRKG (onsemi, TO-252-3, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 0 Level 2 Tuning Required, and 10 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a2633drvr",

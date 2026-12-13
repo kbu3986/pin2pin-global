@@ -4,7 +4,7 @@
   "target_slug": "ap62300wu-7",
   "target_opn": "AP62300WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62300WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 53 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 3 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62300WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 56 same-category OPNs and shortlisted the top 12 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 4 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62200wu-7",
@@ -159,6 +159,20 @@
       "key_advantage": "Lower Iq (75 µA vs 155 µA); Wider Vin,max (28 V vs 18 V)",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3000 mA)",
       "vs_slug": "ap62300wu-7-vs-tps54231dr"
+    },
+    {
+      "alt_slug": "ncp1599mntwg",
+      "alt_opn": "NCP1599MNTWG",
+      "manufacturer": "onsemi",
+      "package_code": "DFN-6",
+      "lifecycle_status": "EOL",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Lifecycle Warning (EOL/NRND)",
+      "score": 11,
+      "key_advantage": "onsemi multi-source option in DFN-6",
+      "key_tradeoff": "[EOL] Not recommended for new production designs; Package change (TSOT-23-6 → DFN-6) requires PCB layout mod",
+      "vs_slug": "ap62300wu-7-vs-ncp1599mntwg"
     }
   ],
   "selection_checklist": [

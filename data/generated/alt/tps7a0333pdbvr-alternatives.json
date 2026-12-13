@@ -4,7 +4,7 @@
   "target_slug": "tps7a0333pdbvr",
   "target_opn": "TPS7A0333PDBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0333PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 9 ranked replacements (4 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS7A0333PDBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 9 ranked replacements (4 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps7a0233pdbvr",
@@ -63,6 +63,20 @@
       "vs_slug": null
     },
     {
+      "alt_slug": "ap2125k-3-3trg1",
+      "alt_opn": "AP2125K-3.3TRG1",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Current / Margin",
+      "score": 73,
+      "key_advantage": "Higher Iout (300 mA vs 200 mA); Lower dropout (200 mV vs 270 mV)",
+      "key_tradeoff": "Higher Iq (60 µA vs 0.2 µA)",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap2127k-3-3trg1",
       "alt_opn": "AP2127K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -102,20 +116,6 @@
       "score": 73,
       "key_advantage": "Higher Vin,max (18 V vs 6 V); Lower dropout (160 mV vs 270 mV)",
       "key_tradeoff": "Higher Iq (2 µA vs 0.2 µA)",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "ap2112k-3-3trg1",
-      "alt_opn": "AP2112K-3.3TRG1",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Higher Current / Margin",
-      "score": 71,
-      "key_advantage": "Higher Iout (600 mA vs 200 mA)",
-      "key_tradeoff": "Higher Iq (55 µA vs 0.2 µA)",
       "vs_slug": null
     },
     {

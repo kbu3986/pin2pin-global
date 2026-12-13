@@ -1,0 +1,254 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS7A2533DRVR",
+  "slug": "tps7a2533drvr",
+  "family": "TPS7A25",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ; +150°C TJ Abs Max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps7a25.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS7A25",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS372C (December 2018 – Revised December 2022)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 37
+  },
+  "package": {
+    "code": "WSON-6",
+    "mfg_package_code": "DRV (WSON, 6-Pin)",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "THERMAL_GND_RECOMMENDED",
+      "note": "2.00 x 2.00 mm DRV WSON-6 (0.8 mm max height, 0.65 mm pitch, DRV0006A pp.26 & 34) has 1.0 x 1.6 mm EP #7. Pin table (p.3) allows GND/float, but Note 3 (pp.26/34) & Fig. 9-7 (p.24) mandate soldering EP to GND plane + vias for 73.3 °C/W."
+    },
+    "theta_ja_c_per_w": {
+      "value": 73.3,
+      "page": 5,
+      "condition": "DRV (WSON, 6-pin) JEDEC high-K thermal resistance RθJA = 73.3 °C/W (RθJB = 38.3 °C/W, ψJT = 3.7 °C/W, ψJB = 38.4 °C/W; used in Eq. 16 p.22)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 14.3,
+      "page": 5,
+      "condition": "DRV (WSON, 6-pin) junction-to-case(bottom) thermal resistance via exposed thermal pad RθJC(bot) = 14.3 °C/W (primary heat path per Sec. 9.1.6 p.19; RθJC(top) = 90.6 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating junction temperature TJ = -50°C to +150°C (recommended operating TJ = -40°C to +125°C, Sec. 6.3 p.5; Tstg = -65..+150°C; TSD(shutdown) = 165°C typ / reset 145°C typ, p.6 — 15°C above abs max TJ)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (300 mA max; STRICT 5.5 V abs max added in Rev C; Hi-Z when disabled — NO shutdown discharge, only 100 uA + 5.5 kΩ active overshoot clamp); needs 1–100 uF nom (<= 50 uF eff) COUT (pp.3–6, 16, 18)."
+      },
+      {
+        "pin": 2,
+        "name": "NC",
+        "role": "NC",
+        "description": "No internal connection on fixed options (FB on adj TPS7A2501; NOT SNS like TLV767 DRV). Float or tie to GND per p.3 & Fig. 9-7 (p.24) for better thermal spreading — do NOT ground Pin 2 if sharing footprint with adj!"
+      },
+      {
+        "pin": 3,
+        "name": "PG",
+        "role": "PG",
+        "description": "Open-drain power-good output (misprinted 'open-collector' p.3 vs open-drain pp.1/14/15; 20 V abs / 18 V rec; VOL <= 0.4 V @ 500 uA; valid for VIN >= UVLO). Float or tie to GND if unused (NOTE: Pin 3 is GND on TLV767 DRV)."
+      },
+      {
+        "pin": 4,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (VIH >= 0.9 V, VIL <= 0.4 V; 20 V abs / 18 V rec independent of VIN; IEN = 10 nA typ @ 18 V). DO NOT FLOAT (high-Z CMOS input with no internal pull-up/down); tie directly to IN if unused (pp.3–6, 14)."
+      },
+      {
+        "pin": 5,
+        "name": "GND",
+        "role": "GND",
+        "description": "Sole dedicated ground pin (unlike TLV767 DRV which has GND on Pins 3 & 5). Return CIN and COUT closely to Pin 5 and the GND-soldered exposed thermal pad with vias per Fig. 9-7 (pp.3, 24)."
+      },
+      {
+        "pin": 6,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Wide unregulated input (2.4–18 V rec, 20 V abs max; fixed 3.3 V @ 300 mA needs >= 3.64 V max VDO / >= 3.8 V rec). Bypass with 1 uF nom ceramic CIN; keep fast VIN steps under Fig. 9-3 p.21 slew curve (pp.3–6, 21, 23)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 20,
+      "page": 4,
+      "condition": "Absolute maximum VIN = -0.3 V to 20 V wrt GND (VEN & VPG = -0.3..20 V independent of VIN; CRITICAL Rev C addition: fixed VOUT abs max is STRICTLY -0.3..5.5 V vs adj min[VIN+0.3 V, 20 V]; ESD HBM ±2000 V [meets JEP155, unlike TPS7A26's ±1500 V], CDM ±1000 V, Sec. 6.2 p.4)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.4,
+      "page": 5,
+      "condition": "Family minimum recommended VIN = 2.4 V (UVLO rising 1.95/2.15/2.35 V, falling 1.85/2.09/2.25 V, 70 mV hys, p.6); fixed 3.3 V @ 300 mA requires VIN >= 3.64 V (3.3 V + 340 mV max VDO; EC table p.6 & Sec. 9.3 p.23 recommend VIN >= VOUT + 0.5 V = 3.8 V)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 18.0,
+      "page": 5,
+      "condition": "Maximum recommended operating input voltage = 18 V (continuous load severely thermally derated on 73.3 °C/W DRV WSON-6 at high VIN; fast VIN steps must stay below Fig. 9-3 p.21 slew-rate curve to prevent brief shutdown)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 29,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TPS7A2533DRVR, WSON DRV 6-pin, marking '1WSP' [vs TPS7A2633DRVR '1WRP'], 3,000/LARGE T&R, RoHS Yes, NIPDAU, Level-1-260C-UNLIM MSL, -40..125°C, Addendum-Page 1; Pin 1 Quadrant Q2 p.31; no 250-pc DRVT reel for fixed options)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.0,
+      "page": 6,
+      "condition": "±1.0% max over TJ = -40°C to +125°C for fixed output versions (line reg ±0.1% max from VOUT+0.5 V..18 V; load reg ±0.5% max from 1 mA..300 mA)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 300,
+      "page": 5,
+      "condition": "300 mA rated output current (brickwall current limit ICL = 325 mA min / 510 mA typ / 720 mA max at VOUT = 0.9 x VOUT(nom), p.6 & Fig. 8-3 p.15; CAUTION: Fig. 7-8 p.8 erroneously plots 0.66–0.90 A — copy-pasted from 500 mA TPS7A26!)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 2.0,
+      "page": 6,
+      "condition": "2.0 uA typ / 4.5 uA max IGND at IOUT = 0 mA (Fig. 7-10 p.8 shows ~1.9–2.4 uA @ 25°C & ~2.8–3.5 uA @ 125°C over 2.4–18 V); CAUTION: IGND jumps to 15 uA typ @ 1 mA (p.6, Fig. 7-9 p.8) and ~100–130 uA @ 300 mA/25–125°C (Fig. 7-12 p.8), while IQ spikes to 35–46 uA below UVLO (1.0–2.2 V, Fig. 7-11 p.8)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.325,
+      "page": 6,
+      "condition": "0.325 uA (325 nA) typ / 0.6 uA (600 nA) max at VEN <= 0.4 V, VIN = 2.4 V, IOUT = 0 mA (CAUTION: EC spec is ONLY at VIN = 2.4 V; Fig. 7-13 p.9 shows ISHUTDOWN climbing linearly with VIN & temp to ~0.65 uA @ 18 V/25°C, ~1.2 uA @ 18 V/125°C, ~2.8 uA @ 18 V/150°C, plus a 0.5–1.15 uA bump at 0.8–1.2 V)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 210,
+      "page": 6,
+      "condition": "210 mV typ / 340 mV max at IOUT = 300 mA (64/105 mV @ 50 mA, 120/180 mV @ 150 mA; Footnote 2 p.6 defines VDO at 3% VOUT drop [VIN = 0.97 x VOUT(nom)] for fixed VOUT > 2.5 V; Fig. 7-5 p.7 @ 300 mA shows steep low-VIN rise below 5 V: ~190 mV @ 3.3 V/25°C & ~275 mV @ 3.3 V/125°C vs ~175/250 mV at VIN >= 5 V)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 52,
+      "page": 6,
+      "condition": "52 dB typ at f = 1 kHz (75 dB @ 10 Hz, 62 dB @ 100 Hz, p.6); CAUTION: all 3.3 V PSRR plots (Figs. 7-19..7-23 p.10) use external CFF = 1–100 nF (impossible on fixed Pin 2 NC!); even with CFF = 10 nF at 300 mA/COUT = 1 uF, PSRR dips to ~11–13 dB @ 400–500 kHz (~6–7 dB @ CFF = 1 nF, Fig. 7-22) and collapses to ~35 dB @ 1 kHz / ~5 dB @ 400–500 kHz at VIN = 3.8 V (Fig. 7-20; X-axis duplicates '10k')",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 545.7,
+      "page": 11,
+      "condition": "545.7 uVRMS at VOUT = 3.3 V, VIN = 4.3 V, IOUT = 0.3 A, CIN = 1 uF, COUT = 1 uF, CFF = 0 nF, BW = 10 Hz to 100 kHz (Fig. 7-27 p.11 — 82% higher than EC Table 6.5 p.6 headline 300 uVRMS measured at VOUT = 1.2 V, and 33% higher than TPS7A26's 411.0 uVRMS; fixed Pin 2 NC cannot attach CFF to reduce noise to 340.6/295.4 uVRMS)",
+      "table_ref": "Section 7 Typical Characteristics (Figure 7-27)"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 1.0,
+      "page": 5,
+      "condition": "1 uF nominal minimum (2.2 uF nom recommended; Footnote 2 Sec. 6.3 p.5 & Sec. 9.1.2 p.18 assume 50% ceramic DC-bias/temp derating -> >= 0.5 uF effective; Figs. 7-28..7-29 p.11 show -400 mV/+280 mV 300 mA load transients on 1 uF — size >= 4.7–22 uF eff for fast loads)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": null,
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 20,
+      "page": 4,
+      "condition": "VEN absolute maximum = -0.3 V to 20 V wrt GND (independent of VIN; recommended operating VEN = 0 to 18 V, Sec. 6.3 p.5; VIH >= 0.9 V, VIL <= 0.4 V, IEN = 10 nA typ @ 18 V, Sec. 6.5 p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 100,
+      "page": 5,
+      "condition": "100 uF nominal maximum in Table 6.3 (p.5, assuming 50% ceramic DC-bias/temp derating per Footnote 2); CRITICAL: Sec. 9.1.3 (p.18) explicitly caps EFFECTIVE output capacitance <= 50 uF (do not use low-derating bulk/tantalum > 50 uF effective)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "Fast/Large VIN Line Transients Trigger Brief Shutdown (Fig. 9-3) & ~760–820 us Startup Blanking",
+      "severity": "CRITICAL",
+      "detail": "Section 9.1.8 & Figure 9-3 (p.21) reveal a hidden silicon trap shared with TPS7A26: a large or fast input voltage step triggers a brief LDO shutdown lasting up to several hundred microseconds! Stay below the Fig. 9-3 safe boundary: <= ~1.25 V/us for a 3 V step, ~0.68 V/us for 4 V, ~0.34 V/us for 5 V, ~0.16 V/us for 8 V, and ~0.11 V/us for 12–15 V steps — hot-plugged 12–18 V buses require input RC/slew limiting. Also, Figs. 7-32/7-33 (p.12) show a ~760–820 us blanking delay after EN/VIN rises before VOUT ramps (~810–880 us total).",
+      "page": 21
+    },
+    {
+      "title": "Strict 5.5 V Fixed-VOUT Abs Max (Rev C), NO Shutdown Discharge (Hi-Z), No Reverse Blocking & <= 50 uF Eff COUT",
+      "severity": "CRITICAL",
+      "detail": "Rev C (Dec 2022, p.2 & p.4) explicitly caps fixed VOUT abs max at STRICTLY 5.5 V (unlike adjustable's min[VIN+0.3 V, 20 V] and TPS7A26's 20 V) — an 18 V VIN-to-OUT short or >5.5 V back-feed risks immediate damage. Sec. 8.3.7 (p.16) confirms NO shutdown discharge: the 100 uA + 5.5 kΩ overshoot clamp operates ONLY when enabled (VEN >= VEN(LOW), VOUT > +60 mV) and goes Hi-Z when disabled. Sec. 9.1.4 (pp.18–19) warns reverse body-diode current is unlimited if VOUT > VIN + 0.3 V (add external Schottky), and Sec. 9.1.3 (p.18) caps EFFECTIVE COUT <= 50 uF.",
+      "page": 4
+    },
+    {
+      "title": "DRV Pinout Trap (Pin 2 = NC, Pin 3 = PG), Forbidden Floating EN & 'Open-Collector' Pin-Table Erratum",
+      "severity": "CRITICAL",
+      "detail": "Fixed DRV WSON-6 pinout is 1=OUT, 2=NC, 3=PG, 4=EN, 5=GND, 6=IN (p.3) — pin-compatible with TPS7A2633DRVR ('1WRP' vs '1WSP') but INCOMPATIBLE with TLV76733DRVR (2=SNS->VOUT, 3=GND). Fig. 9-7 (p.24) ties Pin 2 (NC) to GND for cooling (avoid grounding Pin 2 on shared fixed/adj footprints where Pin 2 = FB). Pin 4 (EN) is 10 nA CMOS (no pull-up/down, p.14) and MUST NOT FLOAT (tie to IN, p.3). Pin 3 (PG) is open-drain (misprinted 'open-collector' p.3), valid for VIN >= UVLO, 500 uA max sink (RPG >= 5.8/35.2 kΩ @ 3.3/18 V, p.16), ~60–175 nA leakage @ 125–150°C (p.9).",
+      "page": 3
+    },
+    {
+      "title": "73.3 °C/W DRV Thermal Wall at High VIN, 165 °C TSD (Above 150 °C TJ Max) & Pre-TSD Oscillation Warning",
+      "severity": "CRITICAL",
+      "detail": "At RθJA = 73.3 °C/W (p.5) and rec TJ <= 125 °C, max PD is 1.36 W at 25 °C TA (capping 3.3 V load to ~157 mA from 12 V and ~93 mA from 18 V) and 546 mW at 85 °C TA (300 mA barely fits at 5.0 V [TJ = 122.4 °C] but hits 133.4 °C at 5.5 V, and derates to ~63 mA @ 12 V / ~37 mA @ 18 V). Thermal shutdown trips at 165 °C typ (15 °C above 150 °C abs max TJ, pp.4/6), and Sec. 8.3.5 (p.15) warns VOUT may oscillate before shutting off when thermal limit hits near brickwall ICL (325–720 mA). Mechanical Note 3 (pp.26/34) mandates soldering EP #7 to PCB GND with thermal vias.",
+      "page": 5
+    },
+    {
+      "title": "545.7 uVRMS Fixed-3.3 V Noise (82% Over Table), -400/+280 mV 1 uF Load Transients & 5–13 dB PSRR Dip",
+      "severity": "WARNING",
+      "detail": "Because fixed Pin 2 (NC) cannot attach external CFF, Fig. 7-27 (p.11) exposes 545.7 uVRMS 3.3 V noise (CFF = 0 nF) — 82% above EC Table 6.5's 300 uVRMS (tested at 1.2 V) and 33% noisier than TPS7A26's 411.0 uVRMS! Slow 2 uA IQ loop response yields a -400 mV undershoot (2.90 V min — tripping 90% PG & 3.0 V brownout!) and +280 mV overshoot (3.58 V peak) on 1 mA<->300 mA steps with 1 uF COUT (Figs. 7-28/7-29 p.11; size >= 4.7–22 uF eff). Even with unreachable CFF = 10 nF, 300 mA PSRR dips to ~11–13 dB @ 400–500 kHz (~5 dB & ~35 dB @ 1 kHz at VIN = 3.8 V, Figs. 7-19/7-20 p.10).",
+      "page": 11
+    },
+    {
+      "title": "46 uA UVLO IQ Spike, 15->130 uA Load IGND & 1.2 uA High-VIN Shutdown (2x Table Max)",
+      "severity": "WARNING",
+      "detail": "Headline 2.0 uA IQ applies ONLY at IOUT = 0 mA and VIN >= 2.4 V: IGND jumps 7.5x to 15 uA typ at just 1 mA (p.6, Fig. 7-9 p.8) and ~100–130 uA @ 300 mA/25–125 °C (~138 uA @ 150 °C, Fig. 7-12 p.8), while Fig. 7-11 (p.8) exposes a 35–46 uA IQ surge in the 1.0–2.2 V UVLO brownout zone. ISHUTDOWN (325/600 nA) is tested ONLY at VIN = 2.4 V (p.6) — Fig. 7-13 (p.9) rises to ~0.65 uA @ 18 V/25 °C, ~1.2 uA @ 18 V/125 °C (2x table max!), and ~2.8 uA @ 18 V/150 °C, plus a 0.5–1.15 uA bump at 0.8–1.2 V.",
+      "page": 8
+    },
+    {
+      "title": "Multiple SBVS372C Datasheet Errata: Copy-Pasted TPS7A26 0.9 A ICL & 0.5 A Plots, Duplicate '10k' Axis",
+      "severity": "INFO",
+      "detail": "300 DPI Vision caught major copy-paste errata in SBVS372C: Fig. 7-8 (p.8) plots 0.66–0.90 A ICL (TPS7A26's D012 curve!), directly contradicting TPS7A25 Table 6.5 (325/510/720 mA); Figs. 7-30/7-31 (pp.11–12) cite IOUT = 0.5 A on a 300 mA LDO; Figs. 7-20 & 7-23 (p.10) print duplicate '10k' frequency ticks (shifting >=100 kHz labels 10x); Fig. 7-28 (p.11) mislabels current axis '(mA)' for Amps; Fig. 7-29 prints '0.001 mA' & stray 'Exce'; Fig. 7-6 says 'IIN'; Fig. 7-32 says 'ssec'; p.1 conflicts 17.66 vs 17.64 V; TOC omits Sec. 9 App & duplicates 'Table 9-1' (pp.21/25).",
+      "page": 8
+    }
+  ],
+  "typical_use_cases": [
+    "Always-on 2S–4S Li-ion power banks, smart meters, and cordless tools needing 2.0 uA no-load IQ from 2.4–18 V with open-drain PG MCU reset",
+    "Compact 2 x 2 mm WSON-6 (MSL-1, ±2 kV HBM ESD) appliance and building-automation 3.3 V ±1% rails within DRV thermal limits (< 63–157 mA @ 12 V)",
+    "Low-duty-cycle IoT/motor-drive standby rails needing 18 V-tolerant EN/PG and lower 210 mV typ / 340 mV max dropout @ 300 mA",
+    "Pin-compatible 300 mA sibling to 500 mA TPS7A2633DRVR offering ±2 kV HBM ESD (vs ±1.5 kV) when VIN transients stay under Fig. 9-3"
+  ],
+  "engineering_summary": "The Texas Instruments TPS7A2533DRVR is an Active, 2.4–18 V (20 V abs max, ±2 kV HBM ESD), 300 mA ultra-low-IQ (2.0 uA no-load) fixed 3.3 V (±1% over -40..+125°C) LDO with open-drain PG in a 2 x 2 mm MSL-1 WSON-6 (DRV; 1=OUT, 2=NC, 3=PG, 4=EN, 5=GND, 6=IN; EP->GND; RθJA = 73.3 °C/W; marking '1WSP') and 210/340 mV dropout @ 300 mA. Critical traps: fast/large VIN steps trigger brief shutdown (Fig. 9-3), strict 5.5 V fixed-VOUT abs max (Rev C), forbidden floating EN, NO shutdown discharge (Hi-Z; 100 uA overshoot clamp only), no reverse blocking, <= 50 uF eff COUT, 545.7 uVRMS 3.3 V noise (no CFF), -400/+280 mV 1 uF transients, 46 uA UVLO IQ spike, and copy-pasted TPS7A26 plots.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19, 21, 23, 24, 25, 26, 29, 31, 34, 35],
+    "audit_notes": [
+      "300 DPI PNG Vision on pp.1–2, 25, 29 & 31 confirmed Active PRODUCTION DATA (SBVS372C – DECEMBER 2018 – REVISED DECEMBER 2022, 37 pages; Package Option Addendum dated 9-Nov-2025), Rev C changes (fixed VOUT max reduced 5.5->5.0 V and strict 5.5 V fixed-VOUT abs max added on p.4), exact Active Production OPN TPS7A2533DRVR (WSON DRV 6-pin, marking '1WSP' [vs TPS7A2633DRVR '1WRP'], 3,000 LARGE T&R, RoHS Yes, NIPDAU, Level-1-260C-UNLIM MSL, -40..125°C; Pin 1 Quadrant Q2 p.31; no 250-pc DRVT reel for fixed options), and higher-current sibling TPS7A26 (500 mA, pp.1 & 25).",
+      "300 DPI PNG Vision on pp.3, 13–14, 24, 26 & 34–35 confirmed DRV Fixed 6-pin WSON Top View pinout (1=OUT, 2=NC, 3=PG, 4=EN, 5=GND, 6=IN, EP #7), p.3 erratum misprinting PG as 'open-collector' vs open-drain NMOS in Fig. 8-2 (p.14) and text (pp.1/15), mandatory non-floating EN with no internal pull-up/down (p.3 & Fig. 8-2), Fig. 9-7 (p.24) fixed layout grounding Pin 2 (NC) and EP #7 (3 thermal vias), and DRV0006A outline (p.26 4222173/A 12/2015 + p.34 4222173/D 09/2026: 2.00 x 2.00 mm body, 0.8 mm max height, 0.65 mm pitch, 1.0 x 1.6 mm EP #7 with Note 3 mandating PCB soldering; p.35 NSMD land pattern).",
+      "300 DPI PNG Vision on pp.4–6 & 16 confirmed Abs Max (VIN/VEN/VPG -0.3..20 V, fixed VOUT strictly -0.3..5.5 V vs adj -0.3..min[VIN+0.3 V, 20 V], VFB -0.3..5.5 V, TJ -50..150°C, Tstg -65..150°C), ESD Ratings (HBM ±2000 V meeting JEP155 [unlike TPS7A26's ±1500 V], CDM ±1000 V), Rec Op (VIN 2.4–18 V, fixed VOUT 1.25–5.0 V, IOUT 0–300 mA, VEN/VPG 0–18 V, CIN = 1 uF in NOM column [not required for stability per Sec. 9.1.3], COUT 1–100 uF nom [2.2 uF nom, 50% derating -> <= 50 uF effective per Sec. 9.1.3 p.18], TJ -40..125°C), DRV Thermal Info (RθJA = 73.3 °C/W, RθJC(bot) = 14.3 °C/W, RθJC(top) = 90.6 °C/W, RθJB = 38.3 °C/W, ψJT = 3.7 °C/W, ψJB = 38.4 °C/W), EC table (UVLO 1.95/2.15/2.35 V rising, 1.85/2.09/2.25 V falling, 70 mV hys; fixed VOUT ±1%, line reg ±0.1%, load reg ±0.5%; VDO 64/105 mV @ 50 mA, 120/180 mV @ 150 mA, 210/340 mV @ 300 mA at 3% drop per Footnote 2; ICL 325/510/720 mA brickwall; IGND 2/4.5 uA @ 0 mA & 15 uA @ 1 mA; ISHUTDOWN 325/600 nA @ 2.4 V only; IEN 10 nA @ 18 V; VEN(HI) >= 0.9 V, VEN(LOW) <= 0.4 V; PG rising 93/96.5%, falling 84/90%, VOL <= 0.4 V @ 500 uA, ILKG 5/300 nA @ 18 V; PSRR 75/62/52 dB @ 10/100/1000 Hz; Vn 300 uVRMS @ 1.2 V; TSD 165/145°C), and Sec. 8.3.7 (p.16) confirming NO shutdown discharge (Hi-Z when VEN < VEN(LOW); active overshoot pulldown only when enabled).",
+      "300 DPI PNG Vision on pp.7–12, 19, 21 & 23 uncovered critical curve traps & SBVS372C errata: Fig. 7-5 (p.7) low-VIN 300 mA dropout rise below 5 V (~190/275 mV @ 3.3 V vs ~175/250 mV >= 5 V); Fig. 7-6 caption typo 'vs IIN'; Fig. 7-8 (p.8) major erratum plotting 0.66–0.90 A ICL (copy-pasted from 500 mA TPS7A26 D012, contradicting 325–720 mA Table 6.5!); Fig. 7-11 (p.8) 35–46 uA UVLO IQ spike (1.0–2.2 V); Fig. 7-12 (p.8) IGND ~100–130 uA @ 300 mA (25–125°C); Fig. 7-13 (p.9) ISHUTDOWN climbing to ~0.65/1.2/2.8 uA @ 18 V (25/125/150°C); Fig. 7-17 (p.9) PG leakage ~60–175 nA @ 125–150°C; Figs. 7-19..7-23 (p.10) 3.3 V PSRR dipping to ~11–13 dB @ 400–500 kHz (~6–7 dB @ CFF=1 nF; ~35 dB @ 1 kHz / ~5 dB @ 400–500 kHz at VIN=3.8 V) even with unreachable CFF, plus duplicate '10k' X-axis erratum on Figs. 7-20 & 7-23; Fig. 7-27 (p.11) fixed 3.3 V (CFF = 0 nF) noise = 545.7 uVRMS; Figs. 7-28..7-29 (p.11) -400 mV undershoot & +280 mV overshoot on 1 mA<->300 mA step with 1 uF COUT (plus '(mA)' axis, '0.001 mA' & 'Exce' typos; Fig. 9-5 p.23 -240/+220 mV on 1<->220 mA); Figs. 7-30..7-31 (pp.11–12) copy-pasted 'IOUT = 0.5 A' TPS7A26 captions; Figs. 7-32..7-33 (p.12) ~760–820 us startup blanking delay (plus 'ssec' & 'VVIN' typos); Figs. 9-1..9-2 (p.19) external Schottky diode required for reverse current; and Fig. 9-3 (p.21) strict VIN step-vs-slew-rate safe boundary (~0.34 V/us @ 5 V, ~0.11 V/us @ 12–15 V) to prevent brief LDO shutdown."
+    ]
+  }
+}

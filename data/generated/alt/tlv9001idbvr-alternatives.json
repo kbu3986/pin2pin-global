@@ -4,7 +4,7 @@
   "target_slug": "tlv9001idbvr",
   "target_opn": "TLV9001IDBVR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV9001IDBVR (Texas Instruments, SOT-23-5, opamp-single): evaluated 48 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV9001IDBVR (Texas Instruments, SOT-23-5, opamp-single): evaluated 51 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 2 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "opa333aidbvr",

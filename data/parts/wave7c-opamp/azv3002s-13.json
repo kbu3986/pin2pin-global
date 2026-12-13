@@ -1,0 +1,231 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AZV3002S-13",
+  "slug": "azv3002s-13",
+  "family": "AZV3002",
+  "manufacturer": "Diodes Incorporated",
+  "category": "opamp",
+  "sub_topology": "comparator-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AZV3001.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AZV3002",
+    "source_domain": "www.diodes.com",
+    "revision": "DS37616 Rev. 3 - 2 (December 2015)",
+    "verified_at": "2026-12-13",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 11
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "SO-8 (S)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-pin SO-8 / narrow-body SOIC-8 (D = 4.85–4.95 mm, E1 = 3.85–3.95 mm body, E = 5.90–6.10 mm span, e = 1.27 mm pitch, A <= 1.75 mm, p.9; 8-pad land pattern p.10) has no exposed thermal pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 220,
+      "page": 2,
+      "condition": "SO-8 package (distinct from X2-DFN1410-6 = 315 °C/W and U-FLGA1616-8 = 306 °C/W; implies max PD ≈ 568 mW at TA = +25°C and only 295 mW at TA = +85°C for TJ(max) = +150°C)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "theta_jc_c_per_w": {
+      "value": 80,
+      "page": 2,
+      "condition": "SO-8 package (distinct from X2-DFN1410-6 = 150 °C/W and U-FLGA1616-8 = 122 °C/W)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 2,
+      "condition": "Maximum Junction Temperature Tj(max) = +150°C (Storage Temperature TSTG = -65°C to +150°C; no PD(max) or ESD ratings tabulated)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT1",
+        "role": "OUT_A",
+        "description": "Comparator 1 rail-to-rail push-pull CMOS output (labeled OUTPUT1 on p.1 SO-8 diagram; active P/N-MOS stage, no external pull-up required; 68 mA typ short-circuit at 5.5 V, ~4.5–5.5 mA at 1.6 V)."
+      },
+      {
+        "pin": 2,
+        "name": "IN1-",
+        "role": "IN_NEG_A",
+        "description": "Inverting input of comparator 1 (labeled INPUT1- on p.1 SO-8 diagram; rail-to-rail VCM = VEE to VCC; Abs Max VI = -0.3 V to VCC + 0.3 V with no IIN clamp rating specified)."
+      },
+      {
+        "pin": 3,
+        "name": "IN1+",
+        "role": "IN_POS_A",
+        "description": "Non-inverting input of comparator 1 (labeled INPUT1+ on p.1 SO-8 diagram; rail-to-rail VCM = VEE to VCC; 9 mV typ internal hysteresis; Abs Max VI = -0.3 V to VCC + 0.3 V)."
+      },
+      {
+        "pin": 4,
+        "name": "VEE",
+        "role": "VEE",
+        "description": "Negative power supply / ground (labeled GND on p.1 SO-8 diagram and VEE on p.1 U-FLGA1616-8 & p.2 Pin Descriptions; EC tables tested with VEE = 0 V)."
+      },
+      {
+        "pin": 5,
+        "name": "IN2+",
+        "role": "IN_POS_B",
+        "description": "Non-inverting input of comparator 2 (labeled INPUT2+ on p.1 SO-8 diagram; rail-to-rail VCM = VEE to VCC; 9 mV typ internal hysteresis; Abs Max VI = -0.3 V to VCC + 0.3 V)."
+      },
+      {
+        "pin": 6,
+        "name": "IN2-",
+        "role": "IN_NEG_B",
+        "description": "Inverting input of comparator 2 (labeled INPUT2- on p.1 SO-8 diagram; rail-to-rail VCM = VEE to VCC; Abs Max VI = -0.3 V to VCC + 0.3 V with no IIN clamp rating specified)."
+      },
+      {
+        "pin": 7,
+        "name": "OUT2",
+        "role": "OUT_B",
+        "description": "Comparator 2 rail-to-rail push-pull CMOS output (labeled OUTPUT2 on p.1 SO-8 diagram; active P/N-MOS stage, no external pull-up required; 68 mA typ short-circuit at 5.5 V, ~4.5–5.5 mA at 1.6 V)."
+      },
+      {
+        "pin": 8,
+        "name": "VCC",
+        "role": "VCC",
+        "description": "Positive supply voltage (1.6 V to 5.5 V guaranteed operating range; 6 V absolute maximum — NOT compatible with 12 V/24 V LM393 rails; decouple locally to VEE)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 6,
+      "page": 2,
+      "condition": "Absolute maximum supply voltage VCC = 6 V (no minimum listed; tighter than 7 V on TLV3202/TLV7032 and far below 36–40 V on LM393/LM2903)",
+      "table_ref": "Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 1.6,
+      "page": 3,
+      "condition": "Guaranteed minimum operating supply voltage VCC = 1.6 V (p.1 Description & p.3 DC/AC EC header; p.3 tabulates typ-only VCC = 1.3 V rows where VHYST swells to 20 mV and VI(offset) rises to 3 mV typ, corroborated by Fig. 2–4 bias roll-off below 1.6 V)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 3,
+      "condition": "Guaranteed maximum operating supply voltage VCC = 5.5 V (p.1 Description & p.3 DC/AC EC header; VEE = 0 V)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 800,
+      "page": 3,
+      "condition": "0.8 µs (800 ns) typ at 20 mV overdrive, CL = 15 pF, VCC = 1.6 V to 5.5 V, VCM = 0.5 VCC (no min/max limits; tTHL = tTLH = 10 ns typ at VCC = 5.5 V, CL = 50 pF — noting 'CL-50pF' typo on tTHL row; Fig. 11 p.5 at VOD = 100 mV reveals strong asymmetry & positive VCC slope: tPLH = ~340–465 ns vs tPHL = ~200–280 ns, i.e. 140–185 ns rise/fall skew)",
+      "table_ref": "AC Electrical Characteristics"
+    },
+    "vos_max_mv": {
+      "value": 30,
+      "page": 3,
+      "condition": "0.5 mV typ / ±30 mV max at TA = +25°C AND over -40°C to +85°C across VCC = 1.6 V to 5.5 V, VCM = 0.5 VCC (3 mV typ at VCC = 1.3 V; internal hysteresis VHYST = 6/9/13 mV at 25°C mid-rail, spiking to ~20.5 mV near GND and ~17 mV near VCC at +85°C per Fig. 7 p.5)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 1,
+      "page": 3,
+      "condition": "1 pA typ at TA = +25°C, VCC = 1.6 V to 5.5 V, VCM = 0.5 VCC (no max limit specified at 25°C or over -40°C to +85°C; high-temperature CMOS leakage uncharacterized)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 4.5,
+      "page": 3,
+      "condition": "Derived from AZV3002 dual-package total ICC = 9 µA typ at +25°C / 12 µA max over -40°C to +85°C (9 µA / 2 ch = 4.5 µA/ch typ, 6 µA/ch max; single AZV3001 is 6 µA typ / 9 µA max, which p.1 quotes as headline; Fig. 2–6 p.4 single-comparator curves show strong output-state asymmetry: ~4.8–6.0 µA Output High vs ~2.6–3.7 µA Output Low; Fig. 12 p.5 climbs to ~270 µA at 1 MHz / 5 V)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 70,
+      "page": 3,
+      "condition": "70 dB typ at ΔVCM = VCC, TA = +25°C (no min/max limit; PSRR = 45 dB min / 80 dB typ at ΔVCC = 1.95 V)",
+      "table_ref": "DC Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 68,
+      "page": 3,
+      "condition": "68 mA typ at VCC = 5.5 V, VO = VEE or VCC, TA = +25°C (no min/max; VOH >= 5.2 V & VOL <= 0.3 V at 5 mA / 5.5 V over temp, noting VOL sign typo 'IO = -5mA' on p.3; Fig. 9–10 p.5 show severe drive roll-off at low supply: ~40–42 mA @ 5 V / 1 V drop, ~19–22 mA @ 3 V, and only ~4.5–5.5 mA @ 1.6 V)",
+      "table_ref": "DC Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Standard Dual SO-8 Pinout Matches 36 V LM393 & Dual Op-Amps — Fatal 6 V Abs Max, Wired-AND & Oscillation Trap",
+      "severity": "CRITICAL",
+      "detail": "AZV3002S-13 uses the universal dual SOIC-8 pinout (1=OUT1, 2=IN1-, 3=IN1+, 4=GND/VEE, 5=IN2+, 6=IN2-, 7=OUT2, 8=VCC; p.1–2), matching 30–36 V open-collector LM393DR/LM2903DR, 7 V TLV3202AIDR, and dual op-amps (LM358DR/TLV9002IDR). Dropping it onto a >6 V LM393 rail instantly violates its 6 V abs max (p.2—tighter than TLV3202/TLV7032's 7 V); tying its active push-pull outputs onto wired-AND buses creates 68 mA/ch contention; and installing it in linear negative-feedback op-amp sockets causes violent oscillation.",
+      "page": 1
+    },
+    {
+      "title": "Wide ±30 mV Max Input Offset & Rail-Edge Hysteresis Spike (~20.5 mV at +85°C) Break Precision Thresholds",
+      "severity": "CRITICAL",
+      "detail": "Despite a 0.5 mV typ headline, Page 3 guarantees VI(offset) only to ±30 mV max at both +25°C and -40°C to +85°C (4–6× wider than TLV3202's ±5–6 mV or LM393's ±5–9 mV), with PSRR min as low as 45 dB. Furthermore, while mid-rail VHYST is 6–13 mV at 25°C (9 mV typ, unguaranteed over temp), Figure 7 (p.5) reveals VHYST spikes to ~20.5 mV near GND and ~17 mV near VCC at +85°C (and 20 mV typ at VCC = 1.3 V, Fig. 8). Worst-case trip error approaches ±40 mV near rails—unsuitable for untrimmed battery UVLO or shunt sensing.",
+      "page": 3
+    },
+    {
+      "title": "\"Indefinite\" Short-Circuit Claim Conflicts With High 220 °C/W θJA & 68 mA IOS — Dual Short Exceeds 150°C TJ",
+      "severity": "CRITICAL",
+      "detail": "Page 2 lists Output Short-Circuit Time as Indefinite at 25°C, yet SO-8 θJA is unusually high at 220 °C/W (max PD = 568 mW at 25°C, only 295 mW at 85°C for TJ(max) = 150°C; no PD(max) row is tabulated). With IOS = 68 mA typ at 5.5 V (p.3), a single shorted output dissipates ~374 mW (ΔT ≈ +82°C -> TJ ≈ 167°C > 150°C at TA = 85°C), and shorting BOTH dual outputs simultaneously (~748 mW -> ΔT ≈ +165°C) violates TJ(max) even at 25°C. Conversely, Figures 9–10 (p.5) show drive collapses to ~4.5–5.5 mA (1 V drop) at VCC = 1.6 V.",
+      "page": 2
+    },
+    {
+      "title": "Inputs Clamp at VCC + 0.3 V (No IIN or ESD Rating) Despite \"No Phase Inversion\" Overdrive Claim (Fig. 18)",
+      "severity": "WARNING",
+      "detail": "Page 1 and Figure 18 (p.7) highlight phase-inversion-free response when inputs exceed VCC = 3.0 V, yet Page 2 Absolute Maximum Ratings strictly caps VI at -0.3 V to VCC + 0.3 V and omits BOTH an input clamp-current rating (IIN) AND HBM/CDM ESD ratings across the entire datasheet. Unlike fail-safe +7 V comparators (TLV703x/TLV704x), inputs are NOT rated to survive voltages above VCC + 0.3 V when VCC = 0 V; add external series current-limiting resistance whenever overdrive or power-sequencing mismatch can occur.",
+      "page": 2
+    },
+    {
+      "title": "Asymmetric Propagation Delay (tPLH ~1.7× Slower Than tPHL), Unbounded AC Specs & Dynamic Switching Surge",
+      "severity": "WARNING",
+      "detail": "Page 3 specifies only a single typical tpd = 0.8 µs (20 mV OD, 15 pF) with no min/max bounds over process or temperature. Figure 11 (p.5, 100 mV OD) reveals strong rise/fall skew AND a positive VCC slope: tPLH runs ~340–465 ns while tPHL runs ~200–280 ns (140–185 ns skew, slowing as VCC rises to 5.5 V). Page 6 also acknowledges brief VCC-to-VEE shoot-through ('direct patch') during 10 ns edges, and Figure 12 (p.5) shows ICC climbing from ~5–6 µA (<1 kHz) to ~270 µA at 1 MHz (5 V, 19.5 pF); place a 0.1 µF decoupling cap across pins 4–8.",
+      "page": 5
+    },
+    {
+      "title": "Dual IQ (9 µA Typ / 12 µA Max Total), +85°C Industrial Ceiling & Four DS37616 Datasheet Errata",
+      "severity": "WARNING",
+      "detail": "Page 1 quotes single-channel 6 µA typ (Figs 2–6 show single Output High ~5–6 µA vs Output Low ~2.6–3.7 µA), whereas dual AZV3002 total ICC is 9 µA typ (4.5 µA/ch) / 12 µA max over -40°C to +85°C (40°C below +125°C TLV3202/TLV7032). Watch four DS37616 Rev. 3-2 errata: (1) p.3 VOL rows misprint negative sourcing currents ('IO = -0.5/-3/-5 mA'), (2) p.3 tTHL prints 'CL-50pF', (3) p.7 Fig. 15 mislabels thresholds ±VHYST instead of ±VHYST/2 (contradicting p.4 Fig. 1 & p.6 Fig. 14), and (4) p.3 IIB = 1 pA has no high-temp max for p.7's 1 MΩ dividers.",
+      "page": 3
+    }
+  ],
+  "typical_use_cases": [
+    "Low-power (9 µA total typ) 1.8 V / 3.3 V / 5 V dual battery-powered level detectors, wake-up monitors, and alarm/security sensors",
+    "Direct CMOS/TTL dual push-pull threshold and window comparators in standard SOIC-8 footprints without external pull-up resistors",
+    "Micropower RC relaxation oscillators and noise-immune Schmitt triggers utilizing built-in 9 mV typ hysteresis up to ~10 kHz",
+    "Cost-optimized low-voltage (<=5.5 V, -40°C to +85°C) dual push-pull comparator where ±30 mV max offset guardband is acceptable"
+  ],
+  "engineering_summary": "The Diodes Incorporated AZV3002S-13 is an Active dual low-voltage (1.6 V–5.5 V, 6 V abs max), micropower (9 µA typ / 12 µA max total = 4.5 µA/ch typ), rail-to-rail input/output push-pull CMOS comparator in an 8-pin SO-8 / SOIC-8 package (θJA = 220 °C/W, θJC = 80 °C/W, -40°C to +85°C, marking 'AZV3002'). Offering 0.8 µs typ delay (20 mV OD), 1 pA typ bias current, and 9 mV typ internal hysteresis on the standard dual SOIC-8 pinout, it suits battery-powered logic sensing—but engineers must guard against its wide ±30 mV max offset, rail-edge hysteresis spikes (~20.5 mV at +85°C), 6 V abs max vs LM393 sockets, 220 °C/W dual-short thermal limits, and 140–185 ns tPLH/tPHL skew.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "audit_notes": [
+      "300 DPI PNG Vision on ALL 11 pages (p.1–11) of Diodes Incorporated DS37616 Rev. 3 - 2 (December 2015, 11 pages) verified Active Lead-free Green status for AZV3002S-13 (p.8 Ordering Info: Package Code S, Packaging SO-8 — noted as SOP-8L in decoder — 2500/Tape & Reel, Suffix -13; Marking: Diodes logo / AZV3002 / YY WW X X) in standard JEDEC MS-012 narrow-body SO-8 (p.9: D = 4.85–4.95 mm, E1 = 3.85–3.95 mm, E = 5.90–6.10 mm, e = 1.27 mm typ, A <= 1.75 mm; p.10 land pattern X = 0.60, Y = 1.55, C1 = 5.4, C2 = 1.27 mm; confirmed NO exposed pad).",
+      "300 DPI PNG Vision on p.1 (Top View SO-8 diagram) and p.2 (Pin Descriptions table & Functional Block Diagram) verified exact 8-pin dual comparator pinout (1=OUT1/OUTPUT1, 2=IN1-/INPUT1-, 3=IN1+/INPUT1+, 4=VEE/GND, 5=IN2+/INPUT2+, 6=IN2-/INPUT2-, 7=OUT2/OUTPUT2, 8=VCC) and complementary P/N-MOS push-pull output stage.",
+      "300 DPI PNG Vision on p.2 verified Absolute Maximum Ratings: VCC = 6 V, VI = -0.3 V to VCC + 0.3 V (no IIN clamp current or HBM/CDM ESD rating anywhere in datasheet), tSC(O) = Indefinite (at TA = 25°C, conflicting thermally with 68 mA IOS at 5.5 V & high SO-8 θJA = 220 °C/W -> 374 mW single / 748 mW dual short vs TJ(max) = +150°C), TSTG = -65°C to +150°C, SO-8 θJA = 220 °C/W & θJC = 80 °C/W (distinct from X2-DFN1410-6 315/150 and U-FLGA1616-8 306/122; no PD(max) row tabulated).",
+      "300 DPI PNG Vision on p.3 verified DC & AC Electrical Characteristics (VCC = 1.6 V to 5.5 V, VEE = 0 V, VCM = 0.5 VCC, -40°C to +85°C): VHYST = 6/9/13 mV @ 25°C (20 mV typ @ 1.3 V), VI(offset) = 0.5 mV typ / ±30 mV max at 25°C and over temp (3 mV typ @ 1.3 V), rail-to-rail VOH/VOL (catching sign typo 'IO = -0.5/-3/-5 mA' on all four VOL rows), VCM = VEE to VCC, IOS = 68 mA typ @ 5.5 V, CMRR = 70 dB typ, PSRR = 45 dB min / 80 dB typ, IIB = 1 pA typ (no max), AZV3002 dual total ICC = 9 µA typ / 12 µA max -> normalized to 4.5 µA/ch typ (vs AZV3001 single 6/9 µA), tpd = 0.8 µs (800 ns) typ @ 20 mV OD / 15 pF (no max), tTHL = tTLH = 10 ns typ @ 5.5 V / 50 pF (catching 'CL-50pF' typo).",
+      "300 DPI PNG Vision on p.4–7 & p.11 verified Performance Characteristics & Application Info: Figs 2–6 single-comparator IQ asymmetry (~4.8–6.0 µA Output High vs ~2.6–3.7 µA Output Low; bias drop below 1.6 V), Fig. 7 VHYST rail-edge spikes (~20.5 mV near GND / ~17 mV near VCC at +85°C), Fig. 8 VHYST surge below 1.6 V, Figs 9–10 low-supply drive collapse (~4.5–5.5 mA at 1.6 V / 1 V drop), Fig. 11 asymmetric delay & positive VCC slope (tPLH ~340–465 ns vs tPHL ~200–280 ns at 100 mV OD), Fig. 12 switching current surge to ~270 µA at 1 MHz / 5 V, p.6 shoot-through note ('direct patch'), p.7 Fig. 15 ±VHYST threshold erratum (contradicting Fig. 1 & Fig. 14), p.7 Fig. 18 overdrive capture vs p.2 Abs Max, and p.11 Life Support notice."
+    ]
+  }
+}

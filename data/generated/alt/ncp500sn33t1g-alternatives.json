@@ -4,7 +4,7 @@
   "target_slug": "ncp500sn33t1g",
   "target_opn": "NCP500SN33T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 64 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ncp114asn330t1g",
@@ -91,6 +91,20 @@
       "vs_slug": "ncp500sn33t1g-vs-tps7a2033pdbvr"
     },
     {
+      "alt_slug": "ap2125k-3-3trg1",
+      "alt_opn": "AP2125K-3.3TRG1",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 69,
+      "key_advantage": "Lower Iq (60 µA vs 195 µA); Higher Iout (300 mA vs 150 mA)",
+      "key_tradeoff": "Verify θJA (200 °C/W) and latest Diodes Incorporated datasheet revision",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap2127k-3-3trg1",
       "alt_opn": "AP2127K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -102,20 +116,6 @@
       "score": 69,
       "key_advantage": "Lower Iq (60 µA vs 195 µA); Higher Iout (300 mA vs 150 mA)",
       "key_tradeoff": "Verify θJA (250 °C/W) and latest Diodes Incorporated datasheet revision",
-      "vs_slug": null
-    },
-    {
-      "alt_slug": "ap7366ea-33w5-7",
-      "alt_opn": "AP7366EA-33W5-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 69,
-      "key_advantage": "Lower Iq (60 µA vs 195 µA); Higher Iout (600 mA vs 150 mA)",
-      "key_tradeoff": "Higher dropout (210 mV vs 150 mV)",
       "vs_slug": null
     },
     {

@@ -4,7 +4,7 @@
   "target_slug": "tlv7011dbvr",
   "target_opn": "TLV7011DBVR",
   "category": "opamp",
-  "summary": "Datasheet-verified cross-reference alternatives for TLV7011DBVR (Texas Instruments, SOT-23-5, comparator-single): evaluated 48 same-category OPNs and shortlisted the top 11 ranked replacements (0 Level 1 Candidate Drop-In, 5 Level 2 Tuning Required, and 6 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TLV7011DBVR (Texas Instruments, SOT-23-5, comparator-single): evaluated 51 same-category OPNs and shortlisted the top 12 ranked replacements (0 Level 1 Candidate Drop-In, 6 Level 2 Tuning Required, and 6 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv3201aidbvr",
@@ -47,6 +47,20 @@
       "key_advantage": "Lower Iq/ch (0.335 µA vs 5 µA)",
       "key_tradeoff": "Verify θJA (297.2 °C/W) and latest Texas Instruments datasheet revision",
       "vs_slug": "tlv7011dbvr-vs-tlv7031dbvr"
+    },
+    {
+      "alt_slug": "ncs2250sn2t1g",
+      "alt_opn": "NCS2250SN2T1G",
+      "manufacturer": "onsemi",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 73,
+      "key_advantage": "onsemi multi-source option in TSOT-23-5",
+      "key_tradeoff": "Verify θJA (150 °C/W) and latest onsemi datasheet revision",
+      "vs_slug": null
     },
     {
       "alt_slug": "ncs2200sn2t1g",

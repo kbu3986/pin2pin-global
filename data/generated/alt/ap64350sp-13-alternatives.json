@@ -4,7 +4,7 @@
   "target_slug": "ap64350sp-13",
   "target_opn": "AP64350SP-13",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 53 same-category OPNs and shortlisted the top 9 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP64350SP-13 (Diodes Incorporated, SOIC-8E, buck): evaluated 56 same-category OPNs and shortlisted the top 10 ranked replacements (0 Level 1 Candidate Drop-In, 3 Level 2 Tuning Required, and 7 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap64500sp-13",
@@ -19,6 +19,20 @@
       "key_advantage": "Higher Iout rating (5000 mA vs 3500 mA)",
       "key_tradeoff": "Verify θJA (45 °C/W) and latest Diodes Incorporated datasheet revision",
       "vs_slug": "ap64350sp-13-vs-ap64500sp-13"
+    },
+    {
+      "alt_slug": "ap64100sp-13",
+      "alt_opn": "AP64100SP-13",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "SOIC-8E",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 71,
+      "key_advantage": "Diodes Incorporated multi-source option in SOIC-8E",
+      "key_tradeoff": "Lower Iout rating (1000 mA vs 3500 mA)",
+      "vs_slug": "ap64100sp-13-vs-ap64350sp-13"
     },
     {
       "alt_slug": "ap64200sp-13",
