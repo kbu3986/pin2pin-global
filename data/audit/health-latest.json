@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-14T00:16:20.607Z",
+  "checked_at": "2026-12-14T03:19:47.005Z",
   "summary": {
-    "total_parts": 176,
-    "total_vs_pairs": 472,
-    "total_en_pages": 855,
-    "unique_official_pdfs": 166,
+    "total_parts": 184,
+    "total_vs_pairs": 496,
+    "total_en_pages": 895,
+    "unique_official_pdfs": 174,
     "broken_pdfs": 0,
-    "revision_drift_detected": 0,
+    "revision_drift_detected": 1,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,7 +14,15 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [],
+    "revision_drifts": [
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
+        "prev_length": "2855051",
+        "curr_length": "2855044",
+        "prev_etag": "\"2b908b-6626a07b44de5\"",
+        "curr_etag": "\"2b9084-6627e28a712d2\""
+      }
+    ],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",
@@ -85,6 +93,16 @@
         "contentLength": "726814",
         "etag": "\"60463ca8-b171e\"",
         "lastModified": "Mon, 08 Mar 2021 15:03:04 GMT"
+      },
+      {
+        "url": "https://www.diodes.com/assets/Datasheets/AP62150.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1314944",
+        "etag": "\"68757f1b-141080\"",
+        "lastModified": "Mon, 14 Jul 2025 22:05:15 GMT"
       },
       {
         "url": "https://www.diodes.com/assets/Datasheets/AP62200_AP62201_AP62200T.pdf",
@@ -363,6 +381,16 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "1715589",
+        "etag": null,
+        "lastModified": null
+      },
+      {
+        "url": "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1203337",
         "etag": null,
         "lastModified": null
       },
@@ -767,6 +795,26 @@
         "lastModified": "Sun, 06 Dec 2026 06:30:20 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/lmv393.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "2690087",
+        "etag": "\"290c27-661f1712942fe\"",
+        "lastModified": "Sun, 06 Dec 2026 06:44:33 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/lp2981.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1488840",
+        "etag": "\"16b7c8-652618d23d309\"",
+        "lastModified": "Fri, 22 May 2026 05:46:33 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/lp2985.pdf",
         "ok": true,
         "status": 200,
@@ -805,6 +853,16 @@
         "contentLength": "1573947",
         "etag": "\"18043b-658bf73092780\"",
         "lastModified": "Tue, 11 Aug 2026 06:19:12 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/opa1656.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "3302860",
+        "etag": "\"3265cc-658c1cd04385a\"",
+        "lastModified": "Tue, 11 Aug 2026 09:07:31 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/opa2134.pdf",
@@ -895,6 +953,16 @@
         "contentLength": "1697472",
         "etag": "\"19e6c0-6626a0e5f8cc5\"",
         "lastModified": "Sat, 12 Dec 2026 06:38:27 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/opa320.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "2848211",
+        "etag": "\"2b75d3-661789277c509\"",
+        "lastModified": "Mon, 30 Nov 2026 06:32:21 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/opa333.pdf",
@@ -1162,9 +1230,9 @@
         "status": 200,
         "contentType": "application/pdf",
         "pdfVerified": true,
-        "contentLength": "2855051",
-        "etag": "\"2b908b-6626a07b44de5\"",
-        "lastModified": "Sat, 12 Dec 2026 06:36:35 GMT"
+        "contentLength": "2855044",
+        "etag": "\"2b9084-6627e28a712d2\"",
+        "lastModified": "Sun, 13 Dec 2026 06:37:27 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
@@ -1433,8 +1501,8 @@
         "contentType": "application/pdf",
         "pdfVerified": true,
         "contentLength": "2392725",
-        "etag": "\"248295-66269fe343619\"",
-        "lastModified": "Sat, 12 Dec 2026 06:33:56 GMT"
+        "etag": "\"248295-6627e1d5a90d3\"",
+        "lastModified": "Sun, 13 Dec 2026 06:34:18 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
@@ -1455,6 +1523,16 @@
         "contentLength": "740904",
         "etag": "\"b4e28-6434bd681a807\"",
         "lastModified": "Tue, 11 Nov 2025 06:34:20 GMT"
+      },
+      {
+        "url": "https://www.ti.com/lit/ds/symlink/tps61087.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "1950723",
+        "etag": "\"1dc403-65134848063dc\"",
+        "lastModified": "Thu, 07 May 2026 06:37:43 GMT"
       },
       {
         "url": "https://www.ti.com/lit/ds/symlink/tps61099.pdf",
@@ -1597,6 +1675,16 @@
         "lastModified": "Fri, 08 May 2026 06:07:41 GMT"
       },
       {
+        "url": "https://www.ti.com/lit/ds/symlink/tps799.pdf",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/pdf",
+        "pdfVerified": true,
+        "contentLength": "2405110",
+        "etag": "\"24b2f6-660afa2ca40e8\"",
+        "lastModified": "Fri, 20 Nov 2026 06:48:46 GMT"
+      },
+      {
         "url": "https://www.ti.com/lit/ds/symlink/tps7a02.pdf",
         "ok": true,
         "status": 200,
@@ -1685,8 +1773,8 @@
     "checked_static_assets": 4,
     "failed_static_assets": [],
     "static_assets_ok": true,
-    "sitemap_live_urls": 855,
-    "manifest_expected_urls": 855,
+    "sitemap_live_urls": 895,
+    "manifest_expected_urls": 895,
     "sitemap_synced": true,
     "ok": true
   },
