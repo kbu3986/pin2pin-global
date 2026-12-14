@@ -562,4 +562,54 @@ describe('Headless Telemetry Reporter (scripts/telemetry-report.mjs)', () => {
     assert.ok(!dirtyMd.includes('NaN'));
     assert.ok(!dirtyMd.includes('undefined'));
   });
+
+  it('auto-freezes expansion when GSC sitemap remains pending or unindexed at D+21+', () => {
+    const pendingGsc = {
+      days: 28,
+      totals: { clicks: 0, impressions: 200, ctr: 0, position: 19.5 },
+      sitemapTotals: { count: 1, pendingCount: 1, submitted: 0, indexed: null, warnings: 0, errors: 0 },
+    };
+
+    // Before D+21: still WAIT while waiting for initial crawl
+    const earlyWait = evaluatePin2PinKpis({
+      ga4: null,
+      gsc: pendingGsc,
+      submittedUrls: 895,
+      pilotDaysElapsed: 20,
+    });
+    assert.equal(earlyWait.verdict, 'WAIT');
+
+    // At D+21+: prolonged pending sitemap triggers automatic FREEZE
+    const latePendingFreeze = evaluatePin2PinKpis({
+      ga4: null,
+      gsc: pendingGsc,
+      submittedUrls: 895,
+      pilotDaysElapsed: 21,
+    });
+    assert.equal(latePendingFreeze.verdict, 'FREEZE');
+    assert.equal(latePendingFreeze.indexRatePct, null);
+    assert.ok(latePendingFreeze.reasons.some((r) => r.includes('자동 동결(FREEZE)') && r.includes('isPending')));
+
+    // At D+22 with non-pending GSC sitemap still reporting indexed=null: also FREEZE
+    const lateUnknownFreeze = evaluatePin2PinKpis({
+      ga4: null,
+      gsc: {
+        days: 28,
+        totals: { clicks: 0, impressions: 50, ctr: 0, position: 22.0 },
+        sitemapTotals: { count: 1, pendingCount: 0, submitted: 895, indexed: null, warnings: 0, errors: 0 },
+      },
+      submittedUrls: 895,
+      pilotDaysElapsed: 22,
+    });
+    assert.equal(lateUnknownFreeze.verdict, 'FREEZE');
+
+    // Without GSC data at all (e.g. GSC skipped): remains WAIT
+    const noGscWait = evaluatePin2PinKpis({
+      ga4: null,
+      gsc: null,
+      submittedUrls: 895,
+      pilotDaysElapsed: 22,
+    });
+    assert.equal(noGscWait.verdict, 'WAIT');
+  });
 });

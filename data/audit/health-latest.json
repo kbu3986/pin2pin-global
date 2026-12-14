@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-14T03:19:47.005Z",
+  "checked_at": "2026-12-14T06:31:09.619Z",
   "summary": {
     "total_parts": 184,
     "total_vs_pairs": 496,
     "total_en_pages": 895,
     "unique_official_pdfs": 174,
     "broken_pdfs": 0,
-    "revision_drift_detected": 1,
+    "revision_drift_detected": 0,
     "live_site_ok": true,
     "static_assets_ok": true,
     "issues_check_ok": true,
@@ -14,15 +14,7 @@
   },
   "pdfs": {
     "broken": [],
-    "revision_drifts": [
-      {
-        "url": "https://www.ti.com/lit/ds/symlink/tlv757p.pdf",
-        "prev_length": "2855051",
-        "curr_length": "2855044",
-        "prev_etag": "\"2b908b-6626a07b44de5\"",
-        "curr_etag": "\"2b9084-6627e28a712d2\""
-      }
-    ],
+    "revision_drifts": [],
     "details": [
       {
         "url": "http://www.advanced-monolithic.com/pdf/ds1117.pdf",

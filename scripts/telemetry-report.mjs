@@ -1084,15 +1084,28 @@ export function evaluatePin2PinKpis({
   let verdict = 'WAIT';
 
   if (indexRatePct === null) {
-    verdict = 'WAIT';
-    if (pendingSitemaps > 0) {
-      reasons.push(
-        `GSC 사이트맵 ${pendingSitemaps}건이 처리 대기(isPending) 상태이며 색인 집계가 아직 보고되지 않았습니다(예상 제출 ${effectiveSubmitted}개, 파일럿 ${safePilotDays}일차). --inspect <url>로 핵심 페이지 색인 상태를 병행 확인하세요.`,
-      );
+    if (safePilotDays >= 21 && (pendingSitemaps > 0 || Boolean(gsc))) {
+      verdict = 'FREEZE';
+      if (pendingSitemaps > 0) {
+        reasons.push(
+          `파일럿 ${safePilotDays}일차에도 GSC 사이트맵 ${pendingSitemaps}건이 처리 대기(isPending) 상태로 색인 집계가 보고되지 않았습니다(예상 제출 ${effectiveSubmitted}개). 21일차 게이트에 따라 신규 증축을 자동 동결(FREEZE)하고 사이트맵 재제출 및 핵심 허브 색인 요청을 우선 점검하세요.`,
+        );
+      } else {
+        reasons.push(
+          `파일럿 ${safePilotDays}일차에도 GSC 사이트맵 색인 수치가 보고되지 않았습니다(기준 제출 ${effectiveSubmitted}개). 21일차 게이트에 따라 신규 증축을 자동 동결(FREEZE)하고 --inspect <url>로 대표 페이지 색인 상태를 점검하세요.`,
+        );
+      }
     } else {
-      reasons.push(
-        `GSC 사이트맵 색인 수치가 아직 보고되지 않았습니다(기준 제출 ${effectiveSubmitted}개, 파일럿 ${safePilotDays}일차). --inspect <url>로 대표 부품·비교 URL을 직접 점검하세요.`,
-      );
+      verdict = 'WAIT';
+      if (pendingSitemaps > 0) {
+        reasons.push(
+          `GSC 사이트맵 ${pendingSitemaps}건이 처리 대기(isPending) 상태이며 색인 집계가 아직 보고되지 않았습니다(예상 제출 ${effectiveSubmitted}개, 파일럿 ${safePilotDays}일차). --inspect <url>로 핵심 페이지 색인 상태를 병행 확인하세요.`,
+        );
+      } else {
+        reasons.push(
+          `GSC 사이트맵 색인 수치가 아직 보고되지 않았습니다(기준 제출 ${effectiveSubmitted}개, 파일럿 ${safePilotDays}일차). --inspect <url>로 대표 부품·비교 URL을 직접 점검하세요.`,
+        );
+      }
     }
   } else if (indexRatePct >= 80) {
     verdict = 'GO';
@@ -1442,7 +1455,11 @@ export function formatMarkdownReport({
   if (effectiveGate.verdict === 'GO') {
     lines.push('파일럿 색인 목표(80% 이상)를 달성해 **GO** 판정입니다. 다음 배치 및 다국어 확장을 진행할 수 있습니다.');
   } else if (effectiveGate.verdict === 'FREEZE') {
-    lines.push('21일차 색인율 50% 미만으로 **FREEZE** 판정입니다. 신규 페이지 증축을 즉시 중단하고 미색인 URL 원인 보강을 우선 실행하세요.');
+    const freezeCause =
+      effectiveGate.indexRatePct === null
+        ? '21일차 이후 GSC 사이트맵 장기 미처리(색인 미집계)'
+        : '21일차 색인율 50% 미만';
+    lines.push(`${freezeCause}로 **FREEZE** 판정입니다. 신규 페이지 증축을 즉시 중단하고 사이트맵 재제출 및 미색인 URL 원인 보강을 우선 실행하세요.`);
   } else {
     lines.push('현재 **WAIT** 판정입니다. 21일차 파일럿 관찰 또는 사이트맵 색인 반영을 기다린 뒤 재점검하세요.');
   }
