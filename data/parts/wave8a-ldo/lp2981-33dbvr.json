@@ -1,0 +1,258 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LP2981-33DBVR",
+  "slug": "lp2981-33dbvr",
+  "family": "LP2981",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ; +150°C TJ Abs Max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lp2981.pdf",
+    "product_page_url": "https://www.ti.com/product/LP2981",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS521I (July 2004 – Revised February 2025)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 34
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (SOT-23, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin JEDEC MO-178 SOT-23-5 (DBV0005A, 4214839/K 08/2024, pp.31–32: 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch, 0.90–1.45 mm height — NOT TSOT-23-5) has NO exposed pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 205.2,
+      "page": 4,
+      "condition": "Conservative Legacy-chip DBV (SOT-23-5) JEDEC 2s2p RθJA = 205.2 °C/W (New chip CSO: RFB = 178.6 °C/W; RθJB = 37.7/47.2, ψJT = 12.2/15.9, ψJB = 33.8/46.9 °C/W; layout optimization can improve 35–55%, Sec. 5.4 p.4 & Sec. 7.1.4 p.19)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 77.9,
+      "page": 4,
+      "condition": "New-chip DBV junction-to-case(top) thermal resistance RθJC(top) = 77.9 °C/W (conservative higher value matching LP2985 New chip; Legacy column lists 11.83 °C/W; use ψJT = 12.2/15.9 °C/W per Sec. 7.1.3 p.18 for in-circuit TJ)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 3,
+      "condition": "Absolute maximum operating junction temperature TJ = -55°C to +150°C (recommended operating TJ = -40°C to +125°C, Sec. 5.3 p.4; Tstg = -65..+150°C; New chip TSD+ = 170°C typ / TSD- = 150°C typ, p.7 — 20°C above abs max TJ)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply (Fig. 4-1 labels VIN; 2.5–16 V rec New / 2.2–16 V Legacy with VIN-VOUT <= 11 V; 16/18 V abs max); place >= 1 uF CIN within 0.5 in to GND (pp.3–4, 18)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Common ground (device substrate); connect CIN, COUT returns, and a wide component-side copper pour/plane closely to Pin 2 for stability and cooling (pp.3, 23)."
+      },
+      {
+        "pin": 3,
+        "name": "ON/OFF",
+        "role": "EN",
+        "description": "Active-high enable (VIH >= 1.6 V, strict VIL <= 0.15 V over temp, p.6); MUST NOT FLOAT (tie to VIN if unused, pp.3, 20–21); Legacy needs >= 40 mV/us slew (p.14)."
+      },
+      {
+        "pin": 4,
+        "name": "NC",
+        "role": "NC",
+        "description": "Do not connect (p.3; Note C p.20 confirms open only for New chip — leave floating on Legacy/mixed reels; UNLIKE LP2985 Pin 4 = BYPASS!)."
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (Fig. 4-1 labels VOUT; 100 mA max; unblocked body diode; New chip adds output pulldown). Needs >= 3.3 uF eff + 0.08–1.0 Ω ESR for mixed dies (pp.3–4, 15, 17–21)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 16,
+      "page": 3,
+      "condition": "Conservative Legacy-chip absolute maximum VIN = -0.3 V to 16 V (New chip CSO: RFB rated to 18 V; single OPN ships either die per Table 8-1 p.24; VOUT abs max = 9 V Legacy vs min[VIN+0.3 V, 9 V] New; ESD HBM ±2/±3 kV, CDM ±0.5/±1 kV, p.4)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 4,
+      "condition": "Conservative New-chip family minimum VIN = 2.5 V (UVLO rising 2.2/2.4 V, falling 1.9 V min, 130 mV hyst, p.6; Legacy = 2.2 V min with VIN-VOUT >= 0.7 V -> 4.0 V for 3.3 V; EC tested at VIN = VOUT + 1.0 V = 4.3 V, p.5)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 16.0,
+      "page": 4,
+      "condition": "Maximum recommended operating VIN = 16 V (both Legacy and New chips; CRITICAL: Legacy VIN - VOUT differential is capped at 11 V max -> VIN <= 14.3 V at 3.3 V VOUT, and 205.2/178.6 °C/W SOT-23-5 severely derates load at high VIN)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 26,
+      "condition": "Fixed 3.3 V output option (Active Production OPN LP2981-33DBVR, standard grade, DBV SOT-23-5, 3,000/LARGE T&R, RoHS Yes, NIPDAU | SN, Level-1-260C-UNLIM, -40..125°C, markings LPBG/LPBL, p.26; Pin 1 Quadrant Q3, p.29; LP2981-33DBVT 250-pc reel is Obsolete)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 1.25,
+      "page": 5,
+      "condition": "Standard-grade Legacy chip ±1.25% at IL = 1 mA, TJ = 25°C (±2.0% over 1–100 mA at 25°C; ±3.5% over 1–100 mA and -40..125°C; vs A-grade LP2981A ±0.75/1.0/2.5% and New chip ±0.5% at 25°C / ±1.0% over temp for both grades, p.5)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 100,
+      "page": 4,
+      "condition": "100 mA rated continuous output current (IO(SC) = 150 mA typ steady state p.6; IO(PK) = 400 mA Legacy / 350 mA New p.7; Legacy uses foldback current limit p.14 vs New flat ~165–172 mA brick-wall limit Figs. 5-16..5-19 pp.10–11)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 69,
+      "page": 6,
+      "condition": "New-chip IGND = 69 uA typ / 95 uA max at IOUT = 0 mA, 25°C (123 uA over temp; Legacy = 65/95/125 uA); CRITICAL SURGE: climbs ~9–10x at 100 mA to 620/790 uA (950 uA over temp) New and 600/1000 uA (1700 uA max over temp!) Legacy (p.6, Fig. 5-11 p.9), plus ~800 uA spike at 2.2–2.5 V dropout (Fig. 5-12 p.9)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 1.25,
+      "page": 6,
+      "condition": "New-chip shutdown IGND = 1.25 uA typ / 1.75 uA max at VON/OFF < 0.3 V, VIN = 16 V, 25°C (1.12/2.75 uA over -40..125°C at < 0.15 V) — 125x higher typ than Legacy 0.01/0.8 uA @ 25°C (2 uA max @ 105°C, 5 uA max @ 125°C), contradicting p.1 '< 1 uA / <= 1.75 uA over temperature' claims",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 200,
+      "page": 5,
+      "condition": "Conservative Legacy-chip dropout at IOUT = 100 mA, TJ = 25°C: 200 mV typ / 250 mV max (375 mV max over -40..125°C; New chip = 160/175 mV @ 25°C, 218 mV over temp; NOTE: at 25 mA New chip is HIGHER at 110/132/167 mV vs Legacy 70/100/150 mV due to Fig. 5-9 p.9 0–10 mA knee; Footnote 1 p.7 100 mV drop definition)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 63,
+      "page": 7,
+      "condition": "Conservative Legacy-chip ripple rejection = 63 dB typ at f = 1 kHz, COUT = 10 uF (New chip = 75 dB @ 1 kHz, 45 dB @ 1 MHz p.1/p.7; Figs. 5-20..5-21 p.11 dip to ~48 dB @ 20–50 kHz before rising >50 dB @ 1 MHz)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 160,
+      "page": 7,
+      "condition": "Conservative Legacy-chip output noise = 160 uVRMS typ (New chip = 140 uVRMS typ; BW = 300 Hz to 50 kHz, COUT = 2.2 uF, VOUT = 3.3 V; EC erratum lists 'ILOAD = 150 mA' copy-pasted from 150 mA LP2985; Figs. 5-22..5-23 p.11 ~1 uV/rtHz 100 Hz–10 kHz)",
+      "table_ref": "Section 5.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": false,
+    "min_cout_uf": {
+      "value": 3.3,
+      "page": 4,
+      "condition": "Conservative Legacy-chip minimum COUT = 3.3 uF (Sec. 5.3 p.4, Sec. 7.1.2.2.1 p.18, Fig. 7-2 p.20; New chip requires >= 2.2 uF nominal / >= 1 uF effective assuming 50% MLCC derating, pp.3–4, 18)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "esr_min_ohm": {
+      "value": 0.08,
+      "page": 21,
+      "condition": "Conservative Legacy-chip lower ESR floor = 0.08 Ω (80 mΩ) across 40–100 mA on Fig. 7-5 (VOUT = 3.0 V, COUT = 3.3 uF; ~0.055 Ω @ 10 uF Fig. 7-6; Sec. 7.1.1.1.2 p.17 warns 2.2 uF ceramic at ~15 mΩ oscillates and requires a 1 Ω series resistor; New chip CSO: RFB stable down to 0 Ω, p.4)",
+      "table_ref": "Section 7.2.3 Application Curves (Figure 7-5)"
+    },
+    "esr_max_ohm": {
+      "value": 1.0,
+      "page": 4,
+      "condition": "Conservative New-chip maximum COUT ESR = 1.0 Ω (Sec. 5.3 p.4 & Sec. 7.1.1.2 p.17 [erratum says '0mA–50mA']; Legacy allows up to ~7.5–8 Ω @ 100 mA in Figs. 7-5..7-6 p.21 — so 0.08–1.0 Ω is the ONLY dual-die safe ESR overlap window)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 16,
+      "page": 3,
+      "condition": "Conservative Legacy-chip absolute maximum VON/OFF = -0.3 V to 16 V (New chip = 18 V; NOTE: Table 5.3 p.4 caps Legacy Rec Op VON/OFF at 0..VIN vs New 0..16 V, conflicting with Sec. 7.2.2.1 p.21; over-temp VIL <= 0.15 V max, VIH >= 1.6 V min, p.6)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": {
+      "value": 200,
+      "page": 4,
+      "condition": "Conservative New-chip maximum COUT = 200 uF (Sec. 5.3 p.4; conflicts with Legacy Sec. 7.1.2.2.1 p.18 & Fig. 7-2 Note A p.20 stating COUT can be increased without limit)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "Mixed-Die OPN Trap: Single Part Ships Either Legacy Bipolar (CSO: DLN/GF8) or New CMOS (CSO: RFB)",
+      "severity": "CRITICAL",
+      "detail": "Table 8-1 (p.24) reveals LP2981-33DBVR (markings LPBG/LPBL, NIPDAU | SN p.26; no M3-only OPN exists) ships randomly with Legacy PNP silicon (CSO: DLN/GF8) or redesigned New PMOS silicon (CSO: RFB) distinguishable only via reel label. Specs diverge sharply: VIN abs max 16 vs 18 V, VOUT abs max 9 V vs min(VIN+0.3, 9 V), accuracy ±1.25/±3.5% vs ±0.5/±1.0%, dropout 200/375 vs 160/218 mV @ 100 mA (yet New is worse at 25 mA: 110 vs 70 mV!), PSRR 63 vs 75 dB, RθJA 205.2 vs 178.6 °C/W, foldback vs brick-wall limit, and active output pulldown absent vs present.",
+      "page": 24
+    },
+    {
+      "title": "Dual-Die Cap/ESR Trap: Bare MLCC Oscillates Legacy Silicon; High-ESR Tantalum Fails New Silicon",
+      "severity": "CRITICAL",
+      "detail": "Legacy silicon is NOT ceramic-cap stable: Sec. 7.1.1.1.2 (p.17) warns a 2.2 uF MLCC (~15 mΩ ESR) oscillates and requires >= 3.3 uF with ESR >= 0.08 Ω across 40–100 mA (Fig. 7-5 p.21; >= 0.055 Ω @ 10 uF Fig. 7-6) or a 1 Ω series resistor. Conversely, New silicon (CSO: RFB) caps COUT <= 200 uF and ESR <= 1.0 Ω (p.4, p.17). To stay stable across mixed-die shipments, design strictly into the dual-die overlap: >= 3.3 uF effective (<= 200 uF) with 0.08–1.0 Ω total ESR (e.g., 4.7–10 uF X5R/X7R MLCC + 0.22–0.47 Ω series resistor, or low-ESR tantalum <= 1 Ω).",
+      "page": 17
+    },
+    {
+      "title": "205.2 °C/W SOT-23-5 Thermal Wall Invalidates TI's Own 12 V -> 3.3 V @ 100 mA Example & Legacy 11 V ΔV Cap",
+      "severity": "CRITICAL",
+      "detail": "At JEDEC 2s2p RθJA = 205.2 °C/W Legacy / 178.6 °C/W New (p.4) and TJ <= 125 °C (150 °C abs max; New TSD 170 °C is 20 °C above abs max, p.7), TI's own Table 7-1 example (12 V ±10% -> 3.3 V @ 100 mA = 0.87–0.99 W, p.20) drives TJ to 180–228 °C at 25 °C TA! Safe continuous 3.3 V load from 12 V on a JEDEC board is <= 56 mA Legacy / 64 mA New at 25 °C TA, falling to <= 22 / 26 mA at 85 °C TA. Moreover, Table 5.3 (p.4) caps Legacy VIN - VOUT to 0.7–11 V (VIN = 4.0–14.3 V at 3.3 V VOUT despite the 16 V VIN row!).",
+      "page": 4
+    },
+    {
+      "title": "Strict 0.15 V VIL / 1.6 V VIH Thresholds, Forbidden Floating ON/OFF, >= 40 mV/us Legacy Slew & Pin 4 NC",
+      "severity": "CRITICAL",
+      "detail": "Over -40..125 °C, ON/OFF demands VIL <= 0.15 V max (standard 0.4 V CMOS/TTL VOL does NOT guarantee OFF!) and VIH >= 1.6 V min (marginal on 1.8 V logic, p.6). Floating ON/OFF is forbidden (tie to VIN if unused, pp.3, 20–21); Legacy mandates >= 40 mV/us slew (Sec. 6.3.1 p.14) and caps Rec Op VON/OFF <= VIN (Table 5.3 p.4, conflicting with Sec. 7.2.2.1 p.21); New sources ~0.42–0.65 uA out of ON/OFF at 0 V (Figs. 5-27/28 p.12). Unlike sibling LP2985 (Pin 4 = BYPASS), LP2981 Pin 4 is NC ('Do not connect', p.3 — leave open for Legacy compatibility).",
+      "page": 6
+    },
+    {
+      "title": "Massive 10x–26x Load IGND Surge, 800 uA Dropout Spike & 125x Higher New-Chip Shutdown Current",
+      "severity": "WARNING",
+      "detail": "While no-load IGND is 65–69 uA typ, ground current surges ~9–10x at 100 mA to 620/790 uA (950 uA over temp) on New silicon and 600/1000 uA (1700 uA max over temp!) on Legacy PNP silicon (p.6, Fig. 5-11 p.9), and Fig. 5-12 (p.9) exposes an ~800 uA IQ spike near 2.2–2.5 V dropout/UVLO. Worse, New-chip shutdown current jumps 125x typ to 1.25 uA typ / 1.75 uA max @ 25 °C (1.12/2.75 uA over temp vs Legacy 0.01/0.8 uA @ 25 °C, 5 uA @ 125 °C, p.6) — contradicting Page 1's '< 1 uA / <= 1.75 uA over temperature' bullets!",
+      "page": 6
+    },
+    {
+      "title": "No Reverse-Current Protection, Strict New-Chip VOUT <= VIN + 0.3 V Limit & Die-Dependent Output Pulldown",
+      "severity": "WARNING",
+      "detail": "Sec. 7.1.5 (p.19) warns the intrinsic pass-FET body diode conducts unlimited reverse current whenever VOUT > VIN + 0.3 V (VIN collapse, pre-charged rail, or large COUT); add an external Schottky diode (Fig. 7-1 p.20). New chip enforces VOUT <= min(VIN + 0.3 V, 9 V) abs max (p.3; Fig. 5-24 p.11 sinks 48–95 uA from 5 V when VIN floats). Active output pulldown exists ONLY on New silicon (~7–8 ms tau on 10 uF // 5 kΩ in Fig. 5-26 p.12; active when OFF or 1.0 V < VIN < VUVLO, p.15) — never assume guaranteed discharge or guaranteed Hi-Z on mixed reels!",
+      "page": 19
+    },
+    {
+      "title": "Standard vs A-Grade (±3.5% vs ±2.5% Legacy), Obsolete DBVT Reel, LP2981-N Split & SLVS521I Errata",
+      "severity": "INFO",
+      "detail": "Standard-grade LP2981-33DBVR guarantees ±1.25% (1 mA/25 °C), ±2.0% (1–100 mA/25 °C), and ±3.5% over temp on Legacy silicon (vs A-grade LP2981A-33DBVR ±0.75/1.0/2.5%, p.5; DBVT 250-pc reel is Obsolete p.26; distinct from National LP2981-N). Vision caught SLVS521I errata: p.1 over-temp shutdown vs p.6 table (5/2.75 uA), p.7 noise tested at 'ILOAD = 150 mA' (from LP2985!), p.17 '0mA–50mA' ESR range, p.13 'ambient' vs TJ, p.21 'LP2891A' twice, Fig. 5-10 omitting 100 mA, Fig. 5-21 'REJECTIOIN', Fig. 5-22 'FREQUECNY', p.25 Rev H date mismatch.",
+      "page": 1
+    }
+  ],
+  "typical_use_cases": [
+    "Legacy 4.0–14.3 V (up to 16 V New) to 3.3 V industrial/meter/PSU light-load bias rails (<= 22–64 mA at 12 V thermally derated) on SOT-23-5 NC-Pin-4 footprints",
+    "Sustaining BOM maintenance of existing LP2981 DBV designs while controlling mixed Legacy (DLN/GF8) vs New (RFB) reel shipments via CSO verification",
+    "Moderate-PSRR (63 dB Legacy / 75 dB New @ 1 kHz) analog/MCU auxiliary rails with dual-die-safe output caps (>= 3.3 uF eff, 0.08–1.0 Ω ESR)",
+    "Baseline legacy 100 mA 16 V SOT-23-5 LDO when evaluating ceramic-stable, low-IQ upgrades (e.g., TPS70933DBVR, TPS7B6933DBVR, or Pin-4-BYPASS LP2985)"
+  ],
+  "engineering_summary": "The TI LP2981-33DBVR is an Active, standard-grade 100 mA fixed 3.3 V LDO in 5-pin SOT-23-5 (DBV; 1=IN, 2=GND, 3=ON/OFF, 4=NC, 5=OUT; no EP; 1.45 mm max; LPBG/LPBL). Critical trap: one OPN ships EITHER Legacy PNP silicon (CSO: DLN/GF8; 16 V abs, ±1.25/±3.5% acc, 200/375 mV dropout, 63 dB PSRR, 205.2 °C/W, NOT ceramic-stable: >= 3.3 uF & >= 0.08 Ω ESR, foldback, >= 40 mV/us ON/OFF slew, no pulldown) OR New PMOS silicon (CSO: RFB; 18 V abs, ±0.5/±1%, 160/218 mV dropout, 75 dB PSRR, 178.6 °C/W, <= 200 uF / <= 1 Ω ESR, 1.25 uA shutdown [125x higher], pulldown). Design to the 0.08–1.0 Ω ESR overlap, strict 0.15 V VIL, 10x–26x load IGND surge, and severe 12 V thermal derating.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 20, 21, 23, 24, 25, 26, 27, 29, 31, 32],
+    "audit_notes": [
+      "300 DPI PNG Vision on pp.1–3, 24–27 & 29 confirmed Active PRODUCTION DATA datasheet SLVS521I (July 2004 – Revised February 2025, 34 pages; Package Option Addendum dated 31-Oct-2025), exact Active Production OPN LP2981-33DBVR (standard grade, SOT-23 DBV 5-pin, 3,000/LARGE T&R, RoHS Yes, NIPDAU | SN, Level-1-260C-UNLIM, -40..125°C, markings LPBG/LPBL; Pin 1 Quadrant Q3 p.29; 250-pc LP2981-33DBVT is Obsolete p.26; distinct from A-grade LP2981A-33DBVR [LPCG/LPCL p.27] and National LP2981-N), and Table 8-1 (p.24) disclosing mixed-die shipment of Legacy (CSO: DLN/GF8) vs New (CSO: RFB) silicon under the identical OPN.",
+      "300 DPI PNG Vision on pp.3–7 confirmed DBV Top View pinout (1=IN/VIN, 2=GND, 3=ON/OFF active-high, 4=NC 'Do not connect' — unlike LP2985 BYPASS, 5=OUT/VOUT; no EP), Abs Max (VIN/VON/OFF 16 V Legacy vs 18 V New; VOUT 9 V Legacy vs min[VIN+0.3, 9 V] New; TJ -55..150°C), ESD (HBM ±2/±3 kV, CDM ±0.5/±1 kV, MM ±100 V/NA), Rec Op (VIN 2.2/2.5–16 V; Legacy VIN-VOUT 0.7–11 V vs New 0–16 V; Legacy VON/OFF 0..VIN vs New 0..16 V; IOUT 0–100 mA; CIN 1 uF; COUT >= 3.3 uF Legacy vs 1/2.2/200 uF New; New ESR 0–1 Ω; TJ -40..125°C), Thermal (RθJA 205.2 Legacy / 178.6 New °C/W; RθJC(top) 11.83/77.9; RθJB 37.7/47.2; ψJT 12.2/15.9; ψJB 33.8/46.9 °C/W), and complete EC table (Standard Legacy VOUT ±1.25/±2.0/±3.5% vs A-grade ±0.75/±1.0/±2.5% vs New ±0.5/±1.0%; VDO 100 mA 200/250/375 mV Legacy vs 160/175/218 mV New, with New higher at 25 mA 110 vs 70 mV; IGND 65/69 uA @ 0 mA surging to 600/1000/1700 uA Legacy & 620/790/950 uA New @ 100 mA; ISHDN 0.01/0.8/5 uA Legacy vs 1.25/1.75/2.75 uA New [contradicting p.1 over-temp claims]; New UVLO 2.2/2.4 V rising, 1.9 V falling, 130 mV hyst; strict VIL <= 0.15 V / VIH >= 1.6 V; PSRR 63/75 dB @ 1 kHz; Vn 160/140 uVRMS with 'ILOAD = 150 mA' LP2985 erratum; New TSD 170/150°C).",
+      "300 DPI PNG Vision on pp.8–13, 20–21 & 23 verified Typical Characteristics, Block Diagrams, and Legacy ESR curves: Fig. 5-1 Legacy ~28 mV load droop vs flat New Fig. 5-2; Fig. 5-5 ~2.2 V New UVLO step; Fig. 5-9 0–10 mA New dropout knee (~75–120 mV @ 10 mA); Fig. 5-10 omitting 100 mA & Fig. 5-11 ~560–850 uA New IGND @ 100 mA; Fig. 5-12 ~800 uA dropout/UVLO IQ spike at 2.2–2.5 V; Fig. 5-15 -85/+52 mV 1<->100 mA transient on 2.2 uF; Figs. 5-16..5-19 flat ~165–172 mA New brick-wall current limit (vs Legacy foldback p.14); Figs. 5-20..5-21 New PSRR dipping to ~48 dB @ 20–50 kHz ('REJECTIOIN' typo) & Fig. 5-22 ('FREQUECNY' typo); Fig. 5-24 48–95 uA reverse sink at 5 V when VIN floats (vs unblocked body diode Sec. 7.1.5 p.19 & Fig. 7-1 p.20); Fig. 5-25 ~600 us soft-start & Fig. 5-26 ~7–8 ms tau New pulldown on 10 uF // 5 kΩ; Figs. 5-27..5-28 New ON/OFF sourcing -0.42..-0.65 uA at 0 V; Figs. 6-1/6-2 Legacy PNP (1.23 V, no pulldown/UVLO) vs New PMOS (1.2 V, UVLO, Output Pull-down); p.20 Table 7-1 thermally impossible 12 V -> 3.3 V @ 100 mA example; 400 DPI zoom on p.21 Figs. 7-3..7-6 pinning Legacy 3.0 V/3.3 uF ESR floor at 0.08 Ω (40–100 mA, upper ~8 Ω) and 10 uF floor at 0.055 Ω (upper ~7.5 Ω), establishing the 0.08–1.0 Ω dual-die overlap; and 400 DPI zoom on p.23 Fig. 7-12 confirming clean isolation gap around Pin 4 (NC).",
+      "300 DPI PNG Vision on pp.31–32 verified DBV0005A mechanical outline (4214839/K 08/2024, JEDEC MO-178 ['Refernce' typo], standard 1.45 mm max height SOT-23-5: 2.75–3.05 x 1.45–1.75 mm body, 2.6–3.0 mm span, 0.95 mm pitch, 0.90–1.45 mm height, no exposed pad) and 5-pad NSMD land pattern (1.1 x 0.6 mm pads, 2.6 mm across, 0.95 mm pitch, 'ARROUND' typo)."
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "mc7805bdtrkg-vs-mc78m05bdtrkg",
+  "category": "ldo",
+  "part_a_slug": "mc7805bdtrkg",
+  "part_b_slug": "mc78m05bdtrkg",
+  "part_a_opn": "MC7805BDTRKG",
+  "part_b_opn": "MC78M05BDTRKG",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "Input",
+      "part_a_role": "VIN",
+      "part_b_name": "Input",
+      "part_b_role": "VIN",
+      "status": "MATCH",
+      "note": "Identical pin assignment (Input / VIN)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "Ground",
+      "part_a_role": "GND",
+      "part_b_name": "Ground",
+      "part_b_role": "GND",
+      "status": "MATCH",
+      "note": "Identical pin assignment (Ground / GND)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "Output",
+      "part_a_role": "VOUT",
+      "part_b_name": "Output",
+      "part_b_role": "VOUT",
+      "status": "MATCH",
+      "note": "Identical pin assignment (Output / VOUT)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "TO-252-3 (DT (DPAK-3 Case 369C), EP: GND, p.1)",
+      "part_b_value": "TO-252-3 (DT (DPAK-3 Case 369C), EP: GND, p.1)",
+      "winner": "TIE",
+      "note": "Same JEDEC package outline."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "8 to 20 V (p.3)",
+      "part_b_value": "7 to 25 V (p.2)",
+      "winner": "B",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "35 V (p.1)",
+      "part_b_value": "35 V (p.2)",
+      "winner": "TIE",
+      "note": "Higher Vin,abs improves survivability against hot-plug and inductive bus spikes."
+    },
+    {
+      "metric": "Output Voltage & Accuracy",
+      "unit": "V / %",
+      "part_a_value": "5 V ±4% (p.3)",
+      "part_b_value": "5 V ±4% (p.2)",
+      "winner": "TIE",
+      "note": "Tighter Vout tolerance improves ADC reference and digital rail margin."
+    },
+    {
+      "metric": "Max Output Current (Iout)",
+      "unit": "mA",
+      "part_a_value": "1000 mA (p.1)",
+      "part_b_value": "500 mA (p.1)",
+      "winner": "A",
+      "note": "Actual usable continuous Iout is also bounded by package θJA thermal derating."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "3200 µA (p.3)",
+      "part_b_value": "3200 µA (p.2)",
+      "winner": "TIE",
+      "note": "Lower Iq directly extends sleep-mode battery life in always-on IoT/portable rails."
+    },
+    {
+      "metric": "Dropout Voltage (Vdo, typ)",
+      "unit": "mV",
+      "part_a_value": "2000 mV (p.3)",
+      "part_b_value": "2000 mV (p.2)",
+      "winner": "TIE",
+      "note": "Lower dropout allows regulation deeper into Li-ion / 3.7 V discharge curves."
+    },
+    {
+      "metric": "Ceramic Cap Stability & Min Cout",
+      "unit": "µF / Ω",
+      "part_a_value": "Ceramic OK · >=0 µF · Low-ESR MLCC compatible",
+      "part_b_value": "Ceramic OK · >=0 µF · Low-ESR MLCC compatible",
+      "winner": "TIE",
+      "note": "Non-ceramic-stable LDOs oscillate with low-ESR MLCCs unless series resistance or tantalum is used."
+    },
+    {
+      "metric": "PSRR (typ)",
+      "unit": "dB",
+      "part_a_value": "68 dB (p.3)",
+      "part_b_value": "80 dB (p.2)",
+      "winner": "B",
+      "note": "Higher PSRR attenuates upstream switching-converter ripple on analog/RF rails."
+    },
+    {
+      "metric": "Output Noise (typ)",
+      "unit": "µVrms",
+      "part_a_value": "50 µVrms (p.3)",
+      "part_b_value": "40 µVrms (p.2)",
+      "winner": "B",
+      "note": "Critical for RF VCOs, low-noise ADCs, and precision sensor excitation."
+    },
+    {
+      "metric": "Thermal Resistance (θJA)",
+      "unit": "°C/W",
+      "part_a_value": "92 °C/W (p.1)",
+      "part_b_value": "92 °C/W (p.2)",
+      "winner": "TIE",
+      "note": "Lower θJA yields lower junction temperature rise ΔTj = (Vin - Vout) × Iout × θJA."
+    },
+    {
+      "metric": "Max Junction Temp (Tj,max)",
+      "unit": "°C",
+      "part_a_value": "150 °C (p.1)",
+      "part_b_value": "150 °C (p.2)",
+      "winner": "TIE",
+      "note": "Keep steady-state Tj at least 15–25 °C below Tj,max for production reliability."
+    }
+  ],
+  "swap_risks": [
+    "HIGH INPUT VOLTAGE RATING DROP: MC7805BDTRKG is rated to only 20 V rec. (35 V abs max, p.1) vs MC78M05BDTRKG at 25 V rec. (35 V abs max, p.2). Verify worst-case input transient spikes.",
+    "HIGH LOAD CURRENT DERATING: MC78M05BDTRKG supplies up to 500 mA (p.1) compared to MC7805BDTRKG at 1000 mA (p.1); confirm peak inrush and thermal dissipation margin.",
+    "HIGH MINIMUM SUPPLY FLOOR: MC7805BDTRKG requires Vin,min >= 8 V (p.3) vs 7 V on the counterpart; confirm low-battery / brown-out operation still clears the higher floor."
+  ],
+  "engineering_verdict": "MC7805BDTRKG (onsemi, TO-252-3) and MC78M05BDTRKG (onsemi, TO-252-3) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because Vin,max rating drops >=20%; Iout,max rating drops >=20%; Vin,min floor rises 1 V. Under a representative 6.5 V → 5 V rail at 150 mA (225 mW), estimated self-heating is ΔTj ≈ 20.7 °C on MC7805BDTRKG (θJA 92 °C/W) vs 20.7 °C on MC78M05BDTRKG (θJA 92 °C/W), while quiescent draw spans a 1x ratio (3200 µA (p.3) vs 3200 µA (p.2)). Primary bench gotchas to watch: MC7805BDTRKG \"NOT a True LDO: 2.0 V Typ Dropout (No Max) & B-Grade Requires Vin >= 8.0 V (Not 7.0 V)\" (p.3) and MC78M05BDTRKG \"NOT a True LDO: 2.0 V Typ Dropout (No Max Spec) Needs VI >= 7.0 V & Worsens at -40°C\" (p.2). BOM decision: Choose MC7805BDTRKG when load current exceeds 500 mA (up to 1000 mA); choose MC78M05BDTRKG when input rails climb above 20 V (rated to 25 V). Always verify Pin 1 orientation (TOP_VIEW p.1 vs TOP_VIEW p.1) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-14"
+}

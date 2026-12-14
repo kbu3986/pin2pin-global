@@ -4,7 +4,7 @@
   "target_slug": "ncp163asn330t1g",
   "target_opn": "NCP163ASN330T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP163ASN330T1G (onsemi, SOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 11 ranked replacements (3 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP163ASN330T1G (onsemi, SOT-23-5, fixed-ldo): evaluated 69 same-category OPNs and shortlisted the top 12 ranked replacements (3 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tlv73333pdbvr",
@@ -147,6 +147,20 @@
       "vs_slug": "ncp163asn330t1g-vs-tlv71333pdbvr"
     },
     {
+      "alt_slug": "lp2981-33dbvr",
+      "alt_opn": "LP2981-33DBVR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "SOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Higher Voltage Margin",
+      "score": 58,
+      "key_advantage": "Higher Vin,max (16 V vs 5.5 V)",
+      "key_tradeoff": "Higher Iq (69 µA vs 12 µA); Lower Iout (100 mA vs 250 mA)",
+      "vs_slug": "lp2981-33dbvr-vs-ncp163asn330t1g"
+    },
+    {
       "alt_slug": "tps7b6933dbvr",
       "alt_opn": "TPS7B6933DBVR",
       "manufacturer": "Texas Instruments",
@@ -167,5 +181,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }

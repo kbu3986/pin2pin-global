@@ -1,0 +1,221 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "LMV393IDR",
+  "slug": "lmv393idr",
+  "family": "LMV393",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "comparator-dual",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/lmv393.pdf",
+    "product_page_url": "https://www.ti.com/product/LMV393",
+    "source_domain": "www.ti.com",
+    "revision": "SLCS136V (August 1999, Revised May 2025)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 44
+  },
+  "package": {
+    "code": "SOIC-8",
+    "mfg_package_code": "D (SOIC-8)",
+    "pin_count": 8,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 8-pin narrow-body SOIC (TI D0008A / 4214825/C, JEDEC MS-012 var. AA, p.34: body 4.81–5.00 × 3.81–3.98 mm, span 5.80–6.19 mm, 1.27 mm pitch, 1.75 mm max height; 8-pad land pattern p.35) has no exposed pad."
+    },
+    "theta_ja_c_per_w": {
+      "value": 168,
+      "page": 4,
+      "condition": "LMV393 D (8-pin SOIC) package (distinct from LMV393 DDU = 210, DGK = 216, PW = 222 °C/W and LMV339 D-14 = 136 °C/W; implies max PD ≈ 744 mW at TA = 25°C and only 149 mW at TA = +125°C for TJ(max) = 150°C)",
+      "table_ref": "Section 5.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": null,
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Operating virtual junction temperature TJ(max) = 150°C (Storage Tstg = -65°C to +150°C; RθJC(top) and PD(max) not tabulated for 8-pin D package)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "1OUT",
+        "role": "OUT_A",
+        "description": "Open-collector NPN output of comparator 1 (requires external pull-up resistor to <= VCC+ + 0.3 V per Section 5.3, p.4; sinks 10 mA min / 84 mA typ at 5 V, VO <= 1.5 V)."
+      },
+      {
+        "pin": 2,
+        "name": "1IN-",
+        "role": "IN_NEG_A",
+        "description": "Inverting PNP input of comparator 1 (VICR = -0.1 V to 4.2 V at 5 V / 25°C and 0 V to VCC - 0.7 V over temp; Abs Max VI = 0 V to VCC+, not fail-safe above VCC+)."
+      },
+      {
+        "pin": 3,
+        "name": "1IN+",
+        "role": "IN_POS_A",
+        "description": "Non-inverting PNP input of comparator 1 (VICR = -0.1 V to 4.2 V at 5 V / 25°C and 0 V to VCC - 0.7 V over temp; Abs Max VI = 0 V to VCC+; no internal hysteresis)."
+      },
+      {
+        "pin": 4,
+        "name": "GND",
+        "role": "VEE",
+        "description": "Ground / negative power supply pin (single-supply EC tables tested at GND = 0 V; Section 9.1 p.12 notes dual-supply decoupling if negative rail is used)."
+      },
+      {
+        "pin": 5,
+        "name": "2IN+",
+        "role": "IN_POS_B",
+        "description": "Non-inverting PNP input of comparator 2 (VICR = -0.1 V to 4.2 V at 5 V / 25°C and 0 V to VCC - 0.7 V over temp; Abs Max VI = 0 V to VCC+; no internal hysteresis)."
+      },
+      {
+        "pin": 6,
+        "name": "2IN-",
+        "role": "IN_NEG_B",
+        "description": "Inverting PNP input of comparator 2 (VICR = -0.1 V to 4.2 V at 5 V / 25°C and 0 V to VCC - 0.7 V over temp; Abs Max VI = 0 V to VCC+, not fail-safe above VCC+)."
+      },
+      {
+        "pin": 7,
+        "name": "2OUT",
+        "role": "OUT_B",
+        "description": "Open-collector NPN output of comparator 2 (requires external pull-up resistor to <= VCC+ + 0.3 V per Section 5.3, p.4; sinks 10 mA min / 84 mA typ at 5 V, VO <= 1.5 V)."
+      },
+      {
+        "pin": 8,
+        "name": "VCC+",
+        "role": "VCC",
+        "description": "Positive power supply (2.7 V to 5.5 V recommended; 5.5 V absolute maximum — zero overshoot margin and NOT compatible with 12 V/24 V LM393 rails; decouple with 0.1 µF to GND)."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "comparator",
+    "channels": 2,
+    "vs_abs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Absolute Maximum Ratings VCC max = 5.5 V — identical to recommended VCC max (ZERO overshoot headroom, far below 36 V on LM393DR/LM2903DR and tighter than 6 V on LMV393B / 7 V on TLV3202)",
+      "table_ref": "Section 5.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 2.7,
+      "page": 4,
+      "condition": "Recommended single-supply operating minimum VCC = 2.7 V (Fig. 5-1 p.7 shows steep supply-current drop-off below ~2.5 V)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 4,
+      "condition": "Recommended single-supply operating maximum VCC = 5.5 V (equal to Abs Max 5.5 V; no margin for 5 V ±10% rail transients)",
+      "table_ref": "Section 5.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": null,
+    "slew_rate_v_per_us": null,
+    "prop_delay_ns": {
+      "value": 300,
+      "page": 6,
+      "condition": "tPLH = 300 ns typ at VCC+ = 5 V, RL = 5.1 kΩ, 100 mV overdrive, TA = 25°C (tPHL = 200 ns typ; at 10 mV OD: tPLH = 450 ns, tPHL = 600 ns; at 2.7 V p.5: 400/350 ns at 100 mV OD and 500/1000 ns at 10 mV OD; CL and min/max bounds omitted; Figs 5-5..5-8 p.7–8 diverge markedly)",
+      "table_ref": "Section 5.8 Switching Characteristics, VCC+ = 5V"
+    },
+    "vos_max_mv": {
+      "value": 7,
+      "page": 6,
+      "condition": "VCC+ = 5 V, TA = 25°C (+0.5 mV typ, 7 mV max at 25°C; 9 mV max over -40°C to +125°C; αVIO = 5 µV/°C typ; at VCC+ = 2.7 V p.5, only 25°C max = 7 mV is specified with no over-temp max)",
+      "table_ref": "Section 5.7 Electrical Characteristics, VCC+ = 5V"
+    },
+    "ib_typ_pa": {
+      "value": 5,
+      "page": 6,
+      "condition": "Tabulated as 0.005 nA (= 5 pA) typ at 25°C / 250 nA max (25°C) / 400 nA max (-40°C to +125°C) at 2.7 V & 5 V (CAUTION: PNP input Fig. 5-4 p.7 actually plots ~35–41 nA at 25°C and ~52 nA at 85°C — likely 1000× table unit erratum; size dividers for ~40 nA typ / 400 nA max)",
+      "table_ref": "Section 5.7 Electrical Characteristics, VCC+ = 5V"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 25,
+      "page": 6,
+      "condition": "Derived from LMV393 (both comparators) total ICC = 50 µA typ at 25°C / 200 µA max at 25°C / 250 µA max over -40°C to +125°C at 5 V (50 µA / 2 ch = 25 µA/ch typ; at 2.7 V p.5: 50 µA typ / 140 µA max at 25°C; Fig. 5-2 p.7 shows Output Low ICC surges to ~86 µA at 25°C / ~93 µA at 85°C at 5 V)",
+      "table_ref": "Section 5.7 Electrical Characteristics, VCC+ = 5V"
+    },
+    "rail_to_rail_in": false,
+    "rail_to_rail_out": false,
+    "output_type": "open-collector",
+    "cmrr_typ_db": null,
+    "input_noise_nv_rt_hz": null,
+    "iout_short_ma": {
+      "value": 84,
+      "page": 6,
+      "condition": "Output sinking current IO at VO <= 1.5 V, VCC+ = 5 V, TA = 25°C (10 mA min / 84 mA typ; at 2.7 V p.5: 5 mA min / 23 mA typ; VSAT = 150 mV typ / 400 mV max @ 4 mA, 25°C and 700 mV max over temp; open-collector sinks only — short to VCC can overheat and destroy IC per p.4 fn.4)",
+      "table_ref": "Section 5.7 Electrical Characteristics, VCC+ = 5V"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Zero Headroom Above 5.5 V Abs Max & Fatal Drop-In Trap in 12 V/24 V/30 V LM393/LM2903 SOIC-8 Sockets",
+      "severity": "CRITICAL",
+      "detail": "LMV393IDR uses the identical 8-pin SOIC pinout of 36 V LM393DR/LM2903DR and dual op-amps (LM358DR), yet its Absolute Maximum VCC is only 5.5 V (p.4) — identical to its 5.5 V recommended operating ceiling, leaving ZERO overshoot margin even on noisy 5 V ±10% rails. Installing LMV393IDR on any >5.5 V legacy LM393 rail causes immediate overvoltage failure, and populating it in a linear op-amp socket causes oscillation and missing high-level drive.",
+      "page": 4
+    },
+    {
+      "title": "Open-Collector Pull-Up Capped at VCC+ + 0.3 V — Directly Contradicts Section 7.1 \"Level-Shift Higher\" Claim",
+      "severity": "CRITICAL",
+      "detail": "Despite Section 7.1 (p.10, with typos 'LMV33' and 'ecxellent') claiming 'high voltage capability... level shifting to a higher or lower voltage', Section 5.3 (p.4) strictly caps VOUT <= VCC+ + 0.3 V (Table 7-1 also limits VLOGIC <= 5 V). Unlike 36 V LM393 or fail-safe TLV7042, you CANNOT pull LMV393IDR outputs up to 5 V when powered at 3.3 V or 2.7 V. Also note p.4 fn.4: shorting a sinking output (84 mA typ @ 5 V) to VCC dissipates >=420 mW (ΔT >= 71°C at 168 °C/W), exceeding TJ(max) = 150°C above TA ≈ 79°C.",
+      "page": 4
+    },
+    {
+      "title": "Non-RRI PNP Inputs (VICR <= VCC - 0.8 V), Non-Fail-Safe VI <= VCC+ & Forced-Low Dual Overrange Behavior",
+      "severity": "CRITICAL",
+      "detail": "PNP inputs sense down to ground (VICR = -0.1 to 4.2 V @ 5 V / -0.1 to 2.0 V @ 2.7 V at 25°C; 0 V to VCC - 0.7 V over temp, p.5–6, 11) and CANNOT sense near VCC+. Worse, Abs Max VI is 0 V to VCC+ (tightened from 5.5 V in Rev O, p.14) with NO negative clamp (-0.3 V) or IIK current rating — inputs are NOT fail-safe when VCC+ = 0 V. Per Section 7.2.2.1 (p.11), one input above VICR still yields valid logic, but BOTH inputs above VICR force the output LOW regardless of polarity.",
+      "page": 11
+    },
+    {
+      "title": "8,000× Input Bias Current Contradiction: Tables Print 0.005 nA (5 pA) Typ vs Figure 5-4 Real PNP ~35–41 nA",
+      "severity": "WARNING",
+      "detail": "Sections 5.5 & 5.7 (p.5–6) tabulate IIB = 0.005 nA (5 pA) typ alongside 250 nA (25°C) / 400 nA (-40..125°C) max — an implausible 50,000× typ-to-max spread for a PNP bipolar input stage (Q1/Q2, p.9). Figure 5-4 (p.7) reveals real silicon bias current is ~35–41 nA at 25°C (~52 nA at 85°C across 2.7–5.5 V), pointing to a table unit erratum (likely 0.005 µA = 5 nA or legacy typo). Never size MΩ source impedances assuming 5 pA CMOS bias; budget 400 nA max over temperature.",
+      "page": 7
+    },
+    {
+      "title": "No Internal Hysteresis, Output-Low ICC Surge (~86 µA @ 5 V) & Unused-Channel Termination",
+      "severity": "WARNING",
+      "detail": "LMV393IDR has NO built-in hysteresis (p.12 Section 9.1), so slow or noisy waveforms chatter unless external positive feedback is added; pair with a local 0.1 µF VCC+ decoupling cap. Although EC tables headline 50 µA typ total (25 µA/ch) with Output High (~55 µA, Fig. 5-1), Figure 5-2 (p.7) shows total ICC rises steeply above 4 V to ~86 µA (25°C) and ~93 µA (85°C) when sinking Output Low. Tie any unused channel's inputs cleanly within VICR (IN+ > IN-) with its output floating so it stays off.",
+      "page": 7
+    },
+    {
+      "title": "Multiple SLCS136V Datasheet Errata: \"Open-Drain NPN\" Labels, Unbounded Switching & 85°C Legacy Curves",
+      "severity": "WARNING",
+      "detail": "Dual-Path Vision of SLCS136V (May 2025) catches four spec traps: (1) p.9–10 text mislabels NPN BJT Q9 as 'open-drain NPN' (contradicting p.1 'Open-collector' & p.11 RCE); (2) Tables 5.6/5.8 omit CL and min/max delay limits while Figs 5-5..5-8 (p.7–8) contradict table numbers (~173–176 ns pos vs 300–450 ns @ 5 V); (3) Rev S extended TA to +125°C (p.4, 14, 16) but Figs 5-1..5-4 stop at +85°C and 2.7 V Table 5.5 omits over-temp VIO/VSAT/ICC max; (4) no CMRR/PSRR is specified.",
+      "page": 9
+    }
+  ],
+  "typical_use_cases": [
+    "Cost-effective 3.3 V and 5 V dual ground-sensing threshold detectors and wired-AND fault buses in standard SOIC-8 footprints",
+    "Low-power (50 µA typ total) portable consumer, appliance, cordless power tool, and server PSU voltage monitors",
+    "Direct downward or same-rail open-collector level translation (VLOGIC <= VCC+ + 0.3 V) to 1.8 V/3.3 V/5 V MCU GPIO",
+    "Extended-temperature (-40°C to +125°C) dual window comparators and RC oscillators with external pull-ups and hysteresis"
+  ],
+  "engineering_summary": "The Texas Instruments LMV393IDR is an Active extended-industrial (-40°C to +125°C) dual low-voltage (2.7 V–5.5 V) open-collector NPN comparator in an 8-pin SOIC (D, RθJA = 168 °C/W, marking MV393I) package. Drawing 50 µA typ total (25 µA/ch) with 200–300 ns typ delay (5 V, 100 mV OD), 7 mV max offset at 25°C (9 mV over temp), and 150 mV typ VSAT at 4 mA on the universal LM393 SOIC-8 pinout, it suits 3.3 V/5 V ground-sensing logic. Engineers must guard against its 5.5 V abs max (zero headroom), VOUT <= VCC+ + 0.3 V pull-up cap, non-RRI/non-fail-safe PNP inputs (VICR <= VCC - 0.8 V, real IIB ~35–41 nA in Fig. 5-4 vs 0.005 nA table), and lack of hysteresis.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 17, 34, 35],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.2, p.14, p.16, p.17 verified TI SLCS136V (August 1999 – Revised May 2025, 44 pages, PRODUCTION DATA, no NRND/LMV393B banner). Package Option Addendum (p.16, dated 5-Dec-2026) confirms LMV393IDR is Active / Production, SOIC (D) 8-pin, 2500 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-1-260C-UNLIM, Op temp -40 to 125°C, Top Marking 'MV393I' (LMV393IDRG4 also Active on p.17; LMV393IDDUR and LMV393IPW Obsolete; Automotive LMV393-Q1 listed on p.18). Note p.1 Device Information omits Active VSSOP (DGK) while p.3 drawing retains Obsolete DDU.",
+      "300 DPI PNG Vision on p.3 (LMV393 D/DDU/DGK/PW Top View & Table 4-1), p.34 (D0008A / 4214825/C 02/2019 JEDEC MS-012 var. AA mechanical outline: body 4.81–5.00 × 3.81–3.98 mm, span 5.80–6.19 mm, 1.27 mm pitch, 1.75 mm max height), and p.35 (D0008A 8-pad land pattern) verified exact SOIC-8 pinout (1=1OUT, 2=1IN-, 3=1IN+, 4=GND, 5=2IN+, 6=2IN-, 7=2OUT, 8=VCC+) and confirmed NO exposed thermal pad.",
+      "300 DPI PNG Vision on p.4 verified Sections 5.1–5.4: Abs Max VCC = 5.5 V (ZERO margin above 5.5 V Rec Op max), VID = ±5.5 V, VI = 0 V to VCC+ (tightened from 5.5 V in Rev O per p.14, no negative -0.3 V or IIK rating), output short to GND unlimited at <=25°C / VCC<=5.5 V while fn.4 warns short to VCC can overheat/destroy IC, TJ = 150°C, Tstg = -65 to 150°C; ESD HBM ±2000 V / CDM ±1000 V; Rec Op VCC = 2.7–5.5 V, VOUT max = VCC+ + 0.3 V, TA = -40 to 125°C (extended in Rev S per p.14); Thermal LMV393 D (8-pin) RθJA = 168 °C/W with RθJC(top)/RθJB/ψJT/ψJB all unpopulated ('—').",
+      "300 DPI PNG Vision on p.5–6 verified 2.7 V & 5 V EC/Switching tables: VIO = +0.5 mV typ / 7 mV max (25°C) / 9 mV max (-40..125°C @ 5 V; no over-temp max @ 2.7 V), IIB tabulated 0.005 nA (5 pA) typ / 250 nA (25°C) / 400 nA (-40..125°C) max, IO sink = 10 mA min / 84 mA typ @ 5 V (5/23 mA @ 2.7 V), VICR = -0.1 to 4.2 V @ 5 V (-0.1 to 2 V @ 2.7 V), AVD = 20/50 V/mV @ 5 V, VSAT = 150/400 mV @ 4 mA 25°C (700 mV over temp), LMV393 (both comparators) ICC = 50 µA typ -> normalized to 25 µA/ch typ (200/250 µA total max @ 5 V; 140 µA @ 2.7 V), 5 V switching (RL = 5.1 kΩ, no CL or max bounds) tPHL = 600/200 ns and tPLH = 450/300 ns at 10/100 mV OD (2.7 V: 1000/350 & 500/400 ns); no CMRR/PSRR/noise tabulated.",
+      "300 DPI PNG Vision on p.7–12 caught major curves/text discrepancies & errata: Figs 5-1/5-2 (p.7, stopping at 85°C) show Output Low ICC jumping to ~86 µA (25°C) / ~93 µA (85°C) at 5 V vs ~55 µA Output High; Fig. 5-3 shows ~10 Ω linear VOL slope up to 50 mA; Fig. 5-4 plots real PNP IIB = ~35–41 nA (25°C) / ~52 nA (85°C), contradicting 0.005 nA in Tables 5.5/5.7; Figs 5-5..5-8 (p.7–8) diverge sharply from Tables 5.6/5.8; Fig. 6.2 (p.9) confirms NPN open-collector Q9 despite p.9–10 'open-drain NPN' text; Section 7.1 (p.10) 'level shifting to a higher... voltage' contradicts p.4 VOUT <= VCC+ + 0.3 V; Section 7.2.2.1 (p.11) confirms forced-LOW when both inputs exceed VICR; Fig. 9-1 (p.12) LMV331 layout swaps Pin 1/Pin 3 vs p.3 Table 4-1."
+    ]
+  }
+}

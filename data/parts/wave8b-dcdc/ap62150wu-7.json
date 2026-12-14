@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "AP62150WU-7",
+  "slug": "ap62150wu-7",
+  "family": "AP62150",
+  "manufacturer": "Diodes Incorporated",
+  "category": "dcdc",
+  "sub_topology": "buck",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA; -40°C to +125°C TJ)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.diodes.com/assets/Datasheets/AP62150.pdf",
+    "product_page_url": "https://www.diodes.com/part/view/AP62150",
+    "source_domain": "www.diodes.com",
+    "revision": "DS42700 Rev. 3 - 2 (July 2025)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 21
+  },
+  "package": {
+    "code": "TSOT-23-6",
+    "mfg_package_code": "TSOT26 (WU)",
+    "pin_count": 6,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "6-pin thin SOT-23 (TSOT26 Standard / ordering suffix WU; 2.90 x 1.60 mm body, 1.00 mm max height, 0.95 mm pitch, p.19–20) without exposed thermal pad; MSL-1, Matte Tin e3, 0.013 g, top marking 'HD'."
+    },
+    "theta_ja_c_per_w": {
+      "value": 70.0,
+      "page": 4,
+      "condition": "TSOT26 (Standard) JEDEC on FR-4 2-layer PCB, 2 oz copper, minimum recommended pad layout (Note 6; 60 °C/W on AP62200 EVM Note 7; SOT563 Z6 sibling is 124 °C/W JEDEC / 71 °C/W EVM on p.4 vs stale 110 °C/W text on p.14)",
+      "table_ref": "Package Thermal Information p.4"
+    },
+    "theta_jc_c_per_w": {
+      "value": 42.0,
+      "page": 4,
+      "condition": "θJC(top) Junction-to-Case (Top), TSOT26 (Standard) JEDEC (40 °C/W on EVM; θJC(bot) = 12 °C/W, θJB = 12 °C/W, ψJT = 1.9 °C/W, ψJB = 13 °C/W JEDEC)",
+      "table_ref": "Package Thermal Information p.4"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 4,
+      "condition": "Recommended operating junction temperature max +125°C (Absolute Maximum TJ and Thermal Shutdown TSD = +160°C, recovery +140°C typ, p.4–5 & p.13)",
+      "table_ref": "Recommended Operating Conditions p.4"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "GND",
+        "role": "GND",
+        "description": "Power ground return for integrated 65 mOhm low-side MOSFET and COT controller; tie directly to CIN/COUT ground with thermal vias (p.1, p.3, p.17)."
+      },
+      {
+        "pin": 2,
+        "name": "SW",
+        "role": "SW",
+        "description": "Power switching node between 90 mOhm HS and 65 mOhm LS MOSFETs (-1.0 V to VIN+0.3 V DC, -2.5 V to VIN+2.0 V 20 ns); connect directly to 1.0–4.7 uH inductor (p.1, p.3–4, p.15)."
+      },
+      {
+        "pin": 3,
+        "name": "VIN",
+        "role": "VIN",
+        "description": "Power input supply (4.2 V to 18.0 V recommended; 20.0 V DC / 22.0 V 400 ms abs max); bypass closely to GND with >= 10 uF ceramic capacitor (p.1, p.3–4, p.16)."
+      },
+      {
+        "pin": 4,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback sensing input to external resistive divider (VFB = 0.800 V ±1% @ 25°C / ±2% over -40..125°C CCM; -0.3 to +6.0 V abs max; p.1, p.3–5)."
+      },
+      {
+        "pin": 5,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable/UVLO (1.20 V rising / 1.10 V falling); float to auto-start via 1.5 uA pull-up from VCC; STRICTLY <= +6.0 V abs max — NEVER tie to 12 V VIN! (p.3–5, p.11–12)."
+      },
+      {
+        "pin": 6,
+        "name": "BST",
+        "role": "BOOT",
+        "description": "High-side NFET gate-drive bootstrap input (VSW-0.3 V to VSW+6.0 V abs max); connect 100 nF ceramic capacitor from BST to SW (p.1, p.3–4, p.15–16)."
+      }
+    ],
+    "pinout_source_page": 1,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "buck",
+    "vin_abs_max_v": {
+      "value": 20.0,
+      "page": 4,
+      "condition": "VIN DC abs max -0.3 V to +20.0 V (-0.3 V to +22.0 V for 400 ms); VSW DC -1.0 V to VIN+0.3 V (-2.5 V to VIN+2.0 V for 20 ns); VEN and VFB STRICTLY -0.3 V to +6.0 V",
+      "table_ref": "Absolute Maximum Ratings p.4"
+    },
+    "vin_min_v": {
+      "value": 4.2,
+      "page": 4,
+      "condition": "Minimum recommended operating input voltage 4.2 V (VIN POR rising 3.90 V typ / 4.15 V max; UVLO falling 3.6 V typ, p.5; flat across -40..125°C in Fig. 11 p.7)",
+      "table_ref": "Recommended Operating Conditions p.4"
+    },
+    "vin_max_v": {
+      "value": 18.0,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage 18.0 V (NOT 24 V industrial bus compatible)",
+      "table_ref": "Recommended Operating Conditions p.4"
+    },
+    "vout_min_v": {
+      "value": 0.8,
+      "page": 4,
+      "condition": "Minimum recommended adjustable output voltage 0.8 V (equals 0.800 V VFB; tON_MIN = 65 ns typ forces pulse-skipping at high VIN / low VOUT such as 18 V -> <= 1.5 V or 12 V -> 0.8 V, p.5)",
+      "table_ref": "Recommended Operating Conditions p.4"
+    },
+    "vout_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "Maximum recommended output voltage 7.0 V (subject to tOFF_MIN = 200 ns @ 1.3 MHz -> ~74% DMAX: 5 V @ 1.5 A drops out below VIN ≈ 7.2–7.4 V per Fig. 5 p.6, and 7 V needs VIN >= ~10 V)",
+      "table_ref": "Recommended Operating Conditions p.4"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 0.8,
+      "page": 5,
+      "condition": "0.800 V typ (0.792–0.808 V ±1% at TA = +25°C CCM; 0.784–0.816 V ±2% over TJ = -40°C to +125°C, VIN = 4.2–18 V CCM; Fig. 7 p.7 shows ~0.797–0.802 V typ)",
+      "table_ref": "Electrical Characteristics p.5"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 1500,
+      "page": 1,
+      "condition": "1.5 A continuous output current via 90 mOhm HS / 65 mOhm LS MOSFETs (~116/79 mOhm @ 125°C Fig. 8 p.7); LS valley limit IVALLEY_LIMIT = 2.1 A min / 2.8 A typ / 3.5 A max with 2.5 ms blanking + 20 ms hiccup, p.5 & p.13; TSOT26 holds full 1.5 A to TA ≈ 88°C on 2 oz Cu (Fig. 26 p.14)",
+      "table_ref": "Features p.1, Electrical Characteristics p.5 & Fig. 26 p.14"
+    },
+    "is_switch_limit": false,
+    "iq_typ_ua": {
+      "value": 135,
+      "page": 5,
+      "condition": "135 uA typ non-switching PFM quiescent current (VFB = 0.85 V; ~125–158 uA over -40..125°C Fig. 9 p.7); shutdown ISHDN = 1.3 uA typ at VEN = 0 V (~1.1–7.9 uA over -40..125°C Fig. 10 p.7; no max spec)",
+      "table_ref": "Electrical Characteristics p.5"
+    },
+    "fsw_typ_khz": {
+      "value": 1300,
+      "page": 5,
+      "condition": "1.3 MHz typ Constant On-Time (COT) switching frequency at VIN = 12 V, VOUT = 5 V, CCM (~1.29–1.30 MHz plateau >= 0.30 A; PFM folds fSW below ~0.30 A into audible range < 20 kHz under ~5 mA, Fig. 12 p.7)",
+      "table_ref": "Electrical Characteristics p.5"
+    },
+    "efficiency_peak_pct": {
+      "value": 92.5,
+      "page": 6,
+      "condition": "Peaks ~92.5% at VIN = 12 V, VOUT = 5 V, L = 3.3 uH across 1.0–1.5 A (~88% @ 100 mA, ~84% @ 10 mA, ~62% @ 1 mA); VOUT = 3.3 V peaks ~90.0% near 1.0–1.2 A (~89.5% @ 1.5 A, ~78% @ 10 mA, ~54% @ 1 mA)",
+      "table_ref": "Figure 2 p.2 & Figure 4 p.6 (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 3.3,
+      "page": 15,
+      "condition": "Table 1 recommends 3.3 uH for 3.3 V and 5.0 V outputs (2.2 uH for 2.5 V, 1.8 uH for 1.8 V, 1.5 uH for 1.5 V, 1.2 uH for 1.2 V; Sec. 10 range 1.0–4.7 uH, IDC >= 1.35x IOUT_max >= 2.03 A, DCR < 50 mOhm)",
+      "table_ref": "Table 1. Recommended Component Selections p.15"
+    },
+    "synchronous": true,
+    "min_cout_uf": {
+      "value": 22.0,
+      "page": 16,
+      "condition": "Recommended 22 uF to 68 uF low-ESR ceramic output capacitor (Sec. 12 p.16); Fig. 1 (p.2) and all Table 1 rows (p.15) use a single 22 uF nominal ceramic cap (verify DC bias & Eq. 12 transient floor; single 22 uF sees ~120–150 mV excursion on 50 mA->1.5 A step in Fig. 19 p.9)",
+      "table_ref": "Section 12 Output Capacitor p.16"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 6.0,
+      "page": 4,
+      "condition": "STRICTLY -0.3 V to +6.0 V absolute maximum on Pin 5 (EN) — tighter than AP62200/AP62300 (+8.0 V); NEVER tie directly to 12 V or 18 V VIN, and verify UVLO divider stays < 6.0 V at VIN = 18 V",
+      "table_ref": "Absolute Maximum Ratings p.4"
+    },
+    "en_default_floating": "enable",
+    "max_cout_uf": {
+      "value": 68.0,
+      "page": 16,
+      "condition": "22 uF to 68 uF low-ESR ceramic output capacitor recommendation (Section 12, p.16)",
+      "table_ref": "Section 12 Output Capacitor p.16"
+    },
+    "active_discharge": null
+  },
+  "design_gotchas": [
+    {
+      "title": "CRITICAL: Pin 5 (EN) Abs Max Is ONLY +6.0 V (Tighter Than AP62200/AP62300's 8.0 V) — NEVER Tie to 12 V VIN",
+      "severity": "CRITICAL",
+      "detail": "While VIN accepts 18 V operating (20 V DC / 22 V 400 ms abs max), Pin 5 (EN) is strictly capped at +6.0 V abs max (p.4) — tighter than Diodes' own AP62200/AP62300 (+8.0 V) due to its internal VCC pull-up (1.5 uA + 5.5 uA) and Zener clamp behind 20 kOhm (Fig. 3 p.3). Tying EN directly to 12 V VIN (standard on TPS562201/TPS563201/TPS54202/LMR51430) destroys AP62150WU-7; float EN to auto-start or size R3/R4 so VEN stays < 6.0 V at VIN = 18 V.",
+      "page": 4
+    },
+    {
+      "title": "Pin-Identical to AP62200/AP62250/AP62300/TPS562201 — MISMATCH With AP6320x/AP63300 & Own SOT563 (Z6)",
+      "severity": "CRITICAL",
+      "detail": "AP62150WU-7 (TSOT26 marking 'HD': 1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BST) matches AP62200WU-7, AP62250WU-7, AP62300WU-7, TPS562201/TPS563201, TPS54202/TPS54302, and LMR51430, but is COMPLETELY incompatible with Diodes' 32 V AP63200/AP63203/AP63300 (1=FB, 2=EN, 3=VIN, 4=GND, 5=SW, 6=BST), TI LMR50410/TPS560430, AND AP62150Z6-7 (SOT563 marking 'HC' swaps Pins 1/3 and 4/6, p.1 & p.18).",
+      "page": 1
+    },
+    {
+      "title": "0.800 V VREF (±1% @ 25°C / ±2% Full Temp) Causes +34% Overvoltage on 0.596 V Dividers & +4.2% on 0.768 V",
+      "severity": "CRITICAL",
+      "detail": "AP62150 regulates FB at 0.800 V (0.792–0.808 V @ 25°C; 0.784–0.816 V across -40..125°C CCM, p.5). Dropping it onto TPS54202/TPS54302 (0.596 V) or LMR51430 (0.600 V) PCBs causes +33–34% overvoltage (3.3 V jumps to ~4.4 V!), and onto TPS562201/TPS563201 (0.768 V) shifts VOUT +4.2%. Unlike AP62200/AP62300, DS42700 offers no 0.763 V ('T') or FPWM ('AP62151') variant; recalculate R1/R2 per Eq. 8 (p.15).",
+      "page": 5
+    },
+    {
+      "title": "1.3 MHz + 200 ns tOFF_MIN Caps DMAX at ~74% (5 V Drops Out < 7.3 V) & 65 ns tON_MIN Skips at High VIN",
+      "severity": "CRITICAL",
+      "detail": "At 1.3 MHz (769 ns period), 200 ns typ tOFF_MIN limits DMAX to ~74%: Fig. 5 (p.6) confirms VOUT = 5 V at 1.5 A loses regulation below VIN ≈ 7.2–7.4 V (dropping to ~4.5 V at 6.5 V), and VOUT = 7 V needs VIN >= ~10 V — higher dropout than 750 kHz AP62200/AP62300 (~85% DMAX). Conversely, 65 ns typ tON_MIN means high step-down ratios (18 V -> <= 1.5 V or 12 V -> 0.8 V) fall below tON_MIN and force pulse-skipping.",
+      "page": 6
+    },
+    {
+      "title": "PFM-Only Audible Foldback (<20 kHz < ~5 mA), Single-22 uF ~150 mV Transient & Passive Shutdown Decay",
+      "severity": "WARNING",
+      "detail": "AP62150 is PFM-only below ~0.30 A (Fig. 12 p.7): fSW folds into the audible <20 kHz band below ~5 mA, and 5 V / 50 mA PFM double-pulse burst ripple hits ~35–40 mVpp (Fig. 13 p.8 vs ~12–15 mVpp CCM in Fig. 14). Table 1 uses a single 22 uF ceramic COUT (vs 2x22 uF on AP62250), causing ~120–130 mV dip and ~150 mV overshoot on 50 mA->1.5 A steps (Fig. 19 p.9); increase COUT up to 68 uF for tight rails and note passive EN shutdown decay (no active discharge FET, Fig. 3 & Fig. 21).",
+      "page": 9
+    },
+    {
+      "title": "DS42700 Rev. 3-2 Errata: Eq. 3 EN Delay Cap 4.5x Off, SOT563 θJA Conflict (124 vs 110 °C/W) & AP62200 EVM Label",
+      "severity": "WARNING",
+      "detail": "Page 12 Eq. 3 prints Cd[nF] ≈ 0.278 · td[ms] for an EN delay cap, contradicting I1/VEN_H = 1.5 uA / 1.20 V = 1.25 nF/ms by 4.5x (Eq. 4–5 UVLO algebra confirms I1 = 1.5 uA / I2 = 5.5 uA; require VON > 1.091 · VOFF for positive R3). Also note p.4 thermal table labels the EVM 'AP62200 EVM' and lists SOT563 θJA = 124 °C/W JEDEC while p.14 retains 110 °C/W (TSOT26 is consistently 70 °C/W, holding full 1.5 A to TA ≈ 88°C on 2 oz Cu per Fig. 26 on a reused 0–2.5 A axis; check derating on 1 oz Cu).",
+      "page": 12
+    }
+  ],
+  "typical_use_cases": [
+    "Compact 5 V / 12 V distributed bus step-down (5 V, 3.3 V, 2.5 V, 1.8 V, 1.2 V) up to 1.5 A with zero TSOT26 thermal derating to +85°C TA on 2 oz Cu",
+    "EMI-sensitive TV, monitor, home audio, gaming, and networking POL rails using ringing-free multi-level gate drive at 1.3 MHz",
+    "Smaller-inductor (1.2–3.3 uH), single-22 uF COUT alternative on AP62200WU-7 / AP62250WU-7 / TPS562201 TSOT26 footprints (check VEN <= 6.0 V & ~74% DMAX)",
+    "Low-standby-power consumer/appliance POL converters needing 135 uA PFM Iq (~84% efficiency @ 10 mA, 12 V -> 5 V)"
+  ],
+  "engineering_summary": "The Diodes Incorporated AP62150WU-7 is an Active, 4.2–18 V (20 V DC / 22 V 400 ms abs max), 1.5 A synchronous COT buck converter in padless TSOT-23-6 (TSOT26, θJA = 70 °C/W on 2 oz Cu, marking 'HD') at 1.3 MHz with 90/65 mOhm FETs, 0.800 V ±1% VREF, 135 uA PFM Iq, ~92.5% peak efficiency (12 V->5 V), 1.2–3.3 uH inductors, and ringing-free EMI drive. TSOT26 holds full 1.5 A to TA ≈ 88°C on 2 oz Cu. It matches AP62200/AP62250/AP62300 and TPS562201/TPS54202 pinouts (NOT AP6320x or SOT563 Z6), but watch its strict +6.0 V EN abs max (float to enable), ~74% DMAX dropout (5 V < 7.3 V), single-22 uF transients, and Eq. 3 erratum.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1–3 confirmed DS42700 Rev. 3 - 2 (July 2025, 21 pages, Active — no NRND/EOL banner), 4.2–18 V VIN, 0.8–7 V VOUT, 1.5 A, 90/65 mOhm FETs, 135 uA PFM Iq, 1.3 MHz COT PFM-only (no AP62151 FPWM or 'T' 0.763 V variant), TSOT26 Top View pinout (1=GND, 2=SW, 3=VIN, 4=FB, 5=EN, 6=BST) contrasting with SOT563 (1=VIN, 2=SW, 3=GND, 4=BST, 5=EN, 6=FB), Fig. 1 BOM (10 uF C1, 3.3 uH L, single 22 uF C2, 100 nF C3, 52.3k/10k FB, no CFF), and Fig. 3 block diagram showing EN 20 kOhm + Zener clamp + 1.5/5.5 uA pull-ups from VCC with no active output discharge FET.",
+      "300 DPI PNG Vision on p.4–5 confirmed Abs Max (VIN = 20 V DC / 22 V 400 ms, VSW = -1..VIN+0.3 V DC / -2.5..VIN+2.0 V 20 ns, VBST = VSW+6.0 V, VEN & VFB = -0.3..+6.0 V, TJ = +160°C, HBM ±2 kV / CDM ±500 V), Package Thermal Information table (TSOT26 JEDEC θJA = 70, θJC(top) = 42, θJB = 12, ψJT = 1.9, ψJB = 13, θJC(bot) = 12 °C/W; EVM column labeled 'AP62200 EVM' = 60/40/10/1.5/12/10 °C/W; SOT563 JEDEC θJA = 124 °C/W), Rec Op (VIN 4.2–18 V, VOUT 0.8–7.0 V, TA -40..+85°C, TJ -40..+125°C), and EC specs (ISHDN 1.3 uA, IQ 135 uA, POR 3.90/4.15 V, UVLO 3.6 V, RDS(ON) 90/65 mOhm, IVALLEY_LIMIT 2.1–3.5 A / 2.8 A typ, fSW 1.3 MHz, tON_MIN 65 ns, tOFF_MIN 200 ns, VFB 0.792–0.808 V @ 25°C / 0.784–0.816 V full temp, VEN_H 1.20/1.25 V, VEN_L 1.04/1.10 V, IEN 7.0 uA @ 1.5 V / 1.0–2.0 uA @ 1 V, tSS 2.5 ms, TSD +160°C / +20°C hyst).",
+      "300 DPI PNG Vision on p.6–10 confirmed Fig. 4 peak efficiency ~92.5% (12 V->5 V @ 1.0–1.5 A, ~84% @ 10 mA; ~90.0% @ 3.3 V), Fig. 5 dropout requiring VIN >= ~7.2–7.4 V for 5 V @ 1.5 A (~74% DMAX from 200 ns tOFF_MIN @ 1.3 MHz), Fig. 6 load reg (~4.98->4.97 V across 0–1.5 A), Fig. 7–12 temp curves (RDS(on) ~116/79 mOhm, IQ ~158 uA, ISHDN ~7.9 uA @ 125°C) and PFM fSW foldback (<20 kHz audible below ~5 mA, ~1.29–1.30 MHz CCM >= 0.30 A), Fig. 13–16 ripple (~35–40 mVpp @ 5 V/50 mA PFM vs ~12–15 mVpp CCM), Fig. 17–19 transients (~120–130 mV dip & ~150 mV overshoot on 50 mA->1.5 A with single 22 uF COUT), and Fig. 20–23 2.5 ms startup, passive EN shutdown RC decay, and 2.5 ms blanking / 20 ms hiccup OCP.",
+      "300 DPI PNG Vision on p.11–20 confirmed p.12 Eq. 3 EN-delay cap erratum (0.278 vs 1.25 nF/ms, 4.5x off) alongside exact Eq. 4–5 UVLO equations, p.14 SOT563 θJA contradiction (110 °C/W text vs 124 °C/W p.4 table) and Fig. 26 TSOT26 derating (full 1.5 A held to TA ≈ 88°C on 2 oz Cu, plotted on reused 0–2.5 A axis; SOT563 Fig. 25 derates above ~67°C), p.15–16 Table 1 BOM (1.2–3.3 uH L, 1.0–4.7 uH range, 10 uF C1, single 22 uF C2 / 22–68 uF rec, 100 nF C3), p.17 Fig. 28 TSOT26 PCB layout (2 oz Cu, EN floating), p.18 Ordering/Marking confirming AP62150WU-7 (WU = TSOT26, 3000 7-inch T&R, top marking 'HD'; Z6 = SOT563 'HC'; caught text-extractor pin '5'->'7' misread on marking diagram), and p.19–20 TSOT26 outline/pad/mechanical data (1.00 mm max height, 2.90 x 1.60 mm body, 0.95 mm pitch, no EP, MSL-1, Matte Tin e3, 0.013 g)."
+    ]
+  }
+}

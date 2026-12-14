@@ -268,6 +268,24 @@
         "Uncovered critical Op-Amp/Comparator traps via 300 DPI PNG Vision: OPA2209AIDR antiparallel ±0.6 V input clamps omitted from Abs Max, non-RRI (V-)+1.5..(V+)-1.5 V cliff, 500 fA/rtHz In & ±15 nA hot IB/IOS (RS < 2 kOhm), 6.5 mA hot dual IQ SOIC-8 heat (234 mW @ 36 V, 200 C SiGe TJ max), MSL-2 & SBOS426D Fig. 32 OPA211 ~1.8 pA/rtHz copy-paste erratum; AZV3002S-13 wide ±30 mV max offset + ~20.5 mV rail-edge hysteresis spike @ 85 C, 220 C/W θJA dual-short thermal blowout, 6 V abs max vs LM393 sockets, 140–185 ns tPLH/tPHL skew & p.3 negative VOL current typos; NCS2250SN2T1G zero internal hysteresis + push-pull shoot-through heating, Style 2 pinout / shared '5A' NCV2250 marking, rail-clamped non-fail-safe inputs, 52–56 mA sink exceeding Note 3 ±50 mA long-term limit & 50 V MM ESD",
         "Auto-refilled expansion-backlog.json with 15 live-verified (HTTP 200 %PDF + exact Active OPN + explicit RθJA + PACKAGE_PIN_COUNTS + 0 NRND/EOL) Wave 9A/9B/9C OPNs across 15 brand-new families (9 TI, 2 Diodes Inc, 4 onsemi), bringing remaining pending backlog to 24 balanced OPNs (8 LDO, 7 DC-DC, 9 Op-Amp/Comparator)"
       ]
+    },
+    {
+      "run_id": "2026-12-14-wave8-daily-expansion",
+      "date": "2026-12-14",
+      "wave": "Wave 8A/8B Completion + Wave 8C Expansion (8 OPNs)",
+      "parts_added": 8,
+      "total_parts": 184,
+      "total_vs": 496,
+      "total_guides": 12,
+      "total_tools": 7,
+      "total_en_pages": 895,
+      "qa_gates_passed": "8/8",
+      "highlights": [
+        "Completed Wave 8A/8B and expanded Wave 8C to 184 verified parts / 496 VS (+24) / 895 EN pages (+40) with 8 Dual-Path 300 DPI PNG Vision-verified & main-agent cross-audited Active OPNs (0 defects; 16 balanced pending OPNs remain: 5 LDO, 5 DC-DC, 6 Op-Amp/Comparator, >= 12 threshold; KPI gate verdict WAIT on Pilot Day 22 with pending GSC sitemap and 196 impressions): TPS79933DDCR, LP2981-33DBVR, MC7805BDTRKG (LDO), TPS61087DRCR, AP62150WU-7 (DC-DC), OPA1656IDR, OPA320AIDBVR, LMV393IDR (Op-Amp/Comparator)",
+        "Uncovered critical LDO traps via 300 DPI PNG Vision: TPS79933DDCR (MO-193 TSOT-23-5) 225.3 C/W thermal wall (TSD 165 C > 150 C TJ max), Pin 4 NR short-to-GND bandgap hazard (9x noise surge 34.65 -> 310.2 uVRMS without CNR), 500 uA min load, overlapping 3.3 V VDO erratum & bogus Fig. 8-3 250 mA PSRR curve; LP2981-33DBVR mixed Legacy PNP (DLN/GF8) vs New PMOS (RFB) die lottery requiring 0.08–1.0 Ohm dual-die ESR overlap (bare MLCC oscillates Legacy), 125x New shutdown current regression (1.25 vs 0.01 uA contradicting p.1), strict 0.15 V VIL, 10x–26x loaded IGND surge & thermally impossible Table 7-1 12->3.3 V example; MC7805BDTRKG non-LDO 2.0 V typ dropout requiring Vin >= 8.0 V on B-grade (vs 7.0 V C-grade), DPAK 1=IN/2+Tab=GND/3=OUT clash vs 1117, CO < 0.1 uF instability dead-zone, 50 uVrms (10 uV/VO) noise & looser B-grade EC limits",
+        "Uncovered critical DC-DC traps via 300 DPI PNG Vision: TPS61087DRCR non-sync boost with zero shutdown load disconnect (VS = VIN - Vf), tight 1.5 V SW margin at 18.5 V, FB-only OVP, 3.2 A min switch limit (~0.9–1.1 A @ 5->15 V), incompatible DRC VSON-10 pinout vs TPS61200/TPS63001, low-VIN fS sag & 7 SLVS821E errata; AP62150WU-7 strict +6.0 V EN abs max (tighter than AP62200/AP62300 8 V, lethal on 12 V TI boards), ~74% DMAX dropout (5 V drops out < 7.3 V), 0.800 V VFB +34% overvoltage on 0.596 V boards, SOT563 Z6 pinout flip & 4.5x Eq. 3 EN-cap erratum",
+        "Uncovered critical Op-Amp/Comparator traps via 300 DPI PNG Vision: OPA1656IDR dual ±18 V idle heat (281–360 mW @ 119.9 C/W) breaching 150 C TJ max at +125 C TA, undocumented ±0.6 V back-to-back input clamps (20 Ohm series in Fig. 7-2 omitted from Abs Max), asymmetric (V-)..(V+)-2.25 V VCM, ~45–60 nA hot 125 C IB surge, 43% G=+1 overshoot @ 100 pF & SBOS901C errata (duplicate Fig. 6-41 D138, 237.15 K); OPA320AIDBVR tight 6 V charge-pump Abs Max, single-ch ±600 pA hot IB & 1.5–1.85 mA IQ exceeding dual p.1 1.45 mA headline, 50–62% ringing at 500–1000 pF & broken Fig. 44 Rev C R2=50 kOhm bias circuit; LMV393IDR zero headroom above 5.5 V Abs Max, VOUT <= VCC+ + 0.3 V contradicting Sec. 7.1 level-shift claim, non-fail-safe PNP inputs & 8,000x IIB table (0.005 nA) vs Fig. 5-4 (~35–41 nA) contradiction"
+      ]
     }
   ]
 }

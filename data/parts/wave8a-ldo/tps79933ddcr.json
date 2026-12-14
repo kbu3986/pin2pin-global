@@ -1,0 +1,260 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS79933DDCR",
+  "slug": "tps79933ddcr",
+  "family": "TPS799",
+  "manufacturer": "Texas Instruments",
+  "category": "ldo",
+  "sub_topology": "fixed-ldo",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C TJ; +150°C TJ Abs Max)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps799.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS799",
+    "source_domain": "www.ti.com",
+    "revision": "SBVS056L (January 2005 – Revised February 2022)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 49
+  },
+  "package": {
+    "code": "TSOT-23-5",
+    "mfg_package_code": "DDC (SOT-23-THIN, 5-Pin)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Thin-profile 5-pin DDC TSOT-23-5 (JEDEC MO-193; 2.75–3.05 x 1.45–1.75 mm body, 2.55–3.05 mm span, 0.95 mm pitch, 0.7–1.1 mm height, DDC0005A p.43) has NO exposed pad (RθJC(bot) = N/A p.4; only DRV WSON-6 has a GND pad)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 225.3,
+      "page": 4,
+      "condition": "DDC (SOT-23-THIN, 5-pin) JEDEC high-K thermal resistance RθJA = 225.3 °C/W (vs 74.2 °C/W DRV WSON-6 & 143.3 °C/W YZU DSBGA-5; RθJB = 47.3 °C/W, ψJT = 0.5 °C/W, ψJB = 46.7 °C/W; Sec. 10.1.2.2 p.16 wrongly claims low-K metrics are also tabulated)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 39.3,
+      "page": 4,
+      "condition": "DDC (SOT-23-THIN, 5-pin) junction-to-case (top) thermal resistance RθJC(top) = 39.3 °C/W (RθJC(bot) = N/A — no exposed thermal pad)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 4,
+      "condition": "Absolute maximum operating virtual junction temperature TJ = -55°C to +150°C (recommended operating TJ = -40°C to +125°C, Sec. 6.3 p.4; Tstg = -55..+150°C; Tsd = 165°C typ / reset 145°C typ on p.5 — 15°C above abs max TJ)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Input supply (2.7–6.5 V rec, 7.0 V abs max; fixed 3.3 V needs >= 3.3 V + VDO, >= 3.6 V for EC accuracy). Add 0.1–1 uF low-ESR ceramic CIN to improve PSRR/transients (pp.3–5, 14–15)."
+      },
+      {
+        "pin": 2,
+        "name": "GND",
+        "role": "GND",
+        "description": "Ground reference pin; connect CIN, COUT, and CNR returns directly here (Sec. 10.1.1 p.15 recommends separating VIN/VOUT ground planes joined only at Pin 2, pp.3, 15)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high enable (VIH >= 1.2 V, VIL <= 0.4 V, IEN = 0.03 uA typ @ 6.5 V); STRICTLY <= VIN + 0.3 V abs max (p.4); high-Z CMOS input with NO pulldown (p.11) — tie to IN if unused; toggle for inrush clamp."
+      },
+      {
+        "pin": 4,
+        "name": "NR",
+        "role": "BYPASS",
+        "description": "Noise-reduction bypass on fixed versions (FB on adj TPS79901); ties via 500 kΩ & 135 us quickstart switch to 1.193 V bandgap (p.11). Add <= 0.01 uF ceramic CNR to GND — NEVER short to GND (unlike TLV700 NC)!"
+      },
+      {
+        "pin": 5,
+        "name": "OUT",
+        "role": "VOUT",
+        "description": "Fixed 3.3 V output (0.5–200 mA rec; <= VIN + 0.3 V abs max; unblocked PMOS body diode; NO shutdown discharge — only +5% overshoot 350–400 Ω clamp when enabled); needs >= 2.2 uF ceramic COUT (< 1.0 Ω ESR) <= 10 mm."
+      }
+    ],
+    "pinout_source_page": 3,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "vin_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "Absolute maximum IN voltage = -0.3 V to 7.0 V wrt GND (CRITICAL: EN and OUT are BOTH strictly capped at -0.3 V to VIN + 0.3 V; NR/FB omitted from Table 6.1; HBM ESD ±2000 V, CDM ±500 V, Sec. 6.2 p.4)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.7,
+      "page": 4,
+      "condition": "Family minimum recommended VIN = 2.7 V (Note 1: minimum VIN = VOUT + VDO or 2.7 V, whichever is greater; UVLO rising 1.90/2.20/2.65 V with 70 mV hys & 50 us deglitch, pp.5, 12; fixed 3.3 V @ 200 mA needs >= 3.475 V max VDO / >= 3.6 V for EC ±2% accuracy)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.5,
+      "page": 4,
+      "condition": "Maximum recommended operating input voltage = 6.5 V (only 0.5 V below 7.0 V abs max; continuous 200 mA load severely thermally derated on 225.3 °C/W DDC TSOT-23-5 at VIN >= 5 V)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_v": {
+      "value": 3.3,
+      "page": 26,
+      "condition": "Fixed 3.3 V output option (Active Production OPN TPS79933DDCR, SOT-23-THIN DDC 5-pin, marking 'AXX', 3,000/LARGE T&R, RoHS Yes, NIPDAU, Level-1-260C-UNLIM MSL, -40..125°C, Addendum-Page 8; Pin 1 Quadrant Q3 pp.31–32; 250-pc TPS79933DDCT & automotive TPS799-Q1 also available)",
+      "table_ref": "Package Option Addendum"
+    },
+    "vout_fixed": true,
+    "vout_tolerance_pct": {
+      "value": 2.0,
+      "page": 5,
+      "condition": "±2% max (±1% typ) overall accuracy over VOUT + 0.3 V <= VIN <= 6.5 V, 500 uA <= IOUT <= 200 mA, and TJ = -40°C to +125°C (±1% max nominal at TJ = 25°C; requires >= 500 uA min load — below 500 uA near 125°C VOUT can drift up +5%, Sec. 8.2.2.5 p.14)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_max_ma": {
+      "value": 200,
+      "page": 4,
+      "condition": "200 mA max recommended output current (0.5 mA MIN recommended load per Sec. 6.3 p.4 & Sec. 8.2.2.5 p.14; flat brickwall current limit ICL = 220 mA min / 400 mA typ / 600 mA max at VOUT = 0.9 x VOUT(nom), p.5 & Sec. 7.3.1 p.12)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "iq_typ_ua": {
+      "value": 40,
+      "page": 5,
+      "condition": "40 uA typ / 60 uA max IGND across 500 uA <= IOUT <= 200 mA over -40..+125°C (Figs. 6-7 & 6-8 p.7 confirm flat ~40–46 uA independent of load and ~31–38 uA in dropout; CAUTION: adds ~50 uA if load < 500 uA near 125°C trips +5% overshoot pulldown, p.14)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ishdn_typ_ua": {
+      "value": 0.15,
+      "page": 5,
+      "condition": "0.15 uA (150 nA) typ / 1 uA max ISHDN at VEN <= 0.4 V, 2.7 V <= VIN <= 6.5 V (Fig. 6-9 p.7 shows < 10 nA up to 65°C -> ~260 nA @ 125°C at VIN = 3.2 V, and ~125 nA up to 65°C -> ~510 nA @ 125°C at VIN = 6.5 V)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "dropout_typ_mv": {
+      "value": 100,
+      "page": 5,
+      "condition": "100 mV typ / 175 mV max at IOUT = 200 mA for 'VOUT(nom) <= 3.3 V' (90 mV typ / 160 mV max in overlapping 'VOUT(nom) >= 3.3 V' row — SBVS056L boundary erratum puts 3.3 V in BOTH rows; conservative 100/175 mV recorded, matching p.1 headline; Fig. 6-6 p.6 TPS79901 curve plots ~88 mV typ @ 3.3 V/25°C)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "psrr_db": {
+      "value": 66,
+      "page": 5,
+      "condition": "66 dB typ at f = 1 kHz (70 dB @ 100 Hz, 51 dB @ 10 kHz, 38 dB @ 100 kHz at VIN = 3.85 V, VOUT = 2.85 V [1.0 V headroom], CNR = 0.01 uF, IOUT = 100 mA, p.5; Figs. 6-10..6-18 pp.7–8 show 200 mA PSRR plunging to ~10 dB @ 100–200 kHz at 0.25 V headroom and ~13 dB @ 80–100 kHz when CNR = none)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "output_noise_uvrms": {
+      "value": 34.65,
+      "page": 5,
+      "condition": "34.65 uVRMS typ at VOUT = 3.3 V with CNR = 0.01 uF (BW = 10 Hz to 100 kHz, per EC formula '10.5 x VOUT uVRMS' on p.5 & Eq. 1 p.14; EC tested at VOUT = 2.85 V -> 29.9 uVRMS; CRITICAL: omitting CNR jumps noise 9x to '94 x VOUT' = 310.2 uVRMS at 3.3 V, p.5 & Fig. 6-19 p.9)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "ceramic_cap_stable": true,
+    "min_cout_uf": {
+      "value": 2.2,
+      "page": 14,
+      "condition": "2.2 uF minimum standard X5R/X7R ceramic capacitor (Sec. 8.2.2.1 p.14 & Sec. 8.3 p.15: '2.2 uF or greater', placed <= 10 mm from OUT pin; p.1 & Table 5-1 p.3 cite 'total typical capacitance >= 2 uF'; no max COUT specified; ESR < 1.0 Ω)",
+      "table_ref": "Section 8.2.2.1 Input and Output Capacitor Requirements"
+    },
+    "esr_min_ohm": null,
+    "esr_max_ohm": {
+      "value": 1.0,
+      "page": 14,
+      "condition": "Maximum output capacitor ESR must be < 1.0 Ω (Sec. 8.2.2.1 p.14; low-ESR X5R/X7R ceramic >= 2.2 uF recommended; Sec. 8.2.2.2 p.14 notes ~0.2 Ω ESR maximizes phase margin and reduces total output noise by up to 10%)",
+      "table_ref": "Section 8.2.2.1 Input and Output Capacitor Requirements"
+    },
+    "en_active_high": true,
+    "reverse_current_protection": false,
+    "en_abs_max_v": {
+      "value": 7.3,
+      "page": 4,
+      "condition": "EN absolute maximum is STRICTLY -0.3 V to (VIN + 0.3 V) — 7.3 V at VIN = 7.0 V abs max, 6.8 V at VIN = 6.5 V max operating (NEVER drive EN high while VIN = 0 V; VEN(HI) >= 1.2 V to VIN, VEN(LO) <= 0.4 V, IEN(HI) = 0.03 uA typ / 1 uA max @ 6.5 V, p.5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "225.3 °C/W TSOT-23-5 Thermal Wall & +165 °C TSD Exceeding +150 °C TJ Abs Max",
+      "severity": "CRITICAL",
+      "detail": "At RθJA = 225.3 °C/W (p.4 — 3x worse than 74.2 °C/W DRV WSON-6), continuous TJ <= 125 °C caps power to 444 mW at 25 °C TA and just 178 mW at 85 °C TA. Dropping 5.0 V -> 3.3 V at 200 mA (340 mW) yields ΔT = 76.6 °C (derate to <= 104 mA at 85 °C TA), while 6.5 V -> 3.3 V at 200 mA (640 mW) reaches TJ = 169.2 °C even at 25 °C TA! Thermal shutdown trips at +165 °C typ (+145 °C reset, p.5) — 15 °C ABOVE +150 °C abs max TJ (p.4). Also, Sec. 10.1.2.2 (p.16) wrongly claims low-K metrics are tabulated (only high-K is in Table 6.4) and Fig. 10-1 draws only DSBGA.",
+      "page": 4
+    },
+    {
+      "title": "Pin 4 (NR) Short-to-GND Hazard on NC Footprints & 9x Noise / PSRR Collapse Without CNR",
+      "severity": "CRITICAL",
+      "detail": "Unlike pin-similar TLV70033DDCR (Pin 4 = N/C, permitted to ground for cooling) or adjustable TPS79901 (Pin 4 = FB), fixed TPS79933DDCR wires Pin 4 (NR) directly to the 1.193 V bandgap through 500 kΩ and a 135 us quickstart switch (Fig. 7-1 p.11) — grounding Pin 4 kills VOUT and shorts the bandgap during quickstart! Conversely, omitting CNR inflates 3.3 V noise 9x (34.65 -> 310.2 uVRMS, p.5; Fig. 6-19 p.9) and collapses 100 kHz PSRR to ~13 dB (Fig. 6-15 p.8). Use low-leakage ceramic CNR <= 0.01 uF so the 135 us quickstart switch charges it fully (Sec. 7.3.3 p.12).",
+      "page": 3
+    },
+    {
+      "title": "Strict EN/OUT <= VIN + 0.3 V Sequencing, Forbidden Floating EN, No Shutdown Discharge & Body Diode",
+      "severity": "CRITICAL",
+      "detail": "Table 6.1 (p.4) caps BOTH EN and OUT strictly at -0.3 V to VIN + 0.3 V — driving EN from an always-on GPIO before VIN rises violates abs max! EN is a high-Z CMOS input (0.03 uA typ @ 6.5 V) with NO internal pull-down (Fig. 7-1 p.11); never float (tie to IN if unused), though immediate inrush current clamping works ONLY via an EN toggle (pp.1, 11–12; VEN = VIN startup is slower). OUT has NO shutdown active discharge (the 350–400 Ω NMOS clamp engages ONLY on +5% overshoot while enabled, pp.11, 14) and an unblocked PMOS body diode conducts unlimited reverse current if VOUT > VIN (p.12).",
+      "page": 4
+    },
+    {
+      "title": "500 uA Minimum Load Requirement: High-TJ +5% VOUT Drift & +50 uA Overshoot-Clamp IQ Penalty",
+      "severity": "WARNING",
+      "detail": "Section 6.3 (p.4) and EC Table 6.5 (p.5) specify IOUT MIN = 0.5 mA (500 uA) — NOT 0 mA — to maintain ±2% accuracy. Section 8.2.2.5 (p.14) explains that while stable at no load, loads < 500 uA near TJ = 125 °C allow VOUT to drift upward by up to +5%, tripping the internal overshoot pulldown resistor and increasing IGND by ~50 uA (more than doubling the 40 uA nominal ground current). Add a >= 500 uA bleed load if operating near no-load at elevated ambient temperatures.",
+      "page": 14
+    },
+    {
+      "title": "PSRR Collapse Below 0.5 V Headroom, >= 2.2 uF / <= 10 mm COUT Rule & -125 mV Load Transients",
+      "severity": "WARNING",
+      "detail": "Headline 66 dB @ 1 kHz / 51 dB @ 10 kHz / 38 dB @ 100 kHz PSRR assumes 1.0 V headroom (3.85 -> 2.85 V, p.5) and CNR = 0.01 uF. At 0.25 V headroom (3.55 -> 3.3 V) and 200 mA, Figs. 6-12 & 6-18 (pp.7–8) show PSRR plunging to ~47 dB @ 1 kHz, ~29 dB @ 10 kHz, and ~10 dB @ 100–200 kHz — keep >= 0.5–0.8 V headroom for RF/analog ripple rejection. Stability requires >= 2.2 uF X5R/X7R ceramic COUT (< 1.0 Ω ESR) placed <= 10 mm from OUT (pp.14–15); Fig. 6-22 (p.9) still exhibits ~-125 mV undershoot on a 1 -> 150 mA step with 2.2 uF (~-100 mV with 10 uF).",
+      "page": 7
+    },
+    {
+      "title": "TSOT-23-5 (1.1 mm MO-193) Profile & Multiple SBVS056L Datasheet Errata (Overlapping 3.3 V VDO, 250 mA Plot)",
+      "severity": "INFO",
+      "detail": "TI DDC (p.43) is JEDEC MO-193 TSOT-23-5 (0.7–1.1 mm height, same 5-pad footprint as 1.45 mm SOT-23-5 DBV; NO Legacy/M3 split unlike TPS793). Vision caught 6 SBVS056L errata: (1) Table 6.5 (p.5) puts 3.3 V in BOTH VDO rows (<= 3.3 V: 100/175 mV vs >= 3.3 V: 90/160 mV; conservative 100/175 mV used); (2) Start-up lists CNR = 0.047 uF (45 us) between 0.001 & 0.01 uF (likely 0.0047 uF typo); (3) stale (1) footnote on accuracy/line reg (p.5); (4) Fig. 8-3 (p.15) plots bogus 250 mA PSRR to 85 dB @ 10 MHz; (5) 400 vs 350 Ω clamp (pp.11/14); (6) p.2 Sep 2021, p.16 'head', p.44 'EXPLOSED'.",
+      "page": 5
+    }
+  ],
+  "typical_use_cases": [
+    "Ultra-low-noise (34.65 uVRMS @ 3.3 V with 10 nF CNR) RF, VCO, WLAN/Bluetooth, and precision analog sub-rails <= 100–200 mA in thin 1.1 mm TSOT-23-5",
+    "Wide 3.6–6.5 V (1S–1.5S Li-ion / 5 V) to 3.3 V ±2% rails needing flat 40 uA PMOS IGND across load, 100 mV typ dropout, and 0.15 uA shutdown",
+    "Height-constrained portable/wearable PCBs using standard 5-pin BYPASS footprints (1=IN, 2=GND, 3=EN, 4=NR, 5=OUT) where EN toggles for inrush clamping",
+    "Single-die, 6.5 V-rated alternative to TPS79333DBVR (no Legacy/M3 silicon lottery, 4–6x lower IQ) after checking 225.3 °C/W DDC thermal derating"
+  ],
+  "engineering_summary": "The Texas Instruments TPS79933DDCR is an Active, 200 mA fixed 3.3 V (±2% over -40..+125°C) low-noise (34.65 uVRMS with 10 nF CNR), high-PSRR (66 dB @ 1 kHz / 51 dB @ 10 kHz), flat-40 uA-IGND PMOS LDO in a thin 1.1 mm JEDEC MO-193 TSOT-23-5 (DDC; 1=IN, 2=GND, 3=EN, 4=NR, 5=OUT; no EP; marking 'AXX'; no Legacy/M3 die split) operating from 2.7–6.5 V (7.0 V abs max, 100/175 mV dropout @ 200 mA). Critical traps: 225.3 °C/W DDC thermal wall (<= 104 mA @ 5 V/85°C; TSD 165°C > 150°C TJ max), never ground Pin 4 (NR->bandgap; omitting CNR jumps noise 9x to 310.2 uVRMS), strict EN/OUT <= VIN + 0.3 V with no EN pulldown, no shutdown discharge, unblocked body diode, 500 uA min load, and SBVS056L errata.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      16,
+      17,
+      26,
+      43,
+      44
+    ],
+    "audit_notes": [
+      "300 DPI PNG Vision on pp.1–2, 17 & 26 confirmed Active PRODUCTION DATA (SBVS056L – JANUARY 2005 – REVISED FEBRUARY 2022 [p.2 Rev L history heading prints September 2021], 49 pages; NO NRND/EOL watermark; NO Legacy/New die split; Package Option Addendum dated 9-Nov-2025), exact Active Production OPN TPS79933DDCR (SOT-23-THIN DDC 5-pin, marking 'AXX', 3,000 LARGE T&R, RoHS Yes, NIPDAU, Level-1-260C-UNLIM MSL, -40..125°C; Pin 1 Quadrant Q3 pp.31–32; 250-pc TPS79933DDCT & automotive TPS799-Q1 also Active).",
+      "300 DPI PNG Vision on pp.3, 11, 43 & 44 confirmed DDC Fixed 5-pin Top View pinout (1=IN, 2=GND, 3=EN active-high, 4=NR [FB on adj TPS79901], 5=OUT; distinct from 6-pin DRV WSON 1=OUT, 2=NR, 3=GND, 4=EN, 5=N/C, 6=IN, EP=GND), Fig. 7-1 (p.11) block diagram showing NO internal EN pulldown, Pin 4 (NR) tied via 500 kΩ + 135 us quickstart switch to 1.193 V bandgap, unblocked PMOS body diode, and 400 Ω (350 Ω in Sec. 8.2.2.4 p.14) NMOS pulldown driven ONLY by +5% Overshoot Detect (NO shutdown active discharge), plus DDC0005A mechanical outline (4220752/C 08/2024, p.43: SOT-23 1.1 mm max height, Reference JEDEC MO-193 -> TSOT-23-5, 2.75–3.05 x 1.45–1.75 mm body, 2.55–3.05 mm span, 0.95 mm pitch, 0.7–1.1 mm height, no EP) and p.44 land pattern ('EXPLOSED'/'ARROUND' typos).",
+      "300 DPI PNG Vision on pp.4–5 confirmed Abs Max (IN -0.3..7.0 V, EN & OUT strictly -0.3..VIN+0.3 V, TJ & Tstg -55..150°C), ESD (HBM ±2000 V, CDM ±500 V), Rec Op (VIN 2.7–6.5 V [Note 1: max(VOUT+VDO, 2.7 V)], IOUT 0.5–200 mA [500 uA min load!], TJ -40..125°C), DDC Thermal Info (RθJA = 225.3 °C/W, RθJC(top) = 39.3 °C/W, RθJB = 47.3 °C/W, ψJT = 0.5 °C/W, ψJB = 46.7 °C/W, RθJC(bot) = N/A), and EC Table 6.5 (nominal ±1% @ 25°C, overall ±2% over VOUT+0.3..6.5 V & 500 uA..200 mA & -40..125°C; line reg 0.02%/V, load reg 0.002%/mA; overlapping 3.3 V VDO erratum: <= 3.3 V 100/175 mV vs >= 3.3 V 90/160 mV; ICL 220/400/600 mA; IGND 40/60 uA; ISHDN 0.15/1 uA; PSRR 70/66/51/38 dB @ 0.1/1/10/100 kHz; Vn 10.5*VOUT [= 34.65 uVRMS @ 3.3 V] w/ 10 nF CNR vs 94*VOUT [= 310.2 uVRMS] w/o CNR; Start-up 45/45/50/50 us with '0.047 uF' typo between 0.001 & 0.01 uF; VEN(HI) >= 1.2 V, VEN(LO) <= 0.4 V, IEN 0.03/1 uA; UVLO 1.90/2.20/2.65 V, 70 mV hys; Tsd 165/145°C; stale footnote (1) on accuracy/line reg).",
+      "300 DPI PNG Vision on pp.6–10 & 15–16 confirmed Typical Characteristics & caught additional errata: Fig. 6-4/6-5 (p.6) TPS799285 VDO ~96/110/128/143 mV @ -40/25/85/125°C; Fig. 6-6 (p.6) TPS79901 VDO ~88 mV @ 3.3 V/200 mA; Figs. 6-7/6-8 (p.7) flat ~40–46 uA IGND across 0.5–200 mA (~31–38 uA in dropout); Fig. 6-9 (p.7) ISHDN rising to ~260 nA (3.2 V) & ~510 nA (6.5 V) @ 125°C; Figs. 6-10..6-18 (pp.7–8) PSRR dipping to ~28 dB @ 200 kHz at 1 V headroom, collapsing to ~10 dB @ 100–200 kHz at 0.25 V headroom / 200 mA and ~13 dB @ 80–100 kHz without CNR; Figs. 6-19/6-20 (p.9) noise vs CNR/COUT; Fig. 6-22 (p.9) -125 mV undershoot on 1->150 mA step @ 2.2 uF (-100 mV @ 10 uF); Figs. 6-23/6-24 (p.9) ~45–60 us startup; Fig. 6-25 (p.10) monotonic UVLO power-up/down; Fig. 8-3 (p.15) bogus 250 mA PSRR curve rising to 85 dB @ 10 MHz; and p.16 Sec. 10.1.2.2 'head' typo, false low-K claim, and DSBGA-only Fig. 10-1 layout."
+    ]
+  }
+}

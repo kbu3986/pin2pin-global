@@ -1,0 +1,193 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "opa1612aidr-vs-opa1656idr",
+  "category": "opamp",
+  "part_a_slug": "opa1612aidr",
+  "part_b_slug": "opa1656idr",
+  "part_a_opn": "OPA1612AIDR",
+  "part_b_opn": "OPA1656IDR",
+  "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+  "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+  "package_match": true,
+  "pinout_exact_match": true,
+  "exposed_pad_match": true,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "OUT A",
+      "part_a_role": "OUT_A",
+      "part_b_name": "OUT A",
+      "part_b_role": "OUT_A",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT A / OUT_A)."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "-IN A",
+      "part_a_role": "IN_NEG_A",
+      "part_b_name": "-IN A",
+      "part_b_role": "IN_NEG_A",
+      "status": "MATCH",
+      "note": "Identical pin assignment (-IN A / IN_NEG_A)."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "+IN A",
+      "part_a_role": "IN_POS_A",
+      "part_b_name": "+IN A",
+      "part_b_role": "IN_POS_A",
+      "status": "MATCH",
+      "note": "Identical pin assignment (+IN A / IN_POS_A)."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "V-",
+      "part_a_role": "VEE",
+      "part_b_name": "V-",
+      "part_b_role": "VEE",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V- / VEE)."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "+IN B",
+      "part_a_role": "IN_POS_B",
+      "part_b_name": "+IN B",
+      "part_b_role": "IN_POS_B",
+      "status": "MATCH",
+      "note": "Identical pin assignment (+IN B / IN_POS_B)."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "-IN B",
+      "part_a_role": "IN_NEG_B",
+      "part_b_name": "-IN B",
+      "part_b_role": "IN_NEG_B",
+      "status": "MATCH",
+      "note": "Identical pin assignment (-IN B / IN_NEG_B)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "OUT B",
+      "part_a_role": "OUT_B",
+      "part_b_name": "OUT B",
+      "part_b_role": "OUT_B",
+      "status": "MATCH",
+      "note": "Identical pin assignment (OUT B / OUT_B)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "V+",
+      "part_a_role": "VCC",
+      "part_b_name": "V+",
+      "part_b_role": "VCC",
+      "status": "MATCH",
+      "note": "Identical pin assignment (V+ / VCC)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Device Kind & Output Stage",
+      "unit": "—",
+      "part_a_value": "opamp (push-pull)",
+      "part_b_value": "opamp (push-pull)",
+      "winner": "TIE",
+      "note": "Op-amps (internally compensated for linear feedback) and comparators (uncompensated open-loop switching) are NOT drop-in interchangeable."
+    },
+    {
+      "metric": "Package & Channel Count",
+      "unit": "—",
+      "part_a_value": "SOIC-8 · 2 ch (D (8-Pin SOIC), p.3)",
+      "part_b_value": "SOIC-8 · 2 ch (D (SOIC, 8), p.3)",
+      "winner": "TIE",
+      "note": "Single SOT-23-5 op-amps vary in pin ordering across vendors; verify Pin 1–5."
+    },
+    {
+      "metric": "Supply Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "4.5 to 36 V (p.4)",
+      "part_b_value": "4.5 to 36 V (p.4)",
+      "winner": "TIE",
+      "note": "A part wins only if its recommended Vs range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Supply (Vs,abs)",
+      "unit": "V",
+      "part_a_value": "40 V (p.4)",
+      "part_b_value": "40 V (p.4)",
+      "winner": "TIE",
+      "note": "Exceeding Vs,abs causes immediate gate-oxide or junction breakdown."
+    },
+    {
+      "metric": "Gain-Bandwidth Product (GBWP)",
+      "unit": "MHz",
+      "part_a_value": "40 MHz (p.5)",
+      "part_b_value": "20 MHz (p.6)",
+      "winner": "A",
+      "note": "Closed-loop -3 dB bandwidth scales as f_-3dB = GBWP / Acl."
+    },
+    {
+      "metric": "Slew Rate / Propagation Delay",
+      "unit": "V/µs · ns",
+      "part_a_value": "SR: 27 V/µs (p.5)",
+      "part_b_value": "SR: 24 V/µs (p.6)",
+      "winner": "A",
+      "note": "Controls large-signal full-power bandwidth SR / (2π·Vpeak) or comparator switching speed."
+    },
+    {
+      "metric": "Input Offset Voltage (Vos, max)",
+      "unit": "mV",
+      "part_a_value": "0.5 mV (p.5)",
+      "part_b_value": "1 mV (p.6)",
+      "winner": "A",
+      "note": "Lower Vos minimizes DC error in current-shunt and sensor bridge amplifiers."
+    },
+    {
+      "metric": "Input Bias Current (Ib, typ)",
+      "unit": "pA",
+      "part_a_value": "60000 pA (p.5)",
+      "part_b_value": "10 pA (p.6)",
+      "winner": "B",
+      "note": "CMOS/JFET pA-class inputs avoid offset voltage drops across high-impedance (>100 kΩ) sensors."
+    },
+    {
+      "metric": "Quiescent Current / Ch (Iq)",
+      "unit": "µA/ch",
+      "part_a_value": "3600 µA/ch (p.6)",
+      "part_b_value": "3900 µA/ch (p.7)",
+      "winner": "A",
+      "note": "Multiply by channel count for total IC standby current draw."
+    },
+    {
+      "metric": "Rail-to-Rail Input / Output",
+      "unit": "—",
+      "part_a_value": "IN: No · OUT: Yes",
+      "part_b_value": "IN: No · OUT: Yes",
+      "winner": "TIE",
+      "note": "RRIO prevents clipping on low-voltage 3.3 V single-supply ADC buffers."
+    },
+    {
+      "metric": "CMRR (typ) & Input Noise",
+      "unit": "dB · nV/√Hz",
+      "part_a_value": "120 dB (p.5) · 1.1 nV/√Hz (p.5)",
+      "part_b_value": "120 dB (p.6) · 4.3 nV/√Hz (p.6)",
+      "winner": "A",
+      "note": "Winner requires superiority on both CMRR (higher) and input voltage noise (lower); mixed tradeoffs stay CONTEXT."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "150 °C/W (p.6) · 200 °C",
+      "part_b_value": "119.9 °C/W (p.5) · 150 °C",
+      "winner": "B",
+      "note": "Important when driving heavy resistive loads or high supply rails."
+    }
+  ],
+  "swap_risks": [
+    "HIGH INPUT BIAS CURRENT SHIFT: Typical Ib differs by 6000x (OPA1612AIDR: 60000 pA p.5 vs OPA1656IDR: 10 pA p.6); high-impedance sensor dividers (>100 kΩ) suffer severe Ib·R DC offset error with higher input bias current.",
+    "HIGH THERMAL MARGIN: Package θJA is 25% higher on OPA1612AIDR (OPA1612AIDR: 150 °C/W p.6 vs OPA1656IDR: 119.9 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (OPA1612AIDR: -40..85 °C Industrial (-40°C to +85°C Specified; -55°C to +125°C Operating) vs OPA1656IDR: -40..125 °C Extended Industrial (-40°C to +125°C Specified; -55°C to +125°C Operating)); OPA1612AIDR hot limit only 85 °C — verify product ambient qualification before swapping."
+  ],
+  "engineering_verdict": "OPA1612AIDR (Texas Instruments, SOIC-8) and OPA1656IDR (Texas Instruments, SOIC-8) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because input bias current Ib differs 6000x (significant input bias current delta — check high-impedance source error); θJA worsens 25% (thermal derating verification required); ambient temperature grade differs (-40..85 °C vs -40..125 °C). Signal-chain deltas: GBWP 40 MHz (p.5) vs 20 MHz (p.6), supply ceiling 36 V (p.4) vs 36 V (p.4), Vos 0.5 mV (p.5) vs 1 mV (p.6), Ib 6000x gap (60000 vs 10 pA), voltage noise 1.1 vs 4.3 nV/√Hz. Primary bench gotchas to watch: OPA1612AIDR \"Back-to-Back Input Clamp Diodes (~±0.6 V) Forbid Comparators, Unprotected MUXs & Fast G=+1 Steps\" (p.14) and OPA1656IDR \"Dual ±18 V Quiescent Heat (281–360 mW) in 119.9 °C/W SOIC-8 Exceeds 150°C TJ Max at +125°C Even Unloaded\" (p.5). BOM decision: Choose OPA1612AIDR when closed-loop signal bandwidth requires 40 MHz GBWP; choose OPA1656IDR when high-impedance sensors require pA-class input bias (10 pA). Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-14"
+}

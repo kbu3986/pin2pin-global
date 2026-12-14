@@ -1,0 +1,266 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "TPS61087DRCR",
+  "slug": "tps61087drcr",
+  "family": "TPS61087",
+  "manufacturer": "Texas Instruments",
+  "category": "dcdc",
+  "sub_topology": "boost",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 85,
+    "grade_label": "Industrial (-40°C to +85°C TA / +125°C TJ; Addendum lists -40..125°C)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/tps61087.pdf",
+    "product_page_url": "https://www.ti.com/product/TPS61087",
+    "source_domain": "www.ti.com",
+    "revision": "SLVS821E (May 2008 – Revised May 2019)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 37
+  },
+  "package": {
+    "code": "VSON-10",
+    "mfg_package_code": "DRC",
+    "pin_count": 10,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": true,
+      "net": "GND",
+      "note": "Exposed thermal pad (#11, 1.65 x 2.4 mm on 3.0 x 3.0 x 1.0 mm max DRC0010J, 0.5 mm pitch) is assigned to AGND (p.4) and MUST be soldered to PCB ground at the AGND/PGND star point for 54.7 °C/W RθJA (p.5, p.23, p.30)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 54.7,
+      "page": 5,
+      "condition": "DRC 10-pin VSON (3.0 x 3.0 x 1.0 mm max) with exposed thermal pad soldered per SPRA953 (RθJB = 29.6 °C/W, ψJT = 2.3 °C/W, ψJB = 29.8 °C/W; thinner 0.8 mm WSON DSC is 55.3 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "theta_jc_c_per_w": {
+      "value": 15.6,
+      "page": 5,
+      "condition": "RθJC(bot) = 15.6 °C/W via exposed thermal pad on DRC 10-pin VSON (RθJC(top) = 67.2 °C/W, RθJB = 29.6 °C/W; DSC RθJC(bot) = 10.9 °C/W)",
+      "table_ref": "Section 6.4 Thermal Information"
+    },
+    "tj_max_c": {
+      "value": 125,
+      "page": 5,
+      "condition": "Recommended operating junction temperature -40°C to +125°C (Abs Max TJ = 150°C p.4; Thermal Shutdown TSD = 150°C typ / 14°C hyst -> 136°C restart p.5 & p.10)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "COMP",
+        "role": "COMP",
+        "description": "External Type-II transconductance error-amplifier compensation pin (gm = 107 uA/V, -0.3 to 7.0 V abs max); tie RC network to AGND (RCOMP < 120 kΩ, CCOMP > 820 pF; typ 100 kΩ + 820 pF at 1.2 MHz / 5V->15V, p.4, p.6, p.14)."
+      },
+      {
+        "pin": 2,
+        "name": "FB",
+        "role": "FB",
+        "description": "Feedback sense input (VFB = 1.238 V typ, 1.230–1.246 V, IFB <= 0.1 uA, -0.3 to 7.0 V abs max; +3% FB-only OVP); wire R1/R2 divider (>= 50 uA, R2 ~ 18 kΩ) to AGND (p.4, p.6, p.10, p.14)."
+      },
+      {
+        "pin": 3,
+        "name": "EN",
+        "role": "EN",
+        "description": "Active-high shutdown control input (VIH >= 2.0 V for VIN 2.5–6 V or >= 1.6 V for VIN 2.5–4.3 V; VIL <= 0.5 V; <= 0.1 uA leakage, -0.3 to 7.0 V abs max); no internal pull resistor—do NOT float (p.4, p.6, p.9)."
+      },
+      {
+        "pin": 4,
+        "name": "AGND",
+        "role": "GND",
+        "description": "Analog control ground for VREF, FB divider, COMP, and SS returns; internally paired with Exposed Thermal Pad (#11) and star-tied to PGND at the IC (p.4, p.22–23)."
+      },
+      {
+        "pin": 5,
+        "name": "PGND",
+        "role": "GND",
+        "description": "Power ground return for the integrated 3.2 A min (4.0 A typ) low-side N-MOSFET switch; connect closely to COUT and CIN returns and star-tie to AGND/Thermal Pad (p.4, p.9, p.22–23)."
+      },
+      {
+        "pin": 6,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node drain #1 of integrated 20 V, 0.13 Ω low-side N-MOSFET (-0.3 to 20 V abs max, ISWLEAK <= 2 uA); tie directly to Pin 7 (SW), inductor, and external Schottky anode (p.4, p.6, p.9, p.23)."
+      },
+      {
+        "pin": 7,
+        "name": "SW",
+        "role": "SW",
+        "description": "Switch node drain #2 of integrated 20 V, 0.13 Ω low-side N-MOSFET (-0.3 to 20 V abs max); tie together with Pin 6 (SW) on a short, wide copper pour to inductor and Schottky anode (p.4, p.9, p.23)."
+      },
+      {
+        "pin": 8,
+        "name": "IN",
+        "role": "VIN",
+        "description": "Analog/control input supply pin (2.5 V to 6.0 V operating, -0.3 to 7.0 V abs max; UVLO 2.4 V falling / 2.5 V rising max); decouple locally with 1 uF bypass cap to GND plus 2 x 10 uF CIN (p.4–5, p.15)."
+      },
+      {
+        "pin": 9,
+        "name": "FREQ",
+        "role": "MODE",
+        "description": "Switching frequency select input (GND = 650 kHz typ, IN = 1.2 MHz typ; VIH >= 2.0 V across 2.5–6 V VIN, VIL <= 0.5 V, <= 0.1 uA leakage, -0.3 to 7.0 V abs max); no internal pull resistor—do NOT float (p.4, p.6, p.9–10)."
+      },
+      {
+        "pin": 10,
+        "name": "SS",
+        "role": "SS",
+        "description": "Adjustable soft-start output (10 uA typ / 7–13 uA source; ramps ILIM from 0 A at 0.3 V to full limit at 0.8 V; -0.3 to 7.0 V abs max); tie 100 nF cap to AGND, or leave open for no soft-start (p.4, p.6, p.10)."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "topology": "boost",
+    "vin_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "IN, EN, FB, SS, FREQ, and COMP abs max -0.3 V to 7.0 V (SW abs max -0.3 V to 20 V; ESD ±2000 V HBM / ±500 V CDM / ±200 V MM, p.4–5)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vin_min_v": {
+      "value": 2.5,
+      "page": 5,
+      "condition": "Minimum recommended operating VIN = 2.5 V (also Sec. 6.5 p.5; UVLO falling 2.4 V max / rising 2.5 V max; ignore stale TPS61085 '2.3 V' text in Sec. 8.1 p.11 & Sec. 9 p.22)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vin_max_v": {
+      "value": 6.0,
+      "page": 5,
+      "condition": "Maximum recommended operating supply voltage 6.0 V (also Sec. 6.5 p.5)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_min_v": {
+      "value": 3.0,
+      "page": 5,
+      "condition": "Sec. 6.3 & 6.5 specify boost output VS min = VIN + 0.5 V (3.0 V at minimum operating VIN = 2.5 V); non-synchronous boost cannot regulate below VIN + 0.5 V",
+      "table_ref": "Section 6.3 Recommended Operating Conditions & Section 6.5"
+    },
+    "vout_max_v": {
+      "value": 18.5,
+      "page": 5,
+      "condition": "Maximum recommended boost output voltage 18.5 V (also Sec. 6.5 p.6; 20 V SW abs max leaves only 1.5 V total margin for external Schottky Vf ~0.44–0.5 V plus SW switching overshoot)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vout_fixed": false,
+    "vout_nom_v": null,
+    "vref_v": {
+      "value": 1.238,
+      "page": 6,
+      "condition": "VFB = 1.238 V typ (1.230 V min to 1.246 V max = ±0.65% over -40°C to +85°C TA; gm = 107 uA/V typ; IFB <= 0.1 uA; +3% FB-only OVP stops switching per Sec. 7.3.5 p.10)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "iout_or_isw_max_ma": {
+      "value": 3200,
+      "page": 6,
+      "condition": "Guaranteed minimum N-FET peak switch current limit ILIM = 3.2 A min (4.0 A typ / 4.8 A max; headline '3.2-A Switch'; rDS(on) = 0.13/0.18 Ω @ 5 V, 0.16/0.23 Ω @ 3 V, p.1 & p.6). NOT continuous output current: delivers ~0.9–1.1 A at 5 V->15 V, ~0.95 A at 3.3 V->9 V, and ~0.3 A at 2.5 V->18.5 V (Figs. 1–2 p.7, Fig. 8 p.11, Eq. 2 p.12)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "is_switch_limit": true,
+    "iq_typ_ua": {
+      "value": 75,
+      "page": 5,
+      "condition": "75 uA typ (100 uA max) operating quiescent current into IN when NOT switching (VFB = 1.3 V; shutdown ISDVIN <= 1 uA at EN = GND, p.5); active switching supply current rises to ~0.4–1.05 mA @ 650 kHz and ~0.5–1.75 mA @ 1.2 MHz across 2.5–6.0 V VIN (Fig. 5 p.7)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "fsw_typ_khz": {
+      "value": 1200,
+      "page": 6,
+      "condition": "Selectable dual-frequency quasi-constant (adaptive off-time) oscillator: 1.2 MHz typ (0.9–1.5 MHz, recommended default) when FREQ = VIN, or 650 kHz typ (480–820 kHz) when FREQ = GND (p.6 & p.10); sags to ~820 kHz (1.2 MHz mode) or ~500 kHz (650 kHz mode) at VIN = 2.5 V (Fig. 7 p.8) and jumps to ~1450 kHz in DCM below 0.1 A (Fig. 6 p.7)",
+      "table_ref": "Section 6.5 Electrical Characteristics"
+    },
+    "efficiency_peak_pct": {
+      "value": 92.0,
+      "page": 7,
+      "condition": "Peak ~92% at VIN = 5 V -> VS = 15 V, IOUT = 0.2–0.5 A in 650 kHz mode (L = 6.8 uH Wurth 74454068, SL22 Schottky, Fig. 3 p.7; ~89% peak in 1.2 MHz mode with 3.3 uH 7447789003); at VIN = 3.3 V -> VS = 9 V (Fig. 4 p.7), peaks ~91% at 650 kHz and ~89% at 1.2 MHz",
+      "table_ref": "Figure 3 & Figure 4 Efficiency vs Load Current (300 DPI Vision verified)"
+    },
+    "inductor_typ_uh": {
+      "value": 3.3,
+      "page": 12,
+      "condition": "3.3 uH typ (3–6 uH range) at recommended 1.2 MHz mode (Page 1, Fig. 8 p.11, Table 3 p.13 Wurth 7447789003 30 mΩ / 4.2 A Isat); 6.8 uH typ (6–13 uH range) at 650 kHz mode (Wurth 74454068 55 mΩ / 4.1 A Isat); conservative Isat >= 4.8 A max ILIM (Sec. 8.2.2.1 p.12)",
+      "table_ref": "Section 8.2.2.1 Inductor Selection & Page 1 Simplified Schematic"
+    },
+    "synchronous": false,
+    "min_cout_uf": {
+      "value": 40.0,
+      "page": 15,
+      "condition": "Sec. 8.2.2.6 (p.15), Page 1, Fig. 8 (p.11), and Figs. 11–22 recommend 4 x 10 uF (40 uF nominal, or 2 x 22 uF) 25 V ceramic COUT (Table 6: 1206 Taiyo Yuden TMK316 BJ 106KL); no smaller hard minimum is published, and DC bias at 15–18.5 V significantly derates effective capacitance",
+      "table_ref": "Section 8.2.2.6 Output Capacitor Selection & Table 6"
+    },
+    "en_active_high": true,
+    "en_abs_max_v": {
+      "value": 7.0,
+      "page": 4,
+      "condition": "EN (and FB, SS, FREQ, COMP) abs max -0.3 V to 7.0 V (may tie directly to VIN <= 6 V; VIH >= 2.0 V for VIN 2.5–6.0 V or >= 1.6 V for VIN 2.5–4.3 V only; VIL <= 0.5 V, p.4 & p.6)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "en_default_floating": "forbidden",
+    "max_cout_uf": null,
+    "active_discharge": false
+  },
+  "design_gotchas": [
+    {
+      "title": "No Shutdown Load Disconnect, Only 1.5 V SW Margin at 18.5 V VOUT & FB-Only OVP Vulnerability",
+      "severity": "CRITICAL",
+      "detail": "As a non-synchronous boost with an external Schottky (SL22/SS22), TPS61087 has NO output disconnect switch and NO active discharge: in shutdown (EN = GND), VS stays live at VIN - Vf (~4.6 V at 5 V VIN, Fig. 13 p.16) and output shorts bypass ILIM unless an external disconnect switch is added (Fig. 17 p.18). At 18.5 V VOUT, 20 V SW abs max (p.4) leaves just 1.5 V total margin for Schottky Vf (~0.44–0.5 V) plus SW ringing. Internal OVP (+3% on FB, p.10) only monitors FB—an open upper R1 or LED string destroys SW without an external Zener clamp to FB (Fig. 18 p.19).",
+      "page": 4
+    },
+    {
+      "title": "3.2 A Is Minimum Peak Switch Current Limit (4.0 A Typ / 4.8 A Max), Not Output Load Current",
+      "severity": "CRITICAL",
+      "detail": "Headline '3.2-A Switch' is ILIM(min) (4.0 A typ / 4.8 A max, p.6), NOT continuous load current. Per Eq. 2 (p.12) and Figs. 1–2 (p.7), boost output falls sharply with conversion ratio: ~0.9–1.1 A at 5 V->15 V, ~0.95 A at 3.3 V->9 V, and only ~0.3 A at 2.5 V->18.5 V. Low-VIN rDS(on) rises from 0.13/0.18 Ω @ 5 V to 0.16/0.23 Ω @ 3 V (p.6), heating the DRC VSON-10 package (RθJA = 54.7 °C/W, p.5). Choose inductor Isat above Iswpeak (or conservatively >= 4.8 A, p.12); several Table 3 inductors (2.2–2.9 A Isat, p.13) can saturate on transients or faults.",
+      "page": 6
+    },
+    {
+      "title": "Incompatible 3x3 mm VSON-10 (DRC) Pinout vs TPS61200DRCR / TPS63001DRCR & Dual SW + AGND Pad",
+      "severity": "CRITICAL",
+      "detail": "Despite sharing the 3 x 3 x 1 mm VSON-10 (DRC0010J, 0.5 mm pitch) footprint with TI boost TPS61200DRCR and buck-boost TPS63001DRCR, ALL 10 pins are completely different (TPS61087: 1=COMP, 2=FB, 3=EN, 4=AGND, 5=PGND, 6–7=SW, 8=IN, 9=FREQ, 10=SS, p.4). Both SW pins (6 & 7) must tie together on a short, wide pour to L and Schottky anode; Thermal Pad (#11) is assigned to AGND (p.4) and MUST solder to GND at the AGND/PGND star point (Fig. 23 p.23). Place a local 1 uF ceramic bypass cap (Cby) directly from Pin 8 (IN) to GND (p.15).",
+      "page": 4
+    },
+    {
+      "title": "External COMP Limits, Adaptive Off-Time fS Sag at Low VIN, & Strict EN/FREQ Logic Thresholds",
+      "severity": "WARNING",
+      "detail": "External Type-II COMP (Pin 1) must observe RCOMP < 120 kΩ and CCOMP > 820 pF (p.14; universal fallback 16 kΩ + 2.7 nF; Table 5 lists tuned 1.2 MHz/650 kHz values, though Fig. 11 p.16 uses 150 kΩ). Adaptive off-time control causes fS to sag heavily at low VIN—from ~1.22 MHz at 5 V down to ~820 kHz at 2.5 V in 1.2 MHz mode (Fig. 7 p.8)—and jump to ~1.45 MHz in DCM below 0.1 A (Fig. 6 p.7). Neither EN nor FREQ has internal pull resistors (<= 0.1 uA, p.6): never float them, and note FREQ requires VIH >= 2.0 V across all VIN (1.6 V applies ONLY to EN at VIN <= 4.3 V, p.6).",
+      "page": 14
+    },
+    {
+      "title": "Active Switching IQ (0.4–1.75 mA) vs 75 uA Non-Switching, Open-SS Trap, MSL-2 & Temp Discrepancy",
+      "severity": "WARNING",
+      "detail": "EC Table 6.5 (p.5) specifies IQ = 75 uA typ / 100 uA max ONLY when non-switching (VFB = 1.3 V); active switching current rises to 0.4–1.05 mA @ 650 kHz and 0.5–1.75 mA @ 1.2 MHz across 2.5–6 V VIN (Fig. 5 p.7), so pull EN = GND (<= 1 uA) for standby. Leaving SS (Pin 10) open disables soft-start (p.4); fit CSS = 100 nF (~3 ms ramp, Fig. 13 p.16) to curb inrush. Addendum (p.25) rates TPS61087DRCR (marking 'PMOQ') MSL-2 (260°C, 1-yr) and Op temp '-40..125°C' (vs '-40..85°C' on DRCRG4), while Sec. 6.3/6.5 (p.5) cap TA at -40..85°C and TJ at 125°C.",
+      "page": 5
+    },
+    {
+      "title": "Seven SLVS821E Datasheet Errata Caught via 300 DPI Vision (Stale TPS61085 Specs & Swapped Plots)",
+      "severity": "INFO",
+      "detail": "300 DPI Vision caught seven SLVS821E errata: (1) Sec. 8.1 (p.11) still prints TPS61085's '2.0-A minimum' ILIM and '2.3 V to 6.0 V' VIN (Sec. 9 p.22 also says '2.3 V'), whereas TPS61087 is 3.2 A min / 2.5–6.0 V; (2) Table 1 (p.6) swaps Figs. 1 & 2 frequencies (p.7 plots show Fig. 1 = 650 kHz, Fig. 2 = 1.2 MHz); (3) Fig. 6 (p.7) mislabels X-axis 'mA' instead of 'A' (0.0–1.0 A); (4) Fig. 18 (p.19) caption says '1.2 MHz' while FREQ=GND, 6.8 uH, 51 kΩ/1.5 nF are 650 kHz; (5) Sec. 7.1 (p.9) writes 'TPS60187'; (6) Eq. 10 (p.15) defines Iout as 'Output capacitance'; (7) Fig. 11 uses Rcomp=150 kΩ.",
+      "page": 11
+    }
+  ],
+  "typical_use_cases": [
+    "TFT LCD AVDD/VGH/VGL bias rails (e.g., 3.3–5 V boosted to 9–15 V at 500–900 mA with optional external charge pumps, Fig. 19 p.20)",
+    "High-power single-cell Li-Ion or 5 V USB/rail step-up to 9 V, 12 V, 15 V, or 18 V analog, DSL modem, and portable camera rails",
+    "Series-parallel white LED backlight driver (e.g., 3S3P wLED) with PWM on EN or analog dimming on FB and Zener OVP (Figs. 20–22 p.21–22)"
+  ],
+  "engineering_summary": "The Texas Instruments TPS61087DRCR is an Active, 2.5–6.0 V input, up to 18.5 V output non-synchronous boost converter in 3x3 mm VSON-10 (DRC, RθJA = 54.7 °C/W, RθJC(bot) = 15.6 °C/W, MSL-2, marking 'PMOQ') integrating a 20 V, 3.2 A min (4.0 A typ / 4.8 A max), 0.13 Ω low-side N-FET with selectable 650 kHz / 1.2 MHz adaptive off-time PWM (VFB = 1.238 V ±0.65%, ~92% peak efficiency at 5->15 V / 650 kHz), adjustable SS, and external COMP. Key traps: no shutdown load disconnect, tight 1.5 V SW margin at 18.5 V, FB-only OVP, 3.2 A is switch limit (~0.9–1.1 A @ 5->15 V), fS sags at low VIN, and DRC pinout differs completely from TPS61200DRCR/TPS63001DRCR.",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 23, 25, 26, 30],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.25 & p.26 confirmed Active PRODUCTION DATA (SLVS821E May 2008 – Revised May 2019, 37 pp; Package Option Addendum 10-Nov-2025), exact Active Production OPN TPS61087DRCR (VSON DRC 10-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU, MSL Level-2-260C-1 YEAR, marking 'PMOQ', Addendum Op temp '-40 to 125°C' vs '-40 to 85°C' on DRCRG4 & Sec. 6.3/6.5 TA; automotive sibling TPS61087-Q1 on p.26; WSON DSC 0.8 mm sibling marks 'PMWI').",
+      "300 DPI PNG Vision on p.4, p.9, p.23 & p.30 confirmed VSON-10 (DRC0010J, 4218878/B 07/2018: 2.9–3.1 x 2.9–3.1 x 0.8–1.0 mm, 0.5 mm pitch) Top View pinout (1=COMP, 2=FB, 3=EN, 4=AGND, 5=PGND, 6=SW, 7=SW, 8=IN, 9=FREQ, 10=SS; Exposed Thermal Pad #11 1.65 x 2.4 mm assigned to AGND & star-tied to AGND/PGND in Fig. 23 Layout Example p.23), Block Diagram p.9 (single low-side N-FET, external Schottky, adaptive tOFF generator, no EN/FREQ pull resistors, no load disconnect or active discharge FET).",
+      "300 DPI PNG Vision on p.4–6 confirmed Abs Max (IN/EN/FB/SS/FREQ/COMP -0.3..7.0 V, SW -0.3..20 V, TJ -40..150°C, ESD ±2000 V HBM / ±500 V CDM / ±200 V MM), Rec Op (VIN 2.5–6 V, VS VIN+0.5..18.5 V, TA -40..85°C, TJ -40..125°C), Thermal Info DRC (RθJA 54.7, RθJC(top) 67.2, RθJB 29.6, ψJT 2.3, ψJB 29.8, RθJC(bot) 15.6 °C/W), and EC table (IQ 75/100 uA non-switching, ISDVIN 1 uA max, VUVLO 2.4/2.5 V max, TSD 150/14°C, VIH 2.0 V all / 1.6 V EN-only <=4.3 V, VIL 0.5 V, IINLEAK 0.1 uA, VFB 1.230/1.238/1.246 V, gm 107 uA/V, IFB 0.1 uA, rDS(on) 0.13/0.18 Ω @ 5 V & 0.16/0.23 Ω @ 3 V, ISWLEAK 2 uA, ILIM 3.2/4.0/4.8 A, ISS 7/10/13 uA, fS 0.9–1.5 MHz @ VIN / 480–820 kHz @ GND).",
+      "300 DPI PNG Vision on p.7–8, p.11–16 & p.18–19 confirmed Figs. 1–7 (max load current, ~92% peak eff 5->15 V @ 650 kHz & ~89% @ 1.2 MHz, ~91%/89% @ 3.3->9 V, switching ICC 0.4–1.05 mA @ 650 kHz & 0.5–1.75 mA @ 1.2 MHz, fS sag to ~820/500 kHz at 2.5 V VIN & ~1.45 MHz DCM jump), Eqs. 1–10, Tables 3–6 (3.3 uH / 6.8 uH, SL22/SS22, RCOMP < 120 kΩ / CCOMP > 820 pF, 1 uF Cby + 2x10 uF CIN, 4x10 uF 25 V COUT), Figs. 9–13 (VS live at ~4.6 V pre-EN confirming no disconnect; ~3 ms SS with 100 nF), Figs. 17–18 (external PNP disconnect & Zener FB-OVP), and seven SLVS821E errata."
+    ]
+  }
+}

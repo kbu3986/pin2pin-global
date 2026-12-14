@@ -4,7 +4,7 @@
   "target_slug": "tps79333dbvr",
   "target_opn": "TPS79333DBVR",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 10 ranked replacements (2 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS79333DBVR (Texas Instruments, SOT-23-5, fixed-ldo): evaluated 69 same-category OPNs and shortlisted the top 11 ranked replacements (2 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 0 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps73233dbvr",
@@ -133,6 +133,20 @@
       "vs_slug": "ap2210k-3-3trg1-vs-tps79333dbvr"
     },
     {
+      "alt_slug": "tps79933ddcr",
+      "alt_opn": "TPS79933DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 69,
+      "key_advantage": "Lower Iq (40 µA vs 250 µA); Higher Vin,max (6.5 V vs 5.5 V)",
+      "key_tradeoff": "Verify θJA (225.3 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": "tps79333dbvr-vs-tps79933ddcr"
+    },
+    {
       "alt_slug": "ap2204k-3-3trg1",
       "alt_opn": "AP2204K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -153,5 +167,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (150 °C).",
     "Validate input transient headroom against Vin,max (5.5 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }

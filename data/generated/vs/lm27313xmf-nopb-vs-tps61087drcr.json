@@ -1,0 +1,220 @@
+{
+  "schema_version": "2.0.0",
+  "slug": "lm27313xmf-nopb-vs-tps61087drcr",
+  "category": "dcdc",
+  "part_a_slug": "lm27313xmf-nopb",
+  "part_b_slug": "tps61087drcr",
+  "part_a_opn": "LM27313XMF/NOPB",
+  "part_b_opn": "TPS61087DRCR",
+  "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+  "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+  "package_match": false,
+  "pinout_exact_match": false,
+  "exposed_pad_match": false,
+  "pin_diff": [
+    {
+      "pin": 1,
+      "part_a_name": "SW",
+      "part_a_role": "SW",
+      "part_b_name": "COMP",
+      "part_b_role": "COMP",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 1: LM27313XMF/NOPB assigns SW (SW) whereas TPS61087DRCR assigns COMP (COMP) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 2,
+      "part_a_name": "GND",
+      "part_a_role": "GND",
+      "part_b_name": "FB",
+      "part_b_role": "FB",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 2: LM27313XMF/NOPB assigns GND (GND) whereas TPS61087DRCR assigns FB (FB) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 3,
+      "part_a_name": "FB",
+      "part_a_role": "FB",
+      "part_b_name": "EN",
+      "part_b_role": "EN",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 3: LM27313XMF/NOPB assigns FB (FB) whereas TPS61087DRCR assigns EN (EN) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 4,
+      "part_a_name": "SHDN",
+      "part_a_role": "EN",
+      "part_b_name": "AGND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 4: LM27313XMF/NOPB assigns SHDN (EN) whereas TPS61087DRCR assigns AGND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 5,
+      "part_a_name": "VIN",
+      "part_a_role": "VIN",
+      "part_b_name": "PGND",
+      "part_b_role": "GND",
+      "status": "MISMATCH",
+      "note": "PINOUT CONFLICT on Pin 5: LM27313XMF/NOPB assigns VIN (VIN) whereas TPS61087DRCR assigns PGND (GND) — direct drop-in risks rail short or IC destruction."
+    },
+    {
+      "pin": 6,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 10-pin VSON-10)."
+    },
+    {
+      "pin": 7,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SW",
+      "part_b_role": "SW",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 10-pin VSON-10)."
+    },
+    {
+      "pin": 8,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "IN",
+      "part_b_role": "VIN",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 10-pin VSON-10)."
+    },
+    {
+      "pin": 9,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "FREQ",
+      "part_b_role": "MODE",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 10-pin VSON-10)."
+    },
+    {
+      "pin": 10,
+      "part_a_name": "— (No Pin)",
+      "part_a_role": "NONE",
+      "part_b_name": "SS",
+      "part_b_role": "SS",
+      "status": "MISMATCH",
+      "note": "Package pin-count mismatch (5-pin SOT-23-5 vs 10-pin VSON-10)."
+    }
+  ],
+  "parameter_matrix": [
+    {
+      "metric": "Topology & Rectification",
+      "unit": "—",
+      "part_a_value": "boost (Non-Sync Diode)",
+      "part_b_value": "boost (Non-Sync Diode)",
+      "winner": "TIE",
+      "note": "Synchronous rectification eliminates external Schottky diode loss and PCB area."
+    },
+    {
+      "metric": "Package & Exposed Pad",
+      "unit": "—",
+      "part_a_value": "SOT-23-5 (DBV, EP: None, p.3)",
+      "part_b_value": "VSON-10 (DRC, EP: GND, p.4)",
+      "winner": "CONTEXT",
+      "note": "Compact WSON/VSON/SOT-563 packages demand tight hot-loop layout and thermal vias."
+    },
+    {
+      "metric": "Input Voltage Range (Rec.)",
+      "unit": "V",
+      "part_a_value": "2.7 to 14 V (p.4)",
+      "part_b_value": "2.5 to 6 V (p.5)",
+      "winner": "CONTEXT",
+      "note": "A part wins only if its operating Vin range strictly encompasses the counterpart on both ends."
+    },
+    {
+      "metric": "Absolute Max Input Voltage",
+      "unit": "V",
+      "part_a_value": "14.5 V (p.3)",
+      "part_b_value": "7 V (p.4)",
+      "winner": "A",
+      "note": "Provides transient overshoot margin above nominal DC supply bus."
+    },
+    {
+      "metric": "Output Voltage Range",
+      "unit": "V",
+      "part_a_value": "5 to 28 V (p.1) (Adj)",
+      "part_b_value": "3 to 18.5 V (p.5) (Adj)",
+      "winner": "CONTEXT",
+      "note": "Fixed-output variants save divider BOM; adjustable parts allow arbitrary rail tuning up to switch BVdss limits."
+    },
+    {
+      "metric": "Max Current (Iout or Isw Limit)",
+      "unit": "mA",
+      "part_a_value": "800 mA (p.5) [Isw limit]",
+      "part_b_value": "3200 mA (p.6) [Isw limit]",
+      "winner": "B",
+      "note": "For boost/switch-limited converters, usable Iout ≈ Isw × (Vin / Vout) × η minus half ripple ΔIL/2."
+    },
+    {
+      "metric": "Quiescent Current (Iq, typ)",
+      "unit": "µA",
+      "part_a_value": "400 µA (p.5)",
+      "part_b_value": "75 µA (p.5)",
+      "winner": "B",
+      "note": "Dominates light-load efficiency and standby battery runtime."
+    },
+    {
+      "metric": "Switching Frequency (fsw, typ)",
+      "unit": "kHz",
+      "part_a_value": "1600 kHz (p.5)",
+      "part_b_value": "1200 kHz (p.6)",
+      "winner": "CONTEXT",
+      "note": "Higher fsw shrinks inductor footprint; lower fsw reduces switching losses & high-band EMI."
+    },
+    {
+      "metric": "Peak Efficiency",
+      "unit": "%",
+      "part_a_value": "91 % (p.7)",
+      "part_b_value": "92 % (p.7)",
+      "winner": "B",
+      "note": "Check datasheet efficiency curve at your exact Vin/Vout/Iout operating point."
+    },
+    {
+      "metric": "Recommended Inductor (L, typ)",
+      "unit": "µH",
+      "part_a_value": "10 µH (p.1)",
+      "part_b_value": "3.3 µH (p.12)",
+      "winner": "CONTEXT",
+      "note": "Ensure inductor Isat exceeds worst-case peak switch current by >= 20–30%."
+    },
+    {
+      "metric": "Feedback Reference (Vref)",
+      "unit": "V",
+      "part_a_value": "1.23 V (p.5)",
+      "part_b_value": "1.238 V (p.6)",
+      "winner": "CONTEXT",
+      "note": "Any Vref discrepancy requires recalculating feedback divider R1/R2."
+    },
+    {
+      "metric": "Thermal Resistance (θJA) & Tj,max",
+      "unit": "°C/W · °C",
+      "part_a_value": "166.3 °C/W (p.4) · 125 °C",
+      "part_b_value": "54.7 °C/W (p.5) · 125 °C",
+      "winner": "B",
+      "note": "Lower θJA improves continuous load thermal headroom on compact 2-layer PCBs."
+    }
+  ],
+  "swap_risks": [
+    "CRITICAL PACKAGE MISMATCH: LM27313XMF/NOPB uses SOT-23-5 (5-pin, DBV) while TPS61087DRCR uses VSON-10 (10-pin, DRC); PCB footprint redesign is mandatory.",
+    "CRITICAL PINOUT CONFLICT: Incompatible pin assignments on Pin 1 (SW vs COMP), Pin 2 (GND vs FB), Pin 3 (FB vs EN), Pin 4 (EN vs GND), Pin 5 (VIN vs GND), Pin 6 (NONE vs SW), Pin 7 (NONE vs SW), Pin 8 (NONE vs VIN), Pin 9 (NONE vs MODE), Pin 10 (NONE vs SS). Soldering TPS61087DRCR onto a LM27313XMF/NOPB footprint (or vice versa) without rerouting copper can short VIN/VOUT/GND and permanently damage the board.",
+    "Exposed thermal pad/tab mismatch (SOT-23-5: NONE vs VSON-10: GND); PCB land pattern & solder-mask change required.",
+    "CRITICAL SWITCH-VOLTAGE OVERSTRESS RISK: TPS61087DRCR is rated up to only 18.5 V output (p.5) vs LM27313XMF/NOPB up to 28 V (p.1); exceeding the internal switch BVdss ceiling destroys the SW MOSFET.",
+    "HIGH MINIMUM OUTPUT VOLTAGE FLOOR: LM27313XMF/NOPB cannot regulate below 5 V (p.1) vs TPS61087DRCR down to 3 V (p.5); verify your target rail sits above the higher Vout,min floor.",
+    "CAUTION INDUCTOR RETUNING: Typical inductor differs (LM27313XMF/NOPB: 10 µH p.1 vs TPS61087DRCR: 3.3 µH p.12); check inductor Isat against peak switch current limit.",
+    "HIGH INPUT VOLTAGE RANGE SHIFT: Recommended Vin,max differs (LM27313XMF/NOPB: 14 V p.4 vs TPS61087DRCR: 6 V p.5); verify line transients stay below Vin,abs,max.",
+    "CAUTION CURRENT RATING BASIS: LM27313XMF/NOPB specifies 800 mA (switch current limit Isw, p.5) vs TPS61087DRCR 3200 mA (switch current limit Isw, p.6). Remember boost/switch-limited Iout,max is strictly less than Isw due to duty-cycle and inductor ripple scaling.",
+    "HIGH ABSOLUTE-MAX SURGE MARGIN: TPS61087DRCR has a lower Vin,abs,max rating (7 V, p.4) than LM27313XMF/NOPB (14.5 V, p.3); verify hot-plug, inductive kickback, and TVS clamp peaks stay safely below 7 V.",
+    "HIGH THERMAL MARGIN: Package θJA is 204% higher on LM27313XMF/NOPB (LM27313XMF/NOPB: 166.3 °C/W p.4 vs TPS61087DRCR: 54.7 °C/W p.5); re-check Tj = Ta + Pd × θJA against Tj,max.",
+    "HIGH TEMPERATURE GRADE MISMATCH: Rated ambient range differs (LM27313XMF/NOPB: -40..125 °C Industrial / Extended (-40°C to 125°C TJ) vs TPS61087DRCR: -40..85 °C Industrial (-40°C to +85°C TA / +125°C TJ; Addendum lists -40..125°C)); TPS61087DRCR hot limit only 85 °C — verify product ambient qualification before swapping.",
+    "CRITICAL EN ABS MAX CLIFF: EN abs max below counterpart Vin,max (TPS61087DRCR EN abs max 7 V (p.4) < LM27313XMF/NOPB Vin,max 14 V) — tying EN directly to VIN (or an unattenuated bus pull-up) can permanently destroy the EN input clamp; use a resistor divider or open-drain driver."
+  ],
+  "engineering_verdict": "LM27313XMF/NOPB (Texas Instruments, SOT-23-5) and TPS61087DRCR (Texas Instruments, VSON-10) are NOT drop-in interchangeable (Level 3 PCB Layout / Circuit Change Required) due to package/footprint mismatch; pinout mismatch on Pin 1 (SW vs COMP), Pin 2 (GND vs FB), Pin 3 (FB vs EN), Pin 4 (EN vs GND), Pin 5 (VIN vs GND), Pin 6 (NONE vs SW), Pin 7 (NONE vs SW), Pin 8 (NONE vs VIN), Pin 9 (NONE vs MODE), Pin 10 (NONE vs SS); exposed pad / thermal tab net mismatch. Specific pin conflicts: Pin 1 (SW vs COMP), Pin 2 (GND vs FB), Pin 3 (FB vs EN), Pin 4 (EN vs GND). Power-stage deltas: boost (non-sync) vs boost (non-sync), switching frequency 1600 kHz (p.5) vs 1200 kHz (p.6) (1.3x ratio), typical inductor 10 µH (p.1) vs 3.3 µH (p.12), feedback Vref 1.23 V (p.5) vs 1.238 V (p.6), and package θJA 166.3 vs 54.7 °C/W. Primary bench gotchas to watch: LM27313XMF/NOPB \"Feedforward Capacitor Cf Across R1 Is Mandatory for Loop Stability\" (p.11) and TPS61087DRCR \"No Shutdown Load Disconnect, Only 1.5 V SW Margin at 18.5 V VOUT & FB-Only OVP Vulnerability\" (p.4). BOM decision: Choose LM27313XMF/NOPB when bus voltage exceeds 6 V (rated to 14 V) or programmed output rails exceed 18.5 V (up to 28 V); choose TPS61087DRCR when higher switch current capacity (3200 mA) is required or light-load battery standby needs 75 µA Iq. Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.4) and official datasheets on hardware prototypes prior to production.",
+  "generated_at": "2026-12-14"
+}

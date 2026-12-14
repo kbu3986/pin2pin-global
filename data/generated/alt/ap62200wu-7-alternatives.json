@@ -4,7 +4,7 @@
   "target_slug": "ap62200wu-7",
   "target_opn": "AP62200WU-7",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 56 same-category OPNs and shortlisted the top 16 ranked replacements (0 Level 1 Candidate Drop-In, 8 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for AP62200WU-7 (Diodes Incorporated, TSOT-23-6, buck): evaluated 58 same-category OPNs and shortlisted the top 17 ranked replacements (0 Level 1 Candidate Drop-In, 9 Level 2 Tuning Required, and 8 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ap62250wu-7",
@@ -33,6 +33,20 @@
       "key_advantage": "Higher Iout rating (3000 mA vs 2000 mA)",
       "key_tradeoff": "Verify θJA (70 °C/W) and latest Diodes Incorporated datasheet revision",
       "vs_slug": "ap62200wu-7-vs-ap62300wu-7"
+    },
+    {
+      "alt_slug": "ap62150wu-7",
+      "alt_opn": "AP62150WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "TSOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Value / Second-Source",
+      "score": 71,
+      "key_advantage": "Diodes Incorporated multi-source option in TSOT-23-6",
+      "key_tradeoff": "Lower Iout rating (1500 mA vs 2000 mA)",
+      "vs_slug": "ap62150wu-7-vs-ap62200wu-7"
     },
     {
       "alt_slug": "tps54302ddcr",
@@ -237,5 +251,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }

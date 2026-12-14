@@ -4,7 +4,7 @@
   "target_slug": "ncp500sn33t1g",
   "target_opn": "NCP500SN33T1G",
   "category": "ldo",
-  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 66 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for NCP500SN33T1G (onsemi, TSOT-23-5, fixed-ldo): evaluated 69 same-category OPNs and shortlisted the top 9 ranked replacements (1 Level 1 Candidate Drop-In, 7 Level 2 Tuning Required, and 1 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "ncp114asn330t1g",
@@ -63,6 +63,20 @@
       "vs_slug": "ncp500sn33t1g-vs-ncp730asn330t1g"
     },
     {
+      "alt_slug": "tps79933ddcr",
+      "alt_opn": "TPS79933DDCR",
+      "manufacturer": "Texas Instruments",
+      "package_code": "TSOT-23-5",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
+      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
+      "tier_tag": "Ultra-Low Iq Upgrade",
+      "score": 72,
+      "key_advantage": "Lower Iq (40 µA vs 195 µA); Higher Iout (200 mA vs 150 mA)",
+      "key_tradeoff": "Verify θJA (225.3 °C/W) and latest Texas Instruments datasheet revision",
+      "vs_slug": null
+    },
+    {
       "alt_slug": "ap2112k-3-3trg1",
       "alt_opn": "AP2112K-3.3TRG1",
       "manufacturer": "Diodes Incorporated",
@@ -105,20 +119,6 @@
       "vs_slug": null
     },
     {
-      "alt_slug": "ap2127k-3-3trg1",
-      "alt_opn": "AP2127K-3.3TRG1",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "SOT-23-5",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_2_TUNING_REQUIRED",
-      "compatibility_badge": "Functional / Tuning Required (Check Passives & Ratings)",
-      "tier_tag": "Ultra-Low Iq Upgrade",
-      "score": 69,
-      "key_advantage": "Lower Iq (60 µA vs 195 µA); Higher Iout (300 mA vs 150 mA)",
-      "key_tradeoff": "Verify θJA (250 °C/W) and latest Diodes Incorporated datasheet revision",
-      "vs_slug": null
-    },
-    {
       "alt_slug": "tps71533dckr",
       "alt_opn": "TPS71533DCKR",
       "manufacturer": "Texas Instruments",
@@ -139,5 +139,5 @@
     "Check worst-case junction temperature Tj = Ta + (Vin,max - 3.3 V) × Iout × θJA stays >= 15 °C below Tj,max (125 °C).",
     "Validate input transient headroom against Vin,max (6 V rec / 6 V abs) and Pin 4 (NC vs BYPASS) PCB net connectivity."
   ],
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }

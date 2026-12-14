@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.0.0",
+  "opn": "OPA320AIDBVR",
+  "slug": "opa320aidbvr",
+  "family": "OPA320",
+  "manufacturer": "Texas Instruments",
+  "category": "opamp",
+  "sub_topology": "opamp-single",
+  "lifecycle_status": "Active",
+  "temp_grade": {
+    "ta_min_c": -40,
+    "ta_max_c": 125,
+    "grade_label": "Extended Industrial (-40°C to +125°C Specified; +150°C Operating)"
+  },
+  "datasheet": {
+    "pdf_url": "https://www.ti.com/lit/ds/symlink/opa320.pdf",
+    "product_page_url": "https://www.ti.com/product/OPA320",
+    "source_domain": "www.ti.com",
+    "revision": "SBOS513F (August 2010 – Revised December 2016)",
+    "verified_at": "2026-12-14",
+    "parse_source_mode": "DUAL_PATH_TEXT_VISION",
+    "page_count": 58
+  },
+  "package": {
+    "code": "SOT-23-5",
+    "mfg_package_code": "DBV (5-Pin SOT-23)",
+    "pin_count": 5,
+    "pinout_view": "TOP_VIEW",
+    "exposed_pad": {
+      "present": false,
+      "net": "NONE",
+      "note": "Standard 5-pin JEDEC MO-178 SOT-23 (DBV0005A 4214839/K 08/2024: 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, p.39) has no exposed thermal pad (RθJC(bot) = '—', p.6; MSL-2-260C-1 YEAR, marking 'RAC', p.32)."
+    },
+    "theta_ja_c_per_w": {
+      "value": 219.3,
+      "page": 6,
+      "condition": "OPA320 DBV (SOT-23, 5 pins) package (distinct from shutdown OPA320S 6-pin DBV = 177.5 °C/W, dual OPA2320 D SOIC-8 = 122.6 °C/W, DGK VSSOP-8 = 174.8 °C/W, and DRG SON-8 = 50.6 °C/W, Sec. 6.4–6.5 p.6–7)",
+      "table_ref": "Section 6.4 Thermal Information: OPA320 and OPA320S"
+    },
+    "theta_jc_c_per_w": {
+      "value": 107.5,
+      "page": 6,
+      "condition": "RθJC(top), OPA320 DBV (SOT-23, 5 pins) package (RθJB = 57.5 °C/W, ψJT = 7.4 °C/W, ψJB = 56.9 °C/W, RθJC(bot) = '—')",
+      "table_ref": "Section 6.4 Thermal Information: OPA320 and OPA320S"
+    },
+    "tj_max_c": {
+      "value": 150,
+      "page": 6,
+      "condition": "Absolute maximum junction temperature TJ = 150°C (operating TA = -40°C to +150°C, specified TA = -40°C to +125°C, storage Tstg = -65°C to +150°C)",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "pd_max_mw": null,
+    "pinout": [
+      {
+        "pin": 1,
+        "name": "OUT",
+        "role": "OUT",
+        "description": "Rail-to-rail push-pull output (10/20 mV swing @ 10 kΩ 25°C, 30 mV max over temp; ±65 mA ISC typ; 90 Ω open-loop RO @ 1 MHz; p.4, p.8, Fig. 18–19 p.12–13)."
+      },
+      {
+        "pin": 2,
+        "name": "V-",
+        "role": "VEE",
+        "description": "Negative (lowest) power supply; tie to GND in single-supply circuits (or negative rail keeping (V+)-(V-) <= 6 V abs max) and bypass with 0.1 µF low-ESR ceramic cap (p.4, p.6, p.28)."
+      },
+      {
+        "pin": 3,
+        "name": "+IN",
+        "role": "IN_POS",
+        "description": "Noninverting input (zero-crossover RRIO VCM = (V-)-0.1 to (V+)+0.1 V via +1.6 V charge pump; ESD clamps <= ±10 mA; 580 MHz EMI filter; Cin = 5/4 pF; IB hits -6 pA near V+, p.4, p.6–8, p.11, p.17–18)."
+      },
+      {
+        "pin": 4,
+        "name": "-IN",
+        "role": "IN_NEG",
+        "description": "Inverting input (zero-crossover RRIO VCM = (V-)-0.1 to (V+)+0.1 V via +1.6 V charge pump; ESD clamps <= ±10 mA; 580 MHz EMI filter; Cin = 5/4 pF; add CF for high-Z RF, p.4, p.6–8, p.17–18)."
+      },
+      {
+        "pin": 5,
+        "name": "V+",
+        "role": "VCC",
+        "description": "Positive (highest) power supply (1.8–5.5 V single or ±0.9–±2.75 V dual; TIGHT 6 V Abs Max ceiling — only 0.5 V margin!); bypass closely with 0.1 µF low-ESR ceramic cap (p.4, p.6, p.9, p.28)."
+      }
+    ],
+    "pinout_source_page": 4,
+    "pinout_vision_verified": true
+  },
+  "specs": {
+    "device_kind": "opamp",
+    "channels": 1,
+    "vs_abs_max_v": {
+      "value": 6,
+      "page": 6,
+      "condition": "Supply voltage VS = (V+) - (V-) absolute maximum = 6 V (only 0.5 V above 5.5 V Rec Op Max due to internal VS+ + 1.6 V charge pump, Sec. 7.3.3 p.17 & Sec. 9 CAUTION p.28); HBM ±4000 V, CDM ±1000 V, MM ±200 V",
+      "table_ref": "Section 6.1 Absolute Maximum Ratings"
+    },
+    "vs_min_v": {
+      "value": 1.8,
+      "page": 6,
+      "condition": "Minimum recommended and specified supply voltage VS = (V+) - (V-) = 1.8 V single supply (±0.9 V dual supply; also Sec. 6.7 p.9)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "vs_max_v": {
+      "value": 5.5,
+      "page": 6,
+      "condition": "Maximum recommended and specified supply voltage VS = (V+) - (V-) = 5.5 V single supply (±2.75 V dual supply; also Sec. 6.7 p.9 — only 0.5 V below 6 V Abs Max)",
+      "table_ref": "Section 6.3 Recommended Operating Conditions"
+    },
+    "gbwp_mhz": {
+      "value": 20,
+      "page": 8,
+      "condition": "20 MHz typ gain-bandwidth product at unity gain, VS = 5 V, CL = 50 pF, RL = 10 kΩ, TA = 25°C (phase margin PM = 47° typ at CL = 50 pF; Fig. 4 p.10 & Fig. 15–16 p.12)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "slew_rate_v_per_us": {
+      "value": 10,
+      "page": 8,
+      "condition": "10 V/µs typ at G = +1, VS = 5 V, CL = 50 pF (Fig. 25 p.14: rise ~10.3–11.0 V/µs, fall ~9.9–10.6 V/µs over 1.8–5.5 V; 2-V step settling 0.25 µs to 0.1%, 0.32 µs to 0.01%, 0.5 µs to 0.0015% sim; overload recovery 100 ns)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "prop_delay_ns": null,
+    "vos_max_mv": {
+      "value": 0.15,
+      "page": 7,
+      "condition": "40 µV typ / 150 µV (0.15 mV) max at TA = 25°C, VCM = VS/2 (single industrial precision grade across all OPA320A/OPA2320A OPNs; dVOS/dT = 1.5 µV/°C typ / 5 µV/°C max over -40°C to +125°C at VS = 5.5 V -> up to ±650 µV worst-case at +125°C; PSR = 5 µV/V typ / 20 µV/V max @ 25°C, 15 µV/V typ over temp)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "ib_typ_pa": {
+      "value": 0.2,
+      "page": 7,
+      "condition": "±0.2 pA typ / ±0.9 pA max at TA = 25°C, VCM = VS/2 (±50 pA max over -40°C to +85°C; ±600 pA max over -40°C to +125°C for single OPA320/OPA320S vs ±400 pA max for dual OPA2320/OPA2320S; IOS = ±0.2/±0.9 pA @ 25°C, ±400 pA max @ 125°C; Fig. 8 p.11 spikes to -6 pA near V+ and +2 pA near V-; Fig. 10 p.11 hits ~1250 pA @ 150°C)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iq_per_ch_typ_ua": {
+      "value": 1500,
+      "page": 9,
+      "condition": "1.5 mA (1500 µA) typ / 1.75 mA (1750 µA) max at IO = 0 mA, VS = 5.5 V, TA = 25°C, and 1.85 mA (1850 µA) max over -40°C to +125°C for single OPA320/OPA320S (HIGHER than p.1 headline 1.45 mA/Ch and Fig. 6 p.10 which reflect dual OPA2320/OPA2320S = 1.45/1.6/1.7 mA per ch; power-on time 28 µs)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "rail_to_rail_in": true,
+    "rail_to_rail_out": true,
+    "output_type": "push-pull",
+    "cmrr_typ_db": {
+      "value": 114,
+      "page": 7,
+      "condition": "114 dB typ / 100 dB min at VS = 5.5 V across full (V-)-0.1 V < VCM < (V+)+0.1 V at TA = 25°C (96 dB min over -40°C to +125°C; Fig. 11 p.11 flat ~120 dB to ~10 kHz, ~100 dB @ 100 kHz, ~60 dB @ 1 MHz)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "input_noise_nv_rt_hz": {
+      "value": 8.5,
+      "page": 8,
+      "condition": "8.5 nV/√Hz typ at f = 1 kHz; flattens to 7 nV/√Hz typ at f = 10 kHz (p.1 headline) through 1 MHz in Fig. 13 p.12 (~18 nV/√Hz @ 100 Hz, ~60 nV/√Hz @ 10 Hz; 2.8 µVPP 0.1–10 Hz; iN = 0.6 fA/√Hz @ 1 kHz; charge-pump spurs above 1 MHz unspecified)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    },
+    "iout_short_ma": {
+      "value": 65,
+      "page": 8,
+      "condition": "±65 mA typ at VS = 5.5 V (Fig. 18 p.12 measured on 8-pin VSSOP shows ~+63/-68 mA @ 25°C, ~+60/-63 mA @ +125°C; Sec. 6.1 fn. 3 p.6 limits continuous short-circuit to ground to one amplifier per package, thermally constrained in SOT-23-5 by RθJA = 219.3 °C/W)",
+      "table_ref": "Section 6.7 Electrical Characteristics"
+    }
+  },
+  "design_gotchas": [
+    {
+      "title": "Standard TI DBV SOT-23-5 Pinout Clashes With LMV321/AS321/MCP6001U & 6-Pin OPA320S",
+      "severity": "CRITICAL",
+      "detail": "OPA320AIDBVR uses TI's standard 5-pin DBV pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+, p.4), matching OPA376AIDBVR, OPA333AIDBVR, TLV9001IDBVR, and TLV9061IDBVR—but permuted relative to LMV321IDBVR/AS321KTR-G1/NCS2001 (1=+IN, 2=V-, 3=-IN, 4=OUT, 5=V+), where direct drop-in shorts OUT directly into +IN. Unlike 6-pin shutdown OPA320SAIDBVR (5=SHDN, 6=V+, marking 'RAE'), OPA320AIDBVR (marking 'RAC') has no shutdown pin and draws 1.5–1.85 mA continuously.",
+      "page": 4
+    },
+    {
+      "title": "Tight 6 V Supply Abs Max (0.5 V Headroom) From +1.6 V Charge Pump & Steep High-Freq PSRR Roll-Off",
+      "severity": "CRITICAL",
+      "detail": "Sec. 6.1 (p.6) and Sec. 9 CAUTION (p.28) cap VS at 6 V Abs Max—only 0.5 V above 5.5 V Rec Op Max—because an internal charge pump boosts the single input pair to VS+ + 1.6 V (Sec. 7.3.3 p.17). A 5 V rail with +20% surge or negative rail bias risks permanent damage; bypass closely with 0.1 µF low-ESR ceramic caps (p.28). Fig. 11 (p.11) also shows PSRR rolls off early (~85 dB @ 1 kHz, ~65 dB @ 10 kHz, ~45 dB @ 100 kHz, ~25 dB @ 1 MHz), giving weak rejection of switching-regulator ripple.",
+      "page": 6
+    },
+    {
+      "title": "Hot IB Reaches ±600 pA Max (50% Higher Than Dual OPA2320) & Spikes 30x to -6 pA Near V+",
+      "severity": "CRITICAL",
+      "detail": "Despite the headline ±0.9 pA max (±0.2 pA typ) mid-supply 25°C bias current, Sec. 6.7 (p.7) specifies single OPA320/OPA320S IB up to ±50 pA at 85°C and ±600 pA max at 125°C (50% worse than dual OPA2320's ±400 pA; Fig. 10 p.11 reaches ~1250 pA at +150°C). Even at 25°C, Fig. 8 (p.11) shows IB jumps to -5/-6 pA within ~0.5 V of V+ and +2 pA near V-, creating tens of µV–mV offsets across 1–10 MΩ TIA/sensor sources (p.23–24). Input ESD clamps also require limiting overdrive to <= ±10 mA (p.6, p.17).",
+      "page": 11
+    },
+    {
+      "title": "Unity-Gain Capacitive Ringing Hits 50% Overshoot at 500 pF & 62% at 1 nF (PM = 47° at 50 pF)",
+      "severity": "WARNING",
+      "detail": "With 90 Ω open-loop RO (p.8, Fig. 19 p.13), unity-gain phase margin is already 47° at CL = 50 pF (p.8; ~2–3 dB peaking in Fig. 15–16 p.12 and ~15–20% step overshoot in Fig. 26 p.14). Although Sec. 7.3.8 (p.19) claims unity-gain stability up to ~1 nF pure CL, Fig. 20 (p.13) / Fig. 37 (p.19) show G = +1 overshoot hits ~25% at 100 pF, ~50% at 500 pF, and ~62% at 1 nF (70% at 1.5 nF). Add a 10–20 Ω series RS (Fig. 36 p.19) above ~100 pF, and add CF = RIN*CIN/RF across RF for CIN ≈ 9 pF (p.18).",
+      "page": 19
+    },
+    {
+      "title": "Single OPA320 IQ (1.5–1.85 mA) Exceeds P.1 Headline (1.45 mA) & SOT-23-5 Thermal Limit (219.3 °C/W)",
+      "severity": "WARNING",
+      "detail": "Page 1 Features/Description and Fig. 6 (p.10) quote 1.45 mA/Ch—actually the dual OPA2320 figure—whereas Sec. 6.7 (p.9) specifies single OPA320/OPA320S at 1.5 mA typ / 1.75 mA max (25°C) and 1.85 mA max (-40..125°C), because one channel absorbs full charge-pump bias. Combined with SOT-23-5 RθJA = 219.3 °C/W (p.6; vs 177.5 °C/W for 6-pin OPA320S and 122.6 °C/W for SOIC-8 OPA2320), allowable dissipation at +125°C is only 114 mW (~104 mW load budget), so sustained ±65 mA shorts exceed TJ(max) above ~72–111°C ambient.",
+      "page": 9
+    },
+    {
+      "title": "SBOS513F Errata: Broken Fig. 44 R2 = 50 kΩ Bias Circuit, 7.5% Divider Math & Table Copy-Paste Bugs",
+      "severity": "WARNING",
+      "detail": "Verified SBOS513F errata: (1) Fig. 44 (p.25) Rev C changed optional -0.3 V bias resistor R2 from 500 Ω to 50 kΩ (p.3), supplying only 94 µA from -5 V vs 1.5 mA IQ—starving BAS40 so V- cannot bias negative; (2) Sec. 7.3.8 (p.19) miscomputes 20 Ω / 600 Ω gain error as 7.5% (actual 3.23%); (3) p.1 lists OPA2320 DRG as 'SON (10)' (actually 8-pin, p.4/7/32/46); (4) p.8 EC lists 2 kΩ over-temp AOL as 130 dB typ (>123 dB @ 25°C; Fig. 5 drops to ~106 dB @ 125°C); (5) Fig. 22–23 misprint 'Frequency = 10kHz' on swept-freq plots; (6) p.20 tON = 10 µs vs 20 µs in p.8 EC.",
+      "page": 25
+    }
+  ],
+  "typical_use_cases": [
+    "Wideband photodiode transimpedance amplifiers (TIAs) & high-Z sensor front ends using ±0.9 pA max 25°C IB, 0.6 fA/√Hz current noise, and 20 MHz GBW",
+    "12–16-bit SAR ADC drivers up to 1 MSPS (e.g. ADS8326) leveraging zero-crossover RRIO (100 dB min CMRR), 0.32 µs 0.01% settling, and 100 ns recovery",
+    "Low-voltage (1.8 V–5.5 V) single-supply active anti-aliasing filters (50 kHz–500 kHz MFB/Sallen-Key) and PLC analog I/O buffers in compact SOT-23-5",
+    "Precision, faster zero-crossover SOT-23-5 upgrade over OPA376AIDBVR (20 vs 5.5 MHz, 10 vs 2 V/µs, 1.8 V vs 2.2 V min) on identical standard TI DBV pinout"
+  ],
+  "engineering_summary": "The Texas Instruments OPA320AIDBVR is an Active 1.8–5.5 V (±0.9–±2.75 V) single 20-MHz zero-crossover RRIO CMOS op-amp in SOT-23-5 (DBV, RθJA = 219.3 °C/W, MSL-2, marking 'RAC', -40°C to +125°C; no shutdown, unlike 6-pin OPA320S). Its VS++1.6 V charge-pumped input gives ±150 µV max VOS (5 µV/°C max drift), ±0.9 pA max 25°C IB, 100 dB min full-rail CMRR, 8.5 nV/√Hz noise @ 1 kHz (7 nV/√Hz @ 10 kHz), 10 V/µs SR, 580 MHz EMI filter, and 0.0005% THD+N at 1.5 mA typ (1.75–1.85 mA max) IQ—with caveats on standard DBV pinout (not LMV321), tight 6 V Abs Max, high-freq PSRR roll-off, ±600 pA hot IB / -6 pA V+ spike, 50% ringing at 500 pF, and SBOS513F errata (broken Fig. 44 50 kΩ bias).",
+  "audit": {
+    "confidence_score": 0.99,
+    "dual_path_verified": true,
+    "physics_checks_passed": true,
+    "auditor_passed": true,
+    "human_reviewed": false,
+    "needs_human_review": false,
+    "vision_pages_checked": [1, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 19, 25, 28, 32, 33, 39],
+    "audit_notes": [
+      "300 DPI PNG Vision on p.1, p.32–33 (Package Option Addendum dated 29-Nov-2026), and p.39 confirmed PRODUCTION DATA (SBOS513F, Aug 2010 – Rev. Dec 2016, 58 pp) and Active Production status for OPA320AIDBVR (SOT-23 DBV 5-pin, 3000 LARGE T&R, RoHS Yes, NIPDAU | SN, MSL Level-2-260C-1 YEAR, Op temp -40 to 125°C, marking 'RAC'; distinct from 6-pin shutdown OPA320SAIDBVR marking 'RAE', dual OPA2320, and Automotive OPA320-Q1/OPA2320-Q1 on p.33) in standard JEDEC MO-178 SOT-23-5 (DBV0005A 4214839/K 08/2024: 2.75–3.05 x 1.45–1.75 mm body, 0.95 mm pitch, 1.45 mm max height, no exposed pad). Confirmed p.1 Device Information erratum listing OPA2320 DRG as 'SON (10)' vs 8-pin on p.4/7/32/46.",
+      "300 DPI PNG Vision on p.4 verified OPA320 DBV 5-Pin SOT-23 Top View pinout (1=OUT, 2=V-, 3=+IN, 4=-IN, 5=V+; standard TI DBV matching OPA376/OPA333/TLV9001, permuted vs LMV321/AS321) and distinguished it from 6-pin shutdown OPA320S DBV (1=VOUT, 2=V-, 3=+IN, 4=-IN, 5=SHDN, 6=V+).",
+      "300 DPI PNG Vision on p.6–7 and p.28 verified Abs Max (VS = 6 V MAX — only 0.5 V margin above 5.5 V Rec Op Max; Vsignal = (V-)-0.5 to (V+)+0.5 V; Iin = ±10 mA; 1-ch continuous short-circuit fn. 3; TA = -40..+150°C, TJ = 150°C, Tstg = -65..+150°C), ESD (HBM ±4000 V, CDM ±1000 V, MM ±200 V), Rec Op (VS = 1.8–5.5 V, TA = -40..+125°C), and Sec. 6.4 OPA320 DBV 5-pin thermal metrics (RθJA = 219.3 °C/W, RθJC(top) = 107.5 °C/W, RθJB = 57.5 °C/W, ψJT = 7.4 °C/W, ψJB = 56.9 °C/W, RθJC(bot) = '—'; distinct from OPA320S 6-pin DBV = 177.5 °C/W and dual OPA2320 D/DGK/DRG = 122.6/174.8/50.6 °C/W on p.7).",
+      "300 DPI PNG Vision on p.7–14, p.17, p.19, and p.25 verified all EC parameters, curves, and errata: single precision grade VOS = 40/150 µV @ 25°C, dVOS/dT = 1.5/5 µV/°C (-40..125°C), PSR = 5/20 µV/V @ 25°C (15 µV/V typ over temp; Fig. 11 PSRR falls to ~85 dB @ 1 kHz, ~65 dB @ 10 kHz, ~45 dB @ 100 kHz, ~25 dB @ 1 MHz), VCM = (V-)-0.1..(V+)+0.1 V true RRIO via Sec. 7.3.3 p.17 +1.6 V charge pump (flat VOS in Fig. 3; CMRR = 114/100 dB @ 25°C, 96 dB min over temp), IB = ±0.2/±0.9 pA @ 25°C, ±50 pA @ 85°C, ±600 pA max @ 125°C for single OPA320 vs ±400 pA for dual OPA2320 (Fig. 8 jumps to -6 pA near V+ and +2 pA near V-; Fig. 10 reaches ~1250 pA @ 150°C), en = 8.5 nV/√Hz @ 1 kHz & 7 nV/√Hz @ 10 kHz (2.8 µVPP 0.1–10 Hz, iN = 0.6 fA/√Hz), Cin = 5 pF diff / 4 pF CM, AOL = 114/132 dB @ 10 kΩ (2 kΩ over-temp typ 130 dB erratum vs 123 dB @ 25°C & Fig. 5 ~106 dB @ 125°C), PM = 47° @ 50 pF, GBP = 20 MHz, SR = 10 V/µs, tS = 0.25/0.32/0.5 µs, overload recovery = 100 ns, THD+N = 0.0005% @ 10 kΩ / 0.0011% @ 600 Ω (Fig. 22–23 misprint 'Frequency = 10kHz'), VO swing = 10/20 mV @ 10 kΩ (30 mV over temp), ISC = ±65 mA (Fig. 18 8-pin VSSOP), RO = 90 Ω, single OPA320 IQ = 1.5/1.75 mA @ 25°C & 1.85 mA max over temp (exceeding p.1 1.45 mA/Ch dual headline & Fig. 6), Fig. 20/37 G=+1 overshoot ~50% @ 500 pF & ~62% @ 1 nF (plus p.19 20 Ω/600 Ω = 7.5% math erratum), and Fig. 44 p.25 Rev C R2 = 50 kΩ erratum (94 µA << 1.5 mA IQ breaks optional -0.3 V bias)."
+    ]
+  }
+}

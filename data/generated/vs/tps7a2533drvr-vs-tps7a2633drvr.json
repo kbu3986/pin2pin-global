@@ -170,5 +170,5 @@
     "BENCH VERIFICATION: Confirm thermal dissipation margin using θJA (TPS7A2533DRVR: 73.3 °C/W vs TPS7A2633DRVR: 73.3 °C/W) and worst-case ambient temperature (-40..125 °C vs -40..125 °C)."
   ],
   "engineering_verdict": "TPS7A2533DRVR (Texas Instruments, WSON-6) and TPS7A2633DRVR (Texas Instruments, WSON-6) are Level 2 Functional / Tuning Required alternatives: the PCB land pattern is compatible, but passive retuning or rating derating is mandatory because Iout,max rating drops >=20%. Under a representative 5 V → 3.3 V rail at 150 mA (255 mW), estimated self-heating is ΔTj ≈ 18.7 °C on TPS7A2533DRVR (θJA 73.3 °C/W) vs 18.7 °C on TPS7A2633DRVR (θJA 73.3 °C/W), while quiescent draw spans a 1x ratio (2 µA (p.6) vs 2 µA (p.5)). Primary bench gotchas to watch: TPS7A2533DRVR \"Fast/Large VIN Line Transients Trigger Brief Shutdown (Fig. 9-3) & ~760–820 us Startup Blanking\" (p.21) and TPS7A2633DRVR \"Fast/Large VIN Line Transients Trigger Brief Shutdown (Fig. 39) & ~760–820 us Startup Blanking\" (p.20). BOM decision: Choose TPS7A2533DRVR when low Vin-Vout headroom requires 210 mV dropout; choose TPS7A2633DRVR when load current exceeds 300 mA (up to 500 mA). Always verify Pin 1 orientation (TOP_VIEW p.3 vs TOP_VIEW p.3) and official datasheets on hardware prototypes prior to production.",
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }

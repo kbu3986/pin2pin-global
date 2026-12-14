@@ -4,7 +4,7 @@
   "target_slug": "tps54340ddar",
   "target_opn": "TPS54340DDAR",
   "category": "dcdc",
-  "summary": "Datasheet-verified cross-reference alternatives for TPS54340DDAR (Texas Instruments, SOIC-8E, buck): evaluated 56 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 6 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
+  "summary": "Datasheet-verified cross-reference alternatives for TPS54340DDAR (Texas Instruments, SOIC-8E, buck): evaluated 58 same-category OPNs and shortlisted the top 8 ranked replacements (0 Level 1 Candidate Drop-In, 2 Level 2 Tuning Required, and 6 Level 3 Layout Change). Verify pinout, thermal margin, lifecycle status, and official manufacturer datasheets before production.",
   "candidates": [
     {
       "alt_slug": "tps54360bddar",
@@ -47,6 +47,20 @@
       "key_advantage": "Lower Iq (25 µA vs 146 µA); Synchronous rectification (no external Schottky)",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (1000 mA vs 3500 mA)",
       "vs_slug": "ap64100sp-13-vs-tps54340ddar"
+    },
+    {
+      "alt_slug": "ap62150wu-7",
+      "alt_opn": "AP62150WU-7",
+      "manufacturer": "Diodes Incorporated",
+      "package_code": "TSOT-23-6",
+      "lifecycle_status": "Active",
+      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
+      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
+      "tier_tag": "Functional Alternative (Layout Change)",
+      "score": 45,
+      "key_advantage": "Synchronous rectification (no external Schottky)",
+      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (1500 mA vs 3500 mA)",
+      "vs_slug": null
     },
     {
       "alt_slug": "ap62200wu-7",
@@ -103,20 +117,6 @@
       "key_advantage": "Lower Iq (22 µA vs 146 µA); Synchronous rectification (no external Schottky)",
       "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3500 mA)",
       "vs_slug": null
-    },
-    {
-      "alt_slug": "ap63203wu-7",
-      "alt_opn": "AP63203WU-7",
-      "manufacturer": "Diodes Incorporated",
-      "package_code": "TSOT-23-6",
-      "lifecycle_status": "Active",
-      "compatibility_level": "LEVEL_3_LAYOUT_CHANGE",
-      "compatibility_badge": "PCB Layout Change Required (Pinout or Package Mismatch)",
-      "tier_tag": "Functional Alternative (Layout Change)",
-      "score": 45,
-      "key_advantage": "Lower Iq (22 µA vs 146 µA); Synchronous rectification (no external Schottky)",
-      "key_tradeoff": "Not drop-in: synchronous vs non-synchronous rectification mismatch (external Schottky footprint); Lower Iout rating (2000 mA vs 3500 mA)",
-      "vs_slug": null
     }
   ],
   "selection_checklist": [
@@ -125,5 +125,5 @@
     "Check feedback reference Vref (0.8 V) and recalculate R1/R2 divider plus feedforward cap before power-up.",
     "Audit hot-loop ceramic input/output capacitance placement and thermal dissipation at worst-case Vin and ambient temperature."
   ],
-  "generated_at": "2026-12-13"
+  "generated_at": "2026-12-14"
 }
