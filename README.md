@@ -1,12 +1,15 @@
 # Pin2Pin Global — Datasheet-Verified Semiconductor Pinout & Cross-Reference DB
 
-[![Live Site](https://img.shields.io/badge/Live-449%20Verified%20EN%20Pages-059669?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/)
-[![Verified OPNs](https://img.shields.io/badge/Verified%20OPNs-96%20Parts%20%7C%20227%20Pin%20Diffs-0f172a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/catalog/)
-[![Stage 5 QA Gate](https://img.shields.io/badge/Stage%205%20QA-7%2F7%20Gates%20PASS-16a34a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/methodology/)
-[![Tests](https://img.shields.io/badge/Tests-17%2F17%20node%3Atest%20PASS-16a34a?style=flat-square)](./tests/)
+[![Status](https://img.shields.io/badge/Status-Portfolio%20Archive%20(Live)-64748b?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/)
+[![Live Site](https://img.shields.io/badge/Live-895%20Verified%20EN%20Pages-059669?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/)
+[![Verified OPNs](https://img.shields.io/badge/Verified%20OPNs-184%20Parts%20%7C%20496%20Pin%20Diffs-0f172a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/catalog/)
+[![Stage 5 QA Gate](https://img.shields.io/badge/Stage%205%20QA-8%2F8%20Gates%20PASS-16a34a?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/methodology/)
+[![Tests](https://img.shields.io/badge/Tests-57%2F57%20node%3Atest%20PASS-16a34a?style=flat-square)](./tests/)
 [![Zero-Upload BOM](https://img.shields.io/badge/BOM%20Checker-Zero--Upload%20Browser%20Memory-0284c7?style=flat-square)](https://kbu3986.github.io/pin2pin-global/en/tools/bom-checker/)
 
-**Pin2Pin Global** is an open, datasheet-verified semiconductor cross-reference and pin-compatibility engineering workbench built to prevent Rev-A PCB power shorts, MLCC ESR oscillation, VREF overvoltage, and EOL substitution failures. Every parameter is extracted strictly from official manufacturer PDFs with 300 DPI visual pinout verification and deterministic physics gating.
+> **Archive Notice**: Active automated expansion is frozen as of `2026-12` following a 34-day pilot KPI gate review. The verified 184-OPN dataset, 5-stage verification pipeline, automated test suite, and live GitHub Pages engineering workbench remain preserved as an open engineering portfolio reference.
+
+**Pin2Pin Global** is an open, datasheet-verified semiconductor cross-reference and pin-compatibility engineering workbench built to prevent Rev-A PCB power shorts, MLCC ESR oscillation, `VREF` overvoltage, and EOL substitution failures. Every parameter is extracted strictly from official manufacturer PDFs with 300 DPI visual pinout verification and deterministic physics gating.
 
 - **Engineering Case Study (한국어)**: [docs/PORTFOLIO-CASE-STUDY.md](./docs/PORTFOLIO-CASE-STUDY.md)
 - **Live Engineering Workbench**: [https://kbu3986.github.io/pin2pin-global/en/](https://kbu3986.github.io/pin2pin-global/en/)
@@ -14,9 +17,7 @@
 - **Package Pinout Trap Matrix**: [https://kbu3986.github.io/pin2pin-global/en/packages/](https://kbu3986.github.io/pin2pin-global/en/packages/)
 - **Zero-Upload Client-Side BOM Checker**: [https://kbu3986.github.io/pin2pin-global/en/tools/bom-checker/](https://kbu3986.github.io/pin2pin-global/en/tools/bom-checker/) *(100% browser memory — zero bytes leave your machine)*
 - **7 Interactive Engineering Tools**: [https://kbu3986.github.io/pin2pin-global/en/tools/](https://kbu3986.github.io/pin2pin-global/en/tools/)
-- **11 Deep Engineering Field Guides**: [https://kbu3986.github.io/pin2pin-global/en/guides/](https://kbu3986.github.io/pin2pin-global/en/guides/)
-- **Engineering Case Study**: [`docs/PORTFOLIO-CASE-STUDY.md`](./docs/PORTFOLIO-CASE-STUDY.md)
-- **Report a Datasheet / Pinout Discrepancy**: [Open a GitHub Audit Issue](https://github.com/kbu3986/pin2pin-global/issues/new)
+- **12 Deep Engineering Field Guides**: [https://kbu3986.github.io/pin2pin-global/en/guides/](https://kbu3986.github.io/pin2pin-global/en/guides/)
 
 ---
 
@@ -24,12 +25,12 @@
 
 ```mermaid
 flowchart LR
-    A["Official Manufacturer PDFs (87 Live)"] --> B["Stage 0: Dual-Path Ingest (Text + 300 DPI PNG Vision)"]
+    A["Official Manufacturer PDFs (174 Live)"] --> B["Stage 0: Dual-Path Ingest (Text + 300 DPI PNG Vision)"]
     B -->|Image-Only Scan| Q["UNSUPPORTED_SCAN Quarantine"]
-    B --> C["Stage 2: Zod v2 Schema & Physics Verifier (96 OPNs)"]
-    C --> D["Stage 3: Deterministic Xref Engine (227 VS + 96 Alt)"]
-    D --> E["Next.js 15 App Router Static Export (449 EN Pages)"]
-    E --> F["Stage 5: 7-Gate HTML, Link & SEO QA Gate"]
+    B --> C["Stage 2: Zod v2 Schema & Physics Verifier (184 OPNs)"]
+    C --> D["Stage 3: Deterministic Xref Engine (496 VS + 184 Alt)"]
+    D --> E["Next.js 15 App Router Static Export (895 EN Pages)"]
+    E --> F["Stage 5: 8-Gate HTML, Link & SEO QA Gate"]
     F --> G["GitHub Pages Zero-Downtime CDN"]
 ```
 
@@ -37,7 +38,7 @@ flowchart LR
 
 ## Real Hardware Traps Caught by 300 DPI Vision
 
-Distributor parametric filters group parts by generic family name, hiding lethal package-level hazards. Across **227 verified 1:1 comparisons**, only **4 pairs (1.8%)** qualify as `LEVEL_1_CANDIDATE_DROP_IN`, while **132 (58.1%)** require passive/thermal tuning and **91 (40.1%)** require a PCB layout change:
+Distributor parametric filters group parts by generic family name, hiding lethal package-level hazards. Across **496 verified 1:1 comparisons**, only **8 pairs (1.6%)** qualify as `LEVEL_1_CANDIDATE_DROP_IN`, while **298 (60.1%)** require passive/thermal tuning and **190 (38.3%)** require a PCB layout change:
 
 | Real Trap Caught by 300 DPI Vision | Example OPN Comparison | Failure Mode Prevented |
 | :--- | :--- | :--- |
@@ -68,29 +69,30 @@ Distributor parametric filters group parts by generic family name, hiding lethal
 | **Data Provenance** | Official Manufacturer PDFs + 300 DPI PNG Vision (`Zero Scraping`) | Distributor APIs/HTML flatten package variants and strip footnoted traps. Dual-path text + Vision catches single-letter pin swaps and EOL watermarks while quarantining image-only scans (`UNSUPPORTED_SCAN`). |
 | **Part Granularity** | Strict 2-Tier `Family 1:N OPN` Schema (`schemas/part-schema.v2.mjs`) | Maps one orderable part number 1:1 to one JEDEC package, `pinout_view`, `exposed_pad.net`, and page-cited thermal/abs-max specs. Prevents false `Level 1 Drop-In` across mismatched packages. |
 | **BOM Privacy** | 100% Client-Side Browser Memory (`Zero-Upload`) | Hardware teams cannot upload proprietary manufacturing BOMs to third-party servers. Parsing CSVs strictly in-browser guarantees zero network exfiltration. |
-| **Deployment & Hosting** | Next.js 15 App Router Static Export + Stage 5 QA Gate on GitHub Pages | Pre-renders all 449 canonical EN pages at build time with zero server runtime cost, deterministic SEO/JSON-LD verification, and 100% reproducible static audits before publish. |
+| **Deployment & Hosting** | Next.js 15 App Router Static Export + Stage 5 QA Gate on GitHub Pages | Pre-renders all 895 canonical EN pages at build time with zero server runtime cost, deterministic SEO/JSON-LD verification, and 100% reproducible static audits before publish. |
+| **KPI-Gated Operations** | Automated D+21/D+30 Freeze Gate (`docs/05-RISK-AND-KPI-AUDIT.md`) | Halts automated expansion cleanly when search indexing falls below threshold instead of burning compute on unindexed pages. |
 
 ---
 
-## Live Dataset & Verification Snapshot
+## Final Dataset & Verification Snapshot
 
-- **96 Verified OPNs** across 3 core analog/power categories (`40 LDO`, `29 DC-DC Buck/Boost`, `27 Op-Amp / Comparator`), **16 unique JEDEC packages**, and **4 manufacturers** (Texas Instruments, Diodes Incorporated, onsemi, Advanced Monolithic Systems).
-- **96 / 96 (100%)** pinouts visually verified at 300 DPI; **87 / 87** official manufacturer PDF URLs verified live (`0` revision drifts).
-- **449 Canonical EN Pages** (`96` part specs + `96` alternative hubs + `227` alphabetical VS diffs + `11` field guides + `7` bench tools + `12` core/index/trust pages).
-- **Stage 5 QA Gate (7/7 PASS)** + automated `node:test` suite covering Zod v2 schema invariants, deterministic physics rules, real hardware trap cross-reference pairs, and zero-PII hygiene.
+- **184 Verified OPNs** across 3 core analog/power categories (`70 LDO`, `59 DC-DC Buck/Boost`, `55 Op-Amp / Comparator`), **18 unique JEDEC packages**, and **4 manufacturers** (Texas Instruments, Diodes Incorporated, onsemi, Advanced Monolithic Systems).
+- **184 / 184 (100%)** pinouts visually verified at 300 DPI; **174 / 174** official manufacturer PDF URLs verified live (`0` revision drifts as of final `2026-12-14` audit).
+- **895 Canonical EN Pages** (`184` part specs + `184` alternative hubs + `496` alphabetical VS diffs + `12` field guides + `7` bench tools + `12` core/hub/trust pages).
+- **Stage 5 QA Gate (8/8 PASS)** (`56,244` internal links checked, `0` broken) + **57/57 `node:test` PASS** across 13 suites covering Zod v2 schema invariants, deterministic physics rules, hardware trap cross-reference pairs, telemetry/KPI gate logic, and zero-PII hygiene.
 
 ---
 
 ## Local Commands
 
 ```bash
-npm test                # Run zero-dependency node:test unit & integrity test suite
-npm run verify:schema   # Stage 2: Zod v2 + deterministic physics checks on all 96 Golden Parts
+npm test                # Run zero-dependency node:test unit & integrity test suite (57 tests)
+npm run verify:schema   # Stage 2: Zod v2 + deterministic physics checks on all 184 Golden Parts
 npm run sync:manifest   # Sync pilot-manifest.json & backlog status from verified parts
-npm run build:xref      # Stage 3: Regenerate all 96 alt hubs & 227 alphabetical vs comparisons
+npm run build:xref      # Stage 3: Regenerate all 184 alt hubs & 496 alphabetical vs comparisons
 npm run web:dev         # Next.js 15 local development server
 npm run web:build       # Next.js 15 static export (web/out) + sitemap.xml / robots.txt
-npm run qa:gate         # Stage 5: Run all 7 automated static HTML, link & SEO QA gates
+npm run qa:gate         # Stage 5: Run all 8 automated static HTML, link, tree & SEO QA gates
 npm run health:check    # Verify live official PDF links, revision drift & production CDN 200 OK
 ```
 

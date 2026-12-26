@@ -1,6 +1,7 @@
 # Pin2Pin Global — 엔지니어링 포트폴리오 케이스 스터디
 
 > **프로젝트**: 제조사 공식 데이터시트 기반 반도체 핀호환 교차검증 엔진 & Zero-Upload BOM 워크벤치
+> **현재 상태**: Portfolio Archive (`2026-12` D+34 KPI 게이트 평가 후 자동 증축 동결 · 라이브 워크벤치 및 오픈 검증 데이터셋 영구 보존)
 > **라이브 프로덕션**: [https://kbu3986.github.io/pin2pin-global/en/](https://kbu3986.github.io/pin2pin-global/en/)
 > **기술 스택**: Node.js ESM (`Zod v3`, `node:test`), Python (`PyMuPDF` · 300 DPI Vision 수집), Next.js 15 App Router (Static Export), React 19, TypeScript, Tailwind CSS v4, GitHub Pages
 
@@ -27,10 +28,10 @@ Pin2Pin Global은 미검증 데이터나 물리적으로 모순된 스펙이 프
 flowchart LR
     S0["Stage 0: 공식 PDF 수집 (텍스트 + 300 DPI PNG)"] -->|텍스트 레이어 부재| Q["UNSUPPORTED_SCAN 격리 (Exit 3)"]
     S0 --> S1["Stage 1: 구조화 추출 (페이지 인용 JSON)"]
-    S1 --> S2["Stage 2: Zod v2 + 물리 정합성 검증"]
-    S2 --> S3["Stage 3: 결정론적 교차참조 엔진 (a < b 슬러그)"]
-    S3 --> S4["Stage 4: Next.js 15 정적 Export (449 페이지)"]
-    S4 --> S5["Stage 5: 7대 HTML · 링크 · SEO QA 게이트"]
+    S1 --> S2["Stage 2: Zod v2 + 물리 정합성 검증 (184 OPNs)"]
+    S2 --> S3["Stage 3: 결정론적 교차참조 엔진 (496 VS + 184 Alt)"]
+    S3 --> S4["Stage 4: Next.js 15 정적 Export (895 페이지)"]
+    S4 --> S5["Stage 5: 8대 HTML · 링크 · 트리 · SEO QA 게이트"]
 ```
 
 ### 핵심 설계 가드레일
@@ -38,7 +39,7 @@ flowchart LR
 - **2계층 엄격 OPN 스키마 (`schemas/part-schema.v2.mjs`)** – `Family 1:N OPN` 구조를 강제합니다. 모든 JSON 레코드는 단일 주문코드(OPN)와 단일 JEDEC 패키지를 1:1로 바인딩하며, `pinout_view`(`TOP_VIEW`/`BOTTOM_VIEW`), `exposed_pad.net`, `tj_max_c`, `theta_ja_c_per_w`, 정수 페이지 인용 번호를 필수 필드로 요구합니다.
 - **결정론적 물리 검증기 (`pipeline/stage2_physics_verifier.mjs`)** – `V_abs < V_rec` 모순, 핀 배열 개수와 `package.pin_count` 불일치, PDF 총 페이지 수를 초과하는 허위 인용, `UNSUPPORTED_SCAN` 잔류 레코드를 빌드 전에 즉시 차단합니다.
 - **정규화 교차참조 엔진 (`pipeline/stage3_xref_engine.mjs`)** – 모든 1:1 비교 페이지를 알파벳순 `slugA < slugB`로 정규화해 중복 URL을 원천 차단하고, 패키지·핀아웃·탭 전위·전기적 마진이 모두 일치할 때만 `LEVEL_1_CANDIDATE_DROP_IN` 판정을 허용합니다.
-- **Stage 5 자동화 QA 게이트 (`pipeline/stage5_qa_gate.mjs`)** – 빌드된 정적 산출물(`web/out`) 전체에 대해 7개 게이트를 자동 검사합니다: ① Sitemap·매니페스트 1:1 일치, ② HTML 파일 실존, ③ 렌더링 DOM 내 `NaN`/`undefined`/`[object Object]`/빈 `<td>` 0건, ④ 필수 엔지니어링 면책 조항(`AUD-04`)·Canonical·JSON-LD 무결성, ⑤ 27,210개 내부 링크 중 깨진 링크 0건, ⑥ VS 슬러그 알파벳 정렬 불변식, ⑦ 부품 페이지당 SVG 핀아웃 도면 및 12개 이상 스펙 행 존재 여부.
+- **Stage 5 자동화 QA 게이트 (`pipeline/stage5_qa_gate.mjs`)** – 빌드된 정적 산출물(`web/out`) 전체에 대해 8개 게이트를 자동 검사합니다: ① Sitemap·매니페스트 1:1 일치, ② HTML 파일 실존, ③ 렌더링 DOM 내 `NaN`/`undefined`/`[object Object]`/빈 `<td>` 0건, ④ 필수 엔지니어링 면책 조항(`AUD-04`)·Canonical·JSON-LD 무결성, ⑤ **56,244개 내부 링크** 중 깨진 링크 0건, ⑥ VS 슬러그 알파벳 정렬 불변식, ⑦ 부품 페이지당 SVG 핀아웃 도면 및 12개 이상 스펙 행 존재 여부, ⑧ 출력 트리 위생(관리자·디버그·민감 산출물 0건).
 
 ---
 
@@ -55,17 +56,17 @@ flowchart LR
 
 ---
 
-## 4. 정량적 성과 (프로덕션 실측 기준)
+## 4. 정량적 성과 (최종 아카이브 실측 기준)
 
 | 지표 | 실측 수치 | 검증 출처 / 게이트 |
 | :--- | :--- | :--- |
-| **검증 완료 Golden OPN** | **96종** (LDO `40` · DC-DC `29` · Op-Amp/비교기 `27`) | `data/parts/**` · `npm run verify:schema` |
-| **지원 JEDEC 패키지** | **16종** (`SOT-23-5`, `SOIC-8`, `SOT-223-3`, `SC-70-5`, `WSON-6` 등) | `data/parts/**` |
-| **300 DPI Vision 핀아웃 검증률** | **96 / 96 (100%)** | `package.pinout_vision_verified` |
-| **제조사 공식 PDF 생존율** | **87 / 87 (100%)** · 리비전 드리프트 `0건` | `npm run health:check` |
-| **1:1 핀 디프 비교 (`vs`)** | **227쌍** (Level 1 `4` · Level 2 `132` · Level 3 `91`) | `data/generated/xref-index.json` |
-| **정적 생성 EN 페이지** | **449페이지** (부품 `96` · 대체허브 `96` · 비교 `227` · 가이드 `11` · 도구 `7` · 코어 `12`) | `web/public/sitemap.xml` |
-| **자동화 테스트 & QA 게이트** | **`node:test` 17/17 PASS** · **Stage 5 QA 7/7 PASS** (내부 링크 27,210건, 오류 0건) | `npm test` · `npm run qa:gate` |
+| **검증 완료 Golden OPN** | **184종** (LDO `70` · DC-DC `59` · Op-Amp/비교기 `55`) | `data/parts/**` · `npm run verify:schema` |
+| **지원 JEDEC 패키지** | **18종** (`DFN-6`, `SC-70-5/6`, `SOIC-8/8E`, `SOT-23-3/5/6`, `TSOT-23-5/6`, `SOT-89-3`, `SOT-223-3`, `SOT-563`, `TO-252-3`, `TO-263-5`, `VSON-10/14`, `WSON-6`) | `data/parts/**` |
+| **300 DPI Vision 핀아웃 검증률** | **184 / 184 (100%)** | `package.pinout_vision_verified` |
+| **제조사 공식 PDF 생존율** | **174 / 174 (100%)** · 리비전 드리프트 `0건` (`2026-12-14` 기준) | `npm run health:check` |
+| **1:1 핀 디프 비교 (`vs`)** | **496쌍** (Level 1 `8` · Level 2 `298` · Level 3 `190`) | `data/generated/vs/**` |
+| **정적 생성 EN 페이지** | **895페이지** (부품 `184` · 대체허브 `184` · 비교 `496` · 가이드 `12` · 도구 `7` · 코어/신뢰 `12`) | `web/public/sitemap.xml` |
+| **자동화 테스트 & QA 게이트** | **`node:test` 57/57 PASS (13 suites)** · **Stage 5 QA 8/8 PASS** (내부 링크 `56,244건`, 오류 `0건`) | `npm test` · `npm run qa:gate` |
 | **BOM 서버 전송 바이트** | **0 bytes** (100% 브라우저 메모리 CSV 파싱 · 로컬 `.md` 리포트 생성) | `BomCheckerClient.tsx` |
 
 ---
@@ -73,7 +74,7 @@ flowchart LR
 ## 5. 엔지니어링 의사결정 및 트러블슈팅
 
 ### 의사결정 1: 정적 Export (`output: 'export'`) vs 동적 서버 DB
-- **선택**: 449개 페이지 전체를 빌드 타임에 정적 HTML/JSON으로 사전 렌더링하여 GitHub Pages에 호스팅.
+- **선택**: 895개 페이지 전체를 빌드 타임에 정적 HTML/JSON으로 사전 렌더링하여 GitHub Pages에 호스팅.
 - **근거**: 반도체 데이터시트 스펙은 리비전 단위로 드물게 갱신되는 반면, 정적 Export는 글로벌 CDN 기준 100 ms 미만의 응답 속도, DB/서버 운영 비용 0원, 그리고 배포 전 `web/out`의 모든 `<td>`와 `<a href>`를 결정론적으로 전수 감사할 수 있는 이점을 제공합니다.
 - **보완**: 자유 비교 워크벤치, 실시간 SVG 계산기 3종, Zero-Upload BOM 체커, Markdown 설계 리뷰 리포트 Export는 번들링된 검증 JSON 위에서 React 19 클라이언트로 즉시 동작합니다.
 
@@ -88,3 +89,7 @@ flowchart LR
 ### 트러블슈팅 2: 텍스트 레이어가 없는 구형 스캔 PDF의 묵시적 할루시네이션 방지
 - **문제**: 일부 구형 제조사 데이터시트는 이미지 스캔 PDF로 제공되어 텍스트 추출기가 빈 문자열을 반환하고, 이로 인해 스펙 필드가 `null`로 조용히 누락되거나 추정값으로 오염될 위험이 있었습니다.
 - **해결**: `AUD-01` 회귀 테스트 픽스처(`data/audit/unsupported-scan-regression.json`)와 `tests/schema-and-physics.test.mjs` 단위 테스트를 구축해 Stage 0이 Exit Code `3`(`UNSUPPORTED_SCAN`)으로 격리하고 Stage 2가 하드 에러로 배포를 차단함을 지속 검증합니다.
+
+### 운영 회고: 데이터 기반 D+34 파일럿 아카이브 결정
+- **실측 관찰**: 헤드리스 GA4/GSC 텔레메트리(`scripts/telemetry-report.mjs`, `scripts/telemetry-admin.mjs`)로 34일간 운영을 추적한 결과, 기술적 QA·크롤링 허용(`200 OK`, `robots: ALLOWED`, `canonical` 일치)은 100% 정상이었으나 공유 서브경로(`github.io/<repo>`) 호스팅과 대형 허브 페이지의 정적 RSC 페이로드 비대화(`/en/packages/` 2.4 MB, `/en/vs/` 1.2 MB)가 겹치며 구글 검색 색인이 정체됐습니다.
+- **의사결정**: 사전에 정의한 [`docs/05-RISK-AND-KPI-AUDIT.md`](./05-RISK-AND-KPI-AUDIT.md)의 D+21/D+30 `FREEZE` 게이트를 기계적으로 적용해 추가 컴퓨트·자동화 증축을 즉시 중단하고, 검증 완료된 184 OPN 데이터셋과 라이브 워크벤치를 운영비 0원 포트폴리오 아카이브로 보존했습니다. 향후 재런칭 시에는 **① 독립 커스텀 도메인 분리, ② 허브 페이지 RSC 직렬화 경량화 및 페이지네이션**을 1순위로 적용합니다.
